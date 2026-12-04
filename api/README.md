@@ -38,6 +38,12 @@ deno serve --port 8797 api/worker.mjs
 ### JavaScript / TypeScript ES Module
 
 ```js
-import { transliterate } from './mozhi_v2_bundle.mjs';
+import { transliterate, attachMozhiInput } from 'https://cibu.github.io/varamozhi/api/mozhi_v2_bundle.mjs';
+
 console.log(transliterate('namaskaaram')); // നമസ്കാരം
+
+// Live Malayalam typing on any <input> or <textarea>
+const ctrl = attachMozhiInput(document.querySelector('#note-input'), {
+  isEnabled: () => true,
+});
 ```
