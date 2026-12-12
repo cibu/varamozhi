@@ -282,10 +282,11 @@ final class KeyboardView: UIView {
 
   private func makeAlphaKey(_ base: String, upper: Bool) -> Key {
     let ch = base == "`" ? (upper ? "~" : "`") : (upper ? base.uppercased() : base)
+    let label = (base == "`" && malayalamMode && !upper) ? "\u{0D4D}" : ch
     if malayalamMode && MalayalamPickerCatalog.hasKey(base) {
-      return Key(code: .text, value: ch, label: ch, pickerKey: base)
+      return Key(code: .text, value: ch, label: label, pickerKey: base)
     }
-    return Key(code: .text, value: ch, label: ch)
+    return Key(code: .text, value: ch, label: label)
   }
 
   private func buildMalayalamPickerRows() {
