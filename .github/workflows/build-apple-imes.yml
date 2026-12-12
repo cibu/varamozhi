@@ -19,6 +19,7 @@ jobs:
   build-macos:
     name: Build MacBook Keyboard (macOS universal)
     runs-on: macos-15
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - name: Build and test macOS IME
@@ -38,6 +39,7 @@ jobs:
   build-ios:
     name: Build & Test iPhone Keyboard (iOS)
     runs-on: macos-15
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - name: Install XcodeGen

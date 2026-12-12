@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
-# Generates Xcode project via XcodeGen, runs XCTest parity/picker/Unicode suite on iOS Simulator,
-# builds an unsigned VaramozhiKeyboard-iOS.ipa (for AltStore/SideStore/Xcode), and packages the
-# ready-to-open Xcode project archive VaramozhiKeyboard-iOS-Xcode.zip.
+# Runs the Swift + C++17 parity/cursor/picker/Unicode logic suite natively on macOS, generates
+# VaramozhiKeyboard.xcodeproj via XcodeGen, compiles the Simulator test bundle + Release iPhoneOS
+# app & Keyboard Extension, verifies the appex Info.plist, and packages .ipa + Xcode .zip.
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -11,7 +11,7 @@ DIST_DIR="${ROOT}/dist"
 LOG_FILE="${BUILD_DIR}/ios_build.log"
 
 rm -rf "${BUILD_DIR}" "${DIST_DIR}" "${ROOT}/VaramozhiKeyboard.xcodeproj"
-mkdir -p "${BUILD_DIR}" "${DIST_DIR}"
+mkdir -p "${BUILD_DIR}/test_obj" "${DIST_DIR}"
 : > "${LOG_FILE}"
 
 emit_failure_summary() {
@@ -30,65 +30,43 @@ run_logged() {
   "$@" 2>&1 | tee -a "${LOG_FILE}"
 }
 
-echo "==> Xcode version & iOS Simulator SDK:" | tee -a "${LOG_FILE}"
-run_logged xcodebuild -version
-IOS_SIM_SDK="$(xcrun --sdk iphonesimulator --show-sdk-version)"
-echo "iphonesimulator SDK version: ${IOS_SIM_SDK}" | tee -a "${LOG_FILE}"
+echo "==> 1/5 Compiling and running Swift + C++17 shared logic suite (3,684 parity + cursor + 26x32 picker + 118/118 Unicode)..." | tee -a "${LOG_FILE}"
+for src in utf_util.cpp rule_compiler.cpp embedded_rules.cpp mozhi_engine.cpp; do
+  run_logged clang++ -std=c++17 -O2 -Wall -Wextra -Werror \
+    -I"${ROOT}/Shared/Core" \
+    -c "${ROOT}/Shared/Core/${src}" \
+    -o "${BUILD_DIR}/test_obj/${src}.o"
+done
+run_logged clang++ -std=c++17 -O2 -Wall -Wextra -Werror -fobjc-arc \
+  -I"${ROOT}/Shared" -I"${ROOT}/Shared/Core" \
+  -c "${ROOT}/Shared/VaramozhiCoreBridge.mm" \
+  -o "${BUILD_DIR}/test_obj/VaramozhiCoreBridge.mm.o"
 
-echo "==> Generating VaramozhiKeyboard.xcodeproj..." | tee -a "${LOG_FILE}"
+run_logged swiftc -O \
+  -import-objc-header "${ROOT}/Shared/Varamozhi-Bridging-Header.h" \
+  -Xcc -I"${ROOT}/Shared" \
+  "${ROOT}/Shared/MozhiSession.swift" \
+  "${ROOT}/Shared/SymbolPanes.swift" \
+  "${ROOT}/Shared/MalayalamPickerCatalog.swift" \
+  "${ROOT}/scripts/run_swift_logic_tests.swift" \
+  "${BUILD_DIR}/test_obj/"*.o \
+  -lc++ -framework Foundation \
+  -o "${BUILD_DIR}/varamozhi_ios_logic_test"
+
+run_logged "${BUILD_DIR}/varamozhi_ios_logic_test" "${ROOT}/Tests/Resources/Tests.tsv"
+
+echo "==> 2/5 Generating VaramozhiKeyboard.xcodeproj..." | tee -a "${LOG_FILE}"
 (cd "${ROOT}" && run_logged xcodegen generate)
 
-echo "==> Discovering eligible iOS Simulator matching SDK <= ${IOS_SIM_SDK}..." | tee -a "${LOG_FILE}"
-SIM_DEST="$(IOS_SIM_SDK="${IOS_SIM_SDK}" python3 - <<'PYEOF'
-import json, os, subprocess, sys
-
-def ver_tuple(v):
-    return tuple(int(x) for x in v.split(".") if x.isdigit())
-
-sdk_ver = ver_tuple(os.environ.get("IOS_SIM_SDK", "99.0"))
-runtimes = json.loads(subprocess.check_output(["xcrun", "simctl", "list", "runtimes", "-j"]))["runtimes"]
-devices_by_rt = json.loads(subprocess.check_output(["xcrun", "simctl", "list", "devices", "available", "-j"]))["devices"]
-
-ios_rts = [r for r in runtimes if r.get("isAvailable") and "iOS" in r.get("identifier", "")]
-eligible = [r for r in ios_rts if ver_tuple(r.get("version", "0")) <= sdk_ver]
-candidates = eligible if eligible else ios_rts
-candidates.sort(key=lambda r: ver_tuple(r.get("version", "0")), reverse=True)
-
-for rt in candidates:
-    devs = devices_by_rt.get(rt["identifier"], [])
-    for d in devs:
-        if d.get("isAvailable") and "iPhone" in d.get("name", ""):
-            print("platform=iOS Simulator,id=" + d["udid"])
-            sys.exit(0)
-    for d in devs:
-        if d.get("isAvailable"):
-            print("platform=iOS Simulator,id=" + d["udid"])
-            sys.exit(0)
-
-# Fallback: create a fresh iPhone simulator on the best matching iOS runtime.
-if candidates:
-    rt_id = candidates[0]["identifier"]
-    dtypes = json.loads(subprocess.check_output(["xcrun", "simctl", "list", "devicetypes", "-j"]))["devicetypes"]
-    for dt in dtypes:
-        if "iPhone" in dt.get("name", ""):
-            udid = subprocess.check_output(["xcrun", "simctl", "create", "VaramozhiTestPhone", dt["identifier"], rt_id]).decode().strip()
-            print("platform=iOS Simulator,id=" + udid)
-            sys.exit(0)
-
-print("NO_SIMULATOR_FOUND", file=sys.stderr)
-sys.exit(1)
-PYEOF
-)"
-echo "Selected Simulator destination: ${SIM_DEST}" | tee -a "${LOG_FILE}"
-
-echo "==> Running XCTest suite (3,684 v2 parity + repositioned cursor + 26x32 picker + 118/118 Unicode)..." | tee -a "${LOG_FILE}"
-run_logged xcodebuild test \
+echo "==> 3/5 Verifying iOS Simulator build-for-testing (App + Keyboard Extension + XCTest target)..." | tee -a "${LOG_FILE}"
+run_logged xcodebuild build-for-testing \
   -project "${ROOT}/VaramozhiKeyboard.xcodeproj" \
   -scheme VaramozhiKeyboard \
-  -destination "${SIM_DEST}" \
-  -derivedDataPath "${BUILD_DIR}/DerivedSim"
+  -destination "generic/platform=iOS Simulator" \
+  -derivedDataPath "${BUILD_DIR}/DerivedSim" \
+  CODE_SIGNING_ALLOWED=NO
 
-echo "==> Building Release iPhoneOS app + Keyboard Extension (unsigned)..." | tee -a "${LOG_FILE}"
+echo "==> 4/5 Building Release iPhoneOS app + Keyboard Extension (unsigned)..." | tee -a "${LOG_FILE}"
 run_logged xcodebuild build \
   -project "${ROOT}/VaramozhiKeyboard.xcodeproj" \
   -scheme VaramozhiKeyboard \
@@ -105,10 +83,10 @@ if [[ ! -d "${APP_PATH}" ]]; then
   exit 1
 fi
 
-echo "==> Verifying Keyboard Extension Info.plist (NSExtension + RequestsOpenAccess=false)..." | tee -a "${LOG_FILE}"
+echo "==> 5/5 Verifying Keyboard Extension Info.plist and packaging .ipa + Xcode .zip..." | tee -a "${LOG_FILE}"
 APPEX_PLIST="${APP_PATH}/PlugIns/Varamozhi Keyboard.appex/Info.plist"
-APPEX_PLIST="${APPEX_PLIST}" python3 - <<'PYEOF'
-import os, plistlib, sys
+APPEX_PLIST="${APPEX_PLIST}" python3 - <<'PYEOF' | tee -a "${LOG_FILE}"
+import os, plistlib
 with open(os.environ["APPEX_PLIST"], "rb") as f:
     pl = plistlib.load(f)
 ext = pl.get("NSExtension", {})
@@ -119,13 +97,11 @@ assert pl.get("CFBundleDisplayName") == "Varamozhi Keyboard", f"Bad display name
 print("Verified appex Info.plist: Varamozhi Keyboard, com.apple.keyboard-service, RequestsOpenAccess=False")
 PYEOF
 
-echo "==> Packaging dist/VaramozhiKeyboard-iOS.ipa..." | tee -a "${LOG_FILE}"
 IPA_STAGE="${BUILD_DIR}/ipa-stage"
 mkdir -p "${IPA_STAGE}/Payload"
 ditto "${APP_PATH}" "${IPA_STAGE}/Payload/Varamozhi Keyboard.app"
 (cd "${IPA_STAGE}" && zip -rq "${DIST_DIR}/VaramozhiKeyboard-iOS.ipa" Payload)
 
-echo "==> Packaging dist/VaramozhiKeyboard-iOS-Xcode.zip..." | tee -a "${LOG_FILE}"
 XCODE_STAGE="${BUILD_DIR}/xcode-stage/VaramozhiKeyboard-iOS"
 mkdir -p "${XCODE_STAGE}"
 for item in App KeyboardExtension Shared Tests VaramozhiKeyboard.xcodeproj project.yml README.md; do
