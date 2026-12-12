@@ -1,73 +1,70 @@
 import Foundation
 
-/// Offline 3-layer SHARK² + Malayalam morphology + subword beam gesture (glide) decoder.
-/// Exact Swift port of Android Varamozhi Keyboard v1.9.0 `GlideDecoder.java`.
+/// Offline 3-layer exact-pinned SHARK² Malayalam glide decoder with split-chunk subword support.
+/// Exact Swift port of Android Varamozhi Keyboard v1.10.0 `GlideDecoder.java`.
 ///
-/// All three layers strictly pin the exact touched start key (`startChar`) and exact lifted end
-/// key (`endChar`) to eliminate neighbor-letter noise:
-///   1. Layer 1 (`W`): 12,000+ everyday words, Kerala places, brands, and personal names.
-///   2. Layer 2 (`S + X`): 3,000+ sandhi-ready stems composed with 230+ Malayalam suffixes.
-///   3. Layer 3 (`P + B`): Stroke-aligned Malayalam akshara/morpheme subword beam search plus
-///      pinned Latin-Mozhi bigram fallback for unseen names, brands, places, and novel compounds.
+/// Every candidate comes strictly from verified real Malayalam vocabulary, sandhi morphology,
+/// curated 2-morpheme compounds, or clean whole-akshara syllable/morpheme chunks (never raw
+/// consonant-salad transliteration), and strictly matches the exact touched start and end keys:
+///   1. Layer 1 (`W`): 12,000+ everyday words, Kerala places, brands, and names.
+///   2. Layer 2 (`S + X`): 3,000+ sandhi-ready stems x 237 inflectional suffixes.
+///   3. Layer 3A (`P`): 2,400 clean whole-akshara subword chunks for split gliding
+///      (e.g. `thiru` + `vana` + `ntha` + `pu` + `ram` -> `തിരുവനന്തപുരം`).
+///   4. Layer 3B (`P_LEFT x P_RIGHT`): Curated 2-morpheme compound names & places
+///      (e.g. `krishnakumar` -> `കൃഷ്ണകുമാർ`, `kotarakara` -> `കൊട്ടാരക്കര`).
 final class GlideDecoder {
   static let resampleN = 28
   private static let maxKeyLen = 28
-  private static let flagInit = 1
-  private static let flagCont = 2
-  private static let flagFinal = 4
 
-  private static let maxTop1Score: Float = 1.85
-  private static let maxTop3Score: Float = 1.50
-  private static let maxTailScore: Float = 1.38
-  private static let maxTailDelta: Float = 0.72
+  static let flagCompLeft = 1
+  static let flagCompRight = 2
+  static let flagBoundSuffix = 4
+  static let flagJoinPrefix = 8
+
+  private static let maxTop1Score: Float = 1.28
+  private static let maxTop3Score: Float = 1.15
+  private static let maxTailScore: Float = 1.05
+  private static let maxTailDelta: Float = 0.65
   private static let qIdx = 16 // 'q' - 'a'
 
-  struct Entry {
+  /// Ranked Malayalam glide candidate with join/space metadata for split-chunk gliding.
+  struct Candidate: Equatable {
+    let word: String
+    let isSubword: Bool
+    let boundSuffix: Bool
+    let joinPrefix: Bool
+  }
+
+  private struct Entry {
     let key: [Int]
     let word: String
     let rank: Int
   }
 
-  struct Stem {
+  private struct Stem {
     let key: [Int]
     let mlBase: String
     let cls: UInt8
     let rank: Int
   }
 
-  struct Suffix {
+  private struct Suffix {
     let cls: UInt8
     let key: [Int]
     let mlSuffix: String
     let rank: Int
   }
 
-  struct Piece {
+  private struct Piece {
     let key: [Int]
     let ml: String
     let flags: Int
     let rank: Int
-    let lastCharIdx: Int
-    let endsWithVirama: Bool
   }
 
-  private struct BeamState {
-    let curT: Int
-    let lastCharIdx: Int
-    let key: [Int]
-    let ml: String
-    let distSum: Float
-    let charCount: Int
-    let rankSum: Int
-    let pieceCount: Int
-    let beamScore: Float
-  }
-
-  private struct LatinState {
-    let curT: Int
-    let lastCharIdx: Int
-    let key: [Int]
-    let cost: Float
+  private struct ScoredCandidate {
+    let cand: Candidate
+    let score: Float
   }
 
   private final class Scratch {
@@ -82,12 +79,8 @@ final class GlideDecoder {
     var tNormY = Array(repeating: Float(0), count: GlideDecoder.resampleN)
     var rawKX = Array(repeating: Float(0), count: GlideDecoder.maxKeyLen)
     var rawKY = Array(repeating: Float(0), count: GlideDecoder.maxKeyLen)
-    var keyDist = Array(
-      repeating: Array(repeating: Float(99), count: 26), count: GlideDecoder.resampleN
-    )
     var minKeyDist = Array(repeating: Float.greatestFiniteMagnitude, count: 26)
     var cornerKeyDist: [[Float]] = []
-    var nearAtT = Array(repeating: [-1, -1, -1, -1], count: GlideDecoder.resampleN)
     var strokeLen: Float = 0
   }
 
@@ -101,11 +94,11 @@ final class GlideDecoder {
   )
   private var stemsByStart: [[Stem]] = Array(repeating: [], count: 26)
   private var suffixesByEnd: [[Suffix]] = Array(repeating: [], count: 26)
-  private var piecesByStart: [[Piece]] = Array(repeating: [], count: 26)
-  private var piecesByStartEnd: [[[Piece]]] = Array(
+  private var chunks: [[[Piece]]] = Array(
     repeating: Array(repeating: [], count: 26), count: 26
   )
-  private var bigram: [[Int]] = Array(repeating: Array(repeating: 25, count: 26), count: 26)
+  private var compLeftByStart: [[Piece]] = Array(repeating: [], count: 26)
+  private var compRightByEnd: [[Piece]] = Array(repeating: [], count: 26)
 
   private(set) var entryCount = 0
   private(set) var stemCount = 0
@@ -186,12 +179,6 @@ final class GlideDecoder {
       case "P":
         guard parts.count >= 5, let flags = Int(parts[3]), let rank = Int(parts[4]) else { return }
         dec.addPiece(key: String(parts[1]), ml: String(parts[2]), flags: flags, rank: rank)
-      case "B":
-        guard let row = Int(parts[1]), row >= 0, row < 26 else { return }
-        let vals = parts[2].split(separator: ",")
-        for (c, v) in vals.enumerated() where c < 26 {
-          if let iv = Int(v) { dec.bigram[row][c] = iv }
-        }
       default:
         break
       }
@@ -234,16 +221,16 @@ final class GlideDecoder {
   }
 
   private func addPiece(key: String, ml: String, flags: Int, rank: Int) {
-    guard let indices = Self.parseKeyIndices(key), !indices.isEmpty else { return }
+    guard let indices = Self.parseKeyIndices(key), indices.count >= 2 else { return }
     let first = indices[0]
     let last = indices[indices.count - 1]
-    let endsVirama = (ml.unicodeScalars.last?.value == 0x0D4D)
-    let p = Piece(
-      key: indices, ml: ml, flags: flags, rank: rank, lastCharIdx: last, endsWithVirama: endsVirama
-    )
-    piecesByStart[first].append(p)
-    if (flags & Self.flagFinal) != 0 {
-      piecesByStartEnd[first][last].append(p)
+    let p = Piece(key: indices, ml: ml, flags: flags, rank: rank)
+    chunks[first][last].append(p)
+    if (flags & Self.flagCompLeft) != 0 {
+      compLeftByStart[first].append(p)
+    }
+    if (flags & Self.flagCompRight) != 0 {
+      compRightByEnd[last].append(p)
     }
     pieceCount += 1
   }
@@ -251,20 +238,20 @@ final class GlideDecoder {
   func decode(
     xs: [Float], ys: [Float],
     startChar: Character? = nil, endChar: Character? = nil,
-    fallbackEngine: VaramozhiCoreEngine?
+    preferJoin: Bool = false
   ) -> String? {
     decodeCandidates(
       xs: xs, ys: ys, startChar: startChar, endChar: endChar,
-      fallbackEngine: fallbackEngine, maxResults: 1
-    ).first
+      preferJoin: preferJoin, maxResults: 1
+    ).first?.word
   }
 
   func decodeCandidates(
     xs: [Float], ys: [Float],
     startChar: Character? = nil, endChar: Character? = nil,
-    fallbackEngine: VaramozhiCoreEngine?,
+    preferJoin: Bool = false,
     maxResults: Int
-  ) -> [String] {
+  ) -> [Candidate] {
     let count = min(xs.count, ys.count)
     guard count >= 2, maxResults > 0 else { return [] }
 
@@ -279,52 +266,45 @@ final class GlideDecoder {
 
     Self.normalizeShape(inX: s.uX, inY: s.uY, outX: &s.uNormX, outY: &s.uNormY)
     s.corners = Self.extractTurningPoints(uX: s.uX, uY: s.uY)
-    precomputeKeyDists(s)
+    precomputeMinDists(s)
 
-    var bestByWord: [String: Float] = [:]
-    bestByWord.reserveCapacity(64)
+    var bestByWord: [String: ScoredCandidate] = [:]
+    bestByWord.reserveCapacity(48)
 
-    // Layer 1: Exact-pinned word lexicon.
+    // Layer 1: Exact-pinned full word lexicon.
     scoreLayer1Words(startIdx: startIdx, endIdx: endIdx, s: s, bestByWord: &bestByWord)
 
     // Layer 2: Exact-pinned compositional Malayalam stem + sandhi suffix morphology.
     scoreLayer2Morphology(startIdx: startIdx, endIdx: endIdx, s: s, bestByWord: &bestByWord)
 
-    // Layer 3A: Exact-pinned Malayalam akshara/morpheme subword beam decoder.
-    let bestL12 = bestByWord.values.min() ?? Float.greatestFiniteMagnitude
-    let runSubword = (maxResults > 1) || (bestL12 > 0.25)
-    if runSubword && pieceCount > 0 {
-      scoreLayer3SubwordBeam(
-        startIdx: startIdx, endIdx: endIdx, s: s, bestL12: bestL12, bestByWord: &bestByWord
-      )
-    }
+    // Layer 3A: Exact-pinned single whole-akshara subword chunks (for split gliding).
+    scoreLayer3SingleChunks(
+      startIdx: startIdx, endIdx: endIdx, s: s, preferJoin: preferJoin, bestByWord: &bestByWord
+    )
 
-    // Layer 3B: Exact-pinned Latin-Mozhi bigram & corner fallback for exotic OOV words.
-    let bestSoFar = bestByWord.values.min() ?? Float.greatestFiniteMagnitude
-    if let eng = fallbackEngine, (bestSoFar > 0.28 || (maxResults > 1 && bestByWord.count < 3)) {
-      scoreLayer3LatinFallback(
-        startIdx: startIdx, endIdx: endIdx, s: s, engine: eng, bestByWord: &bestByWord
-      )
-    }
+    // Layer 3B: Exact-pinned curated 2-morpheme compounds (e.g. കൃഷ്ണകുമാർ, കൊട്ടാരക്കര).
+    scoreLayer3TwoMorphemeCompounds(
+      startIdx: startIdx, endIdx: endIdx, s: s, bestByWord: &bestByWord
+    )
 
     guard !bestByWord.isEmpty else { return [] }
-    let ranked = bestByWord.sorted { $0.value < $1.value }
-    let bestScore = ranked[0].value
+    let ranked = bestByWord.values.sorted { $0.score < $1.score }
+    let bestScore = ranked[0].score
     if bestScore > Self.maxTop1Score { return [] }
 
-    var out: [String] = []
+    var out: [Candidate] = []
     out.reserveCapacity(min(maxResults, ranked.count))
-    for (i, pair) in ranked.enumerated() {
+    for (i, sc) in ranked.enumerated() {
       if out.count >= maxResults { break }
       if i == 0 {
-        out.append(pair.key)
+        out.append(sc.cand)
       } else if i < 3 {
-        if pair.value <= Self.maxTop3Score && pair.value <= bestScore + 1.05 {
-          out.append(pair.key)
+        if sc.score <= Self.maxTop3Score && sc.score <= bestScore + 0.85 {
+          out.append(sc.cand)
         }
       } else {
-        if pair.value <= Self.maxTailScore && pair.value <= bestScore + Self.maxTailDelta {
-          out.append(pair.key)
+        if sc.score <= Self.maxTailScore && sc.score <= bestScore + Self.maxTailDelta {
+          out.append(sc.cand)
         }
       }
     }
@@ -353,21 +333,42 @@ final class GlideDecoder {
     return best
   }
 
+  private func precomputeMinDists(_ s: Scratch) {
+    for t in 0..<Self.resampleN {
+      let ux = s.uX[t], uy = s.uY[t]
+      for k in 0..<26 where keyValid[k] && k != Self.qIdx {
+        let d = hypot(ux - keyX[k], uy - keyY[k])
+        if d < s.minKeyDist[k] { s.minKeyDist[k] = d }
+      }
+    }
+    s.cornerKeyDist = s.corners.map { (cx, cy) in
+      var row = Array(repeating: Float(99), count: 26)
+      for k in 0..<26 where keyValid[k] {
+        row[k] = hypot(keyX[k] - cx, keyY[k] - cy)
+      }
+      return row
+    }
+  }
+
   private func scoreLayer1Words(
-    startIdx: Int, endIdx: Int, s: Scratch, bestByWord: inout [String: Float]
+    startIdx: Int, endIdx: Int, s: Scratch, bestByWord: inout [String: ScoredCandidate]
   ) {
     let list = buckets[startIdx][endIdx]
     if list.isEmpty { return }
     for e in list {
-      let geo = scoreKeyGeometry(e.key, s: s, minLenRatio: 0.44, maxLenRatio: 2.20)
+      let geo = scoreKeyGeometry(e.key, s: s, minLenRatio: 0.45, maxLenRatio: 2.15)
       if !geo.isFinite { continue }
       let score = geo - 0.24 * (Float(e.rank) / 1000.0)
-      Self.putBetter(&bestByWord, word: e.word, score: score)
+      Self.putBetter(
+        &bestByWord,
+        cand: Candidate(word: e.word, isSubword: false, boundSuffix: false, joinPrefix: false),
+        score: score
+      )
     }
   }
 
   private func scoreLayer2Morphology(
-    startIdx: Int, endIdx: Int, s: Scratch, bestByWord: inout [String: Float]
+    startIdx: Int, endIdx: Int, s: Scratch, bestByWord: inout [String: ScoredCandidate]
   ) {
     let stems = stemsByStart[startIdx]
     let suffixes = suffixesByEnd[endIdx]
@@ -401,396 +402,83 @@ final class GlideDecoder {
           combBuf.append(contentsOf: suf.key)
         }
         let geo = scoreKeyGeometry(combBuf, s: s, minLenRatio: 0.50, maxLenRatio: 2.00)
-        if geo > 1.55 { continue }
+        if geo > 1.35 { continue }
         let combRank = 0.65 * Float(st.rank) + 0.35 * Float(suf.rank)
         let score = geo - 0.18 * (combRank / 1000.0) + 0.04
-        Self.putBetter(&bestByWord, word: st.mlBase + suf.mlSuffix, score: score)
+        Self.putBetter(
+          &bestByWord,
+          cand: Candidate(
+            word: st.mlBase + suf.mlSuffix, isSubword: false, boundSuffix: false, joinPrefix: false
+          ),
+          score: score
+        )
       }
     }
   }
 
-  private func precomputeKeyDists(_ s: Scratch) {
-    for t in 0..<Self.resampleN {
-      let ux = s.uX[t], uy = s.uY[t]
-      var d0: Float = 1.65, d1: Float = 1.65, d2: Float = 1.65, d3: Float = 1.65
-      var n0 = -1, n1 = -1, n2 = -1, n3 = -1
-      for k in 0..<26 {
-        if !keyValid[k] || k == Self.qIdx {
-          s.keyDist[t][k] = 99
-          continue
-        }
-        let d = hypot(ux - keyX[k], uy - keyY[k])
-        s.keyDist[t][k] = d
-        if d < s.minKeyDist[k] { s.minKeyDist[k] = d }
-        if d < d0 {
-          d3 = d2; n3 = n2; d2 = d1; n2 = n1; d1 = d0; n1 = n0; d0 = d; n0 = k
-        } else if d < d1 {
-          d3 = d2; n3 = n2; d2 = d1; n2 = n1; d1 = d; n1 = k
-        } else if d < d2 {
-          d3 = d2; n3 = n2; d2 = d; n2 = k
-        } else if d < d3 {
-          d3 = d; n3 = k
-        }
-      }
-      s.nearAtT[t] = [n0, n1, n2, n3]
-    }
-    s.cornerKeyDist = s.corners.map { (cx, cy) in
-      var row = Array(repeating: Float(99), count: 26)
-      for k in 0..<26 where keyValid[k] {
-        row[k] = hypot(keyX[k] - cx, keyY[k] - cy)
-      }
-      return row
-    }
-  }
-
-  private func scoreLayer3SubwordBeam(
-    startIdx: Int, endIdx: Int, s: Scratch, bestL12: Float, bestByWord: inout [String: Float]
+  private func scoreLayer3SingleChunks(
+    startIdx: Int, endIdx: Int, s: Scratch, preferJoin: Bool,
+    bestByWord: inout [String: ScoredCandidate]
   ) {
-    let tightL12 = bestL12 < 0.22
-    let beamWidth = tightL12 ? 10 : 18
-    let maxPieces = tightL12 ? 2 : 4
-    let stepLen = max(0.05, s.strokeLen / Float(Self.resampleN - 1))
-    let alignThresh = 1.45 + max(0, stepLen - 1.1) * 0.35
-
-    let initPieces = piecesByStart[startIdx]
-    if initPieces.isEmpty { return }
-
-    var beam: [BeamState] = []
-    beam.reserveCapacity(beamWidth * 2)
-    var completed: [BeamState] = []
-    completed.reserveCapacity(48)
-
-    for p in initPieces {
-      if (p.flags & Self.flagInit) == 0 { continue }
-      if tightL12 && p.rank < 600 { continue }
-      guard let aligned = alignPiece(p, prevT: 0, prevCharIdx: -1, s: s, stepLen: stepLen, alignThresh: alignThresh) else {
-        continue
-      }
-      let bScore = (aligned.distSum / Float(max(1, aligned.chars)))
-        + 0.85 * aligned.lenErr
-        - 0.14 * (Float(p.rank) / 1000.0)
-      let st = BeamState(
-        curT: aligned.newT, lastCharIdx: p.lastCharIdx, key: p.key, ml: p.ml,
-        distSum: aligned.distSum, charCount: aligned.chars, rankSum: p.rank, pieceCount: 1,
-        beamScore: bScore
+    let list = chunks[startIdx][endIdx]
+    if list.isEmpty { return }
+    for p in list {
+      let geo = scoreKeyGeometry(p.key, s: s, minLenRatio: 0.52, maxLenRatio: 1.90)
+      if geo > 1.15 { continue }
+      let boundSuf = (p.flags & Self.flagBoundSuffix) != 0
+      let joinPre = (p.flags & Self.flagJoinPrefix) != 0
+      let baseOffset: Float = preferJoin ? -0.06 : (p.rank >= 900 ? 0.01 : 0.08)
+      let ctxBonus: Float = (preferJoin && (boundSuf || joinPre)) ? -0.08 : 0.0
+      let score = geo - 0.18 * (Float(p.rank) / 1000.0) + baseOffset + ctxBonus
+      Self.putBetter(
+        &bestByWord,
+        cand: Candidate(word: p.ml, isSubword: true, boundSuffix: boundSuf, joinPrefix: joinPre),
+        score: score
       )
-      if (p.flags & Self.flagFinal) != 0 && p.lastCharIdx == endIdx
-          && aligned.newT >= Self.resampleN - 3 && p.key.count >= 2 {
-        completed.append(st)
-      }
-      if aligned.newT < Self.resampleN - 1 && !p.endsWithVirama {
-        beam.append(st)
-      }
-    }
-    beam = Self.pruneBeamBucketed(beam, limit: beamWidth)
-
-    var candStarts = Array(repeating: false, count: 26)
-    for step in 1..<maxPieces where !beam.isEmpty {
-      var nextBeam: [BeamState] = []
-      nextBeam.reserveCapacity(beamWidth * 3)
-      for st in beam {
-        for k in 0..<26 { candStarts[k] = false }
-        for sk in 0..<26 where keyValid[sk] && sk != Self.qIdx {
-          if sk == st.lastCharIdx {
-            candStarts[sk] = true
-            continue
-          }
-          let expT = Float(st.curT) + keyPairDist[st.lastCharIdx][sk] / stepLen
-          if expT > Float(Self.resampleN) + 3.0 { continue }
-          let lo = max(st.curT, Int(floor(expT - 2.6)))
-          let hi = min(Self.resampleN - 1, Int(ceil(expT + 2.8)))
-          if lo <= hi {
-            for t in lo...hi where s.keyDist[t][sk] <= alignThresh {
-              candStarts[sk] = true
-              break
-            }
-          }
-        }
-
-        for sk in 0..<26 where candStarts[sk] {
-          // 1) Direct closing pieces ending strictly on endIdx.
-          let closing = piecesByStartEnd[sk][endIdx]
-          for p in closing {
-            if (p.flags & Self.flagCont) == 0 { continue }
-            if tightL12 && p.rank < 600 { continue }
-            if st.ml.hasSuffix(p.ml) { continue }
-            guard let aligned = alignPiece(p, prevT: st.curT, prevCharIdx: st.lastCharIdx, s: s, stepLen: stepLen, alignThresh: alignThresh) else {
-              continue
-            }
-            if aligned.newT >= Self.resampleN - 3 && aligned.newT > st.curT {
-              let nKey = Self.joinDeduped(st.key, p.key)
-              if nKey.count <= Self.maxKeyLen {
-                let dSum = st.distSum + aligned.distSum
-                let chars = st.charCount + aligned.chars
-                let rSum = st.rankSum + p.rank
-                let pCnt = st.pieceCount + 1
-                let bScore = (dSum / Float(max(1, chars)))
-                  + 0.85 * aligned.lenErr
-                  - 0.14 * ((Float(rSum) / Float(pCnt)) / 1000.0)
-                  + 0.08 * Float(pCnt - 1)
-                completed.append(
-                  BeamState(
-                    curT: aligned.newT, lastCharIdx: endIdx, key: nKey, ml: st.ml + p.ml,
-                    distSum: dSum, charCount: chars, rankSum: rSum, pieceCount: pCnt,
-                    beamScore: bScore
-                  )
-                )
-              }
-            }
-          }
-
-          // 2) Extend intermediate beam if more pieces remain.
-          if step + 1 < maxPieces {
-            let ext = piecesByStart[sk]
-            for p in ext {
-              if (p.flags & Self.flagCont) == 0 || p.rank < 450 || p.endsWithVirama { continue }
-              if p.key.count < 2 || st.ml.hasSuffix(p.ml) { continue }
-              guard let aligned = alignPiece(p, prevT: st.curT, prevCharIdx: st.lastCharIdx, s: s, stepLen: stepLen, alignThresh: alignThresh) else {
-                continue
-              }
-              if aligned.newT > st.curT && aligned.newT < Self.resampleN - 1 {
-                let nKey = Self.joinDeduped(st.key, p.key)
-                if nKey.count <= Self.maxKeyLen - 1 {
-                  let dSum = st.distSum + aligned.distSum
-                  let chars = st.charCount + aligned.chars
-                  let rSum = st.rankSum + p.rank
-                  let pCnt = st.pieceCount + 1
-                  let bScore = (dSum / Float(max(1, chars)))
-                    + 0.85 * aligned.lenErr
-                    - 0.14 * ((Float(rSum) / Float(pCnt)) / 1000.0)
-                    + 0.08 * Float(pCnt - 1)
-                  nextBeam.append(
-                    BeamState(
-                      curT: aligned.newT, lastCharIdx: p.lastCharIdx, key: nKey, ml: st.ml + p.ml,
-                      distSum: dSum, charCount: chars, rankSum: rSum, pieceCount: pCnt,
-                      beamScore: bScore
-                    )
-                  )
-                }
-              }
-            }
-          }
-        }
-      }
-      beam = Self.pruneBeamBucketed(nextBeam, limit: beamWidth)
-    }
-
-    if completed.isEmpty { return }
-    let topCompleted = Self.pruneBeam(completed, limit: 40)
-    let maxGeo: Float = tightL12 ? 0.36 : 1.40
-    for st in topCompleted {
-      if st.ml.unicodeScalars.count < 2 { continue }
-      let geo = scoreKeyGeometry(st.key, s: s, minLenRatio: 0.58, maxLenRatio: 1.80)
-      if geo > maxGeo { continue }
-      let avgRank = Float(st.rankSum) / Float(st.pieceCount)
-      let score = geo - 0.12 * (avgRank / 1000.0) + 0.08 + 0.075 * Float(st.pieceCount - 1)
-      Self.putBetter(&bestByWord, word: st.ml, score: score)
     }
   }
 
-  private func alignPiece(
-    _ p: Piece, prevT: Int, prevCharIdx: Int, s: Scratch, stepLen: Float, alignThresh: Float
-  ) -> (newT: Int, distSum: Float, chars: Int, lenErr: Float)? {
-    let key = p.key
-    let kLen = key.count
-    var curT = prevT
-    var lastK: Int
-    let startPos: Int
-    var distSum: Float = 0
-    var matched = 0
-
-    if prevCharIdx < 0 {
-      lastK = key[0]
-      let d0 = s.keyDist[0][lastK]
-      if d0 > 1.65 { return nil }
-      distSum = d0
-      matched = 1
-      startPos = 1
-    } else {
-      lastK = prevCharIdx
-      startPos = (key[0] == prevCharIdx) ? 1 : 0
-      if startPos >= kLen { return nil }
-    }
-
-    var pieceLen: Float = 0
-    for j in startPos..<kLen {
-      let cIdx = key[j]
-      if !keyValid[cIdx] { return nil }
-      let dKey = keyPairDist[lastK][cIdx]
-      pieceLen += dKey
-      let expT = Float(curT) + dKey / stepLen
-      var lo = max(curT, Int(floor(expT - 2.6)))
-      var hi = min(Self.resampleN - 1, Int(ceil(expT + 3.0)))
-      if lo > hi { lo = curT; hi = Self.resampleN - 1 }
-      var bestT = -1
-      var bestObj = Float.greatestFiniteMagnitude
-      var bestRawD = Float.greatestFiniteMagnitude
-      for t in lo...hi {
-        let rd = s.keyDist[t][cIdx]
-        let obj = rd + 0.18 * abs(Float(t) - expT)
-        if obj < bestObj {
-          bestObj = obj
-          bestRawD = rd
-          bestT = t
-        }
-      }
-      if bestT < 0 || bestRawD > alignThresh { return nil }
-      distSum += bestRawD
-      matched += 1
-      curT = bestT
-      lastK = cIdx
-    }
-
-    let spanLen = max(0.5, Float(curT - prevT) * stepLen)
-    if pieceLen > 0.1 && (pieceLen < spanLen * 0.55 || pieceLen > spanLen * 1.75) {
-      return nil
-    }
-    let lenErr = pieceLen > 0.1 ? abs(pieceLen - spanLen) / spanLen : 0
-    return (curT, distSum, matched, lenErr)
-  }
-
-  private static func pruneBeamBucketed(_ states: [BeamState], limit: Int) -> [BeamState] {
-    if states.isEmpty { return states }
-    let sorted = states.sorted { $0.beamScore < $1.beamScore }
-    let numBins = (resampleN + 3) / 4
-    let perBinCap = max(2, (limit + numBins - 1) / numBins)
-    var bins: [[BeamState]] = Array(repeating: [], count: numBins)
-    var seen = Set<String>()
-    seen.reserveCapacity(limit * 2)
-    for st in sorted {
-      let bin = min(numBins - 1, st.curT / 4)
-      if bins[bin].count >= perBinCap { continue }
-      let dedup = "\(st.ml)|\(st.curT / 2)"
-      if seen.insert(dedup).inserted {
-        bins[bin].append(st)
-      }
-    }
-    var out: [BeamState] = []
-    out.reserveCapacity(limit)
-    for rank in 0..<perBinCap {
-      if out.count >= limit { break }
-      for b in stride(from: numBins - 1, through: 0, by: -1) {
-        if out.count >= limit { break }
-        if rank < bins[b].count {
-          out.append(bins[b][rank])
-        }
-      }
-    }
-    return out
-  }
-
-  private static func pruneBeam(_ states: [BeamState], limit: Int) -> [BeamState] {
-    if states.isEmpty { return states }
-    let sorted = states.sorted { $0.beamScore < $1.beamScore }
-    var out: [BeamState] = []
-    out.reserveCapacity(min(limit, sorted.count))
-    var seen = Set<String>()
-    seen.reserveCapacity(limit * 2)
-    for st in sorted {
-      if out.count >= limit { break }
-      let dedup = "\(st.ml)|\(st.curT / 2)"
-      if seen.insert(dedup).inserted {
-        out.append(st)
-      }
-    }
-    return out
-  }
-
-  private func scoreLayer3LatinFallback(
-    startIdx: Int, endIdx: Int, s: Scratch, engine: VaramozhiCoreEngine,
-    bestByWord: inout [String: Float]
+  private func scoreLayer3TwoMorphemeCompounds(
+    startIdx: Int, endIdx: Int, s: Scratch, bestByWord: inout [String: ScoredCandidate]
   ) {
-    var latinCands: [[Int]] = []
-    latinCands.reserveCapacity(6)
+    let lefts = compLeftByStart[startIdx]
+    let rights = compRightByEnd[endIdx]
+    if lefts.isEmpty || rights.isEmpty { return }
 
-    // 1) Pinned corner-extracted path
-    var cornerPath: [Int] = [startIdx]
-    for (cx, cy) in s.corners {
-      if let near = nearestSingleKey(x: cx, y: cy, maxRadius: 1.35), cornerPath.last != near {
-        cornerPath.append(near)
+    var combBuf: [Int] = []
+    combBuf.reserveCapacity(Self.maxKeyLen)
+
+    for lp in lefts {
+      let lLen = lp.key.count
+      var lMiss: Float = 0
+      for k in 1..<lLen {
+        let d = s.minKeyDist[lp.key[k]]
+        if d > 0.85 { lMiss += (d - 0.85) }
       }
-    }
-    if cornerPath.last != endIdx { cornerPath.append(endIdx) }
-    if cornerPath.count >= 2 { latinCands.append(cornerPath) }
+      if lMiss > 1.60 { continue }
 
-    // 2) Compact Latin-bigram beam anchored strictly at startIdx -> endIdx
-    let latBeamW = 8
-    let stepLen = max(0.05, s.strokeLen / Float(Self.resampleN - 1))
-    var beam: [LatinState] = [
-      LatinState(curT: 0, lastCharIdx: startIdx, key: [startIdx], cost: s.keyDist[0][startIdx])
-    ]
-    var finished: [LatinState] = []
-
-    for _ in 1...11 where !beam.isEmpty {
-      var next: [LatinState] = []
-      for st in beam {
-        if endIdx != st.lastCharIdx {
-          let dKey = keyPairDist[st.lastCharIdx][endIdx]
-          let expT = Float(st.curT) + dKey / stepLen
-          if expT >= Float(Self.resampleN) - 4.5 && expT <= Float(Self.resampleN) + 3.5 {
-            let bgPen = Float(100 - bigram[st.lastCharIdx][endIdx]) / 180.0
-            let nCost = st.cost + s.keyDist[Self.resampleN - 1][endIdx] + bgPen
-            var k = st.key
-            k.append(endIdx)
-            finished.append(LatinState(curT: Self.resampleN - 1, lastCharIdx: endIdx, key: k, cost: nCost / Float(k.count)))
+      let lLast = lp.key[lLen - 1]
+      for rp in rights where lp.ml != rp.ml {
+        combBuf.removeAll(keepingCapacity: true)
+        combBuf.append(contentsOf: lp.key)
+        if lLast == rp.key[0] {
+          if rp.key.count > 1 {
+            combBuf.append(contentsOf: rp.key[1...])
           }
+        } else {
+          combBuf.append(contentsOf: rp.key)
         }
-        if st.curT >= Self.resampleN - 2 { continue }
-        let tProbeStart = st.curT + 1
-        let tProbeEnd = min(Self.resampleN - 2, st.curT + 4)
-        var seenK = Array(repeating: false, count: 26)
-        for t in tProbeStart...tProbeEnd {
-          let near = s.nearAtT[t]
-          for ni in 0..<2 {
-            let k = near[ni]
-            if k < 0 || k == st.lastCharIdx || seenK[k] { continue }
-            seenK[k] = true
-            let dKey = keyPairDist[st.lastCharIdx][k]
-            let expT = Float(st.curT) + dKey / stepLen
-            let bestT = min(Self.resampleN - 2, max(st.curT + 1, Int(round(expT))))
-            let rd = s.keyDist[bestT][k]
-            if rd > 1.25 { continue }
-            let bgPen = Float(100 - bigram[st.lastCharIdx][k]) / 180.0
-            var nk = st.key
-            nk.append(k)
-            next.append(LatinState(curT: bestT, lastCharIdx: k, key: nk, cost: st.cost + rd + bgPen))
-          }
-        }
-      }
-      next.sort { ($0.cost / Float($0.key.count)) < ($1.cost / Float($1.key.count)) }
-      beam = next.count > latBeamW ? Array(next.prefix(latBeamW)) : next
-    }
-
-    finished.sort { $0.cost < $1.cost }
-    for st in finished {
-      if latinCands.count >= 5 { break }
-      if !latinCands.contains(st.key) { latinCands.append(st.key) }
-    }
-
-    for lat in latinCands {
-      let geo = scoreKeyGeometry(lat, s: s, minLenRatio: 0.50, maxLenRatio: 2.00)
-      if geo > 1.45 { continue }
-      let str = String(lat.map { Character(UnicodeScalar(97 + $0)!) })
-      let ml = engine.transliterateWord(str)
-      if Self.isValidMalayalamOutput(ml) {
-        Self.putBetter(&bestByWord, word: ml, score: geo + 0.24)
+        let geo = scoreKeyGeometry(combBuf, s: s, minLenRatio: 0.55, maxLenRatio: 1.85)
+        if geo > 0.72 { continue }
+        let combRank = 0.5 * Float(lp.rank) + 0.5 * Float(rp.rank)
+        let score = geo - 0.16 * (combRank / 1000.0) + 0.06
+        Self.putBetter(
+          &bestByWord,
+          cand: Candidate(word: lp.ml + rp.ml, isSubword: false, boundSuffix: false, joinPrefix: false),
+          score: score
+        )
       }
     }
-  }
-
-  private static func isValidMalayalamOutput(_ ml: String) -> Bool {
-    let scalars = ml.unicodeScalars
-    guard let first = scalars.first, scalars.count >= 2, scalars.count <= 28 else { return false }
-    let validStart = (first.value >= 0x0D05 && first.value <= 0x0D14)
-      || (first.value >= 0x0D15 && first.value <= 0x0D3A)
-    guard validStart else { return false }
-    for (idx, sc) in scalars.enumerated() {
-      let v = sc.value
-      let ok = (v >= 0x0D02 && v <= 0x0D7F) || v == 0x200C || v == 0x200D
-      if !ok { return false }
-      if idx > 0 && v >= 0x0D05 && v <= 0x0D14 { return false }
-    }
-    return true
   }
 
   private func scoreKeyGeometry(
@@ -804,13 +492,17 @@ final class GlideDecoder {
     var prevIdx = -1
     for k in 0..<kLen {
       let idx = key[k]
-      if !keyValid[idx] { return .infinity }
+      if idx < 0 || idx >= 26 || !keyValid[idx] { return .infinity }
       s.rawKX[k] = keyX[idx]
       s.rawKY[k] = keyY[idx]
-      if prevIdx >= 0 { tmplLen += keyPairDist[prevIdx][idx] }
+      if prevIdx >= 0 {
+        tmplLen += keyPairDist[prevIdx][idx]
+      }
       if k > 0 && k < kLen - 1 {
         let minD = s.minKeyDist[idx]
-        if minD > 0.65 { vertexMiss += (minD - 0.65) }
+        if minD > 0.65 {
+          vertexMiss += (minD - 0.65)
+        }
       }
       prevIdx = idx
     }
@@ -819,21 +511,25 @@ final class GlideDecoder {
     }
     if kLen > 2 {
       vertexMiss = (vertexMiss / Float(kLen - 2)) * 0.85
-      if vertexMiss > 1.35 { return .infinity }
+      if vertexMiss > 1.25 { return .infinity }
     }
 
     var cornerMiss: Float = 0
-    if !s.cornerKeyDist.isEmpty {
-      for cDists in s.cornerKeyDist {
+    let cornerCount = s.cornerKeyDist.count
+    if cornerCount > 0 {
+      for ci in 0..<cornerCount {
+        let cDists = s.cornerKeyDist[ci]
         var minD = Float.greatestFiniteMagnitude
         for k in 0..<kLen {
           let d = cDists[key[k]]
           if d < minD { minD = d }
         }
-        if minD > 0.75 { cornerMiss += (minD - 0.75) }
+        if minD > 0.75 {
+          cornerMiss += (minD - 0.75)
+        }
       }
-      cornerMiss = (cornerMiss / Float(s.cornerKeyDist.count)) * 0.90
-      if vertexMiss + cornerMiss > 1.65 { return .infinity }
+      cornerMiss = (cornerMiss / Float(cornerCount)) * 0.90
+      if vertexMiss + cornerMiss > 1.45 { return .infinity }
     }
 
     _ = Self.resample(inX: s.rawKX, inY: s.rawKY, n: kLen, outX: &s.tX, outY: &s.tY)
@@ -852,23 +548,30 @@ final class GlideDecoder {
     return 0.62 * locDist + 0.38 * shapeDist + lenPen + vertexMiss + cornerMiss
   }
 
-  private static func joinDeduped(_ a: [Int], _ b: [Int]) -> [Int] {
-    if a.isEmpty { return b }
-    if b.isEmpty { return a }
-    var out = a
-    if a[a.count - 1] == b[0] {
-      if b.count > 1 { out.append(contentsOf: b[1...]) }
+  private static func putBetter(
+    _ map: inout [String: ScoredCandidate], cand: Candidate, score: Float
+  ) {
+    if let prev = map[cand.word] {
+      if score < prev.score {
+        let isSub = cand.isSubword && prev.cand.isSubword
+        let merged = Candidate(
+          word: cand.word,
+          isSubword: isSub,
+          boundSuffix: cand.boundSuffix || prev.cand.boundSuffix,
+          joinPrefix: isSub ? (cand.joinPrefix || prev.cand.joinPrefix) : cand.joinPrefix
+        )
+        map[cand.word] = ScoredCandidate(cand: merged, score: score)
+      } else if cand.boundSuffix {
+        let merged = Candidate(
+          word: prev.cand.word,
+          isSubword: prev.cand.isSubword,
+          boundSuffix: true,
+          joinPrefix: prev.cand.joinPrefix
+        )
+        map[cand.word] = ScoredCandidate(cand: merged, score: prev.score)
+      }
     } else {
-      out.append(contentsOf: b)
-    }
-    return out
-  }
-
-  private static func putBetter(_ map: inout [String: Float], word: String, score: Float) {
-    if let prev = map[word] {
-      if score < prev { map[word] = score }
-    } else {
-      map[word] = score
+      map[cand.word] = ScoredCandidate(cand: cand, score: score)
     }
   }
 
@@ -882,11 +585,13 @@ final class GlideDecoder {
       let cosV = max(-1.0, min(1.0, (v1x * v2x + v1y * v2y) / (n1 * n2)))
       angles[i] = acos(cosV)
     }
-    let minAngle = Float(42.0 * Double.pi / 180.0)
     var out: [(Float, Float)] = []
+    out.reserveCapacity(12)
+    let minAngle = Float(42.0 * Double.pi / 180.0)
     var lastIdx = -3
     for i in 2..<(resampleN - 2) where out.count < 12 {
-      if angles[i] >= minAngle && angles[i] >= angles[i - 1] && angles[i] >= angles[i + 1] && (i - lastIdx) >= 2 {
+      if angles[i] >= minAngle && angles[i] >= angles[i - 1] && angles[i] >= angles[i + 1]
+          && (i - lastIdx) >= 2 {
         out.append((uX[i], uY[i]))
         lastIdx = i
       }
@@ -907,7 +612,10 @@ final class GlideDecoder {
   ) -> Float {
     let total = polylineLength(xs: inX, ys: inY, n: n)
     if total < 1e-4 {
-      for i in 0..<resampleN { outX[i] = inX[0]; outY[i] = inY[0] }
+      for i in 0..<resampleN {
+        outX[i] = inX[0]
+        outY[i] = inY[0]
+      }
       return 0
     }
     let step = total / Float(resampleN - 1)
@@ -917,9 +625,9 @@ final class GlideDecoder {
     var acc: Float = 0
     var prevX = inX[0]
     var prevY = inY[0]
-    for i in 1..<n {
-      if outIdx >= resampleN { break }
-      let curX = inX[i], curY = inY[i]
+    for i in 1..<n where outIdx < resampleN {
+      let curX = inX[i]
+      let curY = inY[i]
       var seg = hypot(curX - prevX, curY - prevY)
       while acc + seg >= step && outIdx < resampleN {
         let remain = step - acc
@@ -949,14 +657,20 @@ final class GlideDecoder {
   private static func normalizeShape(
     inX: [Float], inY: [Float], outX: inout [Float], outY: inout [Float]
   ) {
-    var minX = Float.greatestFiniteMagnitude, maxX = -Float.greatestFiniteMagnitude
-    var minY = Float.greatestFiniteMagnitude, maxY = -Float.greatestFiniteMagnitude
-    var sumX: Float = 0, sumY: Float = 0
+    var minX = Float.greatestFiniteMagnitude
+    var maxX = -Float.greatestFiniteMagnitude
+    var minY = Float.greatestFiniteMagnitude
+    var maxY = -Float.greatestFiniteMagnitude
+    var sumX: Float = 0
+    var sumY: Float = 0
     for i in 0..<resampleN {
       let x = inX[i], y = inY[i]
-      if x < minX { minX = x }; if x > maxX { maxX = x }
-      if y < minY { minY = y }; if y > maxY { maxY = y }
-      sumX += x; sumY += y
+      if x < minX { minX = x }
+      if x > maxX { maxX = x }
+      if y < minY { minY = y }
+      if y > maxY { maxY = y }
+      sumX += x
+      sumY += y
     }
     let cx = sumX / Float(resampleN)
     let cy = sumY / Float(resampleN)

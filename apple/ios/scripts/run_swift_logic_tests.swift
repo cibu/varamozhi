@@ -237,31 +237,60 @@ struct SwiftLogicRunner {
         ("whatsapil", "വാട്സാപ്പിൽ"), ("kozhikoteku", "കോഴിക്കോട്ടേക്ക്"),
         ("bengaluruvil", "ബെംഗളൂരുവിൽ"), ("landanil", "ലണ്ടനിൽ"),
         ("cheyumpol", "ചെയ്യുമ്പോൾ"),
-        // Layer 3 unseen names, brands, places & compounds
+        // Layer 3 unseen names, brands, places & 2-morpheme compounds
         ("krishnakumar", "കൃഷ്ണകുമാർ"), ("hariprasad", "ഹരിപ്രസാദ്"),
         ("ramachandran", "രാമചന്ദ്രൻ"), ("kotarakara", "കൊട്ടാരക്കര"),
         ("perinthalmana", "പെരിന്തൽമണ്ണ"), ("muvatupuzha", "മൂവാറ്റുപുഴ"),
         ("zomato", "സൊമാറ്റോ"), ("lakshmidevi", "ലക്ഷ്മിദേവി"),
-        ("devanandan", "ദേവനന്ദൻ"),
+        ("devanandan", "ദേവനന്ദൻ"), ("shyamprasad", "ശ്യാംപ്രസാദ്"),
       ]
       for (path, expect) in glideCases {
         let (xs, ys) = makeSwipe(path)
         let cands = dec.decodeCandidates(
           xs: xs, ys: ys, startChar: path.first, endChar: path.last,
-          fallbackEngine: engine, maxResults: 16
+          preferJoin: false, maxResults: 16
         )
         if cands.isEmpty { fail("glide \(path) returned empty candidates") }
-        assertEq(cands[0], expect, "glide \(path) (top5=\(cands.prefix(5)))")
+        let words = cands.map { $0.word }
+        assertEq(words[0], expect, "glide \(path) (top5=\(words.prefix(5)))")
       }
       // Strict endpoint pinning check: e..e must not leak neighbor-letter words like വേണ്ടേ / രണ്ടേ
       let (exs, eys) = makeSwipe("ente")
-      let eCands = dec.decodeCandidates(
-        xs: exs, ys: eys, startChar: "e", endChar: "e", fallbackEngine: engine, maxResults: 16
-      )
-      if eCands.contains("വേണ്ടേ") || eCands.contains("രണ്ടേ") {
-        fail("Endpoint pinning leaked neighbor word in ente: \(eCands)")
+      let eWords = dec.decodeCandidates(
+        xs: exs, ys: eys, startChar: "e", endChar: "e", preferJoin: false, maxResults: 16
+      ).map { $0.word }
+      if eWords.contains("വേണ്ടേ") || eWords.contains("രണ്ടേ") {
+        fail("Endpoint pinning leaked neighbor word in ente: \(eWords)")
       }
-      print("[PASS] Glide V2 decoder (W=\(dec.entryCount), S=\(dec.stemCount), X=\(dec.suffixCount), P=\(dec.pieceCount)): \(glideCases.count)/\(glideCases.count) exact-pinned L1+L2+L3 cases")
+      // Split-chunk whole-akshara multi-glide test: thiru + vana + ntha + pu + ram + nala -> തിരുവനന്തപുരം നല്ല
+      let splitSeq = ["thiru", "vana", "ntha", "pu", "ram", "nala"]
+      var prevJoin = false
+      var composed = ""
+      for part in splitSeq {
+        let (xs, ys) = makeSwipe(part)
+        let cands = dec.decodeCandidates(
+          xs: xs, ys: ys, startChar: part.first, endChar: part.last,
+          preferJoin: prevJoin, maxResults: 16
+        )
+        guard let top = cands.first else { fail("split chunk \(part) returned empty") }
+        let attach = !composed.isEmpty && (prevJoin || top.boundSuffix)
+        if !composed.isEmpty && !attach { composed += " " }
+        composed += top.word
+        prevJoin = top.joinPrefix
+      }
+      assertEq(composed, "തിരുവനന്തപുരം നല്ല", "split-chunk multi-glide")
+      // Adversarial gibberish check: random consonant swipes must reject cleanly instead of emitting salad
+      for junk in ["vshkhrj", "vshxkzj", "zxcvbj", "bghjxz"] {
+        let (xs, ys) = makeSwipe(junk)
+        let cands = dec.decodeCandidates(
+          xs: xs, ys: ys, startChar: junk.first, endChar: junk.last,
+          preferJoin: false, maxResults: 16
+        )
+        if !cands.isEmpty {
+          fail("gibberish swipe \(junk) unexpectedly produced \(cands.map { $0.word })")
+        }
+      }
+      print("[PASS] Glide V2 split-chunk decoder (W=\(dec.entryCount), S=\(dec.stemCount), X=\(dec.suffixCount), P=\(dec.pieceCount)): \(glideCases.count)/\(glideCases.count) L1+L2+L3 + തിരുവനന്തപുരം split + 0 gibberish")
     }
     print("ALL IOS SWIFT + C++17 LOGIC TESTS PASSED")
   }

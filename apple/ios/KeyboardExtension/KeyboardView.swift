@@ -16,8 +16,10 @@ protocol KeyboardViewDelegate: AnyObject {
   ) -> String?
   func keyboardDidDecodeGlideCandidates(
     xs: [Float], ys: [Float], startChar: Character?, endChar: Character?, maxResults: Int
-  ) -> [String]
-  func keyboardDidCommitGlideWord(_ word: String)
+  ) -> [GlideDecoder.Candidate]
+  func keyboardIsGlideJoinContext() -> Bool
+  func keyboardIsGlideJoinPreferred() -> Bool
+  func keyboardDidCommitGlideCandidate(_ candidate: GlideDecoder.Candidate, attachNoSpace: Bool)
 }
 
 /// Compact square-key QWERTY, 4-pane Malayalam symbols, sticky 4x9 diagonal-shaded
@@ -35,7 +37,7 @@ final class KeyboardView: UIView {
 
   private enum KeyCode {
     case text, direct, shift, backspace, pageSym1, pageSym2, pageSym3, pageSym4, pageAlpha
-    case globe, space, enter, pickerAlt, pickerClose, glideWord, spacer
+    case globe, space, enter, pickerAlt, pickerClose, glideWord, glideJoinToggle, spacer
   }
 
   private enum GestureState {
@@ -242,6 +244,7 @@ final class KeyboardView: UIView {
     let pickerKey: String?
     let pickerAlt: MalayalamPickerCatalog.Alt?
     let pickerShade: Float
+    let glideCand: GlideDecoder.Candidate?
     let weight: CGFloat
     let special: Bool
     var bounds: CGRect = .zero
@@ -254,6 +257,7 @@ final class KeyboardView: UIView {
       pickerKey: String? = nil,
       pickerAlt: MalayalamPickerCatalog.Alt? = nil,
       pickerShade: Float = -1,
+      glideCand: GlideDecoder.Candidate? = nil,
       weight: CGFloat = 1.0,
       special: Bool = false
     ) {
@@ -263,6 +267,7 @@ final class KeyboardView: UIView {
       self.pickerKey = pickerKey
       self.pickerAlt = pickerAlt
       self.pickerShade = pickerShade
+      self.glideCand = glideCand
       self.weight = weight
       self.special = special
     }
@@ -287,7 +292,9 @@ final class KeyboardView: UIView {
   private var page: Page = .alpha
   private var pickerBaseKey: String?
   private var pickerJustOpened = false
-  private var glideCandidates: [String] = []
+  private var glideCandidates: [GlideDecoder.Candidate] = []
+  private var glideCanAttach = false
+  private var glideAttachMode = false
   private var shiftState: ShiftState = .off
   private var lastShiftTapTime: TimeInterval = 0
   private var malayalamMode = true
@@ -364,6 +371,8 @@ final class KeyboardView: UIView {
       pickerBaseKey = nil
       pickerJustOpened = false
       glideCandidates = []
+      glideCanAttach = false
+      glideAttachMode = false
     }
     rebuildKeys()
     layoutKeys(width: bounds.width)
@@ -376,6 +385,8 @@ final class KeyboardView: UIView {
       pickerBaseKey = nil
       pickerJustOpened = false
       glideCandidates = []
+      glideCanAttach = false
+      glideAttachMode = false
       rebuildKeys()
       layoutKeys(width: bounds.width)
       setNeedsDisplay()
@@ -495,7 +506,9 @@ final class KeyboardView: UIView {
 
   private func buildGlidePickerRows() {
     let totalRows = MalayalamPickerCatalog.gridRows
-    let closeWeight: CGFloat = 1.8
+    let closeWeight: CGFloat = 1.6
+    let toggleWeight: CGFloat = glideCanAttach ? 1.6 : 0.0
+    let rightControls = closeWeight + toggleWeight
     let width = bounds.width > 0 ? bounds.width : 390
     let usableW = width - 2 * sidePad
     let unitW = max(28, usableW / 10.0)
@@ -503,8 +516,11 @@ final class KeyboardView: UIView {
     let attrs: [NSAttributedString.Key: Any] = [.font: font]
 
     let count = glideCandidates.count
-    let desiredW: [CGFloat] = glideCandidates.map { word in
-      let textW = (word as NSString).size(withAttributes: attrs).width
+    let labels: [String] = glideCandidates.map { cand in
+      glideAttachMode ? ("\u{2026}" + cand.word) : cand.word
+    }
+    let desiredW: [CGFloat] = labels.map { label in
+      let textW = (label as NSString).size(withAttributes: attrs).width
       let units = (textW + 14) / unitW
       return max(1.85, min(4.6, units))
     }
@@ -512,7 +528,7 @@ final class KeyboardView: UIView {
     var rowIndices: [[Int]] = Array(repeating: [], count: totalRows)
     var cursor = 0
     for r in 0..<totalRows where cursor < count {
-      let budget: CGFloat = (r == totalRows - 1) ? (10.0 - closeWeight) : 10.0
+      let budget: CGFloat = (r == totalRows - 1) ? (10.0 - rightControls) : 10.0
       let minItems = (r == totalRows - 1) ? 1 : 2
       var used: CGFloat = 0
       while cursor < count {
@@ -548,7 +564,7 @@ final class KeyboardView: UIView {
       let idxs = rowIndices[r]
       var row: [Key] = []
       let rowWeightSum = idxs.reduce(CGFloat(0)) { $0 + desiredW[$1] }
-      let targetSpan: CGFloat = (r == totalRows - 1) ? (10.0 - closeWeight) : 10.0
+      let targetSpan: CGFloat = (r == totalRows - 1) ? (10.0 - rightControls) : 10.0
       var acc: CGFloat = 0
       for (pos, i) in idxs.enumerated() {
         let w = rowWeightSum > 0 ? (desiredW[i] / rowWeightSum) * targetSpan : targetSpan
@@ -556,13 +572,25 @@ final class KeyboardView: UIView {
         let shade: Float = (r == 0 && pos == 0)
           ? 0.0
           : max(0.0, min(1.0, (Float(r) / Float(totalRows - 1)) * 0.62 + midXFrac * 0.48))
-        let word = glideCandidates[i]
-        row.append(Key(code: .glideWord, value: word, label: word, pickerShade: shade, weight: w))
+        let cand = glideCandidates[i]
+        row.append(
+          Key(
+            code: .glideWord,
+            value: cand.word,
+            label: labels[i],
+            pickerShade: shade,
+            glideCand: cand,
+            weight: w
+          )
+        )
         acc += w
       }
       if r == totalRows - 1 {
         if row.isEmpty {
-          row.append(Key(code: .spacer, weight: 10.0 - closeWeight, special: true))
+          row.append(Key(code: .spacer, weight: 10.0 - rightControls, special: true))
+        }
+        if glideCanAttach {
+          row.append(Key(code: .glideJoinToggle, weight: toggleWeight, special: true))
         }
         row.append(Key(code: .pickerClose, weight: closeWeight, special: true))
       } else if row.isEmpty {
@@ -803,6 +831,9 @@ final class KeyboardView: UIView {
       ) ?? []
       if !cands.isEmpty {
         glideCandidates = cands
+        glideCanAttach = delegate?.keyboardIsGlideJoinContext() ?? false
+        let preferJoin = delegate?.keyboardIsGlideJoinPreferred() ?? false
+        glideAttachMode = glideCanAttach && (preferJoin || cands[0].boundSuffix)
         page = .glidePicker
         feedback.impactOccurred()
         rebuildKeys()
@@ -1081,15 +1112,26 @@ final class KeyboardView: UIView {
       layoutKeys(width: bounds.width)
       setNeedsDisplay()
     case .glideWord:
+      let attach = glideCanAttach && glideAttachMode
       page = .alpha
       glideCandidates = []
-      if !key.value.isEmpty {
-        delegate?.keyboardDidCommitGlideWord(key.value)
+      glideCanAttach = false
+      glideAttachMode = false
+      if let cand = key.glideCand {
+        delegate?.keyboardDidCommitGlideCandidate(cand, attachNoSpace: attach)
         releaseOneShotShift()
       }
       rebuildKeys()
       layoutKeys(width: bounds.width)
       setNeedsDisplay()
+    case .glideJoinToggle:
+      if glideCanAttach && page == .glidePicker {
+        glideAttachMode.toggle()
+        feedback.impactOccurred()
+        rebuildKeys()
+        layoutKeys(width: bounds.width)
+        setNeedsDisplay()
+      }
     case .pickerClose:
       exitMalayalamPicker()
     case .spacer:
@@ -1229,6 +1271,8 @@ final class KeyboardView: UIView {
       bg = palette.accentBg
     } else if key.code == .pickerClose {
       bg = palette.pickerCloseBg
+    } else if key.code == .glideJoinToggle {
+      bg = glideAttachMode ? palette.accentBg : palette.specialBg
     } else if (key.code == .pickerAlt || key.code == .glideWord) && key.pickerShade >= 0 {
       bg = pickerFill(shade: key.pickerShade)
     } else if key.special {
@@ -1250,6 +1294,12 @@ final class KeyboardView: UIView {
       drawGlobeIcon(in: r, ctx: ctx, color: palette.ink)
     case .pickerClose:
       drawCloseIcon(in: r, ctx: ctx, color: palette.pickerCloseInk)
+    case .glideJoinToggle:
+      drawJoinToggleIcon(
+        in: r, ctx: ctx,
+        color: glideAttachMode ? palette.accentInk : palette.ink,
+        joinActive: glideAttachMode
+      )
     default:
       drawLabel(for: key, in: r, ctx: ctx)
     }
@@ -1428,6 +1478,36 @@ final class KeyboardView: UIView {
     ctx.addLine(to: CGPoint(x: cx + s, y: cy + s))
     ctx.move(to: CGPoint(x: cx + s, y: cy - s))
     ctx.addLine(to: CGPoint(x: cx - s, y: cy + s))
+    ctx.strokePath()
+    ctx.restoreGState()
+  }
+
+  private func drawJoinToggleIcon(in r: CGRect, ctx: CGContext, color: UIColor, joinActive: Bool) {
+    let cx = r.midX
+    let cy = r.midY
+    let s = min(8.5, keyHeight * 0.24)
+    ctx.saveGState()
+    color.setStroke()
+    ctx.setLineWidth(2.0)
+    ctx.setLineCap(.round)
+    ctx.setLineJoin(.round)
+    ctx.beginPath()
+    if joinActive {
+      // Tie-arc (attach without space): two short segments bridged by a smooth bottom curve.
+      ctx.move(to: CGPoint(x: cx - s * 1.05, y: cy - s * 0.15))
+      ctx.addLine(to: CGPoint(x: cx - s * 0.42, y: cy - s * 0.15))
+      ctx.addQuadCurve(
+        to: CGPoint(x: cx + s * 0.42, y: cy - s * 0.15),
+        control: CGPoint(x: cx, y: cy + s * 0.85)
+      )
+      ctx.addLine(to: CGPoint(x: cx + s * 1.05, y: cy - s * 0.15))
+    } else {
+      // Spacebar bracket icon (insert space before word).
+      ctx.move(to: CGPoint(x: cx - s, y: cy - s * 0.25))
+      ctx.addLine(to: CGPoint(x: cx - s, y: cy + s * 0.35))
+      ctx.addLine(to: CGPoint(x: cx + s, y: cy + s * 0.35))
+      ctx.addLine(to: CGPoint(x: cx + s, y: cy - s * 0.25))
+    }
     ctx.strokePath()
     ctx.restoreGState()
   }

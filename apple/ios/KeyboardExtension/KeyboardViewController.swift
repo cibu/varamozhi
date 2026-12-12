@@ -8,6 +8,7 @@ final class KeyboardViewController: UIInputViewController, KeyboardViewDelegate 
   private let session = MozhiSession(engine: .shared)
   private var glideDecoder: GlideDecoder?
   private var lastGlidedText = ""
+  private var lastGlidedWasJoinPrefix = false
   private var keyboardView: KeyboardView!
   private var heightConstraint: NSLayoutConstraint?
   private var userMalayalamMode = true
@@ -57,6 +58,7 @@ final class KeyboardViewController: UIInputViewController, KeyboardViewDelegate 
 
   override func viewWillAppear(_ animated: Bool) {
     super.viewWillAppear(animated)
+    lastGlidedWasJoinPrefix = false
     keyboardView.refreshTheme()
     syncKeyboardState()
   }
@@ -165,6 +167,7 @@ final class KeyboardViewController: UIInputViewController, KeyboardViewDelegate 
 
   func keyboardDidTapText(_ text: String) {
     lastGlidedText = ""
+    lastGlidedWasJoinPrefix = false
     guard !text.isEmpty else { return }
     let hasWhitespace = text.unicodeScalars.contains { CharacterSet.whitespacesAndNewlines.contains($0) }
     if isTransliterating() && !hasWhitespace {
@@ -194,6 +197,7 @@ final class KeyboardViewController: UIInputViewController, KeyboardViewDelegate 
 
   func keyboardDidInsertDirect(_ text: String) {
     lastGlidedText = ""
+    lastGlidedWasJoinPrefix = false
     guard !text.isEmpty else { return }
     let attachSign = text.unicodeScalars.first.map(MozhiSession.isMalayalamCombiningSign) ?? false
     if session.isComposing {
@@ -220,6 +224,7 @@ final class KeyboardViewController: UIInputViewController, KeyboardViewDelegate 
 
   func keyboardDidTapSpace() {
     lastGlidedText = ""
+    lastGlidedWasJoinPrefix = false
     resetComposing()
     lastEditTime = CACurrentMediaTime()
     textDocumentProxy.insertText(" ")
@@ -227,6 +232,7 @@ final class KeyboardViewController: UIInputViewController, KeyboardViewDelegate 
   }
 
   func keyboardDidTapBackspace() {
+    lastGlidedWasJoinPrefix = false
     if !lastGlidedText.isEmpty {
       let toDelete = lastGlidedText
       lastGlidedText = ""
@@ -252,6 +258,7 @@ final class KeyboardViewController: UIInputViewController, KeyboardViewDelegate 
 
   func keyboardDidTapEnter() {
     lastGlidedText = ""
+    lastGlidedWasJoinPrefix = false
     resetComposing()
     lastEditTime = CACurrentMediaTime()
     textDocumentProxy.insertText("\n")
@@ -260,12 +267,14 @@ final class KeyboardViewController: UIInputViewController, KeyboardViewDelegate 
 
   func keyboardDidTapGlobe() {
     lastGlidedText = ""
+    lastGlidedWasJoinPrefix = false
     resetComposing()
     advanceToNextInputMode()
   }
 
   func keyboardDidToggleLanguage() {
     lastGlidedText = ""
+    lastGlidedWasJoinPrefix = false
     resetComposing()
     userMalayalamMode.toggle()
     syncKeyboardState()
@@ -273,6 +282,7 @@ final class KeyboardViewController: UIInputViewController, KeyboardViewDelegate 
 
   func keyboardDidMoveCursor(_ direction: Int) {
     lastGlidedText = ""
+    lastGlidedWasJoinPrefix = false
     resetComposing()
     textDocumentProxy.adjustTextPosition(byCharacterOffset: direction)
   }
@@ -286,13 +296,13 @@ final class KeyboardViewController: UIInputViewController, KeyboardViewDelegate 
   ) -> String? {
     guard isTransliterating(), let dec = glideDecoder else { return nil }
     return dec.decode(
-      xs: xs, ys: ys, startChar: startChar, endChar: endChar, fallbackEngine: session.engine
+      xs: xs, ys: ys, startChar: startChar, endChar: endChar, preferJoin: lastGlidedWasJoinPrefix
     )
   }
 
   func keyboardDidDecodeGlideCandidates(
     xs: [Float], ys: [Float], startChar: Character?, endChar: Character?, maxResults: Int
-  ) -> [String] {
+  ) -> [GlideDecoder.Candidate] {
     guard isTransliterating() else { return [] }
     if glideDecoder == nil,
        let url = Bundle.main.url(forResource: "mozhi_glide_dict", withExtension: "txt") {
@@ -301,24 +311,57 @@ final class KeyboardViewController: UIInputViewController, KeyboardViewDelegate 
     guard let dec = glideDecoder else { return [] }
     return dec.decodeCandidates(
       xs: xs, ys: ys, startChar: startChar, endChar: endChar,
-      fallbackEngine: session.engine, maxResults: maxResults
+      preferJoin: lastGlidedWasJoinPrefix, maxResults: maxResults
     )
   }
 
-  func keyboardDidCommitGlideWord(_ word: String) {
+  func keyboardIsGlideJoinContext() -> Bool {
+    Self.hasWordCharEnding(textDocumentProxy.documentContextBeforeInput)
+  }
+
+  func keyboardIsGlideJoinPreferred() -> Bool {
+    lastGlidedWasJoinPrefix
+  }
+
+  func keyboardDidCommitGlideCandidate(_ candidate: GlideDecoder.Candidate, attachNoSpace: Bool) {
+    let word = candidate.word
     guard !word.isEmpty else { return }
     resetComposing()
-    var needsSpace = false
-    if let before = textDocumentProxy.documentContextBeforeInput, let prev = before.unicodeScalars.last {
-      let openPunct: Set<UInt32> = [0x28, 0x5B, 0x7B, 0x22, 0x27, 0x2F]
-      if !CharacterSet.whitespacesAndNewlines.contains(prev) && !openPunct.contains(prev.value) {
-        needsSpace = true
+    let before = textDocumentProxy.documentContextBeforeInput
+    let hasPrev = Self.hasWordCharEnding(before)
+    lastEditTime = CACurrentMediaTime()
+    if attachNoSpace && hasPrev {
+      // Automatic Malayalam -ം sandhi elision when joining M-class suffixes (കേരളം + ത്തിൽ -> കേരളത്തിൽ).
+      if before?.unicodeScalars.last?.value == 0x0D02 && Self.isAnusvaraElidingSuffix(word) {
+        textDocumentProxy.deleteBackward()
       }
+      textDocumentProxy.insertText(word)
+      lastGlidedText = word
+    } else if hasPrev {
+      let toCommit = " " + word
+      textDocumentProxy.insertText(toCommit)
+      lastGlidedText = toCommit
+    } else {
+      textDocumentProxy.insertText(word)
+      lastGlidedText = word
     }
-    let toCommit = needsSpace ? (" " + word) : word
     lastEditTime = CACurrentMediaTime()
-    textDocumentProxy.insertText(toCommit)
-    lastEditTime = CACurrentMediaTime()
-    lastGlidedText = toCommit
+    lastGlidedWasJoinPrefix = candidate.joinPrefix
+  }
+
+  private static func hasWordCharEnding(_ before: String?) -> Bool {
+    guard let prev = before?.unicodeScalars.last else { return false }
+    let openPunct: Set<UInt32> = [0x28, 0x5B, 0x7B, 0x22, 0x27, 0x2F]
+    return !CharacterSet.whitespacesAndNewlines.contains(prev) && !openPunct.contains(prev.value)
+  }
+
+  private static func isAnusvaraElidingSuffix(_ word: String) -> Bool {
+    if word.hasPrefix("ത്ത") || word.hasPrefix("ങ്ങ") { return true }
+    switch word {
+    case "മാണ്", "മാണോ", "മായി", "മായിട്ട്", "മെന്ന്", "മില്ല", "മുണ്ട്", "മുള്ള", "മൊക്കെ":
+      return true
+    default:
+      return false
+    }
   }
 }

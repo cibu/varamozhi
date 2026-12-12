@@ -245,10 +245,38 @@ final class VaramozhiKeyboardTests: XCTestCase {
       let (xs, ys) = makeSwipe(path)
       let cands = dec.decodeCandidates(
         xs: xs, ys: ys, startChar: path.first, endChar: path.last,
-        fallbackEngine: .shared, maxResults: 16
+        preferJoin: false, maxResults: 16
       )
       XCTAssertFalse(cands.isEmpty, "candidates for \(path)")
-      XCTAssertEqual(cands.first, expect, "glide \(path)")
+      XCTAssertEqual(cands.first?.word, expect, "glide \(path)")
+    }
+
+    // Split-chunk whole-akshara multi-glide test: thiru + vana + ntha + pu + ram + nala -> തിരുവനന്തപുരം നല്ല
+    let splitSeq = ["thiru", "vana", "ntha", "pu", "ram", "nala"]
+    var prevJoin = false
+    var composed = ""
+    for part in splitSeq {
+      let (xs, ys) = makeSwipe(part)
+      let cands = dec.decodeCandidates(
+        xs: xs, ys: ys, startChar: part.first, endChar: part.last,
+        preferJoin: prevJoin, maxResults: 16
+      )
+      let top = try XCTUnwrap(cands.first, "chunk \(part)")
+      let attach = !composed.isEmpty && (prevJoin || top.boundSuffix)
+      if !composed.isEmpty && !attach { composed += " " }
+      composed += top.word
+      prevJoin = top.joinPrefix
+    }
+    XCTAssertEqual(composed, "തിരുവനന്തപുരം നല്ല")
+
+    // Adversarial gibberish check: random consonant swipes must reject cleanly.
+    for junk in ["vshkhrj", "vshxkzj", "zxcvbj", "bghjxz"] {
+      let (xs, ys) = makeSwipe(junk)
+      let cands = dec.decodeCandidates(
+        xs: xs, ys: ys, startChar: junk.first, endChar: junk.last,
+        preferJoin: false, maxResults: 16
+      )
+      XCTAssertTrue(cands.isEmpty, "gibberish \(junk) produced \(cands.map { $0.word })")
     }
   }
 }
