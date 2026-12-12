@@ -1,0 +1,874 @@
+import UIKit
+
+protocol KeyboardViewDelegate: AnyObject {
+  func keyboardDidTapText(_ text: String)
+  func keyboardDidInsertDirect(_ text: String)
+  func keyboardDidTapSpace()
+  func keyboardDidTapBackspace()
+  func keyboardDidTapEnter()
+  func keyboardDidTapGlobe()
+  func keyboardDidToggleLanguage()
+  func keyboardDidMoveCursor(_ direction: Int)
+}
+
+/// Compact square-key QWERTY, 4-pane Malayalam symbols, and sticky 4x9 diagonal-shaded
+/// Malayalam long-press picker mirroring Android Varamozhi Keyboard v1.6.1.
+final class KeyboardView: UIView {
+  weak var delegate: KeyboardViewDelegate?
+
+  private enum Page {
+    case alpha, sym1, sym2, sym3, sym4, mlPicker
+  }
+
+  private enum ShiftState {
+    case off, once, caps
+  }
+
+  private enum KeyCode {
+    case text, direct, shift, backspace, pageSym1, pageSym2, pageSym3, pageSym4, pageAlpha
+    case globe, space, enter, pickerAlt, pickerClose
+  }
+
+  private struct Palette {
+    var tray: UIColor
+    var topBorder: UIColor
+    var keyBg: UIColor
+    var keyPressed: UIColor
+    var keyShadow: UIColor
+    var specialBg: UIColor
+    var actionBg: UIColor
+    var actionInk: UIColor
+    var accentBg: UIColor
+    var accentInk: UIColor
+    var ink: UIColor
+    var mutedInk: UIColor
+    var pickerNear: UIColor
+    var pickerMid: UIColor
+    var pickerFar: UIColor
+    var pickerInkNear: UIColor
+    var pickerInkFar: UIColor
+    var pickerCloseBg: UIColor
+    var pickerCloseInk: UIColor
+
+    static func light() -> Palette {
+      Palette(
+        tray: hex(0xEAE4DA),
+        topBorder: hex(0xD9D1C5),
+        keyBg: hex(0xFAF7F2),
+        keyPressed: hex(0xE2DACD),
+        keyShadow: hex(0xC8BFB1),
+        specialBg: hex(0xDDD5C8),
+        actionBg: hex(0x16213A),
+        actionInk: hex(0xFAF7F2),
+        accentBg: hex(0xE09F3E),
+        accentInk: hex(0x16213A),
+        ink: hex(0x16213A),
+        mutedInk: hex(0x647082),
+        pickerNear: hex(0xF8DFAA),
+        pickerMid: hex(0xECE3D3),
+        pickerFar: hex(0xC8BFB0),
+        pickerInkNear: hex(0x16213A),
+        pickerInkFar: hex(0x16213A),
+        pickerCloseBg: hex(0x16213A),
+        pickerCloseInk: hex(0xFAF7F2)
+      )
+    }
+
+    static func dark() -> Palette {
+      Palette(
+        tray: hex(0x141923),
+        topBorder: hex(0x283245),
+        keyBg: hex(0x252E3F),
+        keyPressed: hex(0x344056),
+        keyShadow: hex(0x0D1118),
+        specialBg: hex(0x1D2535),
+        actionBg: hex(0xE09F3E),
+        actionInk: hex(0x16213A),
+        accentBg: hex(0xE09F3E),
+        accentInk: hex(0x16213A),
+        ink: hex(0xF4F1EA),
+        mutedInk: hex(0x94A3B8),
+        pickerNear: hex(0x425474),
+        pickerMid: hex(0x2C384E),
+        pickerFar: hex(0x1C2433),
+        pickerInkNear: hex(0xFCE6BA),
+        pickerInkFar: hex(0xA8B6CA),
+        pickerCloseBg: hex(0x2D384D),
+        pickerCloseInk: hex(0xEBC27A)
+      )
+    }
+
+    private static func hex(_ rgb: UInt32) -> UIColor {
+      UIColor(
+        red: CGFloat((rgb >> 16) & 0xFF) / 255.0,
+        green: CGFloat((rgb >> 8) & 0xFF) / 255.0,
+        blue: CGFloat(rgb & 0xFF) / 255.0,
+        alpha: 1.0
+      )
+    }
+  }
+
+  private final class Key {
+    let code: KeyCode
+    let value: String
+    let label: String
+    let pickerKey: String?
+    let pickerAlt: MalayalamPickerCatalog.Alt?
+    let pickerShade: Float
+    let weight: CGFloat
+    let special: Bool
+    var bounds: CGRect = .zero
+    var hitBounds: CGRect = .zero
+
+    init(
+      code: KeyCode,
+      value: String = "",
+      label: String = "",
+      pickerKey: String? = nil,
+      pickerAlt: MalayalamPickerCatalog.Alt? = nil,
+      pickerShade: Float = -1,
+      weight: CGFloat = 1.0,
+      special: Bool = false
+    ) {
+      self.code = code
+      self.value = value
+      self.label = label
+      self.pickerKey = pickerKey
+      self.pickerAlt = pickerAlt
+      self.pickerShade = pickerShade
+      self.weight = weight
+      self.special = special
+    }
+  }
+
+  private let topPad: CGFloat = 3
+  private let bottomPad: CGFloat = 3
+  private let sidePad: CGFloat = 3
+  private let keyGapX: CGFloat = 3
+  private let keyGapY: CGFloat = 3
+  private let keyRadius: CGFloat = 5
+  private let spaceDragThreshold: CGFloat = 16
+  private let spaceStep: CGFloat = 14
+  private let longPressDelay: TimeInterval = 0.32
+  private let repeatInitialDelay: TimeInterval = 0.38
+  private let repeatInterval: TimeInterval = 0.055
+  private let doubleTapShiftWindow: TimeInterval = 0.32
+
+  private var palette: Palette = .light()
+  private var rows: [[Key]] = []
+  private var keyHeight: CGFloat = 44
+  private var page: Page = .alpha
+  private var pickerBaseKey: String?
+  private var pickerJustOpened = false
+  private var shiftState: ShiftState = .off
+  private var lastShiftTapTime: TimeInterval = 0
+  private var malayalamMode = true
+  private var showGlobeKey = true
+  private var returnTitle = "↵"
+
+  private var activeTouch: UITouch?
+  private var activeKey: Key?
+  private var spaceDragging = false
+  private var spaceAnchorX: CGFloat = 0
+  private var backspaceRepeated = false
+  private var longPressTimer: Timer?
+  private var backspaceTimer: Timer?
+  private let feedback = UIImpactFeedbackGenerator(style: .light)
+
+  override init(frame: CGRect) {
+    super.init(frame: frame)
+    isMultipleTouchEnabled = true
+    contentMode = .redraw
+    refreshTheme()
+    rebuildKeys()
+  }
+
+  required init?(coder: NSCoder) {
+    super.init(coder: coder)
+    isMultipleTouchEnabled = true
+    contentMode = .redraw
+    refreshTheme()
+    rebuildKeys()
+  }
+
+  deinit {
+    cancelTimers()
+  }
+
+  func preferredHeight(forWidth width: CGFloat) -> CGFloat {
+    let basis: CGFloat = width > 0 ? width : 390
+    let kh = computeSquareKeyHeight(forWidth: basis)
+    return ceil(topPad + 4 * kh + 3 * keyGapY + bottomPad)
+  }
+
+  func refreshTheme() {
+    let isDark = traitCollection.userInterfaceStyle == .dark
+    palette = isDark ? .dark() : .light()
+    backgroundColor = palette.tray
+    setNeedsDisplay()
+  }
+
+  func updateState(malayalam: Bool, showGlobe: Bool, returnKeyType: UIReturnKeyType) {
+    let nextReturn = Self.returnLabel(for: returnKeyType)
+    if malayalamMode == malayalam && showGlobeKey == showGlobe && returnTitle == nextReturn {
+      return
+    }
+    malayalamMode = malayalam
+    showGlobeKey = showGlobe
+    returnTitle = nextReturn
+    if !malayalam && page == .mlPicker {
+      page = .alpha
+      pickerBaseKey = nil
+      pickerJustOpened = false
+    }
+    rebuildKeys()
+    layoutKeys(width: bounds.width)
+    setNeedsDisplay()
+  }
+
+  func exitMalayalamPicker() {
+    if page == .mlPicker || pickerBaseKey != nil {
+      page = .alpha
+      pickerBaseKey = nil
+      pickerJustOpened = false
+      rebuildKeys()
+      layoutKeys(width: bounds.width)
+      setNeedsDisplay()
+    }
+  }
+
+  func resetShift() {
+    if shiftState != .off {
+      shiftState = .off
+      rebuildKeys()
+      layoutKeys(width: bounds.width)
+      setNeedsDisplay()
+    }
+  }
+
+  override func traitCollectionDidChange(_ previousTraitCollection: UITraitCollection?) {
+    super.traitCollectionDidChange(previousTraitCollection)
+    if previousTraitCollection?.userInterfaceStyle != traitCollection.userInterfaceStyle {
+      refreshTheme()
+    }
+  }
+
+  override func layoutSubviews() {
+    super.layoutSubviews()
+    if bounds.width > 0 {
+      keyHeight = computeSquareKeyHeight(forWidth: bounds.width)
+      layoutKeys(width: bounds.width)
+      setNeedsDisplay()
+    }
+  }
+
+  private func computeSquareKeyHeight(forWidth width: CGFloat) -> CGFloat {
+    let colW = (width - 2 * sidePad - 9 * keyGapX) / 10.0
+    return max(38, min(54, floor(colW * 1.12)))
+  }
+
+  private static func returnLabel(for type: UIReturnKeyType) -> String {
+    switch type {
+    case .search, .google, .yahoo: return "Search"
+    case .go: return "Go"
+    case .send: return "Send"
+    case .next: return "Next"
+    case .done: return "Done"
+    default: return "↵"
+    }
+  }
+
+  // MARK: - Key Construction
+
+  private func makeAlphaKey(_ base: String, upper: Bool) -> Key {
+    let ch = base == "`" ? (upper ? "~" : "`") : (upper ? base.uppercased() : base)
+    if malayalamMode && MalayalamPickerCatalog.hasKey(base) {
+      return Key(code: .text, value: ch, label: ch, pickerKey: base)
+    }
+    return Key(code: .text, value: ch, label: ch)
+  }
+
+  private func buildMalayalamPickerRows() {
+    guard let base = pickerBaseKey else { return }
+    let matrix = MalayalamPickerCatalog.buildMatrix(for: base)
+    for r in 0..<MalayalamPickerCatalog.gridRows {
+      var row: [Key] = []
+      row.reserveCapacity(MalayalamPickerCatalog.gridCols)
+      for c in 0..<MalayalamPickerCatalog.gridCols {
+        if let tile = matrix[r][c] {
+          let pinned = tile.shade < 0
+          row.append(
+            Key(
+              code: .pickerAlt,
+              label: tile.alt.label,
+              pickerAlt: tile.alt,
+              pickerShade: tile.shade,
+              weight: 1.0,
+              special: pinned
+            ))
+        } else {
+          row.append(Key(code: .pickerClose, weight: 1.0, special: true))
+        }
+      }
+      rows.append(row)
+    }
+  }
+
+  private func makeSimpleRow(_ values: [String]) -> [Key] {
+    values.map { Key(code: .text, value: $0, label: $0) }
+  }
+
+  private func makeDirectRow(_ values: [String]) -> [Key] {
+    values.map { Key(code: .direct, value: $0, label: SymbolPanes.displayLabelForDirect($0)) }
+  }
+
+  private func makeSymbolThirdRow(switchCode: KeyCode, switchLabel: String, values: [String]) -> [Key] {
+    var row: [Key] = [Key(code: switchCode, label: switchLabel, weight: 1.5, special: true)]
+    for s in values {
+      row.append(
+        Key(
+          code: .direct,
+          value: s,
+          label: SymbolPanes.displayLabelForDirect(s),
+          weight: 0.778
+        ))
+    }
+    row.append(Key(code: .backspace, weight: 1.5, special: true))
+    return row
+  }
+
+  private func rebuildKeys() {
+    rows.removeAll(keepingCapacity: true)
+    if page == .mlPicker {
+      buildMalayalamPickerRows()
+      return
+    }
+    switch page {
+    case .alpha:
+      let upper = shiftState != .off
+      rows.append(SymbolPanes.row1Alpha.map { makeAlphaKey($0, upper: upper) })
+
+      var r2: [Key] = [Key(code: .text, value: ":", label: ":", weight: 0.5, special: true)]
+      r2.append(contentsOf: SymbolPanes.row2Alpha.map { makeAlphaKey($0, upper: upper) })
+      r2.append(Key(code: .text, value: "-", label: "-", weight: 0.5, special: true))
+      rows.append(r2)
+
+      var r3: [Key] = [Key(code: .shift, weight: 1.5, special: true)]
+      r3.append(contentsOf: SymbolPanes.row3Alpha.map { makeAlphaKey($0, upper: upper) })
+      r3.append(Key(code: .backspace, weight: 1.5, special: true))
+      rows.append(r3)
+
+    case .sym1:
+      rows.append(makeSimpleRow(SymbolPanes.row1Digits))
+      rows.append(makeSimpleRow(SymbolPanes.sym1Row2))
+      var r3: [Key] = [Key(code: .pageSym2, label: "%₹൧", weight: 1.5, special: true)]
+      for s in SymbolPanes.sym1Row3 {
+        r3.append(Key(code: .text, value: s, label: s, weight: 0.778))
+      }
+      r3.append(Key(code: .backspace, weight: 1.5, special: true))
+      rows.append(r3)
+
+    case .sym2:
+      rows.append(makeDirectRow(SymbolPanes.sym2MlDigits))
+      rows.append(makeSimpleRow(SymbolPanes.sym2Signs))
+      rows.append(makeSymbolThirdRow(switchCode: .pageSym3, switchLabel: "൰൳൘", values: SymbolPanes.sym2Row3))
+
+    case .sym3:
+      rows.append(makeDirectRow(SymbolPanes.sym3Row1))
+      rows.append(makeDirectRow(SymbolPanes.sym3Row2))
+      rows.append(
+        makeSymbolThirdRow(
+          switchCode: .pageSym4, switchLabel: "൹ൠ\u{25CC}\u{0D3C}", values: SymbolPanes.sym3Row3))
+
+    case .sym4:
+      rows.append(makeDirectRow(SymbolPanes.sym4Row1))
+      rows.append(makeDirectRow(SymbolPanes.sym4Row2))
+      rows.append(makeSymbolThirdRow(switchCode: .pageSym1, switchLabel: "#1൧", values: SymbolPanes.sym4Row3))
+
+    case .mlPicker:
+      break
+    }
+
+    let bottom: [Key] = [
+      Key(
+        code: page == .alpha ? .pageSym1 : .pageAlpha,
+        label: page == .alpha ? "#1൧" : "abc",
+        weight: 1.25,
+        special: true
+      ),
+      Key(
+        code: .globe,
+        label: showGlobeKey ? "" : (malayalamMode ? "En" : "മ"),
+        weight: 1.0,
+        special: true
+      ),
+      Key(code: .text, value: ",", label: ",", weight: 0.85, special: true),
+      Key(code: .space, value: " ", label: malayalamMode ? "വരമൊഴി" : "English", weight: 3.6),
+      Key(code: .text, value: "?", label: "?", weight: 0.85, special: true),
+      Key(code: .text, value: ".", label: ".", weight: 0.85, special: true),
+      Key(code: .enter, label: returnTitle, weight: 1.6, special: true),
+    ]
+    rows.append(bottom)
+  }
+
+  private func layoutKeys(width: CGFloat) {
+    guard width > 0 else { return }
+    let usableW = width - 2 * sidePad
+    var y = topPad
+    for (r, row) in rows.enumerated() {
+      let totalWeight = row.reduce(CGFloat(0)) { $0 + $1.weight }
+      let gaps = CGFloat(max(0, row.count - 1)) * keyGapX
+      let unitW = (usableW - gaps) / max(1, totalWeight)
+      var x = sidePad
+      for (c, key) in row.enumerated() {
+        let kw = unitW * key.weight
+        key.bounds = CGRect(x: x, y: y, width: kw, height: keyHeight)
+        let hitLeft = c == 0 ? 0 : x - keyGapX / 2
+        let hitRight = c == row.count - 1 ? width : x + kw + keyGapX / 2
+        let hitTop = r == 0 ? 0 : y - keyGapY / 2
+        let hitBottom = r == rows.count - 1 ? bounds.height : y + keyHeight + keyGapY / 2
+        key.hitBounds = CGRect(
+          x: hitLeft, y: hitTop, width: hitRight - hitLeft, height: hitBottom - hitTop)
+        x += kw + keyGapX
+      }
+      y += keyHeight + keyGapY
+    }
+  }
+
+  private func findKey(at pt: CGPoint) -> Key? {
+    for row in rows {
+      for key in row where key.hitBounds.contains(pt) {
+        return key
+      }
+    }
+    return nil
+  }
+
+  // MARK: - Touch Handling
+
+  override func touchesBegan(_ touches: Set<UITouch>, with event: UIEvent?) {
+    guard let touch = touches.first else { return }
+    if activeTouch != nil, let prev = activeKey,
+       !pickerJustOpened, page != .mlPicker, !spaceDragging,
+       prev.code != .backspace, prev.code != .shift {
+      commitKey(prev)
+    }
+    cancelTouchState()
+    let pt = touch.location(in: self)
+    activeTouch = touch
+    spaceAnchorX = pt.x
+    let key = findKey(at: pt)
+    switchActiveKey(key, anchorX: pt.x)
+    if key != nil {
+      feedback.impactOccurred()
+    }
+  }
+
+  override func touchesMoved(_ touches: Set<UITouch>, with event: UIEvent?) {
+    guard let touch = activeTouch, touches.contains(touch) else { return }
+    let pt = touch.location(in: self)
+    if pickerJustOpened { return }
+
+    if let key = activeKey, key.code == .space {
+      let dx = pt.x - spaceAnchorX
+      if !spaceDragging && abs(dx) >= spaceDragThreshold {
+        spaceDragging = true
+        cancelTimers()
+        spaceAnchorX = pt.x
+      }
+      if spaceDragging {
+        var stepDx = pt.x - spaceAnchorX
+        while abs(stepDx) >= spaceStep {
+          let dir = stepDx > 0 ? 1 : -1
+          delegate?.keyboardDidMoveCursor(dir)
+          feedback.impactOccurred()
+          spaceAnchorX += CGFloat(dir) * spaceStep
+          stepDx = pt.x - spaceAnchorX
+        }
+      }
+      return
+    }
+    if activeKey?.code == .backspace { return }
+
+    let moved = pt.y >= 0 ? findKey(at: pt) : nil
+    if moved !== activeKey {
+      switchActiveKey(moved, anchorX: pt.x)
+    }
+  }
+
+  override func touchesEnded(_ touches: Set<UITouch>, with event: UIEvent?) {
+    guard let touch = activeTouch, touches.contains(touch) else { return }
+    if pickerJustOpened {
+      pickerJustOpened = false
+      activeTouch = nil
+      activeKey = nil
+      setNeedsDisplay()
+      return
+    }
+    let released = activeKey
+    let skip = spaceDragging || backspaceRepeated
+    cancelTouchState()
+    if let released, !skip {
+      commitKey(released)
+    }
+  }
+
+  override func touchesCancelled(_ touches: Set<UITouch>, with event: UIEvent?) {
+    cancelTouchState()
+  }
+
+  private func switchActiveKey(_ key: Key?, anchorX: CGFloat) {
+    cancelTimers()
+    activeKey = key
+    spaceAnchorX = anchorX
+    if let key {
+      if key.code == .backspace {
+        backspaceTimer = Timer.scheduledTimer(withTimeInterval: repeatInitialDelay, repeats: false) { [weak self] _ in
+          guard let self, self.activeKey?.code == .backspace else { return }
+          self.backspaceRepeated = true
+          self.feedback.impactOccurred()
+          self.delegate?.keyboardDidTapBackspace()
+          self.backspaceTimer = Timer.scheduledTimer(withTimeInterval: self.repeatInterval, repeats: true) { [weak self] _ in
+            guard let self, self.activeKey?.code == .backspace else { return }
+            self.feedback.impactOccurred()
+            self.delegate?.keyboardDidTapBackspace()
+          }
+        }
+      } else if key.code == .globe {
+        longPressTimer = Timer.scheduledTimer(withTimeInterval: longPressDelay + 0.1, repeats: false) { [weak self] _ in
+          guard let self, self.activeKey?.code == .globe else { return }
+          self.cancelTouchState()
+          self.feedback.impactOccurred()
+          self.delegate?.keyboardDidToggleLanguage()
+        }
+      } else if let pk = key.pickerKey {
+        longPressTimer = Timer.scheduledTimer(withTimeInterval: longPressDelay, repeats: false) { [weak self] _ in
+          guard let self, self.activeKey?.pickerKey == pk else { return }
+          self.pickerBaseKey = pk
+          self.pickerJustOpened = true
+          self.page = .mlPicker
+          self.activeKey = nil
+          self.cancelTimers()
+          self.feedback.impactOccurred()
+          self.rebuildKeys()
+          self.layoutKeys(width: self.bounds.width)
+          self.setNeedsDisplay()
+        }
+      }
+    }
+    setNeedsDisplay()
+  }
+
+  private func cancelTimers() {
+    longPressTimer?.invalidate()
+    longPressTimer = nil
+    backspaceTimer?.invalidate()
+    backspaceTimer = nil
+  }
+
+  private func cancelTouchState() {
+    cancelTimers()
+    activeTouch = nil
+    activeKey = nil
+    pickerJustOpened = false
+    spaceDragging = false
+    backspaceRepeated = false
+    setNeedsDisplay()
+  }
+
+  private func commitKey(_ key: Key) {
+    switch key.code {
+    case .text:
+      delegate?.keyboardDidTapText(key.value)
+      releaseOneShotShift()
+    case .direct:
+      delegate?.keyboardDidInsertDirect(key.value)
+    case .shift:
+      handleShiftTap()
+    case .backspace:
+      delegate?.keyboardDidTapBackspace()
+    case .pageSym1:
+      page = .sym1; rebuildKeys(); layoutKeys(width: bounds.width); setNeedsDisplay()
+    case .pageSym2:
+      page = .sym2; rebuildKeys(); layoutKeys(width: bounds.width); setNeedsDisplay()
+    case .pageSym3:
+      page = .sym3; rebuildKeys(); layoutKeys(width: bounds.width); setNeedsDisplay()
+    case .pageSym4:
+      page = .sym4; rebuildKeys(); layoutKeys(width: bounds.width); setNeedsDisplay()
+    case .pageAlpha:
+      page = .alpha; rebuildKeys(); layoutKeys(width: bounds.width); setNeedsDisplay()
+    case .globe:
+      if showGlobeKey {
+        delegate?.keyboardDidTapGlobe()
+      } else {
+        delegate?.keyboardDidToggleLanguage()
+      }
+    case .space:
+      delegate?.keyboardDidTapSpace()
+    case .enter:
+      delegate?.keyboardDidTapEnter()
+    case .pickerAlt:
+      page = .alpha
+      pickerBaseKey = nil
+      if let alt = key.pickerAlt {
+        if alt.direct {
+          delegate?.keyboardDidInsertDirect(alt.text)
+        } else {
+          delegate?.keyboardDidTapText(alt.text)
+        }
+        releaseOneShotShift()
+      }
+      rebuildKeys()
+      layoutKeys(width: bounds.width)
+      setNeedsDisplay()
+    case .pickerClose:
+      exitMalayalamPicker()
+    }
+  }
+
+  private func releaseOneShotShift() {
+    if shiftState == .once {
+      shiftState = .off
+      rebuildKeys()
+      layoutKeys(width: bounds.width)
+      setNeedsDisplay()
+    }
+  }
+
+  private func handleShiftTap() {
+    let now = CACurrentMediaTime()
+    if shiftState == .off {
+      shiftState = .once
+      lastShiftTapTime = now
+    } else if shiftState == .once && (now - lastShiftTapTime) <= doubleTapShiftWindow {
+      shiftState = .caps
+    } else {
+      shiftState = .off
+    }
+    rebuildKeys()
+    layoutKeys(width: bounds.width)
+    setNeedsDisplay()
+  }
+
+  // MARK: - Drawing
+
+  override func draw(_ rect: CGRect) {
+    guard let ctx = UIGraphicsGetCurrentContext() else { return }
+    palette.tray.setFill()
+    ctx.fill(bounds)
+
+    palette.topBorder.setFill()
+    ctx.fill(CGRect(x: 0, y: 0, width: bounds.width, height: 1))
+
+    for row in rows {
+      for key in row {
+        drawKey(key, in: ctx)
+      }
+    }
+  }
+
+  private func blendColor(_ a: UIColor, _ b: UIColor, t: CGFloat) -> UIColor {
+    var r1: CGFloat = 0, g1: CGFloat = 0, b1: CGFloat = 0, a1: CGFloat = 0
+    var r2: CGFloat = 0, g2: CGFloat = 0, b2: CGFloat = 0, a2: CGFloat = 0
+    a.getRed(&r1, green: &g1, blue: &b1, alpha: &a1)
+    b.getRed(&r2, green: &g2, blue: &b2, alpha: &a2)
+    let c = max(0, min(1, t))
+    return UIColor(
+      red: r1 + (r2 - r1) * c,
+      green: g1 + (g2 - g1) * c,
+      blue: b1 + (b2 - b1) * c,
+      alpha: a1 + (a2 - a1) * c
+    )
+  }
+
+  private func pickerFill(shade: Float) -> UIColor {
+    let s = CGFloat(max(0, min(1, shade)))
+    return s <= 0.5
+      ? blendColor(palette.pickerNear, palette.pickerMid, t: s * 2)
+      : blendColor(palette.pickerMid, palette.pickerFar, t: (s - 0.5) * 2)
+  }
+
+  private func drawKey(_ key: Key, in ctx: CGContext) {
+    let pressed = (key === activeKey)
+    let r = key.bounds
+    let shadowRect = r.offsetBy(dx: 0, dy: 1)
+    let shadowPath = UIBezierPath(roundedRect: shadowRect, cornerRadius: keyRadius)
+    palette.keyShadow.setFill()
+    shadowPath.fill()
+
+    let bg: UIColor
+    if pressed {
+      bg = palette.keyPressed
+    } else if key.code == .enter {
+      bg = palette.actionBg
+    } else if key.code == .shift && shiftState != .off {
+      bg = palette.accentBg
+    } else if key.code == .pickerClose {
+      bg = palette.pickerCloseBg
+    } else if key.code == .pickerAlt && key.pickerShade >= 0 {
+      bg = pickerFill(shade: key.pickerShade)
+    } else if key.special {
+      bg = palette.specialBg
+    } else {
+      bg = palette.keyBg
+    }
+
+    let path = UIBezierPath(roundedRect: r, cornerRadius: keyRadius)
+    bg.setFill()
+    path.fill()
+
+    switch key.code {
+    case .shift:
+      drawShiftIcon(in: r, ctx: ctx, color: shiftState != .off ? palette.accentInk : palette.ink)
+    case .backspace:
+      drawBackspaceIcon(in: r, ctx: ctx, color: palette.ink)
+    case .globe where showGlobeKey:
+      drawGlobeIcon(in: r, ctx: ctx, color: palette.ink)
+    case .pickerClose:
+      drawCloseIcon(in: r, ctx: ctx, color: palette.pickerCloseInk)
+    default:
+      drawLabel(for: key, in: r)
+    }
+  }
+
+  private func drawLabel(for key: Key, in rect: CGRect) {
+    let text = key.label
+    guard !text.isEmpty else { return }
+
+    let color: UIColor
+    if key.code == .enter {
+      color = palette.actionInk
+    } else if key.code == .space {
+      color = palette.mutedInk
+    } else if key.code == .pickerAlt && key.pickerShade >= 0 {
+      color = blendColor(palette.pickerInkNear, palette.pickerInkFar, t: CGFloat(key.pickerShade))
+    } else {
+      color = palette.ink
+    }
+
+    var fontSize: CGFloat = 19
+    var weight: UIFont.Weight = .regular
+    if key.code == .space {
+      fontSize = 13.5
+    } else if key.code == .enter {
+      fontSize = text.count > 1 ? 13 : 19
+      weight = .semibold
+    } else if key.code == .pageSym1 || key.code == .pageSym2 || key.code == .pageSym3
+      || key.code == .pageSym4 || key.code == .pageAlpha || key.code == .globe {
+      fontSize = text.count >= 4 ? 11.5 : 13.5
+      weight = .medium
+    } else if key.code == .pickerAlt {
+      fontSize = text.count >= 3 ? 14 : 16.5
+    } else if key.code == .direct {
+      fontSize = 16.5
+    }
+
+    var font = UIFont.systemFont(ofSize: fontSize, weight: weight)
+    let attrs: [NSAttributedString.Key: Any] = [.font: font, .foregroundColor: color]
+    let maxW = rect.width - 4
+    var size = (text as NSString).size(withAttributes: attrs)
+    if size.width > maxW && maxW > 6 {
+      let scale = max(0.65, maxW / size.width)
+      font = UIFont.systemFont(ofSize: fontSize * scale, weight: weight)
+      size = (text as NSString).size(withAttributes: [.font: font, .foregroundColor: color])
+    }
+    let drawRect = CGRect(
+      x: rect.minX + (rect.width - size.width) / 2,
+      y: rect.minY + (rect.height - size.height) / 2,
+      width: size.width,
+      height: size.height
+    )
+    (text as NSString).draw(in: drawRect, withAttributes: [.font: font, .foregroundColor: color])
+  }
+
+  private func drawShiftIcon(in r: CGRect, ctx: CGContext, color: UIColor) {
+    let cx = r.midX
+    let cy = r.midY
+    let s: CGFloat = 8
+    ctx.saveGState()
+    color.setStroke()
+    color.setFill()
+    ctx.setLineWidth(1.8)
+    ctx.setLineCap(.round)
+    ctx.setLineJoin(.round)
+    ctx.beginPath()
+    ctx.move(to: CGPoint(x: cx, y: cy - s))
+    ctx.addLine(to: CGPoint(x: cx + s, y: cy + 1))
+    ctx.addLine(to: CGPoint(x: cx + s * 0.42, y: cy + 1))
+    ctx.addLine(to: CGPoint(x: cx + s * 0.42, y: cy + s * 0.85))
+    ctx.addLine(to: CGPoint(x: cx - s * 0.42, y: cy + s * 0.85))
+    ctx.addLine(to: CGPoint(x: cx - s * 0.42, y: cy + 1))
+    ctx.addLine(to: CGPoint(x: cx - s, y: cy + 1))
+    ctx.closePath()
+    if shiftState == .caps {
+      ctx.fillPath()
+      ctx.fill(CGRect(x: cx - s * 0.6, y: cy + s + 1.5, width: s * 1.2, height: 2))
+    } else {
+      ctx.strokePath()
+    }
+    ctx.restoreGState()
+  }
+
+  private func drawBackspaceIcon(in r: CGRect, ctx: CGContext, color: UIColor) {
+    let cx = r.midX
+    let cy = r.midY
+    ctx.saveGState()
+    color.setStroke()
+    ctx.setLineWidth(1.7)
+    ctx.setLineCap(.round)
+    ctx.setLineJoin(.round)
+    ctx.beginPath()
+    ctx.move(to: CGPoint(x: cx - 10, y: cy))
+    ctx.addLine(to: CGPoint(x: cx - 4, y: cy - 6.5))
+    ctx.addLine(to: CGPoint(x: cx + 9, y: cy - 6.5))
+    ctx.addLine(to: CGPoint(x: cx + 9, y: cy + 6.5))
+    ctx.addLine(to: CGPoint(x: cx - 4, y: cy + 6.5))
+    ctx.closePath()
+    ctx.strokePath()
+
+    ctx.beginPath()
+    ctx.move(to: CGPoint(x: cx - 0.5, y: cy - 2.8))
+    ctx.addLine(to: CGPoint(x: cx + 5, y: cy + 2.8))
+    ctx.move(to: CGPoint(x: cx + 5, y: cy - 2.8))
+    ctx.addLine(to: CGPoint(x: cx - 0.5, y: cy + 2.8))
+    ctx.strokePath()
+    ctx.restoreGState()
+  }
+
+  private func drawGlobeIcon(in r: CGRect, ctx: CGContext, color: UIColor) {
+    let cx = r.midX
+    let cy = r.midY
+    let rad: CGFloat = 8.5
+    ctx.saveGState()
+    color.setStroke()
+    ctx.setLineWidth(1.4)
+    ctx.strokeEllipse(in: CGRect(x: cx - rad, y: cy - rad, width: rad * 2, height: rad * 2))
+    ctx.strokeEllipse(in: CGRect(x: cx - rad * 0.48, y: cy - rad, width: rad * 0.96, height: rad * 2))
+    ctx.beginPath()
+    ctx.move(to: CGPoint(x: cx - rad, y: cy))
+    ctx.addLine(to: CGPoint(x: cx + rad, y: cy))
+    ctx.move(to: CGPoint(x: cx - rad * 0.82, y: cy - rad * 0.48))
+    ctx.addLine(to: CGPoint(x: cx + rad * 0.82, y: cy - rad * 0.48))
+    ctx.move(to: CGPoint(x: cx - rad * 0.82, y: cy + rad * 0.48))
+    ctx.addLine(to: CGPoint(x: cx + rad * 0.82, y: cy + rad * 0.48))
+    ctx.strokePath()
+    ctx.restoreGState()
+  }
+
+  private func drawCloseIcon(in r: CGRect, ctx: CGContext, color: UIColor) {
+    let cx = r.midX
+    let cy = r.midY
+    let s: CGFloat = 5.5
+    ctx.saveGState()
+    color.setStroke()
+    ctx.setLineWidth(2.0)
+    ctx.setLineCap(.round)
+    ctx.beginPath()
+    ctx.move(to: CGPoint(x: cx - s, y: cy - s))
+    ctx.addLine(to: CGPoint(x: cx + s, y: cy + s))
+    ctx.move(to: CGPoint(x: cx + s, y: cy - s))
+    ctx.addLine(to: CGPoint(x: cx - s, y: cy + s))
+    ctx.strokePath()
+    ctx.restoreGState()
+  }
+}

@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>CFBundleDevelopmentRegion</key>
+  <string>en</string>
+  <key>CFBundleDisplayName</key>
+  <string>Varamozhi Keyboard</string>
+  <key>CFBundleExecutable</key>
+  <string>VaramozhiKeyboard</string>
+  <key>CFBundleIconFile</key>
+  <string>AppIcon</string>
+  <key>CFBundleIdentifier</key>
+  <string>in.cibu.varamozhi.inputmethod.VaramozhiKeyboard</string>
+  <key>CFBundleInfoDictionaryVersion</key>
+  <string>6.0</string>
+  <key>CFBundleName</key>
+  <string>Varamozhi Keyboard</string>
+  <key>CFBundlePackageType</key>
+  <string>APPL</string>
+  <key>CFBundleShortVersionString</key>
+  <string>1.0.0</string>
+  <key>CFBundleVersion</key>
+  <string>1</string>
+  <key>LSBackgroundOnly</key>
+  <true/>
+  <key>LSMinimumSystemVersion</key>
+  <string>12.0</string>
+  <key>InputMethodConnectionName</key>
+  <string>VaramozhiKeyboard_Connection</string>
+  <key>InputMethodServerControllerClass</key>
+  <string>VaramozhiInputController</string>
+  <key>TISIntendedLanguage</key>
+  <string>ml</string>
+  <key>tsInputMethodCharacterRepertoireKey</key>
+  <array>
+    <string>Mlym</string>
+  </array>
+  <key>tsInputMethodIconFileKey</key>
+  <string>menu_ml.png</string>
+  <key>ComponentInputModeDict</key>
+  <dict>
+    <key>tsInputModeListKey</key>
+    <dict>
+      <key>in.cibu.varamozhi.inputmethod.VaramozhiKeyboard.ml</key>
+      <dict>
+        <key>TISIntendedLanguage</key>
+        <string>ml</string>
+        <key>TISInputSourceID</key>
+        <string>in.cibu.varamozhi.inputmethod.VaramozhiKeyboard.ml</string>
+        <key>tsInputModeDefaultStateKey</key>
+        <true/>
+        <key>tsInputModeIsVisibleKey</key>
+        <true/>
+        <key>tsInputModeKeyEquivalentKey</key>
+        <string></string>
+        <key>tsInputModeMenuIconFileKey</key>
+        <string>menu_ml.png</string>
+        <key>tsInputModePaletteIconFileKey</key>
+        <string>menu_ml.png</string>
+        <key>tsInputModePrimaryInScriptKey</key>
+        <true/>
+        <key>tsInputModeScriptKey</key>
+        <string>smUnicodeScript</string>
+      </dict>
+    </dict>
+    <key>tsVisibleInputModeOrderedArrayKey</key>
+    <array>
+      <string>in.cibu.varamozhi.inputmethod.VaramozhiKeyboard.ml</string>
+    </array>
+  </dict>
+</dict>
+</plist>

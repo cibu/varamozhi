@@ -1,0 +1,3685 @@
+Input	Expected	Category	Notes
+_	_	Core	Legacy Master #2
+-	-	Core	Legacy Master #3
+--a	—അ	Core	Legacy Master #4
+-a	-അ	Core	Legacy Master #5
+,	,	Core	Legacy Master #7
+;	;	Core	Legacy Master #8
+:	:	Rule-Coverage	Legacy Master #10
+!	!	Core	Legacy Master #12
+?	?	Core	Legacy Master #13
+.	.	Core	Legacy Master #14
+'	'	Core	Legacy Master #15
+""""	""""	Core	Legacy Master #16
+(	(	Core	Legacy Master #17
+)	)	Core	Legacy Master #18
+[	[	Core	Legacy Master #19
+]	]	Core	Legacy Master #20
+{	{	Core	Legacy Master #21
+}	}	Core	Legacy Master #22
+@	@	Core	Legacy Master #23
+*	*	Core	Legacy Master #24
+/	/	Core	Legacy Master #25
+\	\	Literal	Legacy Master #26
+\$	$	Literal	Legacy Master #27
+\10	𝟎	Stylized	Legacy Master #28
+\11	𝟏	Stylized	Legacy Master #29
+\12	𝟐	Stylized	Legacy Master #30
+\13	𝟑	Stylized	Legacy Master #31
+\14	𝟒	Stylized	Legacy Master #32
+\15	𝟓	Stylized	Legacy Master #33
+\16	𝟔	Stylized	Legacy Master #34
+\17	𝟕	Stylized	Legacy Master #35
+\18	𝟖	Stylized	Legacy Master #36
+\19	𝟗	Stylized	Legacy Master #37
+\1A	𝒜	Stylized	Legacy Master #38
+\1a	𝒶	Stylized	Legacy Master #39
+\1A0	𝒜𝟎	Stylized	Legacy Master #40
+\1A1	𝒜𝟏	Stylized	Legacy Master #41
+\1A2	𝒜𝟐	Stylized	Legacy Master #42
+\1A3	𝒜𝟑	Stylized	Legacy Master #43
+\1A4	𝒜𝟒	Stylized	Legacy Master #44
+\1A5	𝒜𝟓	Stylized	Legacy Master #45
+\1A6	𝒜𝟔	Stylized	Legacy Master #46
+\1A7	𝒜𝟕	Stylized	Legacy Master #47
+\1A8	𝒜𝟖	Stylized	Legacy Master #48
+\1A9	𝒜𝟗	Stylized	Legacy Master #49
+\1AA	𝒜𝒜	Stylized	Legacy Master #50
+\1Aa	𝒜𝒶	Stylized	Legacy Master #51
+\1AB	𝒜ℬ	Stylized	Legacy Master #52
+\1Ab	𝒜𝒷	Stylized	Legacy Master #53
+\1AC	𝒜𝒞	Stylized	Legacy Master #54
+\1Ac	𝒜𝒸	Stylized	Legacy Master #55
+\1AD	𝒜𝒟	Stylized	Legacy Master #56
+\1Ad	𝒜𝒹	Stylized	Legacy Master #57
+\1AE	𝒜ℰ	Stylized	Legacy Master #58
+\1Ae	𝒜ℯ	Stylized	Legacy Master #59
+\1AF	𝒜ℱ	Stylized	Legacy Master #60
+\1Af	𝒜𝒻	Stylized	Legacy Master #61
+\1AG	𝒜𝒢	Stylized	Legacy Master #62
+\1Ag	𝒜ℊ	Stylized	Legacy Master #63
+\1AH	𝒜ℋ	Stylized	Legacy Master #64
+\1Ah	𝒜𝒽	Stylized	Legacy Master #65
+\1AI	𝒜ℐ	Stylized	Legacy Master #66
+\1Ai	𝒜𝒾	Stylized	Legacy Master #67
+\1AJ	𝒜𝒥	Stylized	Legacy Master #68
+\1Aj	𝒜𝒿	Stylized	Legacy Master #69
+\1AK	𝒜𝒦	Stylized	Legacy Master #70
+\1Ak	𝒜𝓀	Stylized	Legacy Master #71
+\1AL	𝒜ℒ	Stylized	Legacy Master #72
+\1Al	𝒜𝓁	Stylized	Legacy Master #73
+\1AM	𝒜ℳ	Stylized	Legacy Master #74
+\1Am	𝒜𝓂	Stylized	Legacy Master #75
+\1AN	𝒜𝒩	Stylized	Legacy Master #76
+\1An	𝒜𝓃	Stylized	Legacy Master #77
+\1AO	𝒜𝒪	Stylized	Legacy Master #78
+\1Ao	𝒜ℴ	Stylized	Legacy Master #79
+\1AP	𝒜𝒫	Stylized	Legacy Master #80
+\1Ap	𝒜𝓅	Stylized	Legacy Master #81
+\1AQ	𝒜𝒬	Stylized	Legacy Master #82
+\1Aq	𝒜𝓆	Stylized	Legacy Master #83
+\1AR	𝒜ℛ	Stylized	Legacy Master #84
+\1Ar	𝒜𝓇	Stylized	Legacy Master #85
+\1AS	𝒜𝒮	Stylized	Legacy Master #86
+\1As	𝒜𝓈	Stylized	Legacy Master #87
+\1AT	𝒜𝒯	Stylized	Legacy Master #88
+\1At	𝒜𝓉	Stylized	Legacy Master #89
+\1AU	𝒜𝒰	Stylized	Legacy Master #90
+\1Au	𝒜𝓊	Stylized	Legacy Master #91
+\1AV	𝒜𝒱	Stylized	Legacy Master #92
+\1Av	𝒜𝓋	Stylized	Legacy Master #93
+\1AW	𝒜𝒲	Stylized	Legacy Master #94
+\1Aw	𝒜𝓌	Stylized	Legacy Master #95
+\1AX	𝒜𝒳	Stylized	Legacy Master #96
+\1Ax	𝒜𝓍	Stylized	Legacy Master #97
+\1AY	𝒜𝒴	Stylized	Legacy Master #98
+\1Ay	𝒜𝓎	Stylized	Legacy Master #99
+\1AZ	𝒜𝒵	Stylized	Legacy Master #100
+\1Az	𝒜𝓏	Stylized	Legacy Master #101
+\1B	ℬ	Stylized	Legacy Master #102
+\1b	𝒷	Stylized	Legacy Master #103
+\1C	𝒞	Stylized	Legacy Master #104
+\1c	𝒸	Stylized	Legacy Master #105
+\1D	𝒟	Stylized	Legacy Master #106
+\1d	𝒹	Stylized	Legacy Master #107
+\1E	ℰ	Stylized	Legacy Master #108
+\1e	ℯ	Stylized	Legacy Master #109
+\1F	ℱ	Stylized	Legacy Master #110
+\1f	𝒻	Stylized	Legacy Master #111
+\1G	𝒢	Stylized	Legacy Master #112
+\1g	ℊ	Stylized	Legacy Master #113
+\1H	ℋ	Stylized	Legacy Master #114
+\1h	𝒽	Stylized	Legacy Master #115
+\1I	ℐ	Stylized	Legacy Master #116
+\1i	𝒾	Stylized	Legacy Master #117
+\1J	𝒥	Stylized	Legacy Master #118
+\1j	𝒿	Stylized	Legacy Master #119
+\1K	𝒦	Stylized	Legacy Master #120
+\1k	𝓀	Stylized	Legacy Master #121
+\1L	ℒ	Stylized	Legacy Master #122
+\1l	𝓁	Stylized	Legacy Master #123
+\1M	ℳ	Stylized	Legacy Master #124
+\1m	𝓂	Stylized	Legacy Master #125
+\1N	𝒩	Stylized	Legacy Master #126
+\1n	𝓃	Stylized	Legacy Master #127
+\1O	𝒪	Stylized	Legacy Master #128
+\1o	ℴ	Stylized	Legacy Master #129
+\1P	𝒫	Stylized	Legacy Master #130
+\1p	𝓅	Stylized	Legacy Master #131
+\1Q	𝒬	Stylized	Legacy Master #132
+\1q	𝓆	Stylized	Legacy Master #133
+\1R	ℛ	Stylized	Legacy Master #134
+\1r	𝓇	Stylized	Legacy Master #135
+\1S	𝒮	Stylized	Legacy Master #136
+\1s	𝓈	Stylized	Legacy Master #137
+\1T	𝒯	Stylized	Legacy Master #138
+\1t	𝓉	Stylized	Legacy Master #139
+\1U	𝒰	Stylized	Legacy Master #140
+\1u	𝓊	Stylized	Legacy Master #141
+\1V	𝒱	Stylized	Legacy Master #142
+\1v	𝓋	Stylized	Legacy Master #143
+\1W	𝒲	Stylized	Legacy Master #144
+\1w	𝓌	Stylized	Legacy Master #145
+\1X	𝒳	Stylized	Legacy Master #146
+\1x	𝓍	Stylized	Legacy Master #147
+\1Y	𝒴	Stylized	Legacy Master #148
+\1y	𝓎	Stylized	Legacy Master #149
+\1Z	𝒵	Stylized	Legacy Master #150
+\1z	𝓏	Stylized	Legacy Master #151
+\20	𝟘	Stylized	Legacy Master #152
+\21	𝟙	Stylized	Legacy Master #153
+\22	𝟚	Stylized	Legacy Master #154
+\23	𝟛	Stylized	Legacy Master #155
+\24	𝟜	Stylized	Legacy Master #156
+\25	𝟝	Stylized	Legacy Master #157
+\26	𝟞	Stylized	Legacy Master #158
+\27	𝟟	Stylized	Legacy Master #159
+\28	𝟠	Stylized	Legacy Master #160
+\29	𝟡	Stylized	Legacy Master #161
+\2A	𝔸	Stylized	Legacy Master #162
+\2a	𝕒	Stylized	Legacy Master #163
+\2A0	𝔸𝟘	Stylized	Legacy Master #164
+\2A1	𝔸𝟙	Stylized	Legacy Master #165
+\2A2	𝔸𝟚	Stylized	Legacy Master #166
+\2A3	𝔸𝟛	Stylized	Legacy Master #167
+\2A4	𝔸𝟜	Stylized	Legacy Master #168
+\2A5	𝔸𝟝	Stylized	Legacy Master #169
+\2A6	𝔸𝟞	Stylized	Legacy Master #170
+\2A7	𝔸𝟟	Stylized	Legacy Master #171
+\2A8	𝔸𝟠	Stylized	Legacy Master #172
+\2A9	𝔸𝟡	Stylized	Legacy Master #173
+\2AA	𝔸𝔸	Stylized	Legacy Master #174
+\2Aa	𝔸𝕒	Stylized	Legacy Master #175
+\2AB	𝔸𝔹	Stylized	Legacy Master #176
+\2Ab	𝔸𝕓	Stylized	Legacy Master #177
+\2AC	𝔸ℂ	Stylized	Legacy Master #178
+\2Ac	𝔸𝕔	Stylized	Legacy Master #179
+\2AD	𝔸𝔻	Stylized	Legacy Master #180
+\2Ad	𝔸𝕕	Stylized	Legacy Master #181
+\2AE	𝔸𝔼	Stylized	Legacy Master #182
+\2Ae	𝔸𝕖	Stylized	Legacy Master #183
+\2AF	𝔸𝔽	Stylized	Legacy Master #184
+\2Af	𝔸𝕗	Stylized	Legacy Master #185
+\2AG	𝔸𝔾	Stylized	Legacy Master #186
+\2Ag	𝔸𝕘	Stylized	Legacy Master #187
+\2AH	𝔸ℍ	Stylized	Legacy Master #188
+\2Ah	𝔸𝕙	Stylized	Legacy Master #189
+\2AI	𝔸𝕀	Stylized	Legacy Master #190
+\2Ai	𝔸𝕚	Stylized	Legacy Master #191
+\2AJ	𝔸𝕁	Stylized	Legacy Master #192
+\2Aj	𝔸𝕛	Stylized	Legacy Master #193
+\2AK	𝔸𝕂	Stylized	Legacy Master #194
+\2Ak	𝔸𝕜	Stylized	Legacy Master #195
+\2AL	𝔸𝕃	Stylized	Legacy Master #196
+\2Al	𝔸𝕝	Stylized	Legacy Master #197
+\2AM	𝔸𝕄	Stylized	Legacy Master #198
+\2Am	𝔸𝕞	Stylized	Legacy Master #199
+\2AN	𝔸ℕ	Stylized	Legacy Master #200
+\2An	𝔸𝕟	Stylized	Legacy Master #201
+\2AO	𝔸𝕆	Stylized	Legacy Master #202
+\2Ao	𝔸𝕠	Stylized	Legacy Master #203
+\2AP	𝔸ℙ	Stylized	Legacy Master #204
+\2Ap	𝔸𝕡	Stylized	Legacy Master #205
+\2AQ	𝔸ℚ	Stylized	Legacy Master #206
+\2Aq	𝔸𝕢	Stylized	Legacy Master #207
+\2AR	𝔸ℝ	Stylized	Legacy Master #208
+\2Ar	𝔸𝕣	Stylized	Legacy Master #209
+\2AS	𝔸𝕊	Stylized	Legacy Master #210
+\2As	𝔸𝕤	Stylized	Legacy Master #211
+\2AT	𝔸𝕋	Stylized	Legacy Master #212
+\2At	𝔸𝕥	Stylized	Legacy Master #213
+\2AU	𝔸𝕌	Stylized	Legacy Master #214
+\2Au	𝔸𝕦	Stylized	Legacy Master #215
+\2AV	𝔸𝕍	Stylized	Legacy Master #216
+\2Av	𝔸𝕧	Stylized	Legacy Master #217
+\2AW	𝔸𝕎	Stylized	Legacy Master #218
+\2Aw	𝔸𝕨	Stylized	Legacy Master #219
+\2AX	𝔸𝕏	Stylized	Legacy Master #220
+\2Ax	𝔸𝕩	Stylized	Legacy Master #221
+\2AY	𝔸𝕐	Stylized	Legacy Master #222
+\2Ay	𝔸𝕪	Stylized	Legacy Master #223
+\2AZ	𝔸ℤ	Stylized	Legacy Master #224
+\2Az	𝔸𝕫	Stylized	Legacy Master #225
+\2B	𝔹	Stylized	Legacy Master #226
+\2b	𝕓	Stylized	Legacy Master #227
+\2C	ℂ	Stylized	Legacy Master #228
+\2c	𝕔	Stylized	Legacy Master #229
+\2D	𝔻	Stylized	Legacy Master #230
+\2d	𝕕	Stylized	Legacy Master #231
+\2E	𝔼	Stylized	Legacy Master #232
+\2e	𝕖	Stylized	Legacy Master #233
+\2F	𝔽	Stylized	Legacy Master #234
+\2f	𝕗	Stylized	Legacy Master #235
+\2G	𝔾	Stylized	Legacy Master #236
+\2g	𝕘	Stylized	Legacy Master #237
+\2H	ℍ	Stylized	Legacy Master #238
+\2h	𝕙	Stylized	Legacy Master #239
+\2I	𝕀	Stylized	Legacy Master #240
+\2i	𝕚	Stylized	Legacy Master #241
+\2J	𝕁	Stylized	Legacy Master #242
+\2j	𝕛	Stylized	Legacy Master #243
+\2K	𝕂	Stylized	Legacy Master #244
+\2k	𝕜	Stylized	Legacy Master #245
+\2L	𝕃	Stylized	Legacy Master #246
+\2l	𝕝	Stylized	Legacy Master #247
+\2M	𝕄	Stylized	Legacy Master #248
+\2m	𝕞	Stylized	Legacy Master #249
+\2N	ℕ	Stylized	Legacy Master #250
+\2n	𝕟	Stylized	Legacy Master #251
+\2O	𝕆	Stylized	Legacy Master #252
+\2o	𝕠	Stylized	Legacy Master #253
+\2P	ℙ	Stylized	Legacy Master #254
+\2p	𝕡	Stylized	Legacy Master #255
+\2Q	ℚ	Stylized	Legacy Master #256
+\2q	𝕢	Stylized	Legacy Master #257
+\2R	ℝ	Stylized	Legacy Master #258
+\2r	𝕣	Stylized	Legacy Master #259
+\2S	𝕊	Stylized	Legacy Master #260
+\2s	𝕤	Stylized	Legacy Master #261
+\2T	𝕋	Stylized	Legacy Master #262
+\2t	𝕥	Stylized	Legacy Master #263
+\2U	𝕌	Stylized	Legacy Master #264
+\2u	𝕦	Stylized	Legacy Master #265
+\2V	𝕍	Stylized	Legacy Master #266
+\2v	𝕧	Stylized	Legacy Master #267
+\2W	𝕎	Stylized	Legacy Master #268
+\2w	𝕨	Stylized	Legacy Master #269
+\2X	𝕏	Stylized	Legacy Master #270
+\2x	𝕩	Stylized	Legacy Master #271
+\2Y	𝕐	Stylized	Legacy Master #272
+\2y	𝕪	Stylized	Legacy Master #273
+\2Z	ℤ	Stylized	Legacy Master #274
+\2z	𝕫	Stylized	Legacy Master #275
+\30	⓿	Stylized	Legacy Master #276
+\31	❶	Stylized	Legacy Master #277
+\32	❷	Stylized	Legacy Master #278
+\33	❸	Stylized	Legacy Master #279
+\34	❹	Stylized	Legacy Master #280
+\35	❺	Stylized	Legacy Master #281
+\36	❻	Stylized	Legacy Master #282
+\37	❼	Stylized	Legacy Master #283
+\38	❽	Stylized	Legacy Master #284
+\39	❾	Stylized	Legacy Master #285
+\3A	𝔄	Stylized	Legacy Master #286
+\3a	𝔞	Stylized	Legacy Master #287
+\3A0	𝔄⓿	Stylized	Legacy Master #288
+\3A1	𝔄❶	Stylized	Legacy Master #289
+\3A2	𝔄❷	Stylized	Legacy Master #290
+\3A3	𝔄❸	Stylized	Legacy Master #291
+\3A4	𝔄❹	Stylized	Legacy Master #292
+\3A5	𝔄❺	Stylized	Legacy Master #293
+\3A6	𝔄❻	Stylized	Legacy Master #294
+\3A7	𝔄❼	Stylized	Legacy Master #295
+\3A8	𝔄❽	Stylized	Legacy Master #296
+\3A9	𝔄❾	Stylized	Legacy Master #297
+\3AA	𝔄𝔄	Stylized	Legacy Master #298
+\3Aa	𝔄𝔞	Stylized	Legacy Master #299
+\3AB	𝔄𝔅	Stylized	Legacy Master #300
+\3Ab	𝔄𝔟	Stylized	Legacy Master #301
+\3AC	𝔄ℭ	Stylized	Legacy Master #302
+\3Ac	𝔄𝔠	Stylized	Legacy Master #303
+\3AD	𝔄𝔇	Stylized	Legacy Master #304
+\3Ad	𝔄𝔡	Stylized	Legacy Master #305
+\3AE	𝔄𝔈	Stylized	Legacy Master #306
+\3Ae	𝔄𝔢	Stylized	Legacy Master #307
+\3AF	𝔄𝔉	Stylized	Legacy Master #308
+\3Af	𝔄𝔣	Stylized	Legacy Master #309
+\3AG	𝔄𝔊	Stylized	Legacy Master #310
+\3Ag	𝔄𝔤	Stylized	Legacy Master #311
+\3AH	𝔄ℌ	Stylized	Legacy Master #312
+\3Ah	𝔄𝔥	Stylized	Legacy Master #313
+\3AI	𝔄ℑ	Stylized	Legacy Master #314
+\3Ai	𝔄𝔦	Stylized	Legacy Master #315
+\3AJ	𝔄𝔍	Stylized	Legacy Master #316
+\3Aj	𝔄𝔧	Stylized	Legacy Master #317
+\3AK	𝔄𝔎	Stylized	Legacy Master #318
+\3Ak	𝔄𝔨	Stylized	Legacy Master #319
+\3AL	𝔄𝔏	Stylized	Legacy Master #320
+\3Al	𝔄𝔩	Stylized	Legacy Master #321
+\3AM	𝔄𝔐	Stylized	Legacy Master #322
+\3Am	𝔄𝔪	Stylized	Legacy Master #323
+\3AN	𝔄𝔑	Stylized	Legacy Master #324
+\3An	𝔄𝔫	Stylized	Legacy Master #325
+\3AO	𝔄𝔒	Stylized	Legacy Master #326
+\3Ao	𝔄𝔬	Stylized	Legacy Master #327
+\3AP	𝔄𝔓	Stylized	Legacy Master #328
+\3Ap	𝔄𝔭	Stylized	Legacy Master #329
+\3AQ	𝔄𝔔	Stylized	Legacy Master #330
+\3Aq	𝔄𝔮	Stylized	Legacy Master #331
+\3AR	𝔄ℜ	Stylized	Legacy Master #332
+\3Ar	𝔄𝔯	Stylized	Legacy Master #333
+\3AS	𝔄𝔖	Stylized	Legacy Master #334
+\3As	𝔄𝔰	Stylized	Legacy Master #335
+\3AT	𝔄𝔗	Stylized	Legacy Master #336
+\3At	𝔄𝔱	Stylized	Legacy Master #337
+\3AU	𝔄𝔘	Stylized	Legacy Master #338
+\3Au	𝔄𝔲	Stylized	Legacy Master #339
+\3AV	𝔄𝔙	Stylized	Legacy Master #340
+\3Av	𝔄𝔳	Stylized	Legacy Master #341
+\3AW	𝔄𝔚	Stylized	Legacy Master #342
+\3Aw	𝔄𝔴	Stylized	Legacy Master #343
+\3AX	𝔄𝔛	Stylized	Legacy Master #344
+\3Ax	𝔄𝔵	Stylized	Legacy Master #345
+\3AY	𝔄𝔜	Stylized	Legacy Master #346
+\3Ay	𝔄𝔶	Stylized	Legacy Master #347
+\3AZ	𝔄ℨ	Stylized	Legacy Master #348
+\3Az	𝔄𝔷	Stylized	Legacy Master #349
+\3B	𝔅	Stylized	Legacy Master #350
+\3b	𝔟	Stylized	Legacy Master #351
+\3C	ℭ	Stylized	Legacy Master #352
+\3c	𝔠	Stylized	Legacy Master #353
+\3D	𝔇	Stylized	Legacy Master #354
+\3d	𝔡	Stylized	Legacy Master #355
+\3E	𝔈	Stylized	Legacy Master #356
+\3e	𝔢	Stylized	Legacy Master #357
+\3F	𝔉	Stylized	Legacy Master #358
+\3f	𝔣	Stylized	Legacy Master #359
+\3G	𝔊	Stylized	Legacy Master #360
+\3g	𝔤	Stylized	Legacy Master #361
+\3H	ℌ	Stylized	Legacy Master #362
+\3h	𝔥	Stylized	Legacy Master #363
+\3I	ℑ	Stylized	Legacy Master #364
+\3i	𝔦	Stylized	Legacy Master #365
+\3J	𝔍	Stylized	Legacy Master #366
+\3j	𝔧	Stylized	Legacy Master #367
+\3K	𝔎	Stylized	Legacy Master #368
+\3k	𝔨	Stylized	Legacy Master #369
+\3L	𝔏	Stylized	Legacy Master #370
+\3l	𝔩	Stylized	Legacy Master #371
+\3M	𝔐	Stylized	Legacy Master #372
+\3m	𝔪	Stylized	Legacy Master #373
+\3N	𝔑	Stylized	Legacy Master #374
+\3n	𝔫	Stylized	Legacy Master #375
+\3O	𝔒	Stylized	Legacy Master #376
+\3o	𝔬	Stylized	Legacy Master #377
+\3P	𝔓	Stylized	Legacy Master #378
+\3p	𝔭	Stylized	Legacy Master #379
+\3Q	𝔔	Stylized	Legacy Master #380
+\3q	𝔮	Stylized	Legacy Master #381
+\3R	ℜ	Stylized	Legacy Master #382
+\3r	𝔯	Stylized	Legacy Master #383
+\3S	𝔖	Stylized	Legacy Master #384
+\3s	𝔰	Stylized	Legacy Master #385
+\3T	𝔗	Stylized	Legacy Master #386
+\3t	𝔱	Stylized	Legacy Master #387
+\3U	𝔘	Stylized	Legacy Master #388
+\3u	𝔲	Stylized	Legacy Master #389
+\3V	𝔙	Stylized	Legacy Master #390
+\3v	𝔳	Stylized	Legacy Master #391
+\3W	𝔚	Stylized	Legacy Master #392
+\3w	𝔴	Stylized	Legacy Master #393
+\3X	𝔛	Stylized	Legacy Master #394
+\3x	𝔵	Stylized	Legacy Master #395
+\3Y	𝔜	Stylized	Legacy Master #396
+\3y	𝔶	Stylized	Legacy Master #397
+\3Z	ℨ	Stylized	Legacy Master #398
+\3z	𝔷	Stylized	Legacy Master #399
+\40	⓿	Stylized	Legacy Master #400
+\41	❶	Stylized	Legacy Master #401
+\42	❷	Stylized	Legacy Master #402
+\43	❸	Stylized	Legacy Master #403
+\44	❹	Stylized	Legacy Master #404
+\45	❺	Stylized	Legacy Master #405
+\46	❻	Stylized	Legacy Master #406
+\47	❼	Stylized	Legacy Master #407
+\48	❽	Stylized	Legacy Master #408
+\49	❾	Stylized	Legacy Master #409
+\4A	🅰	Stylized	Legacy Master #410
+\4a	🅰	Stylized	Legacy Master #411
+\4A0	🅰⓿	Stylized	Legacy Master #412
+\4A1	🅰❶	Stylized	Legacy Master #413
+\4A2	🅰❷	Stylized	Legacy Master #414
+\4A3	🅰❸	Stylized	Legacy Master #415
+\4A4	🅰❹	Stylized	Legacy Master #416
+\4A5	🅰❺	Stylized	Legacy Master #417
+\4A6	🅰❻	Stylized	Legacy Master #418
+\4A7	🅰❼	Stylized	Legacy Master #419
+\4A8	🅰❽	Stylized	Legacy Master #420
+\4A9	🅰❾	Stylized	Legacy Master #421
+\4AA	🅰🅰	Stylized	Legacy Master #422
+\4Aa	🅰🅰	Stylized	Legacy Master #423
+\4AB	🅰🅱	Stylized	Legacy Master #424
+\4Ab	🅰🅱	Stylized	Legacy Master #425
+\4AC	🅰🅲	Stylized	Legacy Master #426
+\4Ac	🅰🅲	Stylized	Legacy Master #427
+\4AD	🅰🅳	Stylized	Legacy Master #428
+\4Ad	🅰🅳	Stylized	Legacy Master #429
+\4AE	🅰🅴	Stylized	Legacy Master #430
+\4Ae	🅰🅴	Stylized	Legacy Master #431
+\4AF	🅰🅵	Stylized	Legacy Master #432
+\4Af	🅰🅵	Stylized	Legacy Master #433
+\4AG	🅰🅶	Stylized	Legacy Master #434
+\4Ag	🅰🅶	Stylized	Legacy Master #435
+\4AH	🅰🅷	Stylized	Legacy Master #436
+\4Ah	🅰🅷	Stylized	Legacy Master #437
+\4AI	🅰🅸	Stylized	Legacy Master #438
+\4Ai	🅰🅸	Stylized	Legacy Master #439
+\4AJ	🅰🅹	Stylized	Legacy Master #440
+\4Aj	🅰🅹	Stylized	Legacy Master #441
+\4AK	🅰🅺	Stylized	Legacy Master #442
+\4Ak	🅰🅺	Stylized	Legacy Master #443
+\4AL	🅰🅻	Stylized	Legacy Master #444
+\4Al	🅰🅻	Stylized	Legacy Master #445
+\4AM	🅰🅼	Stylized	Legacy Master #446
+\4Am	🅰🅼	Stylized	Legacy Master #447
+\4AN	🅰🅽	Stylized	Legacy Master #448
+\4An	🅰🅽	Stylized	Legacy Master #449
+\4AO	🅰🅾	Stylized	Legacy Master #450
+\4Ao	🅰🅾	Stylized	Legacy Master #451
+\4AP	🅰🅿	Stylized	Legacy Master #452
+\4Ap	🅰🅿	Stylized	Legacy Master #453
+\4AQ	🅰🆀	Stylized	Legacy Master #454
+\4Aq	🅰🆀	Stylized	Legacy Master #455
+\4AR	🅰🆁	Stylized	Legacy Master #456
+\4Ar	🅰🆁	Stylized	Legacy Master #457
+\4AS	🅰🆂	Stylized	Legacy Master #458
+\4As	🅰🆂	Stylized	Legacy Master #459
+\4AT	🅰🆃	Stylized	Legacy Master #460
+\4At	🅰🆃	Stylized	Legacy Master #461
+\4AU	🅰🆄	Stylized	Legacy Master #462
+\4Au	🅰🆄	Stylized	Legacy Master #463
+\4AV	🅰🆅	Stylized	Legacy Master #464
+\4Av	🅰🆅	Stylized	Legacy Master #465
+\4AW	🅰🆆	Stylized	Legacy Master #466
+\4Aw	🅰🆆	Stylized	Legacy Master #467
+\4AX	🅰🆇	Stylized	Legacy Master #468
+\4Ax	🅰🆇	Stylized	Legacy Master #469
+\4AY	🅰🆈	Stylized	Legacy Master #470
+\4Ay	🅰🆈	Stylized	Legacy Master #471
+\4AZ	🅰🆉	Stylized	Legacy Master #472
+\4Az	🅰🆉	Stylized	Legacy Master #473
+\4B	🅱	Stylized	Legacy Master #474
+\4b	🅱	Stylized	Legacy Master #475
+\4C	🅲	Stylized	Legacy Master #476
+\4c	🅲	Stylized	Legacy Master #477
+\4D	🅳	Stylized	Legacy Master #478
+\4d	🅳	Stylized	Legacy Master #479
+\4E	🅴	Stylized	Legacy Master #480
+\4e	🅴	Stylized	Legacy Master #481
+\4F	🅵	Stylized	Legacy Master #482
+\4f	🅵	Stylized	Legacy Master #483
+\4G	🅶	Stylized	Legacy Master #484
+\4g	🅶	Stylized	Legacy Master #485
+\4H	🅷	Stylized	Legacy Master #486
+\4h	🅷	Stylized	Legacy Master #487
+\4I	🅸	Stylized	Legacy Master #488
+\4i	🅸	Stylized	Legacy Master #489
+\4J	🅹	Stylized	Legacy Master #490
+\4j	🅹	Stylized	Legacy Master #491
+\4K	🅺	Stylized	Legacy Master #492
+\4k	🅺	Stylized	Legacy Master #493
+\4L	🅻	Stylized	Legacy Master #494
+\4l	🅻	Stylized	Legacy Master #495
+\4M	🅼	Stylized	Legacy Master #496
+\4m	🅼	Stylized	Legacy Master #497
+\4N	🅽	Stylized	Legacy Master #498
+\4n	🅽	Stylized	Legacy Master #499
+\4O	🅾	Stylized	Legacy Master #500
+\4o	🅾	Stylized	Legacy Master #501
+\4P	🅿	Stylized	Legacy Master #502
+\4p	🅿	Stylized	Legacy Master #503
+\4Q	🆀	Stylized	Legacy Master #504
+\4q	🆀	Stylized	Legacy Master #505
+\4R	🆁	Stylized	Legacy Master #506
+\4r	🆁	Stylized	Legacy Master #507
+\4S	🆂	Stylized	Legacy Master #508
+\4s	🆂	Stylized	Legacy Master #509
+\4T	🆃	Stylized	Legacy Master #510
+\4t	🆃	Stylized	Legacy Master #511
+\4U	🆄	Stylized	Legacy Master #512
+\4u	🆄	Stylized	Legacy Master #513
+\4V	🆅	Stylized	Legacy Master #514
+\4v	🆅	Stylized	Legacy Master #515
+\4W	🆆	Stylized	Legacy Master #516
+\4w	🆆	Stylized	Legacy Master #517
+\4X	🆇	Stylized	Legacy Master #518
+\4x	🆇	Stylized	Legacy Master #519
+\4Y	🆈	Stylized	Legacy Master #520
+\4y	🆈	Stylized	Legacy Master #521
+\4Z	🆉	Stylized	Legacy Master #522
+\4z	🆉	Stylized	Legacy Master #523
+\A	A	Literal	Legacy Master #525
+\AB	AB	Literal	Legacy Master #526
+\chithram	chithram	Literal	Legacy Master #527
+&	&	Core	Legacy Master #528
+#	#	Core	Legacy Master #529
+%	%	Core	Legacy Master #530
+`	്	Standalone-Sign	Legacy Master #531
+`-la	്ല	Standalone-Sign	Legacy Master #532
+`-ra	്‌ര	Standalone-Sign	Legacy Master #533
+`-va	്‌വ	Standalone-Sign	Legacy Master #534
+`-ya	്‌യ	Standalone-Sign	Legacy Master #535
+`a	്അ	Standalone-Sign	Legacy Master #536
+`aa	ാ	Standalone-Sign	Legacy Master #537
+`ai	ൈ	Standalone-Sign	Legacy Master #538
+`au	ൗ	Standalone-Sign	Legacy Master #539
+`ea	േ	Standalone-Sign	Legacy Master #540
+`i	ി	Standalone-Sign	Legacy Master #541
+`la	്ല	Standalone-Sign	Legacy Master #542
+`r	ൃ	Standalone-Sign	Legacy Master #543
+`ra	്ര	Standalone-Sign	Legacy Master #544
+`u	ു	Standalone-Sign	Legacy Master #545
+`va	്വ	Standalone-Sign	Legacy Master #546
+`ya	്യ	Standalone-Sign	Legacy Master #547
+^	^	Core	Legacy Master #548
++	+	Core	Legacy Master #549
+<	<	Core	Legacy Master #550
+=	=	Core	Legacy Master #551
+>	>	Core	Legacy Master #552
+|	|	Core	Legacy Master #553
+$#100	₨100	Digits	Legacy Master #554
+0#0	൦൦	Digits	Legacy Master #555
+1-#	1#	Digits	Legacy Master #557
+1-#1	1#1	Digits	Legacy Master #558
+1#0	൧൦	Digits	Legacy Master #559
+1#1	൧൧	Digits	Legacy Master #560, #561
+10#parra#	൰൏	Digits	Legacy Master #562
+2-nu#	2-൹	Digits	Legacy Master #563
+2#2	൨൨	Digits	Legacy Master #564, #565
+3#0#	൩൰	Digits	Legacy Master #566
+3#10#	൩൰	Digits	Legacy Master #567
+3#3	൩൩	Digits	Legacy Master #568, #569
+4#00#50#	൪൱൫൰	Digits	Legacy Master #570
+4#100#510#	൪൱൫൰	Digits	Legacy Master #571
+4#4	൪൪	Digits	Legacy Master #572, #573
+5#5	൫൫	Digits	Legacy Master #574, #575
+6#000#700#80#9	൬൲൭൱൮൰൯	Digits	Legacy Master #576
+6#1000#7100#810#9	൬൲൭൱൮൰൯	Digits	Legacy Master #577
+6#6	൬൬	Digits	Legacy Master #578, #579
+7#7	൭൭	Digits	Legacy Master #580, #581
+8#8	൮൮	Digits	Legacy Master #582, #583
+9#9	൯൯	Digits	Legacy Master #584, #585
+a-	അ-	Rule-Coverage	Legacy Master #587
+a--ba	അ-ബ	Rule-Coverage	Legacy Master #588
+a--Ba	അ-ബ്ബ	Rule-Coverage	Legacy Master #589
+a--Ca	അ-ച്ച	Rule-Coverage	Legacy Master #590
+a--fa	അ-ഫ	Rule-Coverage	Legacy Master #591
+a--Fa	അ-ഭ	Rule-Coverage	Legacy Master #592
+a--Ga	അ-ഗ്ഗ	Rule-Coverage	Legacy Master #593
+a--Ja	അ-ജ്ജ	Rule-Coverage	Legacy Master #595
+a--Ka	അ-ക്ക	Rule-Coverage	Legacy Master #596
+a--L	അ-ൾ	Rule-Coverage	Legacy Master #597
+a--Ma	അ-മ്മ	Rule-Coverage	Legacy Master #598
+a--Pa	അ-പ്പ	Rule-Coverage	Legacy Master #599
+a--Qa	അ-ഖ	Rule-Coverage	Legacy Master #600
+a--R	അ-ഋ	Rule-Coverage	Legacy Master #601
+a--r	അ-ർ	Rule-Coverage	Legacy Master #602
+a--R`	അ-റ്	Rule-Coverage	Legacy Master #603
+a--Ra	അ-റ	Rule-Coverage	Legacy Master #604
+a--RA	അ-റാ	Rule-Coverage	Legacy Master #605
+a--RE	അ-റേ	Rule-Coverage	Legacy Master #606
+a--RO	അ-റോ	Rule-Coverage	Legacy Master #607
+a--rr	അ-ഋ	Rule-Coverage	Legacy Master #608
+a--RU	അ-റൂ	Rule-Coverage	Legacy Master #609
+a--Sa	അ-ശ	Rule-Coverage	Legacy Master #610
+a--sa	അ-സ	Rule-Coverage	Legacy Master #611
+a--Va	അ-വ്വ	Rule-Coverage	Legacy Master #612
+a--wa	അ-വ	Rule-Coverage	Legacy Master #613
+a--Wa	അ-വ്വ	Rule-Coverage	Legacy Master #614
+a--Xa	അ-ക്സ	Rule-Coverage	Legacy Master #615
+a--xa	അ-ക്സ	Rule-Coverage	Legacy Master #616
+a--Ya	അ-യ്യ	Rule-Coverage	Legacy Master #617
+a--za	അ-ശ	Rule-Coverage	Legacy Master #618
+a--Za	അ-ഴ	Rule-Coverage	Legacy Master #619
+A-A	ആആ	Core	Legacy Master #620
+a-aa	അആ	Core	Legacy Master #621
+a-ba	അബ	Rule-Coverage	Legacy Master #622
+a-Ba	അബ്ബ	Rule-Coverage	Legacy Master #623
+a-Ca	അച്ച	Rule-Coverage	Legacy Master #624
+a-e	അഎ	Core	Legacy Master #625
+a-fa	അഫ	Rule-Coverage	Legacy Master #626
+a-Fa	അഭ	Rule-Coverage	Legacy Master #627
+a-Ga	അഗ്ഗ	Rule-Coverage	Legacy Master #628
+a-H	അഃ	Rule-Coverage	Legacy Master #629
+a-i	അഇ	Core	Legacy Master #630
+a-Ja	അജ്ജ	Rule-Coverage	Legacy Master #631
+a-Ka	അക്ക	Rule-Coverage	Legacy Master #632
+a-L	അൾ	Rule-Coverage	Legacy Master #633
+a-Ma	അമ്മ	Rule-Coverage	Legacy Master #634
+a-nja	അഞ	Core	Legacy Master #635
+a-njnja	അഞ്ഞ	Core	Legacy Master #636
+a-Pa	അപ്പ	Rule-Coverage	Legacy Master #637
+a-Qa	അഖ	Rule-Coverage	Legacy Master #638
+a-R	അഋ	Rule-Coverage	Legacy Master #640
+a-r	അർ	Rule-Coverage	Legacy Master #641
+a-R`	അറ്	Rule-Coverage	Legacy Master #642
+a-Ra	അറ	Rule-Coverage	Legacy Master #643
+a-RA	അറാ	Rule-Coverage	Legacy Master #644
+a-RE	അറേ	Rule-Coverage	Legacy Master #645
+a-RO	അറോ	Rule-Coverage	Legacy Master #646
+a-rr	അഋ	Rule-Coverage	Legacy Master #647
+a-RU	അറൂ	Rule-Coverage	Legacy Master #648
+a-Sa	അശ	Rule-Coverage	Legacy Master #649
+a-sa	അസ	Rule-Coverage	Legacy Master #650
+a-tta	അട	Core	Legacy Master #651
+a-u	അഉ	Core	Legacy Master #652
+a-uu	അഊ	Core	Legacy Master #653
+a-Va	അവ്വ	Rule-Coverage	Legacy Master #654
+a-wa	അവ	Rule-Coverage	Legacy Master #655
+a-Wa	അവ്വ	Rule-Coverage	Legacy Master #656
+a-Xa	അക്സ	Rule-Coverage	Legacy Master #657
+a-xa	അക്സ	Rule-Coverage	Legacy Master #658
+a-Ya	അയ്യ	Rule-Coverage	Legacy Master #659
+a-za	അശ	Rule-Coverage	Legacy Master #660
+a-Za	അഴ	Rule-Coverage	Legacy Master #661
+AA	ആാ	Elongation	Legacy Master #671
+aa-i	ആഇ	Core	Legacy Master #672
+aaa	ആാ	Elongation	Legacy Master #673
+aal-maav	ആൽമാവ്	Core	Legacy Master #675
+aalh`	ആള്	Rule-Coverage	Legacy Master #676
+aalhe	ആളെ	Rule-Coverage	Legacy Master #677
+aaloru	ആലൊരു	Rule-Coverage	Legacy Master #678
+aaLoru	ആളൊരു	Rule-Coverage	Legacy Master #679
+aampik#	ആമ്പിൿ	Rule-Coverage	Legacy Master #682
+aana	ആന	Rule-Coverage	Legacy Master #683
+aanh`	ആണ്	Rule-Coverage	Legacy Master #685
+aanhenn	ആണെന്ന്	Rule-Coverage	Legacy Master #686
+aaNO	ആണോ	Rule-Coverage	Legacy Master #687
+aaNoru	ആണൊരു	Rule-Coverage	Legacy Master #689
+aanrru	ആൻറു	Core	Legacy Master #690
+aant#	ആൻറ്	Rule-Coverage	Legacy Master #691
+aant#O	ആൻേറാ	Rule-Coverage	Legacy Master #692
+aar	ആർ	Rule-Coverage	Legacy Master #695
+aar`	ആര്	Core	Legacy Master #696
+aare	ആരെ	Rule-Coverage	Legacy Master #697
+aaroru	ആരൊരു	Rule-Coverage	Legacy Master #699
+aarr	ആറ്	Core	Legacy Master #700
+aartt	ആർട്ട്	Core	Legacy Master #702
+aarya	ആര്യ	Rule-Coverage	Legacy Master #703
+aathma	ആത്മ	Rule-Coverage	Legacy Master #704
+aathmaav	ആത്മാവ്	Core	Legacy Master #705
+aatli	ആറ്റ്ലി	Core	Legacy Master #706
+aav-rea	ആവ്‌രേ	Core	Legacy Master #707
+aayraajyam	ആയ്രാജ്യം	Core	Legacy Master #708
+aBa	അബ്ബ	Rule-Coverage	Legacy Master #709
+acchan	അച്ഛൻ	Core	Legacy Master #711
+adtaltrri	അഡൽറ്റ്‌റി	Core	Legacy Master #718
+aeka	ഏക	Rule-Coverage	Legacy Master #719
+ai-o	ഐഒ	Core	Legacy Master #721
+ais	ഐസ്	Rule-Coverage	Legacy Master #722
+aj--nja	അജ്-ഞ	Rule-Coverage	Legacy Master #728
+aj-nja	അജ്‌ഞ	Rule-Coverage	Legacy Master #729
+aj`nja	അജ്ഞ	Rule-Coverage	Legacy Master #730
+ajnj	അജ്ഞ്	Core	Legacy Master #731
+ajnjan	അജ്ഞൻ	Core	Legacy Master #732
+akale	അകലെ	Rule-Coverage	Legacy Master #734
+al`a	അല്അ	Rule-Coverage	Legacy Master #735
+al`A	അല്ആ	Rule-Coverage	Legacy Master #736
+aL`a	അള്അ	Rule-Coverage	Legacy Master #737
+al`e	അല്എ	Rule-Coverage	Legacy Master #738
+al`E	അല്ഏ	Rule-Coverage	Legacy Master #739
+aL`E	അള്ഏ	Rule-Coverage	Legacy Master #740
+al`ha	അല്ഹ	Rule-Coverage	Legacy Master #741
+al`i	അല്ഇ	Rule-Coverage	Legacy Master #742
+al`I	അല്ഈ	Rule-Coverage	Legacy Master #743
+aL`I	അള്ഈ	Rule-Coverage	Legacy Master #744
+al`l	അല‌്ല്	Glyph-Shaping	Unicode 17.0 glyph-shaping parity
+aL`l	അള‌്ല്	Glyph-Shaping	Unicode 17.0 glyph-shaping parity
+al`o	അല്ഒ	Rule-Coverage	Legacy Master #747
+al`O	അല്ഓ	Rule-Coverage	Legacy Master #748
+aL`o	അള്ഒ	Rule-Coverage	Legacy Master #749
+aL`O	അള്ഓ	Rule-Coverage	Legacy Master #750
+al`R	അലൃ	Rule-Coverage	Legacy Master #752
+al`r	അലൃ	Rule-Coverage	Legacy Master #753
+aL`R	അളൃ	Rule-Coverage	Legacy Master #754
+aL`r	അളൃ	Rule-Coverage	Legacy Master #755
+alh`A	അള്ആ	Rule-Coverage	Legacy Master #756
+alh`e	അള്എ	Rule-Coverage	Legacy Master #757
+alh`i	അള്ഇ	Rule-Coverage	Legacy Master #758
+alpam	അല്പം	Rule-Coverage	Legacy Master #759
+alppam	അൽപ്പം	Rule-Coverage	Legacy Master #760
+alr	അൽർ	Core	Legacy Master #761
+aLr	അൾർ	Core	Legacy Master #762
+alrr	അൽറ്	Core	Legacy Master #763
+aLrr	അൾറ്	Core	Legacy Master #764
+alrrah-maan	അൽറഹ്‌മാൻ	Core	Legacy Master #765
+am-a	അംഅ	Core	Legacy Master #766
+am-A	അംആ	Core	Legacy Master #767
+am-e	അംഎ	Core	Legacy Master #768
+am-E	അംഏ	Core	Legacy Master #769
+am-i	അംഇ	Core	Legacy Master #770
+am-I	അംഈ	Core	Legacy Master #771
+am-l	അംൽ	Core	Legacy Master #772
+am-L	അംൾ	Core	Legacy Master #773
+am-m-m-m-m	അംംംംം	Elongation	Legacy Master #774
+am-o	അംഒ	Core	Legacy Master #775
+am-O	അംഓ	Core	Legacy Master #776
+am-R	അംഋ	Core	Legacy Master #777
+am-u	അംഉ	Core	Legacy Master #778
+am-U	അംഊ	Core	Legacy Master #779
+am-v	അംവ്	Core	Legacy Master #780
+am`	അമ്	Core	Legacy Master #781
+am`A	അമ്ആ	Rule-Coverage	Legacy Master #782, #784
+am`a	അമ്അ	Core	Legacy Master #783
+am`e	അമ്എ	Rule-Coverage	Legacy Master #785, #787
+am`E	അമ്ഏ	Rule-Coverage	Legacy Master #786, #788
+am`i	അമ്ഇ	Rule-Coverage	Legacy Master #789, #791
+am`I	അമ്ഈ	Rule-Coverage	Legacy Master #790, #792
+am`l	അമ‌്ല്	Glyph-Shaping	Unicode 17.0 glyph-shaping parity
+am`L	അമ്ൾ	Core	Legacy Master #794
+am`o	അമ്ഒ	Rule-Coverage	Legacy Master #797, #799
+am`O	അമ്ഓ	Rule-Coverage	Legacy Master #798, #800
+am`R	അമ‌ൃ	Rule-Coverage	Legacy Master #802, #804
+am`r	അമ‌ൃ	Rule-Coverage	Legacy Master #803
+am`u	അമ‌ു	Core	Legacy Master #805
+am`U	അമ‌ൂ	Core	Legacy Master #806
+am`v	അമ്വ്	Glyph-Shaping	Unicode 17.0 glyph-shaping parity
+aMa	അമ്മ	Rule-Coverage	Legacy Master #808
+amLam	അമ്ളം	Rule-Coverage	Legacy Master #810
+an	അൻ	Core	Legacy Master #812
+An-D	ആൻഡ്	Core	Legacy Master #813
+an-ja	അൻജ	Core	Legacy Master #814
+an-jnja	അൻജ്ഞ	Core	Legacy Master #815
+an#	അഩ്	Rule-Coverage	Chillu ൻ + # yields archaic alveolar nasal ഩ് (U+0D29 U+0D4D)
+an`#	അന഼	Rule-BugFix	Explicit virama ന് + # cycles to circular virama ന഼ (never ഩ്)
+aN`a	അണ്അ	Rule-Coverage	Legacy Master #818
+aN`A	അണ്ആ	Rule-Coverage	Legacy Master #819
+an`a	അന്അ	Rule-Coverage	Legacy Master #820
+an`A	അന്ആ	Rule-Coverage	Legacy Master #821
+aN`e	അണ്എ	Rule-Coverage	Legacy Master #825
+aN`E	അണ്ഏ	Rule-Coverage	Legacy Master #826
+an`e	അന്എ	Rule-Coverage	Legacy Master #827
+an`E	അന്ഏ	Rule-Coverage	Legacy Master #828
+an`ha	അന്ഹ	Rule-Coverage	Legacy Master #829
+aN`I	അണ്ഈ	Rule-Coverage	Legacy Master #830
+an`i	അന്ഇ	Rule-Coverage	Legacy Master #831
+an`I	അന്ഈ	Rule-Coverage	Legacy Master #832
+an`ja	അന്ജ	Core	Legacy Master #833
+an`jnja	അന്ജ്ഞ	Core	Legacy Master #834
+aN`l	അണ‌്ല്	Glyph-Shaping	Unicode 17.0 glyph-shaping parity
+an`l	അന‌്ല്	Glyph-Shaping	Unicode 17.0 glyph-shaping parity
+aN`o	അണ്ഒ	Rule-Coverage	Legacy Master #840
+aN`O	അണ്ഓ	Rule-Coverage	Legacy Master #841
+an`o	അന്ഒ	Rule-Coverage	Legacy Master #842
+an`O	അന്ഓ	Rule-Coverage	Legacy Master #843
+aN`R	അണൃ	Rule-Coverage	Legacy Master #844
+aN`r	അണൃ	Rule-Coverage	Legacy Master #845
+an`R	അന‌ൃ	Rule-Coverage	Legacy Master #846
+an`r	അന‌ൃ	Rule-Coverage	Legacy Master #847
+Ana	ആന	Rule-Coverage	Legacy Master #848
+anc	അഞ്ച്	Rule-Coverage	Legacy Master #850
+aNdam	അണ്ഡം	Rule-Coverage	Legacy Master #852
+aNdtam	അണ്ഡം	Rule-Coverage	Legacy Master #853
+aNG	അങ്ങ്	Rule-Coverage	Legacy Master #855
+ang--nga	അങ്-ങ	Core	Legacy Master #856
+ang-nga	അങ്‌ങ	Rule-Coverage	Legacy Master #857
+ang`nga	അങ്ങ	Rule-Coverage	Legacy Master #858
+angn	അങ്ങ്	Core	Legacy Master #859
+anh`i	അണ്ഇ	Rule-Coverage	Legacy Master #863
+anhdam	അണ്ഡം	Core	Legacy Master #864
+anhdtam	അണ്ഡം	Core	Legacy Master #865
+anhtarrrait	അണ്ടർറൈറ്റ്	Core	Legacy Master #866
+anhu	അണു	Rule-Coverage	Legacy Master #867
+anj	അഞ്ഞ്	Core	Legacy Master #869
+anj-nja	അഞ്ഞ്‌ഞ	Core	Legacy Master #870
+anj`nja	അഞ്ഞ	Core	Legacy Master #871
+anjj	അഞ്ജ്	Core	Legacy Master #872
+anjju	അഞ്ജു	Rule-Coverage	Legacy Master #874
+anjn	അഞ്ഞ്	Core	Legacy Master #875
+anjn-ja	അഞ്ഞ്‌ജ	Core	Legacy Master #876
+anjn`ja	അഞ്ജ	Core	Legacy Master #877
+anjnj	അഞ്ഞ്	Core	Legacy Master #878
+ann--	അന്ന്—	Rule-Coverage	Legacy Master #881
+anng	അങ്ങ്	Rule-Coverage	Legacy Master #882
+aNrr	അൺറ്	Core	Legacy Master #886
+anu	അനു	Rule-Coverage	Legacy Master #888
+anvayam	അന്വയം	Rule-Coverage	Legacy Master #890
+anyam	അന്യം	Rule-Coverage	Legacy Master #891
+ap-lOD	അപ്‌ലോഡ്	Rule-Coverage	Legacy Master #894
+ar`a	അര്അ	Rule-Coverage	Legacy Master #895
+ar`A	അര്ആ	Rule-Coverage	Legacy Master #896
+ar`e	അര്എ	Rule-Coverage	Legacy Master #897
+ar`E	അര്ഏ	Rule-Coverage	Legacy Master #898
+ar`i	അര്ഇ	Rule-Coverage	Legacy Master #899
+ar`I	അര്ഈ	Rule-Coverage	Legacy Master #900
+ar`l	അര‌്ല്	Glyph-Shaping	Unicode 17.0 glyph-shaping parity
+ar`o	അര്ഒ	Rule-Coverage	Legacy Master #902
+ar`O	അര്ഓ	Rule-Coverage	Legacy Master #903
+ar`R	അര‌ൃ	Rule-Coverage	Legacy Master #904
+ar`r	അര‌ൃ	Rule-Coverage	Legacy Master #905
+ar`ya	അര‌്യ	Glyph-Shaping	Unicode 17.0 glyph-shaping parity
+aRa	അറ	Rule-Coverage	Legacy Master #907, #908
+ARATT	ആറാട്ട്	Rule-Coverage	Legacy Master #910
+arr`r	അറ‌ൃ	Rule-Coverage	Legacy Master #911
+arrra	അർറ	Core	Legacy Master #912
+arrrA	അർറാ	Core	Legacy Master #913
+arrre	അർറെ	Rule-Coverage	Legacy Master #914, #916
+arrrE	അർറേ	Rule-Coverage	Legacy Master #915, #917
+arrri	അർറി	Core	Legacy Master #918
+arrrI	അർറീ	Core	Legacy Master #919
+arrro	അർറൊ	Core	Legacy Master #920
+arrrO	അർറോ	Core	Legacy Master #921
+arrru	അർറു	Core	Legacy Master #922
+arrrU	അർറൂ	Core	Legacy Master #923
+arththham	അർത്ഥം	Core	Legacy Master #925
+ashRaf	അഷ്റഫ്	Core	Legacy Master #926
+at-ta	അറ്റ്റ്റ	Core	Legacy Master #927
+at-tha	അറ്റ്ത	Core	Legacy Master #928
+at`ta	അറ്റ്റ്റ	Core	Legacy Master #929
+aTa	അട	Rule-Coverage	Legacy Master #930
+ath`	അത്	Rule-Coverage	Legacy Master #932
+au-u	ഔഉ	Core	Legacy Master #934
+auttt	ഔട്ട്	Rule-Coverage	Legacy Master #936
+auu	ഔൗ	Elongation	Legacy Master #937
+auuuuuu	ഔൗൗൗൗൗ	Elongation	Legacy Master #939
+aval`	അവല്	Rule-Coverage	Legacy Master #940
+avan`	അവന്	Rule-Coverage	Legacy Master #942
+avar`	അവര്	Rule-Coverage	Legacy Master #943
+b-b	ബ്‌ബ്	Rule-Coverage	Legacy Master #946
+b-ba	ബ്‌ബ	Core	Legacy Master #947
+b-da	ബ്‌ദ	Core	Legacy Master #948
+b-dha	ബ്‌ധ	Core	Legacy Master #949
+b-ga	ബ്‌ഗ	Core	Legacy Master #950
+b-ha	ബ്ഹ	Core	Legacy Master #951
+b-j	ബ്‌ജ്	Rule-Coverage	Legacy Master #952
+b-ja	ബ്‌ജ	Core	Legacy Master #953
+b-la	ബ്‌ല	Core	Legacy Master #954
+b-na	ബ്‌ന	Rule-Coverage	Legacy Master #955
+b-r	ബ്ർ	Core	Legacy Master #956
+b-ra	ബ്‌ര	Core	Legacy Master #957
+b-u	ബ്ഉ	Core	Legacy Master #958
+b-uu	ബ്ഊ	Core	Legacy Master #959
+b-va	ബ്‌വ	Core	Legacy Master #960
+b-ya	ബ്‌യ	Core	Legacy Master #961
+b`ba	ബ്ബ	Core	Legacy Master #962
+b`da	ബ്ദ	Core	Legacy Master #963
+b`dha	ബ്ധ	Core	Legacy Master #964
+b`ga	ബ്ഗ	Core	Legacy Master #965
+b`ha	ബ്ഹ	Core	Legacy Master #966
+b`ja	ബ്ജ	Core	Legacy Master #967
+b`la	ബ‌്ല	Glyph-Shaping	Unicode 17.0 glyph-shaping parity
+b`na	ബ്ന	Core	Legacy Master #969
+b`r	ബ‌ൃ	Core	Legacy Master #970
+b`ra	ബ‌്ര	Glyph-Shaping	Unicode 17.0 glyph-shaping parity
+b`u	ബ‌ു	Core	Legacy Master #972
+b`uu	ബ‌ൂ	Core	Legacy Master #973
+b`va	ബ‌്വ	Glyph-Shaping	Unicode 17.0 glyph-shaping parity
+b`ya	ബ‌്യ	Glyph-Shaping	Unicode 17.0 glyph-shaping parity
+baabrri	ബാബ്റി	Core	Legacy Master #976
+baaththrrUm	ബാത്ത്റൂം	Core	Legacy Master #977
+baG	ബഗ്ഗ്	Rule-Coverage	Legacy Master #978
+balam	ബലം	Rule-Coverage	Legacy Master #980
+battlar	ബട്ലർ	Core	Legacy Master #981
+bba	ബ്ബ	Core	Legacy Master #982
+bda	ബ്ദ	Core	Legacy Master #984
+bdha	ബ്ധ	Core	Legacy Master #986
+bedtrrest	ബെഡ്റെസ്റ്റ്	Core	Legacy Master #988
+bem-l	ബെംൽ	Core	Legacy Master #989
+bem`l	ബെമ‌്ല്	Glyph-Shaping	Unicode 17.0 glyph-shaping parity
+bet	ബെറ്റ്	Rule-Coverage	Legacy Master #991
+betrr	ബെറ്റ്‌റ്	Core	Legacy Master #992
+beyli	ബെയ്‌ലി	Core	Legacy Master #993
+bga	ബ്ഗ	Core	Legacy Master #994
+bh-r	ഭ്ർ	Core	Legacy Master #996
+bh-ra	ഭ്‌ര	Core	Legacy Master #997
+bh-u	ഭ്ഉ	Core	Legacy Master #998
+bh-uu	ഭ്ഊ	Core	Legacy Master #999
+bh-ya	ഭ്‌യ	Core	Legacy Master #1000
+bh`r	ഭ‌ൃ	Core	Legacy Master #1001
+bh`ra	ഭ‌്ര	Glyph-Shaping	Unicode 17.0 glyph-shaping parity
+bh`u	ഭ‌ു	Core	Legacy Master #1003
+bh`uu	ഭ‌ൂ	Core	Legacy Master #1004
+bh`ya	ഭ‌്യ	Glyph-Shaping	Unicode 17.0 glyph-shaping parity
+bhayam	ഭയം	Rule-Coverage	Legacy Master #1006
+bhr	ഭൃ	Core	Legacy Master #1007
+bhra	ഭ്ര	Core	Legacy Master #1008
+bhu	ഭു	Core	Legacy Master #1010
+bhuu	ഭൂ	Core	Legacy Master #1012
+bhya	ഭ്യ	Core	Legacy Master #1014
+bitkoayin	ബിറ്റ്കോയിൻ	Core	Legacy Master #1016
+bja	ബ്ജ	Core	Legacy Master #1017
+bla	ബ്ല	Core	Legacy Master #1019
+bna	ബ്ന	Core	Legacy Master #1021
+bnrr	ബ്ൻറ്	Rule-Coverage	Legacy Master #1023
+br	ബൃ	Core	Legacy Master #1024
+bra	ബ്ര	Core	Legacy Master #1025
+brahmam	ബ്രഹ്മം	Core	Legacy Master #1026
+breyin	ബ്രെയിൻ	Core	Legacy Master #1028
+bu	ബു	Core	Legacy Master #1029
+buk-shoap	ബുക്‌ഷോപ്	Core	Legacy Master #1030
+buk-staaL	ബുക്‌സ്റ്റാൾ	Rule-Coverage	Legacy Master #1031
+buk-staalh	ബുക്‌സ്റ്റാൾ	Core	Legacy Master #1032
+buu	ബൂ	Core	Legacy Master #1034
+bva	ബ്വ	Core	Legacy Master #1036
+bya	ബ്യ	Core	Legacy Master #1038
+c-c	ച്‌ച്	Rule-Coverage	Legacy Master #1040
+c-ca	ച്‌ച	Core	Legacy Master #1041
+c-cha	ച്‌ച	Core	Legacy Master #1042
+C-ha	ച്ച്ഹ	Core	Legacy Master #1044
+c-ha	ച്ഹ	Core	Legacy Master #1045
+c-hca	ച്ഹ്ച	Core	Legacy Master #1046
+c-hcha	ച്ഹ്ച	Core	Legacy Master #1047
+c-wa	ച്‌വ	Core	Legacy Master #1049
+c`ca	ച്ച	Core	Legacy Master #1050
+c`cha	ച്ച	Core	Legacy Master #1051
+C`ha	ച്ച്ഹ	Core	Legacy Master #1053
+c`ha	ച്ഹ	Core	Legacy Master #1054
+c`hca	ച്ഹ്ച	Core	Legacy Master #1055
+c`hcha	ച്ഹ്ച	Core	Legacy Master #1056
+c`wa	ച‌്വ	Glyph-Shaping	Unicode 17.0 glyph-shaping parity
+cc-ha	ച്ച്ഹ	Core	Legacy Master #1059
+cc`ha	ച്ച്ഹ	Core	Legacy Master #1060
+ch--cha	ച്-ച	Core	Legacy Master #1061
+ch-ca	ച്‌ച	Core	Legacy Master #1062
+ch-ch	ച്‌ച്	Rule-Coverage	Legacy Master #1063
+ch-cha	ച്‌ച	Rule-Coverage	Legacy Master #1064
+ch-chha	ച്‌ഛ	Core	Legacy Master #1065
+ch-ha	ച്ഹ	Core	Legacy Master #1067
+ch-ta	ച്റ്റ	Rule-Coverage	Legacy Master #1068
+ch-u	ച്ഉ	Core	Legacy Master #1069
+ch-uu	ച്ഊ	Core	Legacy Master #1070
+ch-wa	ച്‌വ	Core	Legacy Master #1071
+ch-ya	ച്‌യ	Core	Legacy Master #1072
+ch`ca	ച്ച	Core	Legacy Master #1073
+ch`cha	ച്ച	Core	Legacy Master #1074
+ch`chha	ച്ഛ	Core	Legacy Master #1075
+ch`ha	ച്ഹ	Core	Legacy Master #1076
+ch`u	ച‌ു	Core	Legacy Master #1077
+ch`uu	ച‌ൂ	Core	Legacy Master #1078
+ch`wa	ച‌്വ	Glyph-Shaping	Unicode 17.0 glyph-shaping parity
+ch`ya	ച‌്യ	Glyph-Shaping	Unicode 17.0 glyph-shaping parity
+chaNa	ചണ	Rule-Coverage	Legacy Master #1081
+charkka	ചർക്ക	Rule-Coverage	Legacy Master #1082
+chattnhi	ചട്ണി	Core	Legacy Master #1083
+chc-ha	ച്ച്ഹ	Core	Legacy Master #1084
+chc`ha	ച്ച്ഹ	Core	Legacy Master #1085
+chcha	ച്ച	Core	Legacy Master #1086
+chchha	ച്ഛ	Core	Legacy Master #1087
+chEna	ചേന	Rule-Coverage	Legacy Master #1088
+cherryea	ചെറ്യേ	Core	Legacy Master #1089
+chh-r	ഛ്ർ	Core	Legacy Master #1090
+chh-ra	ഛ്‌ര	Core	Legacy Master #1091
+chh-u	ഛ്ഉ	Core	Legacy Master #1092
+chh-uu	ഛ്ഊ	Core	Legacy Master #1093
+chh-ya	ഛ്‌യ	Core	Legacy Master #1094
+chh`r	ഛ‌ൃ	Core	Legacy Master #1095
+chh`ra	ഛ‌്ര	Glyph-Shaping	Unicode 17.0 glyph-shaping parity
+chh`u	ഛ‌ു	Core	Legacy Master #1097
+chh`uu	ഛ‌ൂ	Core	Legacy Master #1098
+chh`ya	ഛ‌്യ	Glyph-Shaping	Unicode 17.0 glyph-shaping parity
+chhaaya	ഛായ	Rule-Coverage	Legacy Master #1100
+chhr	ഛൃ	Core	Legacy Master #1101
+chhra	ഛ്ര	Core	Legacy Master #1102
+chhu	ഛു	Core	Legacy Master #1103
+chhuu	ഛൂ	Core	Legacy Master #1105
+chhya	ഛ്യ	Core	Legacy Master #1106
+chilvaanam	ചില്വാനം	Core	Legacy Master #1107
+chit#OLam	ചിറേറാളം	Rule-Coverage	Legacy Master #1108
+chu	ചു	Core	Legacy Master #1109
+chuu	ചൂ	Core	Legacy Master #1111
+chya	ച്യ	Core	Legacy Master #1113
+cuma	ചുമ	Rule-Coverage	Legacy Master #1115
+D-Da	ഡ്‌ഡ	Rule-Coverage	Legacy Master #1119
+d-da	ദ്‌ദ	Core	Legacy Master #1120
+d-dha	ദ്‌ധ	Core	Legacy Master #1121
+D-ha	ഡ്ഹ	Core	Legacy Master #1122
+d-ha	ദ്ഹ	Core	Legacy Master #1123
+d-r	ദ്ർ	Core	Legacy Master #1124
+d-ra	ദ്‌ര	Core	Legacy Master #1125
+d-ta	ദ്റ്റ	Core	Legacy Master #1126
+d-tha	ദ്ത	Core	Legacy Master #1127
+d-u	ദ്ഉ	Core	Legacy Master #1128
+d-uu	ദ്ഊ	Core	Legacy Master #1129
+d-va	ദ്‌വ	Core	Legacy Master #1130
+d-wa	ദ്‌വ	Core	Legacy Master #1131
+d-wha	ദ്‌വ്ഹ	Core	Legacy Master #1132
+d-ya	ദ്‌യ	Core	Legacy Master #1133
+d`da	ദ്ദ	Core	Legacy Master #1134
+d`dha	ദ്ധ	Core	Legacy Master #1135
+D`ha	ഡ്ഹ	Core	Legacy Master #1136
+d`ha	ദ്ഹ	Core	Legacy Master #1137
+d`r	ദ‌ൃ	Core	Legacy Master #1138
+d`ra	ദ‌്ര	Glyph-Shaping	Unicode 17.0 glyph-shaping parity
+d`ta	ദ്റ്റ	Core	Legacy Master #1140
+d`tha	ദ്ത	Core	Legacy Master #1141
+d`u	ദ‌ു	Core	Legacy Master #1142
+d`uu	ദ‌ൂ	Core	Legacy Master #1143
+d`va	ദ‌്വ	Glyph-Shaping	Unicode 17.0 glyph-shaping parity
+d`wa	ദ‌്വ	Glyph-Shaping	Unicode 17.0 glyph-shaping parity
+d`wha	ദ‌്വ്ഹ	Glyph-Shaping	Unicode 17.0 glyph-shaping parity
+d`ya	ദ‌്യ	Glyph-Shaping	Unicode 17.0 glyph-shaping parity
+daaridryam	ദാരിദ്ര്യം	Core	Legacy Master #1148
+Dal--hi	ഡൽ-ഹി	Rule-Coverage	Legacy Master #1149
+Dal-hi	ഡൽഹി	Rule-Coverage	Legacy Master #1150
+daNDam	ദണ്ഡം	Rule-Coverage	Legacy Master #1151
+daya	ദയ	Rule-Coverage	Legacy Master #1152
+dda	ദ്ദ	Core	Legacy Master #1154
+ddha	ദ്ധ	Core	Legacy Master #1157
+ddhya	ദ്ധ്യ	Core	Legacy Master #1159
+Debt	ഡെബ്റ്റ്	Core	Legacy Master #1160
+Delta	ഡെൽറ്റ	Core	Legacy Master #1162
+dh-ma	ധ്‌മ	Core	Legacy Master #1163
+dh-na	ധ്‌ന	Core	Legacy Master #1164
+dh-r	ധ്ർ	Core	Legacy Master #1165
+dh-ra	ധ്‌ര	Core	Legacy Master #1166
+dh-u	ധ്ഉ	Core	Legacy Master #1167
+dh-uu	ധ്ഊ	Core	Legacy Master #1168
+dh-va	ധ്‌വ	Core	Legacy Master #1169
+dh-ya	ധ്‌യ	Core	Legacy Master #1170
+dh`ma	ധ്മ	Core	Legacy Master #1171
+dh`na	ധ്ന	Core	Legacy Master #1172
+dh`r	ധ‌ൃ	Core	Legacy Master #1173
+dh`ra	ധ‌്ര	Glyph-Shaping	Unicode 17.0 glyph-shaping parity
+dh`u	ധ‌ു	Core	Legacy Master #1175
+dh`uu	ധ‌ൂ	Core	Legacy Master #1176
+dh`va	ധ‌്വ	Glyph-Shaping	Unicode 17.0 glyph-shaping parity
+dh`ya	ധ‌്യ	Glyph-Shaping	Unicode 17.0 glyph-shaping parity
+dhma	ധ്മ	Core	Legacy Master #1179
+dhna	ധ്ന	Core	Legacy Master #1181
+dhr	ധൃ	Core	Legacy Master #1183
+dhra	ധ്ര	Core	Legacy Master #1184
+dhu	ധു	Core	Legacy Master #1186
+dhuu	ധൂ	Core	Legacy Master #1188
+dhva	ധ്വ	Core	Legacy Master #1190
+dhya	ധ്യ	Core	Legacy Master #1192
+Di-en-e	ഡിഎൻഎ	Core	Legacy Master #1194
+dik-r	ദിക്ർ	Core	Legacy Master #1195
+DippO	ഡിപ്പോ	Rule-Coverage	Legacy Master #1196
+Dis-lokkEshan	ഡിസ്‌ലൊക്കേഷൻ	Core	Legacy Master #1197
+dr	ദൃ	Core	Legacy Master #1198
+dra	ദ്ര	Core	Legacy Master #1199
+drdtham	ദൃഢം	Rule-Coverage	Legacy Master #1201
+dt-dt	ഡ്‌ഡ്	Rule-Coverage	Legacy Master #1202
+dt-dta	ഡ്‌ഡ	Core	Legacy Master #1203
+dt-dtha	ഡ്‌ഢ	Core	Legacy Master #1204
+dt-ha	ഡ്ഹ	Core	Legacy Master #1205
+dt-ma	ഡ്‌മ	Core	Legacy Master #1206
+dt-r	ഡ്ർ	Core	Legacy Master #1207
+dt-ra	ഡ്‌ര	Core	Legacy Master #1208
+dt-u	ഡ്ഉ	Core	Legacy Master #1209
+dt-uu	ഡ്ഊ	Core	Legacy Master #1210
+dt-va	ഡ്‌വ	Core	Legacy Master #1211
+dt-ya	ഡ്‌യ	Core	Legacy Master #1212
+dt`dta	ഡ്ഡ	Core	Legacy Master #1213
+dt`dtha	ഡ്ഢ	Core	Legacy Master #1214
+dt`ha	ഡ്ഹ	Core	Legacy Master #1215
+dt`ma	ഡ്മ	Core	Legacy Master #1216
+dt`r	ഡ‌ൃ	Core	Legacy Master #1217
+dt`ra	ഡ‌്ര	Glyph-Shaping	Unicode 17.0 glyph-shaping parity
+dt`u	ഡ‌ു	Core	Legacy Master #1219
+dt`uu	ഡ‌ൂ	Core	Legacy Master #1220
+dt`va	ഡ‌്വ	Glyph-Shaping	Unicode 17.0 glyph-shaping parity
+dt`ya	ഡ‌്യ	Glyph-Shaping	Unicode 17.0 glyph-shaping parity
+dtayal	ഡയൽ	Rule-Coverage	Legacy Master #1223
+dtdta	ഡ്ഡ	Core	Legacy Master #1224
+dtdtha	ഡ്ഢ	Core	Legacy Master #1225
+dth-r	ഢ്ർ	Core	Legacy Master #1226
+dth-ra	ഢ്‌ര	Core	Legacy Master #1227
+dth-u	ഢ്ഉ	Core	Legacy Master #1228
+dth-uu	ഢ്ഊ	Core	Legacy Master #1229
+dth-ya	ഢ്‌യ	Core	Legacy Master #1230
+dth`r	ഢ‌ൃ	Core	Legacy Master #1231
+dth`ra	ഢ‌്ര	Glyph-Shaping	Unicode 17.0 glyph-shaping parity
+dth`u	ഢ‌ു	Core	Legacy Master #1233
+dth`uu	ഢ‌ൂ	Core	Legacy Master #1234
+dth`ya	ഢ‌്യ	Glyph-Shaping	Unicode 17.0 glyph-shaping parity
+dthr	ഢൃ	Core	Legacy Master #1236
+dthra	ഢ്ര	Core	Legacy Master #1237
+dthu	ഢു	Core	Legacy Master #1238
+dthuu	ഢൂ	Core	Legacy Master #1240
+dthya	ഢ്യ	Core	Legacy Master #1241
+dtma	ഡ്മ	Core	Legacy Master #1242
+dtr	ഡൃ	Core	Legacy Master #1244
+dtra	ഡ്ര	Core	Legacy Master #1245
+dtu	ഡു	Core	Legacy Master #1247
+dtuu	ഡൂ	Core	Legacy Master #1249
+dtva	ഡ്വ	Core	Legacy Master #1251
+dtya	ഡ്യ	Core	Legacy Master #1253
+du	ദു	Core	Legacy Master #1255
+du---a	ദു—അ	Core	Legacy Master #1256
+du--a	ദു-അ	Rule-Coverage	Legacy Master #1257
+du--A	ദു-ആ	Rule-Coverage	Legacy Master #1258
+du-a	ദുഅ	Rule-Coverage	Legacy Master #1259
+du-A	ദുആ	Rule-Coverage	Legacy Master #1260
+du-aa	ദുആ	Core	Legacy Master #1261
+duhhkham	ദുഃഖം	Rule-Coverage	Legacy Master #1262
+duHkham	ദുഃഖം	Rule-Coverage	Legacy Master #1263
+dukRAna	ദുക്റാന	Core	Legacy Master #1264
+duu	ദൂ	Core	Legacy Master #1266
+dva	ദ്വ	Core	Legacy Master #1270
+dya	ദ്യ	Core	Legacy Master #1274
+e-e	എഎ	Core	Legacy Master #1276
+E-E	ഏഏ	Core	Legacy Master #1277
+e-ea	എഏ	Core	Legacy Master #1278
+e-ee	എഈ	Core	Legacy Master #1279
+e-i	എഇ	Core	Legacy Master #1280
+e-w	എവ്	Core	Legacy Master #1281
+ea-ai	ഏഐ	Core	Legacy Master #1287
+eaa	ഏേ	Elongation	Legacy Master #1288
+eaNi	ഏണി	Rule-Coverage	Legacy Master #1290
+ee-e	ഈഎ	Core	Legacy Master #1292
+eee	ഈൗ	Elongation	Legacy Master #1294
+EEEE	ഏേേേ	Elongation	Legacy Master #1295
+eeeeeee	ഈൗൗൗൗൗ	Elongation	Legacy Master #1296
+eersha	ഈർഷ	Core	Legacy Master #1299
+eesi	ഈസി	Rule-Coverage	Legacy Master #1300
+eksrrE	എക്സ്റേ	Core	Legacy Master #1303
+em--pi	എം-പി	Rule-Coverage	Legacy Master #1304
+em-pi	എംപി	Rule-Coverage	Legacy Master #1305
+en	എൻ	Rule-Coverage	Legacy Master #1306
+en-ji-o	എൻജിഒ	Core	Legacy Master #1307
+engngane	എങ്ങനെ	Rule-Coverage	Legacy Master #1308
+enhnha	എണ്ണ	Core	Legacy Master #1309
+ENi	ഏണി	Rule-Coverage	Legacy Master #1310, #1311
+enrrOlh	എൻറോൾ	Core	Legacy Master #1316
+ent#e	എൻെറ	Rule-Coverage	Legacy Master #1317
+ent#Eth	എൻേറത്	Rule-Coverage	Legacy Master #1318
+ent#oppam	എൻെറാപ്പം	Rule-Coverage	Legacy Master #1319
+ent`r`	എൻ്റ‌്ര്	Glyph-Shaping	Unicode 17.0 glyph-shaping parity
+ente	എൻ്റെ	Rule-Coverage	Legacy Master #1323
+entr`	എൻട്ര്	Core	Legacy Master #1325
+entrans	എൻട്രൻസ്	Rule-Coverage	Legacy Master #1326
+entrees	എൻട്രീസ്	Core	Legacy Master #1327
+entri	എൻട്രി	Core	Legacy Master #1328
+eatt	ഏട്	Rule-Coverage	ea lengthens എ to ഏ (was ewtt; w no longer lengthens vowels)
+eX	എക്സ്	Rule-Coverage	Legacy Master #1331
+faanta##m	ഫാൻററം	Rule-Coverage	Legacy Master #1333
+faanta#m	ഫാൻറം	Rule-Coverage	Legacy Master #1334
+fas-lu	ഫസ്‌ലു	Core	Legacy Master #1335
+Fayam	ഭയം	Rule-Coverage	Legacy Master #1336
+fith-r	ഫിത്ർ	Core	Legacy Master #1337
+fram	ഫ്രം	Rule-Coverage	Legacy Master #1338
+frI	ഫ്രീ	Rule-Coverage	Legacy Master #1340
+g-d	ഗ്‌ദ്	Rule-Coverage	Legacy Master #1342
+g-da	ഗ്‌ദ	Core	Legacy Master #1343
+g-g	ഗ്‌ഗ്	Rule-Coverage	Legacy Master #1344
+g-ga	ഗ്‌ഗ	Core	Legacy Master #1345
+g-gha	ഗ്‌ഘ	Core	Legacy Master #1346
+g-ha	ഗ്ഹ	Core	Legacy Master #1347
+g-la	ഗ്‌ല	Core	Legacy Master #1348
+g-le	ഗ്‌ലെ	Rule-Coverage	Legacy Master #1349
+g-ma	ഗ്‌മ	Core	Legacy Master #1350
+g-n	ഗ്ൻ	Core	Legacy Master #1351
+g-na	ഗ്‌ന	Core	Legacy Master #1352
+g-r	ഗ്ർ	Core	Legacy Master #1353
+g-ra	ഗ്‌ര	Core	Legacy Master #1354
+g-u	ഗ്ഉ	Core	Legacy Master #1355
+g-uu	ഗ്ഊ	Core	Legacy Master #1356
+g-va	ഗ്‌വ	Core	Legacy Master #1357
+g-ya	ഗ്‌യ	Core	Legacy Master #1358
+g`da	ഗ്ദ	Core	Legacy Master #1359
+g`ga	ഗ്ഗ	Core	Legacy Master #1360
+g`gha	ഗ്ഘ	Core	Legacy Master #1361
+g`ha	ഗ്ഹ	Core	Legacy Master #1362
+g`la	ഗ‌്ല	Glyph-Shaping	Unicode 17.0 glyph-shaping parity
+g`ma	ഗ്മ	Core	Legacy Master #1364
+g`n	ഗ്ന്	Core	Legacy Master #1365
+g`na	ഗ്ന	Core	Legacy Master #1366
+g`r	ഗ‌ൃ	Core	Legacy Master #1367
+g`ra	ഗ‌്ര	Glyph-Shaping	Unicode 17.0 glyph-shaping parity
+g`u	ഗ‌ു	Core	Legacy Master #1369
+g`uu	ഗ‌ൂ	Core	Legacy Master #1370
+g`va	ഗ‌്വ	Glyph-Shaping	Unicode 17.0 glyph-shaping parity
+g`ya	ഗ‌്യ	Glyph-Shaping	Unicode 17.0 glyph-shaping parity
+gaNam	ഗണം	Rule-Coverage	Legacy Master #1373
+gar	ഗർ	Core	Legacy Master #1374
+garr	ഗറ്	Core	Legacy Master #1375
+gda	ഗ്ദ	Core	Legacy Master #1376
+gga	ഗ്ഗ	Core	Legacy Master #1378
+ggha	ഗ്ഘ	Core	Legacy Master #1380
+gh-na	ഘ്‌ന	Core	Legacy Master #1382
+gh-r	ഘ്ർ	Core	Legacy Master #1383
+gh-ra	ഘ്‌ര	Core	Legacy Master #1384
+gh-u	ഘ്ഉ	Core	Legacy Master #1385
+gh-uu	ഘ്ഊ	Core	Legacy Master #1386
+gh-ya	ഘ്‌യ	Core	Legacy Master #1387
+gh`na	ഘ്ന	Core	Legacy Master #1388
+gh`r	ഘ‌ൃ	Core	Legacy Master #1389
+gh`ra	ഘ‌്ര	Glyph-Shaping	Unicode 17.0 glyph-shaping parity
+gh`u	ഘ‌ു	Core	Legacy Master #1391
+gh`uu	ഘ‌ൂ	Core	Legacy Master #1392
+gh`ya	ഘ‌്യ	Glyph-Shaping	Unicode 17.0 glyph-shaping parity
+ghanam	ഘനം	Rule-Coverage	Legacy Master #1394
+ghna	ഘ്ന	Core	Legacy Master #1395
+ghnh	ഘ്ൺ	Core	Legacy Master #1397
+ghr	ഘൃ	Core	Legacy Master #1399
+ghra	ഘ്ര	Core	Legacy Master #1400
+ghu	ഘു	Core	Legacy Master #1402
+ghuu	ഘൂ	Core	Legacy Master #1404
+ghya	ഘ്യ	Core	Legacy Master #1406
+gla	ഗ്ല	Core	Legacy Master #1408
+gma	ഗ്മ	Core	Legacy Master #1410
+gna	ഗ്ന	Core	Legacy Master #1412
+goadrrej	ഗോദ്റെജ്	Core	Legacy Master #1414
+gr	ഗൃ	Core	Legacy Master #1415
+gra	ഗ്ര	Core	Legacy Master #1416
+green--tee	ഗ്രീൻ-റ്റീ	Rule-Coverage	Legacy Master #1418
+green-tee	ഗ്രീൻറ്റീ	Rule-Coverage	Legacy Master #1419
+greenrrUm	ഗ്രീൻറൂം	Core	Legacy Master #1420
+grr`	ഗ്റ്	Core	Legacy Master #1421
+gu	ഗു	Core	Legacy Master #1422
+guu	ഗൂ	Core	Legacy Master #1424
+gva	ഗ്വ	Core	Legacy Master #1426
+gvayrI	ഗ്വയ്രീ	Core	Legacy Master #1428
+gya	ഗ്യ	Core	Legacy Master #1429
+gyaas-mitttaayi	ഗ്യാസ്‌മിട്ടായി	Rule-Coverage	Legacy Master #1430
+h-la	ഹ്‌ല	Core	Legacy Master #1432
+h-ma	ഹ്‌മ	Core	Legacy Master #1433
+h-na	ഹ്‌ന	Core	Legacy Master #1434
+h-r	ഹ്ർ	Core	Legacy Master #1435
+h-ra	ഹ്‌ര	Core	Legacy Master #1436
+h-u	ഹ്ഉ	Core	Legacy Master #1437
+h-uu	ഹ്ഊ	Core	Legacy Master #1438
+h-va	ഹ്‌വ	Core	Legacy Master #1439
+h-ya	ഹ്‌യ	Core	Legacy Master #1440
+h`la	ഹ‌്ല	Glyph-Shaping	Unicode 17.0 glyph-shaping parity
+h`ma	ഹ്മ	Core	Legacy Master #1442
+h`na	ഹ്ന	Core	Legacy Master #1443
+h`r	ഹ‌ൃ	Core	Legacy Master #1444
+h`ra	ഹ‌്ര	Glyph-Shaping	Unicode 17.0 glyph-shaping parity
+h`u	ഹ‌ു	Core	Legacy Master #1446
+h`uu	ഹ‌ൂ	Core	Legacy Master #1447
+h`va	ഹ‌്വ	Glyph-Shaping	Unicode 17.0 glyph-shaping parity
+h`ya	ഹ‌്യ	Glyph-Shaping	Unicode 17.0 glyph-shaping parity
+haram	ഹരം	Rule-Coverage	Legacy Master #1450
+henr	ഹെനൃ	Core	Legacy Master #1452
+henri	ഹെന്രി	Core	Legacy Master #1453
+henrr	ഹെൻറ്	Core	Legacy Master #1454
+henrri	ഹെൻറി	Core	Legacy Master #1455
+hits	ഹിറ്റ്സ്	Core	Legacy Master #1456
+hla	ഹ്ല	Core	Legacy Master #1458
+hma	ഹ്മ	Core	Legacy Master #1460
+hna	ഹ്ന	Core	Legacy Master #1462
+hOLIDE	ഹോളീഡേ	Rule-Coverage	Legacy Master #1464
+hr	ഹൃ	Core	Legacy Master #1467
+hra	ഹ്ര	Core	Legacy Master #1468
+hrd-rOgam	ഹൃദ്‌രോഗം	Rule-Coverage	Legacy Master #1470
+hu	ഹു	Core	Legacy Master #1471
+huu	ഹൂ	Core	Legacy Master #1473
+hva	ഹ്വ	Core	Legacy Master #1475
+hya	ഹ്യ	Core	Legacy Master #1477
+I	ഈ	Rule-Coverage	Legacy Master #1479
+i--meyil	ഇ-മെയിൽ	Core	Legacy Master #1480
+i-i	ഇഇ	Core	Legacy Master #1481
+I-I	ഈഈ	Core	Legacy Master #1482
+i-ii	ഇഈ	Core	Legacy Master #1483
+iaa	ഈൗ	Elongation	Legacy Master #1487
+iaaa	ഈൗൗ	Elongation	Legacy Master #1488
+iaRa	ഈറ	Rule-Coverage	Legacy Master #1491
+ibn	ഇബ്ൻ	Core	Legacy Master #1493
+ichchha	ഇച്ഛ	Core	Legacy Master #1495
+idtdtali	ഇഡ്ഡലി	Rule-Coverage	Legacy Master #1497
+iest	ഈസ്റ്റ്	Rule-Coverage	Legacy Master #1498
+II	ഈൗ	Elongation	Legacy Master #1500
+ii-i	ഈഇ	Core	Legacy Master #1501
+ii-u	ഈഉ	Core	Legacy Master #1502
+III	ഈൗൗ	Elongation	Legacy Master #1504
+iiii	ഈൗൗ	Elongation	Legacy Master #1505
+iiiiiii	ഈൗൗൗൗൗ	Elongation	Legacy Master #1506
+iirra	ഈറ	Rule-Coverage	Legacy Master #1510
+ilaktra	ഇലക്ട്ര	Core	Legacy Master #1511
+intrO	ഇൻട്രോ	Core	Legacy Master #1512
+introDakshan	ഇൻട്രൊഡക്ഷൻ	Core	Legacy Master #1513
+iRitabL	ഇറിറ്റബ്ൾ	Core	Legacy Master #1514
+ishttam	ഇഷ്ടം	Rule-Coverage	Legacy Master #1516
+isrro	ഇസ്റൊ	Core	Legacy Master #1517
+iva	ഇവ	Rule-Coverage	Legacy Master #1520
+j-ha	ജ്ഹ	Core	Legacy Master #1522
+j-ja	ജ്‌ജ	Core	Legacy Master #1523
+j-nja	ജ്‌ഞ	Core	Legacy Master #1524
+j-r	ജ്ർ	Core	Legacy Master #1525
+j-ra	ജ്‌ര	Core	Legacy Master #1526
+j-u	ജ്ഉ	Core	Legacy Master #1527
+j-uu	ജ്ഊ	Core	Legacy Master #1528
+j-va	ജ്‌വ	Core	Legacy Master #1529
+j-ya	ജ്‌യ	Core	Legacy Master #1530
+j`ha	ജ്ഹ	Core	Legacy Master #1531
+j`ja	ജ്ജ	Core	Legacy Master #1532
+j`nja	ജ്ഞ	Core	Legacy Master #1533
+j`r	ജ‌ൃ	Core	Legacy Master #1534
+j`ra	ജ‌്ര	Glyph-Shaping	Unicode 17.0 glyph-shaping parity
+j`u	ജ‌ു	Core	Legacy Master #1536
+j`uu	ജ‌ൂ	Core	Legacy Master #1537
+j`va	ജ‌്വ	Glyph-Shaping	Unicode 17.0 glyph-shaping parity
+j`ya	ജ‌്യ	Glyph-Shaping	Unicode 17.0 glyph-shaping parity
+jaalhyam	ജാള്യം	Rule-Coverage	Legacy Master #1540
+janam	ജനം	Rule-Coverage	Legacy Master #1541
+jh-r	ഝ്ർ	Core	Legacy Master #1542
+jh-ra	ഝ്‌ര	Core	Legacy Master #1543
+jh-u	ഝ്ഉ	Core	Legacy Master #1544
+jh-uu	ഝ്ഊ	Core	Legacy Master #1545
+jh-ya	ഝ്‌യ	Core	Legacy Master #1546
+jh`r	ഝ‌ൃ	Core	Legacy Master #1547
+jh`ra	ഝ‌്ര	Glyph-Shaping	Unicode 17.0 glyph-shaping parity
+jh`u	ഝ‌ു	Core	Legacy Master #1549
+jh`uu	ഝ‌ൂ	Core	Legacy Master #1550
+jh`ya	ഝ‌്യ	Glyph-Shaping	Unicode 17.0 glyph-shaping parity
+jhaansi	ഝാൻസി	Rule-Coverage	Legacy Master #1552
+jhr	ഝൃ	Core	Legacy Master #1553
+jhra	ഝ്ര	Core	Legacy Master #1554
+jhu	ഝു	Core	Legacy Master #1556
+jhuu	ഝൂ	Core	Legacy Master #1558
+jhya	ഝ്യ	Core	Legacy Master #1560
+jiivan-raksha	ജീവൻരക്ഷ	Core	Legacy Master #1562
+jja	ജ്ജ	Core	Legacy Master #1563
+jn-ja	ജ്ൻജ	Core	Legacy Master #1565
+jn`ja	ജ്ന്ജ	Core	Legacy Master #1566
+jnj	ജ്ഞ്	Core	Legacy Master #1567
+jnja	ജ്ഞ	Core	Legacy Master #1568
+jr	ജൃ	Core	Legacy Master #1571
+jra	ജ്ര	Core	Legacy Master #1572
+ju	ജു	Core	Legacy Master #1574
+juu	ജൂ	Core	Legacy Master #1576
+jva	ജ്വ	Core	Legacy Master #1578
+jya	ജ്യ	Core	Legacy Master #1580
+k--rya	ക്-ര്യ	Core	Legacy Master #1582
+k-ar	ക്അർ	Core	Legacy Master #1585
+k-aR	ക്അറ്	Core	Legacy Master #1586
+k-arrr	ക്അരൃ	Core	Legacy Master #1587
+k-arrra	ക്അർറ	Core	Legacy Master #1588
+k-ha	ക്ഹ	Core	Legacy Master #1592
+k-ka	ക്‌ക	Core	Legacy Master #1595
+k-l	ക്ൽ	Core	Legacy Master #1596
+k-l#	ക്ഌ	Core	Legacy Master #1597
+k-la	ക്‌ല	Core	Legacy Master #1598
+k-lE	ക്‌ലേ	Core	Legacy Master #1599
+k-ma	ക്‌മ	Core	Legacy Master #1600
+k-na	ക്‌ന	Core	Legacy Master #1601
+k-nha	ക്‌ണ	Core	Legacy Master #1602
+k-R	ക്ഋ	Core	Legacy Master #1605
+k-r	ക്ർ	Core	Legacy Master #1606
+k-ra	ക്‌ര	Core	Legacy Master #1607
+k-rA	ക്‌രാ	Core	Legacy Master #1608
+k-Ra	ക്റ	Core	Legacy Master #1609
+k-re	ക്‌രെ	Core	Legacy Master #1610
+k-rE	ക്‌രേ	Core	Legacy Master #1611
+k-Rga	ക്ഋഗ	Core	Legacy Master #1613
+k-ri	ക്‌രി	Core	Legacy Master #1614
+k-rI	ക്‌രീ	Core	Legacy Master #1615
+k-ro	ക്‌രൊ	Core	Legacy Master #1616
+k-rO	ക്‌രോ	Core	Legacy Master #1617
+k-rr	ക്ഋ	Core	Legacy Master #1618
+k-rr-	ക്ഋ-	Core	Legacy Master #1619
+k-rr`	ക്റ്	Core	Legacy Master #1620
+k-rra	ക്റ	Core	Legacy Master #1621
+k-ru	ക്‌രു	Rule-Coverage	Legacy Master #1622, #1624
+k-rU	ക്‌രൂ	Rule-Coverage	Legacy Master #1623, #1625
+k-rya	ക്‌ര്യ	Rule-Coverage	Legacy Master #1626, #1628
+k-sa	ക്‌സ	Core	Legacy Master #1629
+k-sha	ക്‌ഷ	Core	Legacy Master #1630
+k-ta	ക്‌റ്റ	Core	Legacy Master #1631
+k-tha	ക്‌ത	Core	Legacy Master #1632
+k-tta	ക്‌ട	Core	Legacy Master #1633
+k-u	ക്ഉ	Core	Legacy Master #1634
+k-uu	ക്ഊ	Core	Legacy Master #1635
+k-va	ക്‌വ	Core	Legacy Master #1638
+k-wa	ക്‌വ	Rule-Coverage	Legacy Master #1639
+k-ya	ക്‌യ	Core	Legacy Master #1640
+k#^	ക്‍	Rule-Coverage	Legacy Master #1641
+k`a	ക്അ	Rule-Coverage	Legacy Master #1642
+k`A	ക്ആ	Rule-Coverage	Legacy Master #1643
+k`aa	ക്ആ	Rule-Coverage	Legacy Master #1644
+k`ai	ക്ഐ	Rule-Coverage	Legacy Master #1647
+k`ar	ക്അർ	Core	Legacy Master #1648
+k`aR	ക്അറ്	Core	Legacy Master #1649
+k`arrr	ക്അരൃ	Core	Legacy Master #1650
+k`arrra	ക്അർറ	Core	Legacy Master #1651
+k`au	ക്ഔ	Rule-Coverage	Legacy Master #1652
+k`e	ക്എ	Rule-Coverage	Legacy Master #1654
+k`E	ക്ഏ	Rule-Coverage	Legacy Master #1655
+k`ha	ക്ഹ	Core	Legacy Master #1658
+k`i	ക്ഇ	Rule-Coverage	Legacy Master #1659
+k`I	ക്ഈ	Rule-Coverage	Legacy Master #1660
+k`ka	ക്ക	Core	Legacy Master #1663
+k`l#	കൢ	Glyph-Shaping	Fixed vocalic-L sign strips preceding ZWJ cleanly (k~l# -> കൢ)
+k`lA	ക‌്ലാ	Glyph-Shaping	Unicode 17.0 glyph-shaping parity
+k`la	ക‌്ല	Glyph-Shaping	Unicode 17.0 glyph-shaping parity
+k`lE	ക‌്ലേ	Glyph-Shaping	Unicode 17.0 glyph-shaping parity
+k`lI	ക‌്ലീ	Glyph-Shaping	Unicode 17.0 glyph-shaping parity
+k`ma	ക്മ	Core	Legacy Master #1669
+k`na	ക്ന	Core	Legacy Master #1670
+k`nha	ക്‌ണ	Core	Legacy Master #1671
+k`o	ക്ഒ	Rule-Coverage	Legacy Master #1672
+k`O	ക്ഓ	Rule-Coverage	Legacy Master #1673
+k`R	ക‌ൃ	Rule-Coverage	Legacy Master #1676, #1678
+k`r	ക‌ൃ	Rule-Coverage	Legacy Master #1677
+k`r`	ക‌്ര്	Glyph-Shaping	Unicode 17.0 glyph-shaping parity
+k`R`	ക‌്ര്	Glyph-Shaping	Unicode 17.0 glyph-shaping parity
+k`ra	ക‌്ര	Glyph-Shaping	Unicode 17.0 glyph-shaping parity
+k`rA	ക‌്രാ	Glyph-Shaping	Unicode 17.0 glyph-shaping parity
+k`Ra	ക്റ	Rule-Coverage	Legacy Master #1684, #1685
+k`RA	ക്റാ	Rule-Coverage	Legacy Master #1686
+k`re	ക‌്രെ	Glyph-Shaping	Unicode 17.0 glyph-shaping parity
+k`rE	ക‌്രേ	Glyph-Shaping	Unicode 17.0 glyph-shaping parity
+k`Re	ക്റെ	Rule-Coverage	Legacy Master #1689
+k`RE	ക്റേ	Rule-Coverage	Legacy Master #1690
+k`rga	ക‌ൃഗ	Core	Legacy Master #1691
+k`Rga	ക‌ൃഗ	Core	Legacy Master #1692
+k`ri	ക‌്രി	Glyph-Shaping	Unicode 17.0 glyph-shaping parity
+k`rI	ക‌്രീ	Glyph-Shaping	Unicode 17.0 glyph-shaping parity
+k`Ri	ക്റി	Rule-Coverage	Legacy Master #1695
+k`RI	ക്റീ	Rule-Coverage	Legacy Master #1696
+k`ro	ക‌്രൊ	Glyph-Shaping	Unicode 17.0 glyph-shaping parity
+k`rO	ക‌്രോ	Glyph-Shaping	Unicode 17.0 glyph-shaping parity
+k`Ro	ക്റൊ	Rule-Coverage	Legacy Master #1700
+k`RO	ക്റോ	Rule-Coverage	Legacy Master #1701
+k`rr	ക്റ്	Rule-Coverage	Legacy Master #1702
+k`rr`	ക്റ്	Core	Legacy Master #1703
+k`rra	ക്റ	Core	Legacy Master #1704
+k`ru	ക‌്രു	Glyph-Shaping	Unicode 17.0 glyph-shaping parity
+k`rU	ക‌്രൂ	Glyph-Shaping	Unicode 17.0 glyph-shaping parity
+k`Ru	ക്റു	Rule-Coverage	Legacy Master #1707
+k`RU	ക്റൂ	Rule-Coverage	Legacy Master #1708
+k`Rya	ക‌ൃയ	Core	Legacy Master #1709, #1711
+k`rya	ക‌ൃയ	Core	Legacy Master #1710
+k`sa	ക്സ	Core	Legacy Master #1712
+k`sha	ക്ഷ	Core	Legacy Master #1713
+k`ta	ക്റ്റ	Core	Legacy Master #1714
+k`tha	ക്ത	Core	Legacy Master #1715
+k`tta	ക്ട	Core	Legacy Master #1716
+k`u	ക‌ു	Rule-Coverage	Legacy Master #1717, #1719
+k`U	ക‌ൂ	Rule-Coverage	Legacy Master #1718
+k`uu	ക‌ൂ	Core	Legacy Master #1720
+k`va	ക‌്വ	Glyph-Shaping	Unicode 17.0 glyph-shaping parity
+k`ya	ക‌്യ	Glyph-Shaping	Unicode 17.0 glyph-shaping parity
+ka_	ക_	Rule-Coverage	Legacy Master #1725
+kA-A	കാആ	Core	Legacy Master #1726
+ka-aa	കആ	Core	Legacy Master #1727
+ka-R	കഋ	Core	Legacy Master #1728
+ka-r	കർ	Core	Legacy Master #1729
+ka-rrr	കരൃ	Core	Legacy Master #1730
+ka-rrra	കർറ	Core	Legacy Master #1731
+ka-uu	കഊ	Core	Legacy Master #1732
+ka`aa	കാ	Core	Legacy Master #1734
+ka`r	കൃ	Core	Legacy Master #1735
+ka`R	കൃ	Core	Legacy Master #1736
+ka`rrr	ക്രൃ	Core	Legacy Master #1737
+ka`rrra	ക്ർറ	Core	Legacy Master #1738
+ka`uu	കൂ	Core	Legacy Master #1739
+kaaa	കാാ	Elongation	Legacy Master #1740
+kaaNENTa	കാണേണ്ട	Rule-Coverage	Legacy Master #1742
+kaarr	കാറ്	Rule-Coverage	Legacy Master #1743
+kaastro	കാസ്ട്രൊ	Core	Legacy Master #1744
+kaat#	കാററ്	Core	Legacy Master #1745
+kaatr	കാറ്റൃ	Core	Legacy Master #1747
+kaes	കേസ്	Rule-Coverage	Legacy Master #1748
+kai	കൈ	Rule-Coverage	Legacy Master #1750
+kai--njaramp	കൈ-ഞരമ്പ്	Rule-Coverage	Legacy Master #1751
+kai-njaramp	കൈഞരമ്പ്	Rule-Coverage	Legacy Master #1752
+kaKa	കക്ക	Rule-Coverage	Legacy Master #1754
+kakka	കക്ക	Rule-Coverage	Legacy Master #1756
+kal-masham	കൽമഷം	Core	Legacy Master #1757
+kal`masham	കല്മഷം	Core	Horizontal LA+VIRAMA+MA via backtick
+kaLa	കള	Rule-Coverage	Legacy Master #1759
+kaLakttar	കളക്ടർ	Core	Legacy Master #1760
+kall	കല്ല്	Rule-Coverage	Legacy Master #1762
+kallh	കള്ള്	Rule-Coverage	Legacy Master #1763
+kaN-trOL	കൺറ്റ്രോൾ	Core	Legacy Master #1765
+kaN-ttrOL	കൺട്രോൾ	Core	Legacy Master #1766
+kanhr	കൺർ	Core	Legacy Master #1767
+kanhrr	കൺറ്	Core	Legacy Master #1768
+kanhtham	കണ്ഠം	Rule-Coverage	Legacy Master #1769
+kanhttham	കണ്ഠം	Core	Legacy Master #1770
+kanmasham	കന്മഷം	Core	Legacy Master #1771
+kanrrE	കൻറേ	Core	Legacy Master #1774
+kanrro	കൻറൊ	Core	Legacy Master #1775
+kaNT	കണ്ട്	Rule-Coverage	Legacy Master #1776
+kaNTha	കണ്ഠ	Core	Legacy Master #1777
+kaNtham	കണ്ഠം	Core	Legacy Master #1778
+kaNtrOL	കണ്ട്രോൾ	Core	Legacy Master #1779
+kaNvan	കണ്വൻ	Rule-Coverage	Legacy Master #1782
+kappa	കപ്പ	Rule-Coverage	Legacy Master #1784
+kar-rr	കർഋ	Core	Legacy Master #1785
+kar-rra	കർറ	Core	Legacy Master #1786
+kar`rr	കര്റ്	Core	Legacy Master #1787
+kar`rra	കര്റ	Core	Legacy Master #1788
+kaRakt	കറക്റ്റ്	Core	Legacy Master #1789
+karr-r	കറ്ർ	Core	Legacy Master #1790
+karr-ra	കറ്‌ര	Core	Legacy Master #1791
+karr`r	കറ‌ൃ	Core	Legacy Master #1792
+karr`ra	കറ‌്ര	Glyph-Shaping	Unicode 17.0 glyph-shaping parity
+karra	കറ	Core	Legacy Master #1794
+kARs	കാറ്സ്	Core	Legacy Master #1795
+kashNam	കഷ്ണം	Core	Legacy Master #1797
+kashtam	കഷ്ടം	Core	Legacy Master #1798
+kAT	കാട്	Rule-Coverage	Legacy Master #1799
+kaTa	കട	Rule-Coverage	Legacy Master #1800
+kata	കറ്റ	Rule-Coverage	Legacy Master #1801, #1802
+kaTH	കത്ത്	Rule-Coverage	Legacy Master #1805
+katttan--caaya	കട്ടൻ-ചായ	Rule-Coverage	Legacy Master #1809
+katttan-caaya	കട്ടൻചായ	Rule-Coverage	Legacy Master #1810
+kau	കൗ	Rule-Coverage	Legacy Master #1812
+kau-u	കൗഉ	Core	Legacy Master #1813
+kau#	കൌ	Rule-Coverage	Legacy Master #1814
+kauu	കൗൗ	Elongation	Legacy Master #1817
+kE-E	കേഏ	Core	Legacy Master #1820
+ke-ee	കെഈ	Core	Legacy Master #1821
+keaa	കേേ	Elongation	Legacy Master #1824
+keamam	കേമം	Rule-Coverage	Legacy Master #1826
+kee-e	കീഎ	Core	Legacy Master #1827
+keee	കീീ	Elongation	Legacy Master #1829
+kEEE	കേേേ	Elongation	Legacy Master #1830
+kej-riivaaL	കെജ്‌രീവാൾ	Rule-Coverage	Legacy Master #1833
+kej-rivaaL	കെജ്‌രിവാൾ	Core	Legacy Master #1834
+kej-rivaalh	കെജ്‌രിവാൾ	Rule-Coverage	Legacy Master #1835
+kEtt	കേട്	Rule-Coverage	Legacy Master #1836
+kh-r	ഖ്ർ	Core	Legacy Master #1838
+kh-ra	ഖ്‌ര	Core	Legacy Master #1839
+kh-u	ഖ്ഉ	Core	Legacy Master #1840
+kh-uu	ഖ്ഊ	Core	Legacy Master #1841
+kh-ya	ഖ്‌യ	Core	Legacy Master #1842
+kh`r	ഖ‌ൃ	Core	Legacy Master #1843
+kh`ra	ഖ‌്ര	Glyph-Shaping	Unicode 17.0 glyph-shaping parity
+kh`u	ഖ‌ു	Core	Legacy Master #1845
+kh`uu	ഖ‌ൂ	Core	Legacy Master #1846
+kh`ya	ഖ‌്യ	Glyph-Shaping	Unicode 17.0 glyph-shaping parity
+khaan	ഖാൻ	Rule-Coverage	Legacy Master #1848
+khr	ഖൃ	Core	Legacy Master #1849
+khra	ഖ്ര	Core	Legacy Master #1850
+khu	ഖു	Core	Legacy Master #1852
+khuu	ഖൂ	Core	Legacy Master #1854
+khya	ഖ്യ	Core	Legacy Master #1856
+kI-I	കീഈ	Core	Legacy Master #1858
+ki-ii	കിഈ	Core	Legacy Master #1859
+kiaa	കീീ	Elongation	Legacy Master #1862
+kiari	കീരി	Rule-Coverage	Legacy Master #1864
+kII	കീീ	Elongation	Legacy Master #1865
+kii-i	കീഇ	Core	Legacy Master #1866
+kiii	കീീ	Elongation	Legacy Master #1868
+kka	ക്ക	Core	Legacy Master #1871
+kl#	കൢ	Rule-Coverage	Legacy Master #1873
+kl#l	കൣ	Rule-Coverage	Legacy Master #1874
+kla	ക്ല	Core	Legacy Master #1875
+klaas-mEts	ക്ലാസ്‌മേറ്റ്സ്	Rule-Coverage	Legacy Master #1876
+klaas-murri	ക്ലാസ്‌മുറി	Rule-Coverage	Legacy Master #1877
+klab-haus	ക്ലബ്ഹൗസ്	Core	Legacy Master #1878
+kma	ക്മ	Core	Legacy Master #1880
+kna	ക്ന	Core	Legacy Master #1882
+kNApp	ക്‌ണാപ്പ്	Rule-Coverage	Legacy Master #1883
+kng	ക്ങ്	Rule-Coverage	Legacy Master #1885
+knh	ക്ൺ	Core	Legacy Master #1886
+knha	ക്‌ണ	Core	Legacy Master #1887
+knhaappan	ക്‌ണാപ്പൻ	Rule-Coverage	Legacy Master #1888
+kO-O	കോഓ	Core	Legacy Master #1890
+ko-oo	കൊഊ	Core	Legacy Master #1891
+koaa	കോോ	Elongation	Legacy Master #1894
+koaTi	കോടി	Rule-Coverage	Legacy Master #1896
+koeD	കോഡ്	Rule-Coverage	Legacy Master #1897
+kola	കൊല	Rule-Coverage	Legacy Master #1899
+kOLEj	കോളേജ്	Rule-Coverage	Legacy Master #1901
+kolhuthth	കൊളുത്ത്	Rule-Coverage	Legacy Master #1902
+kolus	കൊലുസ്	Rule-Coverage	Legacy Master #1903
+kONsentrEshan	കോൺസെൻട്രേഷൻ	Core	Legacy Master #1905
+kOO	കോോ	Elongation	Legacy Master #1906
+koo-o	കൂഒ	Core	Legacy Master #1907
+kooN	കൂൺ	Rule-Coverage	Legacy Master #1909
+koona	കൂന	Rule-Coverage	Legacy Master #1910
+koonh	കൂൺ	Rule-Coverage	Legacy Master #1911
+kooo	കൂൂ	Elongation	Legacy Master #1913
+koy-raalha	കൊയ്‌രാള	Core	Legacy Master #1916
+kr	കൃ	Core	Legacy Master #1917
+kr-ga	കൃഗ	Core	Legacy Master #1918
+kR-ga	കൃഗ	Core	Legacy Master #1919
+kr-ra	കൃര	Core	Legacy Master #1920
+kr-ya	കൃയ	Core	Legacy Master #1921
+kr#	കൄ	Rule-Coverage	Legacy Master #1922
+kr`	ക്ര്	Core	Legacy Master #1923
+kr`ga	ക്ര്ഗ	Core	Legacy Master #1924
+kR`ga	ക്റ്ഗ	Core	Legacy Master #1925
+kr`r	ക്രൃ	Rule-Coverage	Legacy Master #1926
+kr`ra	ക്ർറ	Core	Legacy Master #1927
+kr`ya	ക്ര്യ	Rule-Coverage	Legacy Master #1928
+kra	ക്ര	Core	Legacy Master #1929
+kramam	ക്രമം	Rule-Coverage	Legacy Master #1930
+kRe	ക്റെ	Core	Legacy Master #1932
+kris	ക്രിസ്	Rule-Coverage	Legacy Master #1934
+krOm	ക്രോം	Core	Legacy Master #1936
+kroyeashya	ക്രൊയേഷ്യ	Core	Legacy Master #1938
+krr`	ക്റ്	Core	Legacy Master #1939
+krra	ക്റ	Core	Legacy Master #1940
+krro	ക്റൊ	Core	Legacy Master #1942
+kRshNa	കൃഷ്ണ	Rule-Coverage	Legacy Master #1944
+krshNa	കൃഷ്ണ	Rule-Coverage	Legacy Master #1945
+krshnha	കൃഷ്ണ	Rule-Coverage	Legacy Master #1946
+kRthi	കൃതി	Core	Legacy Master #1947
+kRU	ക്റൂ	Core	Legacy Master #1948
+krUra	ക്രൂര	Rule-Coverage	Legacy Master #1949
+krUram	ക്രൂരം	Core	Legacy Master #1950
+ksa	ക്സ	Core	Legacy Master #1952
+ksha	ക്ഷ	Core	Legacy Master #1954
+kta	ക്റ്റ	Core	Legacy Master #1956
+ktha	ക്ത	Core	Legacy Master #1958
+ktta	ക്ട	Core	Legacy Master #1960
+ku	കു	Core	Legacy Master #1962
+ku-u	കുഉ	Core	Legacy Master #1963
+kU-U	കൂഊ	Core	Legacy Master #1964
+ku-uu	കുഊ	Core	Legacy Master #1965
+kuaa	കൂൂ	Elongation	Legacy Master #1969
+kuaTi	കൂടി	Rule-Coverage	Legacy Master #1971
+kUra	കൂര	Rule-Coverage	Legacy Master #1972
+kurre	കുറെ	Core	Legacy Master #1975
+kUU	കൂൂ	Elongation	Legacy Master #1977
+kuu-u	കൂഉ	Core	Legacy Master #1978
+kuuu	കൂൂ	Elongation	Legacy Master #1981
+kva	ക്വ	Core	Legacy Master #1983
+kya	ക്യ	Core	Legacy Master #1985
+kyAptan	ക്യാപ്റ്റൻ	Core	Legacy Master #1986
+l-a	ൽഅ	Core	Legacy Master #1990
+l-A	ൽആ	Core	Legacy Master #1991
+L-a	ൾഅ	Core	Legacy Master #1992
+L-A	ൾആ	Core	Legacy Master #1993
+l-e	ൽഎ	Core	Legacy Master #1994
+l-E	ൽഏ	Core	Legacy Master #1995
+L-e	ൾഎ	Core	Legacy Master #1996
+L-E	ൾഏ	Core	Legacy Master #1997
+l-h	ൽഹ്	Core	Legacy Master #1998
+l-ha	ൽഹ	Core	Legacy Master #1999
+l-i	ൽഇ	Core	Legacy Master #2000
+l-I	ൽഈ	Core	Legacy Master #2001
+L-i	ൾഇ	Core	Legacy Master #2002
+L-I	ൾഈ	Core	Legacy Master #2003
+l-k	ൽക്	Core	Legacy Master #2004
+l-ka	ൽക	Core	Legacy Master #2005
+l-L	ൽൾ	Core	Legacy Master #2006
+L-L	ൾൾ	Core	Legacy Master #2007
+l-la	ൽല	Core	Legacy Master #2008
+L-La	ൾള	Core	Legacy Master #2009
+L-LA	ൾളാ	Core	Legacy Master #2010
+L-LE	ൾളേ	Core	Legacy Master #2011
+l-lh	ൽൾ	Core	Legacy Master #2012
+l-lha	ൽള	Core	Legacy Master #2013
+L-LI	ൾളീ	Core	Legacy Master #2014
+L-LO	ൾളോ	Core	Legacy Master #2015
+L-LU	ൾളൂ	Core	Legacy Master #2016
+l-ma	ൽമ	Core	Legacy Master #2017
+l-o	ൽഒ	Core	Legacy Master #2018
+l-O	ൽഓ	Core	Legacy Master #2019
+L-o	ൾഒ	Core	Legacy Master #2020
+L-O	ൾഓ	Core	Legacy Master #2021
+l-p	ൽപ്	Core	Legacy Master #2022
+l-pa	ൽപ	Core	Legacy Master #2023
+l-ppa	ൽപ്പ	Core	Legacy Master #2024
+l-R	ൽഋ	Core	Legacy Master #2025
+l-r	ൽർ	Core	Legacy Master #2026
+L-R	ൾഋ	Core	Legacy Master #2027
+L-r	ൾർ	Core	Legacy Master #2028
+l-ra	ൽര	Core	Legacy Master #2029
+l-u	ൽഉ	Core	Legacy Master #2030
+l-U	ൽഊ	Core	Legacy Master #2031
+L-U	ൾഊ	Core	Legacy Master #2032
+l-uu	ൽഊ	Core	Legacy Master #2033
+l-v	ൽവ്	Core	Legacy Master #2034
+l-va	ൽവ	Core	Legacy Master #2035
+l-ya	ൽയ	Core	Legacy Master #2037
+L-ya	ൾയ	Core	Legacy Master #2038
+l#ltham	ൡതം	Rule-Coverage	Legacy Master #2039
+l`a	ല്അ	Core	Legacy Master #2040
+l`A	ല്ആ	Core	Legacy Master #2041
+L`a	ള്അ	Core	Legacy Master #2042
+L`A	ള്ആ	Core	Legacy Master #2043
+l`aa	ല്ആ	Rule-Coverage	Legacy Master #2044
+l`ai	ല്ഐ	Rule-Coverage	Legacy Master #2045
+l`au	ല്ഔ	Rule-Coverage	Legacy Master #2046
+l`e	ല്എ	Core	Legacy Master #2047
+l`E	ല്ഏ	Core	Legacy Master #2048
+L`e	ള്എ	Core	Legacy Master #2049
+L`E	ള്ഏ	Core	Legacy Master #2050
+l`h	ല്ഹ്	Core	Legacy Master #2051
+l`ha	ല്ഹ	Core	Legacy Master #2052
+l`i	ല്ഇ	Core	Legacy Master #2053
+l`I	ല്ഈ	Core	Legacy Master #2054
+L`i	ള്ഇ	Core	Legacy Master #2055
+L`I	ള്ഈ	Core	Legacy Master #2056
+l`k	ല്ക്	Core	Horizontal LA+VIRAMA+KA via backtick
+l`ka	ല്ക	Core	Horizontal LA+VIRAMA+KA via backtick
+l`L	ല്ൾ	Core	Legacy Master #2059
+L`L	ള്ള്	Core	Legacy Master #2060
+L`LA	ള്ളാ	Rule-Coverage	Legacy Master #2061
+l`la	ല‌്ല	Glyph-Shaping	Unicode 17.0 glyph-shaping parity
+L`La	ള്ള	Core	Legacy Master #2063
+L`LE	ള്ളേ	Rule-Coverage	Legacy Master #2064
+l`lh	ല്ള്	Glyph-Shaping	Unicode 17.0 glyph-shaping parity
+l`lha	ല്ള	Glyph-Shaping	Unicode 17.0 glyph-shaping parity
+L`LI	ള്ളീ	Rule-Coverage	Legacy Master #2067
+l`lO	ല‌്ലോ	Glyph-Shaping	Unicode 17.0 glyph-shaping parity
+L`LO	ള്ളോ	Rule-Coverage	Legacy Master #2069
+L`LU	ള്ളൂ	Rule-Coverage	Legacy Master #2070
+l`o	ല്ഒ	Core	Legacy Master #2071
+l`O	ല്ഓ	Core	Legacy Master #2072
+L`o	ള്ഒ	Core	Legacy Master #2073
+L`O	ള്ഓ	Core	Legacy Master #2074
+l`R	ലൃ	Core	Legacy Master #2078
+l`r	ലൃ	Core	Legacy Master #2079
+L`R	ളൃ	Core	Legacy Master #2080
+L`r	ളൃ	Core	Legacy Master #2081
+l`R`	ല്ര്	Glyph-Shaping	Unicode 17.0 glyph-shaping parity
+L`R`	ള്ര്	Glyph-Shaping	Unicode 17.0 glyph-shaping parity
+l`Ra	ല്റ	Rule-Coverage	Legacy Master #2084
+l`RA	ല്റാ	Rule-Coverage	Legacy Master #2085
+L`Ra	ള്റ	Rule-Coverage	Legacy Master #2086
+L`RA	ള്റാ	Rule-Coverage	Legacy Master #2087
+l`ra	ല്ര	Glyph-Shaping	Unicode 17.0 glyph-shaping parity
+l`Re	ല്റെ	Rule-Coverage	Legacy Master #2089
+l`RE	ല്റേ	Rule-Coverage	Legacy Master #2090
+L`Re	ള്റെ	Rule-Coverage	Legacy Master #2091
+L`RE	ള്റേ	Rule-Coverage	Legacy Master #2092
+l`Ri	ല്റി	Rule-Coverage	Legacy Master #2093
+l`RI	ല്റീ	Rule-Coverage	Legacy Master #2094
+L`Ri	ള്റി	Rule-Coverage	Legacy Master #2095
+L`RI	ള്റീ	Rule-Coverage	Legacy Master #2096
+l`Ro	ല്റൊ	Rule-Coverage	Legacy Master #2097
+l`RO	ല്റോ	Rule-Coverage	Legacy Master #2098
+L`Ro	ള്റൊ	Rule-Coverage	Legacy Master #2099
+L`RO	ള്റോ	Rule-Coverage	Legacy Master #2100
+l`Ru	ല്റു	Rule-Coverage	Legacy Master #2101
+l`RU	ല്റൂ	Rule-Coverage	Legacy Master #2102
+L`Ru	ള്റു	Rule-Coverage	Legacy Master #2103
+L`RU	ള്റൂ	Rule-Coverage	Legacy Master #2104
+l`Rya	ലൃയ	Core	Legacy Master #2105
+L`Rya	ളൃയ	Core	Legacy Master #2106
+l`u	ല‌ു	Rule-Coverage	Legacy Master #2107, #2110
+l`U	ല‌ൂ	Rule-Coverage	Legacy Master #2108, #2111
+L`U	ള‌ൂ	Rule-Coverage	Legacy Master #2109, #2112
+l`uu	ല‌ൂ	Core	Legacy Master #2113
+l`v	ല്വ്	Glyph-Shaping	Unicode 17.0 glyph-shaping parity
+l`va	ല്വ	Glyph-Shaping	Unicode 17.0 glyph-shaping parity
+l`w	ല്വ്	Glyph-Shaping	Unicode 17.0 glyph-shaping parity
+l`ya	ല‌്യ	Glyph-Shaping	Unicode 17.0 glyph-shaping parity
+L`ya	ള‌്യ	Glyph-Shaping	Unicode 17.0 glyph-shaping parity
+l^	ല്‍	Rule-Coverage	Legacy Master #2119
+lAbham	ലാഭം	Rule-Coverage	Legacy Master #2120
+laghuSila	ലഘുശില	Rule-Coverage	Legacy Master #2121
+laits	ലൈറ്റ്സ്	Core	Legacy Master #2122
+left	ലെഫ്റ്റ്	Core	Legacy Master #2123
+leila	ലൈല	Rule-Coverage	Legacy Master #2125
+lEkhanam	ലേഖനം	Rule-Coverage	Legacy Master #2126
+lemaN--Tee	ലെമൺ-ടീ	Rule-Coverage	Legacy Master #2127
+lemaN-Tee	ലെമൺടീ	Rule-Coverage	Legacy Master #2128
+length	ലെങ്ത്	Core	Legacy Master #2129
+lh-L	ൾൾ	Core	Legacy Master #2130
+lh-lha	ൾള	Core	Legacy Master #2131
+lh-lhe	ൾളെ	Core	Legacy Master #2132
+lh-lhi	ൾളി	Core	Legacy Master #2133
+lh-lho	ൾളൊ	Core	Legacy Master #2134
+lh-lhu	ൾളു	Core	Legacy Master #2135
+lh-u	ൾഉ	Core	Legacy Master #2136
+lh-uu	ൾഊ	Core	Legacy Master #2137
+lh-y	ൾയ്	Core	Legacy Master #2138
+lh`aa	ള്ആ	Rule-Coverage	Legacy Master #2139
+lh`ai	ള്ഐ	Rule-Coverage	Legacy Master #2140
+lh`au	ള്ഔ	Rule-Coverage	Legacy Master #2141
+lh`L	ള്ള്	Core	Legacy Master #2142
+lh`lha	ള്ള	Glyph-Shaping	Unicode 17.0 glyph-shaping parity
+lh`lhe	ള്ളെ	Glyph-Shaping	Unicode 17.0 glyph-shaping parity
+lh`lhi	ള്ളി	Glyph-Shaping	Unicode 17.0 glyph-shaping parity
+lh`lho	ള്ളൊ	Glyph-Shaping	Unicode 17.0 glyph-shaping parity
+lh`lhu	ള്ളു	Glyph-Shaping	Unicode 17.0 glyph-shaping parity
+lh`u	ള‌ു	Rule-Coverage	Legacy Master #2148
+lh`uu	ള‌ൂ	Core	Legacy Master #2149
+lh`y	ള‌്യ്	Glyph-Shaping	Unicode 17.0 glyph-shaping parity
+lh`ya	ള‌്യ	Glyph-Shaping	Unicode 17.0 glyph-shaping parity
+lh^	ള്‍	Rule-Coverage	Legacy Master #2152
+lhaalam	ളാലം	Core	Legacy Master #2153
+lhlha	ള്ള	Core	Legacy Master #2154
+lhu	ളു	Core	Legacy Master #2155
+lhuu	ളൂ	Core	Legacy Master #2157
+lIla	ലീല	Rule-Coverage	Legacy Master #2159
+livar	ലിവർ	Rule-Coverage	Legacy Master #2163
+lka	ൽക	Core	Legacy Master #2164
+ll-ha	ല്ല്ഹ	Core	Legacy Master #2166
+ll`ha	ല്ല്ഹ	Core	Legacy Master #2167
+lla	ല്ല	Core	Legacy Master #2168
+lmarr	ൽമറ്	Core	Legacy Master #2170
+LOha	ളോഹ	Rule-Coverage	Legacy Master #2171
+lOlam	ലോലം	Rule-Coverage	Legacy Master #2173
+lp-pa	ല്പ്‌പ	Core	Legacy Master #2174
+lp`pa	ൽപ്പ	Core	Legacy Master #2175
+lRya	ലൃയ	Rule-Coverage	Legacy Master #2176
+LRya	ളൃയ	Rule-Coverage	Legacy Master #2177
+lu	ലു	Core	Legacy Master #2180
+lUs	ലൂസ്	Rule-Coverage	Legacy Master #2182
+luu	ലൂ	Core	Legacy Master #2184
+lya	ല്യ	Core	Legacy Master #2186
+m`aa	മ്ആ	Rule-Coverage	Legacy Master #2203
+m`adani	മ്അദനി	Rule-Coverage	Legacy Master #2204
+m`ai	മ്ഐ	Rule-Coverage	Legacy Master #2205
+m`au	മ്ഔ	Rule-Coverage	Legacy Master #2206
+m`l	മ‌്ല്	Glyph-Shaping	Unicode 17.0 glyph-shaping parity
+m`L	മ്ൾ	Core	Legacy Master #2208
+m`la	മ‌്ല	Glyph-Shaping	Unicode 17.0 glyph-shaping parity
+m`La	മ്ള	Core	Legacy Master #2210
+m`r	മ‌ൃ	Core	Legacy Master #2214
+m`R`	മ‌്ര്	Glyph-Shaping	Unicode 17.0 glyph-shaping parity
+m`Ra	മ്റ	Rule-Coverage	Legacy Master #2216, #2221
+m`RA	മ്റാ	Rule-Coverage	Legacy Master #2217
+m`ra	മ‌്ര	Glyph-Shaping	Unicode 17.0 glyph-shaping parity
+m`rA	മ‌്രാ	Glyph-Shaping	Unicode 17.0 glyph-shaping parity
+m`Re	മ്റെ	Rule-Coverage	Legacy Master #2222
+m`RE	മ്റേ	Rule-Coverage	Legacy Master #2223
+m`re	മ‌്രെ	Glyph-Shaping	Unicode 17.0 glyph-shaping parity
+m`rE	മ‌്രേ	Glyph-Shaping	Unicode 17.0 glyph-shaping parity
+m`Ri	മ്റി	Rule-Coverage	Legacy Master #2226
+m`RI	മ്റീ	Rule-Coverage	Legacy Master #2227
+m`ri	മ‌്രി	Glyph-Shaping	Unicode 17.0 glyph-shaping parity
+m`rI	മ‌്രീ	Glyph-Shaping	Unicode 17.0 glyph-shaping parity
+m`Ro	മ്റൊ	Rule-Coverage	Legacy Master #2230
+m`RO	മ്റോ	Rule-Coverage	Legacy Master #2231
+m`ro	മ‌്രൊ	Glyph-Shaping	Unicode 17.0 glyph-shaping parity
+m`rO	മ‌്രോ	Glyph-Shaping	Unicode 17.0 glyph-shaping parity
+m`Ru	മ്റു	Rule-Coverage	Legacy Master #2234
+m`RU	മ്റൂ	Rule-Coverage	Legacy Master #2235
+m`ru	മ‌്രു	Glyph-Shaping	Unicode 17.0 glyph-shaping parity
+m`rU	മ‌്രൂ	Glyph-Shaping	Unicode 17.0 glyph-shaping parity
+m`Rya	മ‌ൃയ	Core	Legacy Master #2238
+m`rya	മ‌ൃയ	Core	Legacy Master #2239
+m`u	മ‌ു	Rule-Coverage	Legacy Master #2240, #2242
+m`U	മ‌ൂ	Rule-Coverage	Legacy Master #2241
+m`uu	മ‌ൂ	Core	Legacy Master #2243
+m`v	മ്വ്	Glyph-Shaping	Unicode 17.0 glyph-shaping parity
+m`va	മ്വ	Glyph-Shaping	Unicode 17.0 glyph-shaping parity
+m`ya	മ‌്യ	Glyph-Shaping	Unicode 17.0 glyph-shaping parity
+maagma	മാഗ്മ	Rule-Coverage	Legacy Master #2247
+maagna	മാഗ്ന	Rule-Coverage	Legacy Master #2248
+maan	മാൻ	Rule-Coverage	Legacy Master #2249
+maangga	മാങ്ങ	Rule-Coverage	Legacy Master #2250
+maangna	മാങ്ങ	Rule-Coverage	Legacy Master #2251
+maangnga	മാങ്ങ	Core	Legacy Master #2252
+maanrre	മാൻറെ	Core	Legacy Master #2254
+madhu	മധു	Rule-Coverage	Legacy Master #2255
+mahrr`	മഹ്റ്	Core	Legacy Master #2256
+mahrrOn	മഹ്റോൻ	Core	Legacy Master #2257
+maJa	മജ്ജ	Rule-Coverage	Legacy Master #2258
+mamgaL--yaan	മംഗൾ-യാൻ	Rule-Coverage	Legacy Master #2260
+mamgaL-yaan	മംഗൾയാൻ	Rule-Coverage	Legacy Master #2261
+mAngnga	മാങ്ങ	Rule-Coverage	Legacy Master #2262
+maNJ	മഞ്ഞ്	Rule-Coverage	Legacy Master #2263
+manj	മഞ്ഞ്	Rule-Coverage	Legacy Master #2264
+manjn	മഞ്ഞ്	Rule-Coverage	Legacy Master #2265
+manjnja	മഞ്ഞ	Rule-Coverage	Legacy Master #2266
+manrr	മൻറ്	Core	Legacy Master #2269
+manrram	മൻറം	Core	Legacy Master #2270
+mat#Eth	മറേറത്	Rule-Coverage	Legacy Master #2271
+mat#onn	മറെറാന്ന്	Rule-Coverage	Legacy Master #2272
+mazha	മഴ	Rule-Coverage	Legacy Master #2273
+mey	മെയ്	Rule-Coverage	Legacy Master #2274
+mEy	മേയ്	Rule-Coverage	Legacy Master #2275
+meyrUpam	മെയ്രൂപം	Core	Legacy Master #2278
+mi-a`rrAj	മിഅ്റാജ്	Arabi-Malayalam	Legacy Master #2279
+miirrat#	മീറററ്	Rule-Coverage	Legacy Master #2280
+miita#r	മീററർ	Rule-Coverage	Legacy Master #2281
+mIn	മീൻ	Rule-Coverage	Legacy Master #2282
+mirsa	മിർസ	Rule-Coverage	Legacy Master #2284
+mis-yoos	മിസ്‌യൂസ്	Rule-Coverage	Legacy Master #2285
+mitham	മിതം	Rule-Coverage	Legacy Master #2286
+mla	മ്ല	Core	Legacy Master #2287
+mlaav	മ്ലാവ്	Rule-Coverage	Legacy Master #2288
+mma	മ്മ	Core	Legacy Master #2290
+mna	മ്ന	Core	Legacy Master #2292
+moahanrraay	മോഹൻറായ്	Core	Legacy Master #2294
+mOhan--ji	മോഹൻ-ജി	Rule-Coverage	Legacy Master #2295
+mOhan-ji	മോഹൻജി	Rule-Coverage	Legacy Master #2296
+moyra	മൊയ്ര	Core	Legacy Master #2297
+mOzam	മോശം	Rule-Coverage	Legacy Master #2298
+mozhi	മൊഴി	Rule-Coverage	Legacy Master #2299
+mpa	മ്പ	Core	Legacy Master #2300
+mr	മൃ	Core	Legacy Master #2302
+mra	മ്ര	Core	Legacy Master #2303
+mrdu	മൃദു	Rule-Coverage	Legacy Master #2305
+mRgam	മൃഗം	Core	Legacy Master #2307
+mRNam	മൃണം	Rule-Coverage	Legacy Master #2308
+mrtham	മൃതം	Core	Legacy Master #2309
+mRya	മൃയ	Core	Legacy Master #2310
+mu	മു	Core	Legacy Master #2312
+muhrram	മുഹ്റം	Core	Legacy Master #2313
+mUla	മൂല	Rule-Coverage	Legacy Master #2314
+mulha	മുള	Rule-Coverage	Legacy Master #2316
+mun--gaNana	മുൻ-ഗണന	Rule-Coverage	Legacy Master #2317
+mun--koor	മുൻ-കൂർ	Rule-Coverage	Legacy Master #2318
+mun-gaNana	മുൻഗണന	Rule-Coverage	Legacy Master #2319
+mun-koor	മുൻകൂർ	Rule-Coverage	Legacy Master #2320
+mus-lim	മുസ്‌ലിം	Rule-Coverage	Legacy Master #2323
+muu	മൂ	Core	Legacy Master #2324
+muuDhan	മൂഢൻ	Rule-Coverage	Legacy Master #2325
+mya	മ്യ	Core	Legacy Master #2329
+n	ൻ	Core	Legacy Master #2331
+N--N	ൺ-ൺ	Rule-Coverage	Legacy Master #2336
+n-a	ൻഅ	Core	Legacy Master #2342
+n-A	ൻആ	Core	Legacy Master #2343
+n-c	ൻച്	Core	Legacy Master #2344
+n-ca	ൻച	Core	Legacy Master #2345
+n-ch	ൻച്	Core	Legacy Master #2346
+n-cha	ൻച	Core	Legacy Master #2347
+n-chha	ൻഛ	Core	Legacy Master #2348
+N-d	ൺദ്	Core	Legacy Master #2349
+N-Da	ൺഡ	Core	Legacy Master #2350
+n-da	ൻദ	Core	Legacy Master #2351
+N-Dha	ൺഢ	Core	Legacy Master #2352
+n-dha	ൻധ	Core	Legacy Master #2353
+N-Dya	ൺഡ്യ	Core	Legacy Master #2354
+n-e	ൻഎ	Core	Legacy Master #2355
+n-E	ൻഏ	Core	Legacy Master #2356
+n-g	ൻഗ്	Core	Legacy Master #2357
+N-Ga	ൺഗ്ഗ	Core	Legacy Master #2358
+n-ga	ൻഗ	Core	Legacy Master #2359
+n-gga	ൻഗ്ഗ	Core	Legacy Master #2360
+n-gnga	ൻഗ്ങ	Core	Legacy Master #2361
+n-h	ൻഹ്	Core	Legacy Master #2362
+n-ha	ൻഹ	Core	Legacy Master #2363
+n-i	ൻഇ	Core	Legacy Master #2364
+n-I	ൻഈ	Core	Legacy Master #2365
+n-j	ൻജ്	Core	Legacy Master #2366
+N-Ja	ൺജ്ജ	Core	Legacy Master #2367
+n-ja	ൻജ	Core	Legacy Master #2368
+n-jja	ൻജ്ജ	Core	Legacy Master #2369
+n-jnja	ൻജ്ഞ	Core	Legacy Master #2370
+n-jwa	ൻജ്വ	Core	Legacy Master #2371
+n-k	ൻക്	Core	Legacy Master #2372
+n-ka	ൻക	Core	Legacy Master #2373
+N-ma	ൺമ	Core	Legacy Master #2374
+n-ma	ൻമ	Core	Legacy Master #2375
+N-N	ൺൺ	Rule-Coverage	Legacy Master #2376
+n-N	ൻൺ	Core	Legacy Master #2377
+N-Na	ൺണ	Core	Legacy Master #2378
+n-na	ൻന	Core	Legacy Master #2379
+N-nh	ൺൺ	Core	Legacy Master #2380
+n-nh	ൻൺ	Core	Legacy Master #2381
+n-o	ൻഒ	Core	Legacy Master #2382
+n-O	ൻഓ	Core	Legacy Master #2383
+n-R	ൻഋ	Core	Legacy Master #2384
+n-r	ൻർ	Core	Legacy Master #2385
+n-ra	ൻര	Core	Legacy Master #2386
+n-Ra	ൻറ	Core	Legacy Master #2387
+n-rra	ൻറ	Core	Legacy Master #2388
+n-T	ൻട്	Core	Legacy Master #2389
+n-t	ൻറ്റ്	Core	Legacy Master #2390
+N-ta	ൺറ്റ	Core	Legacy Master #2391
+n-ta	ൻറ്റ	Core	Legacy Master #2392
+n-th	ൻത്	Core	Legacy Master #2393
+N-Tha	ൺഠ	Core	Legacy Master #2394
+n-tha	ൻത	Core	Legacy Master #2395
+n-thha	ൻഥ	Core	Legacy Master #2396
+n-thrya	ൻത്ര്യ	Core	Legacy Master #2397
+n-tta	ൻട	Core	Legacy Master #2398
+n-ttha	ൻഠ	Core	Legacy Master #2399
+n-u	ൻഉ	Core	Legacy Master #2400
+n-U	ൻഊ	Core	Legacy Master #2401
+n-uu	ൻഊ	Core	Legacy Master #2402
+N-va	ൺവ	Core	Legacy Master #2403
+n-va	ൻവ	Core	Legacy Master #2404
+n-wa	ൻവ	Core	Legacy Master #2405
+n-xva	ൻക്സ്വ	Core	Legacy Master #2406
+N-y	ൺയ്	Core	Legacy Master #2407
+n-y	ൻയ്	Core	Legacy Master #2408
+N-ya	ൺയ	Core	Legacy Master #2409
+n-ya	ൻയ	Core	Legacy Master #2410
+n`	ന്	Core	Legacy Master #2411
+n`a	ന്അ	Core	Legacy Master #2412
+n`A	ന്ആ	Core	Legacy Master #2413
+n`aa	ന്ആ	Rule-Coverage	Legacy Master #2414
+n`ai	ന്ഐ	Rule-Coverage	Legacy Master #2415
+n`au	ന്ഔ	Rule-Coverage	Legacy Master #2416
+N`au	ണ്ഔ	Core	Legacy Master #2417
+n`c	ന്ച്	Core	Legacy Master #2418
+n`ca	ന്ച	Core	Legacy Master #2419
+N`d	ണ്ദ്	Core	Legacy Master #2423
+n`e	ന്എ	Core	Legacy Master #2429
+n`E	ന്ഏ	Core	Legacy Master #2430
+n`g	ന്ഗ്	Core	Legacy Master #2431
+N`Ga	ണ്ഗ്ഗ	Core	Legacy Master #2432
+n`ga	ന്ഗ	Core	Legacy Master #2433
+n`gga	ന്ഗ്ഗ	Core	Legacy Master #2434
+n`gnga	ന്ഗ്ങ	Core	Legacy Master #2435
+n`h	ന്ഹ്	Core	Legacy Master #2436
+n`ha	ന്ഹ	Core	Legacy Master #2437
+n`i	ന്ഇ	Core	Legacy Master #2438
+n`I	ന്ഈ	Core	Legacy Master #2439
+n`j	ന്ജ്	Core	Legacy Master #2440
+N`Ja	ണ്ജ്ജ	Core	Legacy Master #2441
+n`ja	ന്ജ	Core	Legacy Master #2442
+n`jja	ന്ജ്ജ	Core	Legacy Master #2443
+n`jnja	ന്ജ്ഞ	Core	Legacy Master #2444
+n`jwa	ന്ജ്വ	Core	Legacy Master #2445
+n`k	ന്ക്	Core	Legacy Master #2446
+n`ka	ന്ക	Core	Legacy Master #2447
+n`N	ന്ൺ	Core	Legacy Master #2450
+N`Na	ണ്ണ	Core	Legacy Master #2451
+N`nh	ണ്ൺ	Core	Legacy Master #2453
+n`nh	ന്ൺ	Core	Legacy Master #2454
+n`o	ന്ഒ	Core	Legacy Master #2455
+n`O	ന്ഓ	Core	Legacy Master #2456
+n`r	ന‌ൃ	Core	Legacy Master #2457
+n`R	ന‌ൃ	Core	Legacy Master #2458
+N`R`	ണ്ര്	Glyph-Shaping	Unicode 17.0 glyph-shaping parity
+n`R`	ന‌്ര്	Glyph-Shaping	Unicode 17.0 glyph-shaping parity
+N`Ra	ണ്റ	Rule-Coverage	Legacy Master #2462
+N`RA	ണ്റാ	Rule-Coverage	Legacy Master #2463
+n`ra	ന‌്ര	Glyph-Shaping	Unicode 17.0 glyph-shaping parity
+N`Re	ണ്റെ	Rule-Coverage	Legacy Master #2470
+N`RE	ണ്റേ	Rule-Coverage	Legacy Master #2471
+N`Ri	ണ്റി	Rule-Coverage	Legacy Master #2476
+N`RI	ണ്റീ	Rule-Coverage	Legacy Master #2477
+N`Ro	ണ്റൊ	Rule-Coverage	Legacy Master #2483
+N`RO	ണ്റോ	Rule-Coverage	Legacy Master #2484
+n`rra	ന്റ	Core	Legacy Master #2490
+N`Ru	ണ്റു	Rule-Coverage	Legacy Master #2491
+N`RU	ണ്റൂ	Rule-Coverage	Legacy Master #2492
+N`Rya	ണൃയ	Core	Legacy Master #2497
+n`Rya	ന‌ൃയ	Core	Legacy Master #2498
+n`T	ന്ട്	Core	Legacy Master #2499
+n`tta	ന്ട	Rule-Coverage	Legacy Master #2511
+n`ttha	ന്ഠ	Core	Legacy Master #2512
+N`U	ണ‌ൂ	Rule-Coverage	Legacy Master #2513
+n`u	ന‌ു	Rule-Coverage	Legacy Master #2514, #2516
+n`U	ന‌ൂ	Rule-Coverage	Legacy Master #2515, #2517
+n`uu	ന‌ൂ	Core	Legacy Master #2518
+N`va	ണ‌്വ	Glyph-Shaping	Unicode 17.0 glyph-shaping parity
+n`va	ന‌്വ	Glyph-Shaping	Unicode 17.0 glyph-shaping parity
+n`wa	ന‌്വ	Glyph-Shaping	Unicode 17.0 glyph-shaping parity
+N`y	ണ‌്യ്	Glyph-Shaping	Unicode 17.0 glyph-shaping parity
+n`y	ന‌്യ്	Glyph-Shaping	Unicode 17.0 glyph-shaping parity
+n`ya	ന‌്യ	Glyph-Shaping	Unicode 17.0 glyph-shaping parity
+N`ya	ണ‌്യ	Glyph-Shaping	Unicode 17.0 glyph-shaping parity
+n^	ന്‍	Rule-Coverage	Legacy Master #2530
+na->Na	ന→ണ	Rule-Coverage	Legacy Master #2532
+nal-ki	നൽകി	Core	Legacy Master #2533
+nal`-ki	നല്‌കി	Core	Legacy Master #2534
+nal`ki	നല്കി	Core	Horizontal LA+VIRAMA+KA via backtick
+nalki	നൽകി	Core	Legacy Master #2536
+namO-a#sthu	നമോഽസ്തു	Rule-Coverage	Legacy Master #2537
+nana	നന	Rule-Coverage	Legacy Master #2538
+nana#	നഩ	Rule-Coverage	Legacy Master #2539
+nandi	നന്ദി	Rule-Coverage	Legacy Master #2541
+nanma	നന്മ	Rule-Coverage	Legacy Master #2542
+nasrrIn	നസ്റീൻ	Core	Legacy Master #2543
+nAT	നാട്	Rule-Coverage	Legacy Master #2544
+nc-ha	ഞ്ച്ഹ	Core	Legacy Master #2546
+nc`ha	ഞ്ച്ഹ	Core	Legacy Master #2548
+nch-ha	ഞ്ച്ഹ	Core	Legacy Master #2550
+nch`ha	ഞ്ച്ഹ	Core	Legacy Master #2551
+ND-ha	ണ്ഡ്ഹ	Core	Legacy Master #2552
+nd-ha	ന്ദ്ഹ	Core	Legacy Master #2553
+ND-ya	ണ്ഡ്‌യ	Core	Legacy Master #2554
+ND`ha	ണ്ഡ്ഹ	Core	Legacy Master #2555
+nd`ha	ന്ദ്ഹ	Core	Legacy Master #2556
+ND`ya	ണ്ഡ‌്യ	Glyph-Shaping	Unicode 17.0 glyph-shaping parity
+nda	ന്ദ	Core	Legacy Master #2558
+ndha	ന്ധ	Core	Legacy Master #2560
+nehrru	നെഹ്റു	Core	Legacy Master #2562
+nEre	നേരെ	Rule-Coverage	Legacy Master #2563
+nEthr-yOgam	നേതൃയോഗം	Core	Legacy Master #2565
+nEthRyOgam	നേതൃയോഗം	Core	Legacy Master #2566
+ng-ga	ങ്ഗ	Core	Legacy Master #2567
+ng-ka	ങ്‌ക	Core	Legacy Master #2568
+ng-nga	ങ്‌ങ	Core	Legacy Master #2569
+ng-u	ങ്ഉ	Core	Legacy Master #2570
+ng-uu	ങ്ഊ	Core	Legacy Master #2571
+ng`ga	ങ്ഗ	Core	Legacy Master #2572
+ng`ka	ങ്ക	Core	Legacy Master #2573
+ng`nga	ങ്ങ	Core	Legacy Master #2574
+ng`u	ങ‌ു	Core	Legacy Master #2575
+ng`uu	ങ‌ൂ	Core	Legacy Master #2576
+ngka	ങ്ക	Core	Legacy Master #2577
+ngn-ga	ങ്ങ്ഗ	Core	Legacy Master #2579
+ngn`ga	ങ്ങ്ഗ	Core	Legacy Master #2580
+ngng	ങ്ങ്	Rule-Coverage	Legacy Master #2581
+ngnga	ങ്ങ	Core	Legacy Master #2582
+ngu	ങു	Core	Legacy Master #2584
+nguu	ങൂ	Core	Legacy Master #2586
+ngyaavoo	ങ്യാവൂ	Rule-Coverage	Legacy Master #2590
+nh-a	ൺഅ	Core	Legacy Master #2591
+nh-A	ൺആ	Core	Legacy Master #2592
+nh-D	ൺഡ്	Core	Legacy Master #2593
+nh-d	ൺദ്	Core	Legacy Master #2594
+nh-dt	ൺഡ്	Core	Legacy Master #2595
+nh-dta	ൺഡ	Core	Legacy Master #2596
+nh-dtha	ൺഢ	Core	Legacy Master #2597
+nh-e	ൺഎ	Core	Legacy Master #2598
+nh-E	ൺഏ	Core	Legacy Master #2599
+nh-i	ൺഇ	Core	Legacy Master #2600
+nh-I	ൺഈ	Core	Legacy Master #2601
+nh-ma	ൺമ	Core	Legacy Master #2602
+nh-N	ൺൺ	Core	Legacy Master #2603
+nh-n	ൺൻ	Core	Legacy Master #2604
+nh-nh	ൺൺ	Core	Legacy Master #2605
+nh-nha	ൺണ	Core	Legacy Master #2606
+nh-o	ൺഒ	Core	Legacy Master #2607
+nh-O	ൺഓ	Core	Legacy Master #2608
+nh-R	ൺഋ	Core	Legacy Master #2609
+nh-r	ൺർ	Core	Legacy Master #2610
+nh-T	ൺട്	Core	Legacy Master #2611
+nh-t	ൺറ്റ്	Core	Legacy Master #2612
+nh-tta	ൺട	Core	Legacy Master #2614
+nh-ttha	ൺഠ	Core	Legacy Master #2615
+nh-u	ൺഉ	Core	Legacy Master #2616
+nh-U	ൺഊ	Core	Legacy Master #2617
+nh-uu	ൺഊ	Core	Legacy Master #2618
+nh-va	ൺവ	Core	Legacy Master #2619
+nh-y	ൺയ്	Core	Legacy Master #2620
+nh-ya	ൺയ	Core	Legacy Master #2621
+nh`a	ണ്അ	Core	Legacy Master #2622
+nh`A	ണ്ആ	Core	Legacy Master #2623
+nh`aa	ണ്ആ	Rule-Coverage	Legacy Master #2624
+nh`ai	ണ്ഐ	Rule-Coverage	Legacy Master #2625
+nh`au	ണ്ഔ	Rule-Coverage	Legacy Master #2626
+nh`d	ണ്ദ്	Core	Legacy Master #2628
+nh`e	ണ്എ	Core	Legacy Master #2632
+nh`E	ണ്ഏ	Core	Legacy Master #2633
+nh`i	ണ്ഇ	Core	Legacy Master #2634
+nh`I	ണ്ഈ	Core	Legacy Master #2635
+nh`N	ണ്ണ്	Core	Legacy Master #2637
+nh`n	ണ്ൻ	Core	Legacy Master #2638
+nh`nh	ണ്ൺ	Core	Legacy Master #2639
+nh`nha	ണ്‌ണ	Core	Legacy Master #2640
+nh`o	ണ്ഒ	Core	Legacy Master #2641
+nh`O	ണ്ഓ	Core	Legacy Master #2642
+nh`R	ണൃ	Core	Legacy Master #2643
+nh`r	ണൃ	Core	Legacy Master #2644
+nh`u	ണ‌ു	Rule-Coverage	Legacy Master #2651
+nh`U	ണ‌ൂ	Core	Legacy Master #2652
+nh`uu	ണ‌ൂ	Core	Legacy Master #2653
+nh`va	ണ‌്വ	Glyph-Shaping	Unicode 17.0 glyph-shaping parity
+nh`wa	ണ‌്വ	Glyph-Shaping	Unicode 17.0 glyph-shaping parity
+nh`y	ണ‌്യ്	Glyph-Shaping	Unicode 17.0 glyph-shaping parity
+nh`ya	ണ‌്യ	Glyph-Shaping	Unicode 17.0 glyph-shaping parity
+nh^	ണ്‍	Rule-Coverage	Legacy Master #2658
+nhdha	ണ്ഢ	Core	Legacy Master #2659
+nhdta	ണ്ഡ	Core	Legacy Master #2660
+nhdtha	ണ്ഢ	Core	Legacy Master #2661
+nhh	ണ്ണ്	Rule-Coverage	Legacy Master #2662
+nhma	ണ്മ	Core	Legacy Master #2663
+nhnh	ണ്ണ്	Rule-Coverage	Legacy Master #2665
+nhnha	ണ്ണ	Core	Legacy Master #2667
+nhtta	ണ്ട	Core	Legacy Master #2669
+nhttha	ണ്ഠ	Core	Legacy Master #2670
+nhu	ണു	Core	Legacy Master #2671
+nhuu	ണൂ	Core	Legacy Master #2673
+nhva	ണ്വ	Core	Legacy Master #2675
+nhya	ണ്യ	Core	Legacy Master #2677
+nI	നീ	Rule-Coverage	Legacy Master #2679
+nila	നില	Rule-Coverage	Legacy Master #2680
+NIm	ണീം	Rule-Coverage	Legacy Master #2682
+nimnam	നിമ്നം	Rule-Coverage	Legacy Master #2683
+nirrrthi	നിരൃതി	Rule-Coverage	Legacy Master #2687
+nirRthi	നിരൃതി	Rule-Coverage	Legacy Master #2688
+nj	ഞ്	Core	Legacy Master #2689
+nj-cha	ഞ്‌ച	Core	Legacy Master #2690
+nj-chha	ഞ്‌ഛ	Core	Legacy Master #2691
+nj-ja	ഞ്‌ജ	Core	Legacy Master #2692
+nj-nja	ഞ്‌ഞ	Core	Legacy Master #2693
+nj-u	ഞ്ഉ	Core	Legacy Master #2694
+nj-uu	ഞ്ഊ	Core	Legacy Master #2695
+nj-wa	ഞ്‌വ	Core	Legacy Master #2696
+nj`cha	ഞ്ച	Core	Legacy Master #2697
+nj`chha	ഞ്ഛ	Core	Legacy Master #2698
+nj`ja	ഞ്ജ	Core	Legacy Master #2699
+nj`nja	ഞ്ഞ	Core	Legacy Master #2700
+nj`u	ഞ‌ു	Core	Legacy Master #2701
+nj`uu	ഞ‌ൂ	Core	Legacy Master #2702
+nj`wa	ഞ‌്വ	Glyph-Shaping	Unicode 17.0 glyph-shaping parity
+njaan	ഞാൻ	Rule-Coverage	Legacy Master #2704
+njaanoru	ഞാനൊരു	Rule-Coverage	Legacy Master #2705
+njcha	ഞ്ച	Core	Legacy Master #2706
+njchha	ഞ്ഛ	Core	Legacy Master #2707
+njj	ഞ്ജ്	Core	Legacy Master #2708
+njja	ഞ്ജ	Core	Legacy Master #2709
+njn	ഞ്ഞ്	Rule-Coverage	Legacy Master #2712
+njn-ja	ഞ്ഞ്‌ജ	Core	Legacy Master #2713
+njn`ja	ഞ്ജ	Core	Legacy Master #2714
+njnj	ഞ്ഞ്	Core	Legacy Master #2715
+njnja	ഞ്ഞ	Rule-Coverage	Legacy Master #2716
+nju	ഞു	Core	Legacy Master #2720
+njuu	ഞൂ	Core	Legacy Master #2722
+nma	ന്മ	Core	Legacy Master #2726
+NN-N	ണ്ണ്ൺ	Core	Legacy Master #2728
+nna	ന്ന	Core	Legacy Master #2729
+nOkk	നോക്ക്	Rule-Coverage	Legacy Master #2752
+nr	നൃ	Core	Legacy Master #2754
+nr-ra	നൃര	Core	Legacy Master #2755
+nr`r	ന്രൃ	Core	Legacy Master #2756
+nr`ra	ന്ർറ	Core	Legacy Master #2757
+nra	ന്ര	Core	Legacy Master #2758
+nRpan	നൃപൻ	Rule-Coverage	Legacy Master #2760
+nrththam	നൃത്തം	Rule-Coverage	Legacy Master #2762
+NRya	ണൃയ	Rule-Coverage	Legacy Master #2763
+nRya	നൃയ	Core	Legacy Master #2764
+NT-ha	ണ്ട്ഹ	Core	Legacy Master #2767
+nt-ha	ൻ്റ്ഹ	Core	Legacy Master #2768
+nt-hrya	ൻ്റ്ഹ്ര്യ	Core	Legacy Master #2770
+nt-ta	ൻ്റ്റ്റ	Core	Legacy Master #2771
+nt-tha	ൻ്റ്ത	Core	Legacy Master #2772
+nt#ai	ൻൈറ	Rule-Coverage	Legacy Master #2773
+nt#au#	ൻെറൗ	Rule-Coverage	Legacy Master #2774
+nt#ea	ൻേറ	Core	Legacy Master #2775
+NT`ha	ണ്ട്ഹ	Core	Legacy Master #2791
+nt`ha	ൻ്റ്ഹ	Core	Legacy Master #2792
+nt`hrya	ൻ്റ്ഹ്ര്യ	Core	Legacy Master #2794
+nt`ta	ൻ്റ്റ്റ	Core	Legacy Master #2795
+nt`tha	ൻ്റ്ത	Core	Legacy Master #2796
+nt^	ന്റ്	Rule-Coverage	Legacy Master #2797
+nt^^	ന്‍റ്	Rule-Coverage	Legacy Master #2798
+nta##	ൻററ	Core	Legacy Master #2799
+nta^	ന്റ	Rule-Coverage	Legacy Master #2800
+nta^^	ന്‍റ	Rule-Coverage	Legacy Master #2801
+nth-ha	ന്ത്ഹ	Core	Legacy Master #2802
+nth-rya	ന്ത്‌ര്യ	Core	Legacy Master #2803
+nth`ha	ന്ത്ഹ	Core	Legacy Master #2804
+nth`rya	ന്ത‌ൃയ	Core	Legacy Master #2805
+ntha	ന്ത	Core	Legacy Master #2806
+nthha	ന്ഥ	Core	Legacy Master #2808
+nthr-ya	ന്തൃയ	Core	Legacy Master #2809
+nthr`ya	ന്ത്ര്യ	Core	Legacy Master #2810
+ntt-ha	ണ്ട്ഹ	Core	Legacy Master #2811
+ntt`ha	ണ്ട്ഹ	Core	Legacy Master #2812
+nu	നു	Core	Legacy Master #2813
+nu`	നു്	Core	Legacy Master #2814
+nUR	നൂറ്	Rule-Coverage	Legacy Master #2815
+nuu	നൂ	Core	Legacy Master #2817
+nva	ന്വ	Core	Legacy Master #2819
+nya	ന്യ	Core	Legacy Master #2823
+O-O	ഓഓ	Core	Legacy Master #2825
+o-oa	ഒഓ	Core	Legacy Master #2826
+o-oo	ഒഊ	Core	Legacy Master #2827
+o-u	ഒഉ	Core	Legacy Master #2828
+o-w	ഒവ്	Core	Legacy Master #2829
+oa-au	ഓഔ	Core	Legacy Master #2835
+oaa	ഓാ	Elongation	Legacy Master #2836
+oala	ഓല	Core	Legacy Master #2838
+oaTam	ഓടം	Rule-Coverage	Legacy Master #2840
+ObrrOy	ഓബ്റോയ്	Core	Legacy Master #2841
+oC	ഒച്ച്	Rule-Coverage	Legacy Master #2842
+oes	ഓസ്	Rule-Coverage	Legacy Master #2844
+Ola	ഓല	Rule-Coverage	Legacy Master #2846
+OO	ഓാ	Elongation	Legacy Master #2848
+oo-o	ഊഒ	Core	Legacy Master #2849
+ooo	ഊൗ	Elongation	Legacy Master #2851
+ooooooo	ഊൗൗൗൗൗ	Elongation	Legacy Master #2852
+ooTTi	ഊട്ടി	Rule-Coverage	Legacy Master #2855
+OppaN--Ofiis	ഓപ്പൺ-ഓഫീസ്	Rule-Coverage	Legacy Master #2856
+OppaN-Ofiis	ഓപ്പൺഓഫീസ്	Rule-Coverage	Legacy Master #2857
+orila	ഒരില	Rule-Coverage	Legacy Master #2858
+oru	ഒരു	Rule-Coverage	Legacy Master #2859
+outtt	ഔട്ട്	Rule-Coverage	Legacy Master #2861
+oatt	ഓട്	Rule-Coverage	oa lengthens ഒ to ഓ (was owtt; w no longer lengthens vowels)
+p-ha	പ്ഹ	Core	Legacy Master #2864
+p-la	പ്‌ല	Core	Legacy Master #2865
+p-lA	പ്‌ലാ	Core	Legacy Master #2866
+p-lI	പ്‌ലീ	Core	Legacy Master #2867
+p-lu	പ്‌ലു	Rule-Coverage	Legacy Master #2868
+p-lU	പ്‌ലൂ	Core	Legacy Master #2869
+p-na	പ്‌ന	Core	Legacy Master #2870
+p-pa	പ്‌പ	Rule-Coverage	Legacy Master #2871
+p-pha	പ്‌ഫ	Core	Legacy Master #2872
+p-r	പ്ർ	Core	Legacy Master #2873
+p-rA	പ്‌രാ	Rule-Coverage	Legacy Master #2874
+p-ra	പ്‌ര	Core	Legacy Master #2875
+p-rE	പ്‌രേ	Rule-Coverage	Legacy Master #2876
+p-rI	പ്‌രീ	Rule-Coverage	Legacy Master #2877
+p-sa	പ്‌സ	Core	Legacy Master #2878
+p-ta	പ്‌റ്റ	Core	Legacy Master #2879
+p-tha	പ്‌ത	Core	Legacy Master #2880
+p-tta	പ്‌ട	Core	Legacy Master #2881
+p-u	പ്ഉ	Core	Legacy Master #2882
+p-uu	പ്ഊ	Core	Legacy Master #2883
+p-va	പ്‌വ	Core	Legacy Master #2884
+p-ya	പ്‌യ	Core	Legacy Master #2885
+p`ha	പ്ഹ	Core	Legacy Master #2886
+p`la	പ‌്ല	Glyph-Shaping	Unicode 17.0 glyph-shaping parity
+p`na	പ്ന	Core	Legacy Master #2888
+p`pa	പ്പ	Core	Legacy Master #2889
+p`pha	പ്ഫ	Core	Legacy Master #2890
+p`r	പ‌ൃ	Core	Legacy Master #2891
+p`ra	പ‌്ര	Glyph-Shaping	Unicode 17.0 glyph-shaping parity
+p`sa	പ്സ	Core	Legacy Master #2893
+p`ta	പ്റ്റ	Core	Legacy Master #2894
+p`tha	പ്ത	Core	Legacy Master #2895
+p`tta	പ്ട	Core	Legacy Master #2896
+p`u	പ‌ു	Core	Legacy Master #2897
+p`uu	പ‌ൂ	Core	Legacy Master #2898
+p`va	പ‌്വ	Glyph-Shaping	Unicode 17.0 glyph-shaping parity
+p`ya	പ‌്യ	Glyph-Shaping	Unicode 17.0 glyph-shaping parity
+paanhdtu	പാണ്ഡു	Core	Legacy Master #2901
+paaTham	പാഠം	Rule-Coverage	Legacy Master #2902
+paatna	പാറ്റ്ന	Core	Legacy Master #2903
+paattham	പാഠം	Rule-Coverage	Legacy Master #2904
+paazh-nilam	പാഴ്‌നിലം	Rule-Coverage	Legacy Master #2905
+pacca	പച്ച	Core	Legacy Master #2906
+paka	പക	Rule-Coverage	Legacy Master #2907
+pakru	പക്രു	Rule-Coverage	Legacy Master #2909
+pampa	പമ്പ	Rule-Coverage	Legacy Master #2910
+panhdtitji	പണ്ഡിറ്റ്ജി	Core	Legacy Master #2911
+panhtt	പണ്ട്	Core	Legacy Master #2912
+panka	പങ്ക	Rule-Coverage	Legacy Master #2913
+paNt	പണ്ട്	Rule-Coverage	Legacy Master #2914
+panth	പന്ത്	Core	Legacy Master #2915
+pantham	പന്തം	Rule-Coverage	Legacy Master #2916
+paru	പരു	Rule-Coverage	Legacy Master #2918
+pashthu	പഷ്തു	Core	Legacy Master #2920
+pat#e	പറെറ	Rule-Coverage	Legacy Master #2921
+patha	പത	Rule-Coverage	Legacy Master #2922
+pathham	പഥം	Rule-Coverage	Legacy Master #2923
+patna	പറ്റ്ന	Core	Legacy Master #2924
+patta	പട	Rule-Coverage	Legacy Master #2925
+patthanam	പഠനം	Core	Legacy Master #2926
+pattna	പട്ന	Core	Legacy Master #2927
+pattt	പട്ട്	Core	Legacy Master #2928
+patttt	പട്ട്	Core	Legacy Master #2929
+perru	പെറു	Core	Legacy Master #2930
+peRu	പെറു	Core	Legacy Master #2931
+petshoapp	പെറ്റ്ഷോപ്പ്	Core	Legacy Master #2933
+peatt	പേട്	Rule-Coverage	ea lengthens ◌െ to ◌േ (was pewtt; w no longer lengthens vowels)
+ph-ka	ഫ്‌ക	Core	Legacy Master #2935
+ph-la	ഫ്‌ല	Core	Legacy Master #2936
+ph-ma	ഫ്‌മ	Core	Legacy Master #2937
+ph-na	ഫ്‌ന	Core	Legacy Master #2938
+ph-pa	ഫ്‌പ	Core	Legacy Master #2939
+ph-ra	ഫ്‌ര	Core	Legacy Master #2940
+ph-sa	ഫ്‌സ	Core	Legacy Master #2941
+ph-ta	ഫ്‌റ്റ	Core	Legacy Master #2942
+ph-tha	ഫ്‌ത	Core	Legacy Master #2943
+ph-tta	ഫ്‌ട	Core	Legacy Master #2944
+ph-u	ഫ്ഉ	Core	Legacy Master #2945
+ph-uu	ഫ്ഊ	Core	Legacy Master #2946
+ph-va	ഫ്‌വ	Core	Legacy Master #2947
+ph-ya	ഫ്‌യ	Core	Legacy Master #2948
+ph`ka	ഫ്ക	Core	Legacy Master #2949
+ph`la	ഫ‌്ല	Glyph-Shaping	Unicode 17.0 glyph-shaping parity
+ph`lU	ഫ‌്ലൂ	Glyph-Shaping	Unicode 17.0 glyph-shaping parity
+ph`ma	ഫ്മ	Core	Legacy Master #2952
+ph`na	ഫ്ന	Core	Legacy Master #2953
+ph`pa	ഫ്പ	Core	Legacy Master #2954
+ph`ra	ഫ‌്ര	Glyph-Shaping	Unicode 17.0 glyph-shaping parity
+ph`sa	ഫ്സ	Core	Legacy Master #2956
+ph`ta	ഫ്റ്റ	Core	Legacy Master #2957
+ph`tha	ഫ്ത	Core	Legacy Master #2958
+ph`tta	ഫ്ട	Core	Legacy Master #2959
+ph`u	ഫ‌ു	Core	Legacy Master #2960
+ph`uu	ഫ‌ൂ	Core	Legacy Master #2961
+ph`va	ഫ‌്വ	Glyph-Shaping	Unicode 17.0 glyph-shaping parity
+ph`ya	ഫ‌്യ	Glyph-Shaping	Unicode 17.0 glyph-shaping parity
+phalam	ഫലം	Rule-Coverage	Legacy Master #2964
+phka	ഫ്ക	Core	Legacy Master #2965
+phla	ഫ്ല	Core	Legacy Master #2967
+phma	ഫ്മ	Core	Legacy Master #2969
+phna	ഫ്ന	Core	Legacy Master #2971
+phpa	ഫ്പ	Core	Legacy Master #2973
+phra	ഫ്ര	Core	Legacy Master #2975
+phsa	ഫ്സ	Core	Legacy Master #2977
+phta	ഫ്റ്റ	Core	Legacy Master #2979
+phtha	ഫ്ത	Core	Legacy Master #2981
+phtta	ഫ്ട	Core	Legacy Master #2982
+phu	ഫു	Core	Legacy Master #2983
+phuu	ഫൂ	Core	Legacy Master #2985
+phva	ഫ്വ	Core	Legacy Master #2987
+phya	ഫ്യ	Core	Legacy Master #2989
+piiii	പീീീ	Elongation	Legacy Master #2991
+pin	പിൻ	Rule-Coverage	Legacy Master #2992
+pitsa	പിറ്റ്സ	Core	Legacy Master #2994
+pla	പ്ല	Rule-Coverage	Legacy Master #2995
+plaav	പ്ലാവ്	Core	Legacy Master #2996
+plhaav	പ്ളാവ്	Core	Legacy Master #2998
+pna	പ്ന	Core	Legacy Master #2999
+poakr`	പോക്ര്	Rule-Coverage	Legacy Master #3001
+pOkkrr	പോക്ക്റ്	Rule-Coverage	Legacy Master #3002
+polies	പൊലീസ്	Rule-Coverage	Legacy Master #3003
+pONU	പോണൂ	Rule-Coverage	Legacy Master #3004
+poatt	പോട്	Rule-Coverage	oa lengthens ◌ൊ to ◌ോ (was powtt; w no longer lengthens vowels)
+pOy-varoo	പോയ്‌വരൂ	Rule-Coverage	Legacy Master #3007
+ppa	പ്പ	Core	Legacy Master #3008
+ppha	പ്ഫ	Core	Legacy Master #3010
+pr	പൃ	Core	Legacy Master #3012
+pra	പ്ര	Core	Legacy Master #3013
+pragal-bharaaya	പ്രഗൽഭരായ	Core	Legacy Master #3014
+pragal`bharaaya	പ്രഗല്ഭരായ	Core	Horizontal LA+VIRAMA+BHA via backtick
+pragalbharaaya	പ്രഗൽഭരായ	Core	Legacy Master #3016
+pragathbharaaya	പ്രഗത്ഭരായ	Core	Legacy Master #3017
+prathishttha	പ്രതിഷ്ഠ	Rule-Coverage	Legacy Master #3019
+prAyam	പ്രായം	Rule-Coverage	Legacy Master #3020
+prEmam	പ്രേമം	Rule-Coverage	Legacy Master #3021
+priya	പ്രിയ	Core	Legacy Master #3022
+profail	പ്രൊഫൈൽ	Rule-Coverage	Legacy Master #3023
+prthhvi	പൃഥ്വി	Rule-Coverage	Legacy Master #3024
+psa	പ്സ	Core	Legacy Master #3025
+pta	പ്റ്റ	Core	Legacy Master #3027
+ptha	പ്ത	Core	Legacy Master #3029
+ptta	പ്ട	Core	Legacy Master #3031
+pu	പു	Core	Legacy Master #3033
+punhyam	പുണ്യം	Rule-Coverage	Legacy Master #3034
+punjcha	പുഞ്ച	Rule-Coverage	Legacy Master #3035
+puththan--chirra	പുത്തൻ-ചിറ	Rule-Coverage	Legacy Master #3037
+puththan-chirra	പുത്തൻചിറ	Rule-Coverage	Legacy Master #3038
+puthu	പുതു	Rule-Coverage	Legacy Master #3039
+puu	പൂ	Core	Legacy Master #3040
+pva	പ്വ	Core	Legacy Master #3042
+pya	പ്യ	Core	Legacy Master #3044
+r	ർ	Core	Legacy Master #3047
+r-a	ർഅ	Core	Legacy Master #3048
+r-A	ർആ	Core	Legacy Master #3049
+r-e	ർഎ	Core	Legacy Master #3050
+r-E	ർഏ	Core	Legacy Master #3051
+r-i	ർഇ	Core	Legacy Master #3052
+r-I	ർഈ	Core	Legacy Master #3053
+R-k	ഋക്	Core	Legacy Master #3054
+r-k	ർക്	Core	Legacy Master #3055
+r-ka	ർക	Core	Legacy Master #3056
+r-o	ർഒ	Core	Legacy Master #3057
+r-O	ർഓ	Core	Legacy Master #3058
+r-R	ർഋ	Core	Legacy Master #3059
+r-r	ർർ	Core	Legacy Master #3060
+r-r-r	ർർർ	Core	Legacy Master #3061
+r-ra	ർര	Core	Legacy Master #3062
+r-rk	ർർക്	Core	Legacy Master #3063
+r-rra	ർറ	Core	Legacy Master #3064
+r-ta	ർറ്റ	Core	Legacy Master #3065
+r-u	ർഉ	Core	Legacy Master #3066
+r-U	ർഊ	Core	Legacy Master #3067
+r-uu	ർഊ	Core	Legacy Master #3068
+r-va	ർവ	Core	Legacy Master #3069
+r-ya	ർയ	Core	Legacy Master #3070
+R#nn	ൠന്ന്	Core	Legacy Master #3071
+R`	റ്	Rule-Coverage	Legacy Master #3073
+r`-va	ര്‌വ	Core	Legacy Master #3074
+R`-vaantta	റ്‌വാണ്ട	Rule-Coverage	Legacy Master #3075
+r`a	ര്അ	Core	Legacy Master #3076
+r`A	ര്ആ	Core	Legacy Master #3077
+r`aa	ര്ആ	Rule-Coverage	Legacy Master #3078
+r`ai	ര്ഐ	Rule-Coverage	Legacy Master #3079
+r`au	ര്ഔ	Rule-Coverage	Legacy Master #3080
+r`e	ര്എ	Core	Legacy Master #3081
+r`E	ര്ഏ	Core	Legacy Master #3082
+r`i	ര്ഇ	Core	Legacy Master #3083
+r`I	ര്ഈ	Core	Legacy Master #3084
+r`k	ര്ക്	Core	Legacy Master #3085
+R`k	റ്ക്	Core	Legacy Master #3086
+r`ka	ര്ക	Core	Legacy Master #3087
+r`o	ര്ഒ	Core	Legacy Master #3088
+r`O	ര്ഓ	Core	Legacy Master #3089
+r`R	ര‌ൃ	Core	Legacy Master #3090
+r`r	ര‌ൃ	Core	Legacy Master #3091
+R`R`	റ‌്ര്	Glyph-Shaping	Unicode 17.0 glyph-shaping parity
+r`R`	ര‌്ര്	Glyph-Shaping	Unicode 17.0 glyph-shaping parity
+r`Ra	ര്റ	Rule-Coverage	Legacy Master #3098
+r`RA	ര്റാ	Rule-Coverage	Legacy Master #3099
+r`ra	ര്ര	Glyph-Shaping	Unicode 17.0 glyph-shaping parity
+r`Re	ര്റെ	Rule-Coverage	Legacy Master #3104
+r`RE	ര്റേ	Rule-Coverage	Legacy Master #3105
+r`Ri	ര്റി	Rule-Coverage	Legacy Master #3108
+r`RI	ര്റീ	Rule-Coverage	Legacy Master #3109
+r`rk	ര‌ൃക്	Core	Legacy Master #3110
+r`Ro	ര്റൊ	Rule-Coverage	Legacy Master #3113
+r`RO	ര്റോ	Rule-Coverage	Legacy Master #3114
+r`rra	ര്റ	Core	Legacy Master #3116
+r`Ru	ര്റു	Rule-Coverage	Legacy Master #3119
+r`RU	ര്റൂ	Rule-Coverage	Legacy Master #3120
+r`Rya	ര‌ൃയ	Core	Legacy Master #3121
+r`ta	ര്റ്റ	Core	Legacy Master #3122
+R`U	റ‌ൂ	Rule-Coverage	Legacy Master #3123
+r`u	ര‌ു	Rule-Coverage	Legacy Master #3124, #3126
+r`U	ര‌ൂ	Rule-Coverage	Legacy Master #3125, #3127
+r`uu	ര‌ൂ	Core	Legacy Master #3128
+r`va	ര്വ	Glyph-Shaping	Unicode 17.0 glyph-shaping parity
+r^	ര്‍	Rule-Coverage	Legacy Master #3130
+Rabee--ul	റബീ-ഉൽ	Rule-Coverage	Legacy Master #3154
+Rabee--Ul	റബീ-ഊൽ	Rule-Coverage	Legacy Master #3155
+Rabee-ul	റബീഉൽ	Rule-Coverage	Legacy Master #3156
+Rabee-Ul	റബീഊൽ	Rule-Coverage	Legacy Master #3157
+Radd	റദ്ദ്	Core	Legacy Master #3158
+Raddaayi	റദ്ദായി	Core	Legacy Master #3159
+Rah-maan	റഹ്‌മാൻ	Rule-Coverage	Legacy Master #3161, #3162
+Rah-mAn	റഹ്‌മാൻ	Rule-Coverage	Legacy Master #3163
+RAki	റാകി	Core	Legacy Master #3164
+raNTara	രണ്ടര	Rule-Coverage	Legacy Master #3166
+rAthri	രാത്രി	Rule-Coverage	Legacy Master #3167
+Rava	റവ	Core	Legacy Master #3168
+ReDdi	റെഡ്ഡി	Rule-Coverage	Legacy Master #3171
+Rent	റെൻ്റ്	Rule-Coverage	Legacy Master #3172
+REshan	റേഷൻ	Rule-Coverage	Legacy Master #3174
+REtimg	റേറ്റിംഗ്	Core	Legacy Master #3176
+Retina	റെറ്റിന	Rule-Coverage	Legacy Master #3177
+Reyidt	റെയിഡ്	Core	Legacy Master #3178
+Reyil	റെയിൽ	Core	Legacy Master #3179
+rgvEdam	ഋഗ്വേദം	Rule-Coverage	Legacy Master #3180
+Riidt	റീഡ്	Core	Legacy Master #3181
+RIl	റീൽ	Rule-Coverage	Legacy Master #3182
+RIma	റീമ	Core	Legacy Master #3184
+Risarv	റിസർവ്	Core	Legacy Master #3186
+Risk	റിസ്ക്	Rule-Coverage	Legacy Master #3187
+rIthi	രീതി	Rule-Coverage	Legacy Master #3189
+Rivar	റിവർ	Core	Legacy Master #3190
+rju	ഋജു	Rule-Coverage	Legacy Master #3191
+rkk	ഋക്ക്	Rule-Coverage	Legacy Master #3193
+rNam	ഋണം	Rule-Coverage	Legacy Master #3195
+ROD	റോഡ്	Rule-Coverage	Legacy Master #3197
+rOgam	രോഗം	Rule-Coverage	Legacy Master #3199
+RoTTi	റൊട്ടി	Core	Legacy Master #3200
+rr	ഋ	Rule-Coverage	Legacy Master #3201
+rR	രൃ	Core	Legacy Master #3202
+Rr	റൃ	Rule-Coverage	Legacy Master #3203, #3204
+rr-e	ഋഎ	Core	Legacy Master #3205
+rr-k	ഋക്	Core	Legacy Master #3206
+rr-r	ഋർ	Core	Legacy Master #3207
+rr-rr	ഋഋ	Core	Legacy Master #3208
+rr-rr-	ഋഋ-	Core	Legacy Master #3209
+rr-rra	ഋറ	Core	Legacy Master #3210
+rr-rrA	ഋറാ	Core	Legacy Master #3211
+rr-rre	ഋറെ	Core	Legacy Master #3212
+rr-rrE	ഋറേ	Core	Legacy Master #3213
+rr-rri	ഋറി	Core	Legacy Master #3214
+rr-rrI	ഋറീ	Core	Legacy Master #3215
+rr-rro	ഋറൊ	Core	Legacy Master #3216
+rr-rrO	ഋറോ	Core	Legacy Master #3217
+rr-rrra	ഋർറ	Core	Legacy Master #3218
+rr-rru	ഋറു	Core	Legacy Master #3219
+rr-rrU	ഋറൂ	Core	Legacy Master #3220
+rr-u	ഋഉ	Core	Legacy Master #3221
+rr-U	ഋഊ	Core	Legacy Master #3222
+rr-uu	ഋഊ	Core	Legacy Master #3223
+rr-va	ഋവ	Core	Legacy Master #3224
+rr-ya	ഋയ	Core	Legacy Master #3225
+rr`	റ്	Core	Legacy Master #3226
+rr`-u	റ്ഉ	Core	Legacy Master #3229
+rr`-va	റ്‌വ	Core	Legacy Master #3230
+rr`-ya	റ്‌യ	Core	Legacy Master #3231
+rr`k	റ്ക്	Core	Legacy Master #3232
+rr`r	റ‌ൃ	Core	Legacy Master #3233
+rr`ra	റ‌്ര	Glyph-Shaping	Unicode 17.0 glyph-shaping parity
+rr`u	റ‌ു	Rule-Coverage	Legacy Master #3247
+rr`U	റ‌ൂ	Core	Legacy Master #3248
+rr`uu	റ‌ൂ	Core	Legacy Master #3249
+rr`va	റ‌്വ	Glyph-Shaping	Unicode 17.0 glyph-shaping parity
+rr`ya	റ‌്യ	Glyph-Shaping	Unicode 17.0 glyph-shaping parity
+Rra	റ്ര	Core	Legacy Master #3252
+rrabar	റബർ	Rule-Coverage	Legacy Master #3255
+rrAnni	റാന്നി	Rule-Coverage	Legacy Master #3256
+rrAnthal	റാന്തൽ	Core	Legacy Master #3257
+rrEshan	റേഷൻ	Rule-Coverage	Legacy Master #3259
+rrgveadam	ഋഗ്വേദം	Core	Legacy Master #3260
+rriksha	റിക്ഷ	Core	Legacy Master #3261
+rringtoanh	റിങ്റ്റോൺ	Core	Legacy Master #3262
+rringtON	റിങ്റ്റോൺ	Core	Legacy Master #3263
+rringttON	റിങ്ടോൺ	Core	Legacy Master #3264
+rrIthth	റീത്ത്	Core	Legacy Master #3265
+rrju	ഋജു	Core	Legacy Master #3266
+rrkk	ഋക്ക്	Core	Legacy Master #3268
+rrNam	ഋണം	Core	Legacy Master #3270
+rrnham	ഋണം	Core	Legacy Master #3271
+rrOD	റോഡ്	Rule-Coverage	Legacy Master #3272
+rroobi	റൂബി	Core	Legacy Master #3274
+rrOs	റോസ്	Core	Legacy Master #3275
+rroTTi	റൊട്ടി	Rule-Coverage	Legacy Master #3277
+rrottti	റൊട്ടി	Core	Legacy Master #3278
+rrr	രൃ	Rule-Coverage	Legacy Master #3279
+rrra	ർറ	Rule-Coverage	Legacy Master #3280
+rrrA	ർറാ	Rule-Coverage	Legacy Master #3281
+rrri	ർറി	Rule-Coverage	Legacy Master #3284
+rrrI	ർറീ	Rule-Coverage	Legacy Master #3285
+rrro	ർറൊ	Rule-Coverage	Legacy Master #3288
+rrrO	ർറോ	Rule-Coverage	Legacy Master #3289
+rrru	ർറു	Rule-Coverage	Legacy Master #3292
+rrrU	ർറൂ	Rule-Coverage	Legacy Master #3293
+rrshabham	ഋഷഭം	Core	Legacy Master #3296
+rrshi	ഋഷി	Core	Legacy Master #3297
+rrthu	ഋതു	Core	Legacy Master #3298
+rrU	റൂ	Rule-Coverage	Legacy Master #3299
+rru	റു	Core	Legacy Master #3300
+rruu	റൂ	Core	Legacy Master #3303
+rRya	രൃയ	Core	Legacy Master #3306
+rsham	ഋഷം	Core	Legacy Master #3309
+rshi	ഋഷി	Rule-Coverage	Legacy Master #3310
+Rshi	ഋഷി	Rule-Coverage	Legacy Master #3311
+rthu	ഋതു	Rule-Coverage	Legacy Master #3314
+ru	രു	Core	Legacy Master #3316
+RUbiL	റൂബിൾ	Core	Legacy Master #3317
+RUm	റൂം	Core	Legacy Master #3318
+Rumaal	റുമാൽ	Rule-Coverage	Legacy Master #3319
+rUpa	രൂപ	Rule-Coverage	Legacy Master #3321
+RuPi	റുപ്പി	Core	Legacy Master #3323
+RUTT	റൂട്ട്	Rule-Coverage	Legacy Master #3326
+ruu	രൂ	Core	Legacy Master #3328
+rva	ർവ	Core	Legacy Master #3330
+rya	ര്യ	Core	Legacy Master #3332
+s-a	സ്അ	Core	Legacy Master #3334
+s-A	സ്ആ	Core	Legacy Master #3335
+s-am	സ്അം	Core	Legacy Master #3336
+s-amya	സ്അമ്യ	Core	Legacy Master #3337
+s-e	സ്എ	Core	Legacy Master #3338
+s-E	സ്ഏ	Core	Legacy Master #3339
+s-ha	സ്ഹ	Core	Legacy Master #3340
+s-hna	സ്ഹ്ന	Core	Legacy Master #3341
+s-hta	സ്ഹ്റ്റ	Core	Legacy Master #3342
+s-i	സ്ഇ	Core	Legacy Master #3343
+s-I	സ്ഈ	Core	Legacy Master #3344
+s-ka	സ്‌ക	Core	Legacy Master #3345
+s-kha	സ്‌ഖ	Core	Legacy Master #3346
+s-kkoolh	സ്‌ക്കൂൾ	Rule-Coverage	Legacy Master #3347
+s-la	സ്‌ല	Core	Legacy Master #3348
+s-La	സ്ള	Core	Legacy Master #3349
+s-ma	സ്‌മ	Core	Legacy Master #3350
+s-na	സ്‌ന	Core	Legacy Master #3351
+s-o	സ്ഒ	Core	Legacy Master #3352
+s-O	സ്ഓ	Core	Legacy Master #3353
+s-pa	സ്‌പ	Core	Legacy Master #3354
+s-pha	സ്‌ഫ	Core	Legacy Master #3355
+s-R	സ്ഋ	Core	Legacy Master #3356
+s-r	സ്ർ	Core	Legacy Master #3357
+s-ra	സ്‌ര	Core	Legacy Master #3358
+s-sa	സ്‌സ	Core	Legacy Master #3359
+s-ta	സ്‌റ്റ	Core	Legacy Master #3360
+s-tha	സ്‌ത	Core	Legacy Master #3361
+s-thha	സ്‌ഥ	Core	Legacy Master #3362
+s-treet	സ്‌റ്റ്രീറ്റ്	Core	Legacy Master #3363
+s-tta	സ്‌ട	Core	Legacy Master #3364
+s-u	സ്ഉ	Core	Legacy Master #3365
+s-U	സ്ഊ	Core	Legacy Master #3366
+s-uu	സ്ഊ	Core	Legacy Master #3367
+s-va	സ്‌വ	Core	Legacy Master #3368
+s-ya	സ്‌യ	Core	Legacy Master #3369
+s`a	സ്അ	Core	Legacy Master #3370
+s`A	സ്ആ	Core	Legacy Master #3371
+s`am	സ്അം	Core	Legacy Master #3372
+s`amya	സ്അമ്യ	Core	Legacy Master #3373
+s`e	സ്എ	Core	Legacy Master #3374
+s`E	സ്ഏ	Core	Legacy Master #3375
+s`ha	സ്ഹ	Core	Legacy Master #3376
+s`hna	സ്ഹ്ന	Core	Legacy Master #3377
+s`hta	സ്ഹ്റ്റ	Core	Legacy Master #3378
+s`i	സ്ഇ	Core	Legacy Master #3379
+s`I	സ്ഈ	Core	Legacy Master #3380
+s`ka	സ്ക	Core	Legacy Master #3381
+s`kha	സ്ഖ	Core	Legacy Master #3382
+s`kkoolh	സ്ക്കൂൾ	Core	Legacy Master #3383
+s`la	സ‌്ല	Glyph-Shaping	Unicode 17.0 glyph-shaping parity
+s`La	സ്ള	Core	Legacy Master #3385
+s`lE	സ‌്ലേ	Glyph-Shaping	Unicode 17.0 glyph-shaping parity
+s`ma	സ്മ	Core	Legacy Master #3387
+s`na	സ്ന	Core	Legacy Master #3388
+s`o	സ്ഒ	Core	Legacy Master #3389
+s`O	സ്ഓ	Core	Legacy Master #3390
+s`pa	സ്പ	Core	Legacy Master #3391
+s`pha	സ്ഫ	Core	Legacy Master #3392
+s`r	സ‌ൃ	Core	Legacy Master #3393
+s`R	സ‌ൃ	Core	Legacy Master #3394
+s`ra	സ‌്ര	Glyph-Shaping	Unicode 17.0 glyph-shaping parity
+s`sa	സ്സ	Core	Legacy Master #3396
+s`ta	സ്റ്റ	Core	Legacy Master #3397
+s`tha	സ്ത	Core	Legacy Master #3398
+s`thha	സ്ഥ	Core	Legacy Master #3399
+s`treet	സ്ട്രീറ്റ്	Rule-Coverage	Legacy Master #3400
+s`tta	സ്ട	Core	Legacy Master #3401
+s`u	സ‌ു	Core	Legacy Master #3402
+s`U	സ‌ൂ	Core	Legacy Master #3403
+s`uu	സ‌ൂ	Core	Legacy Master #3404
+s`va	സ‌്വ	Glyph-Shaping	Unicode 17.0 glyph-shaping parity
+s`ya	സ‌്യ	Glyph-Shaping	Unicode 17.0 glyph-shaping parity
+sa-mbhavam	സംഭവം	Core	Legacy Master #3407
+sa`mra	സ്മ്ര	Core	Legacy Master #3408
+sa`mya	സ്മ്യ	Core	Legacy Master #3409
+saamyam	സാമ്യം	Rule-Coverage	Legacy Master #3410
+Saarng-gapakshi	ശാർങ്ഗപക്ഷി	Core	Legacy Master #3411
+Saarng`gapakshi	ശാർങ്ഗപക്ഷി	Core	Legacy Master #3412
+sain-auTT	സൈൻഔട്ട്	Core	Legacy Master #3413
+sam-ra	സംര	Core	Legacy Master #3414
+sam-raksha	സംരക്ഷ	Core	Legacy Master #3415
+sam-ya	സംയ	Core	Legacy Master #3416
+sam-ye	സംയെ	Core	Legacy Master #3417
+sam`ra	സമ്ര	Glyph-Shaping	Upgraded sam`ra to Unicode 17.0 ZWJ parity after deleting legacy #307
+sam`ya	സമ്യ	Glyph-Shaping	Upgraded sam`ya to Unicode 17.0 ZWJ parity after deleting legacy #308
+samjnja	സംജ്ഞ	Core	Legacy Master #3420
+samraaTT	സമ്രാട്ട്	Rule-Coverage	Legacy Master #3421
+samrambham	സംരംഭം	Rule-Coverage	Legacy Master #3422
+samrATT	സമ്രാട്ട്	Core	Legacy Master #3423
+samrddhi	സമൃദ്ധി	Core	Legacy Master #3424, #3425
+samvvidhaanam	സംവ്വിധാനം	Core	Legacy Master #3426
+samyak	സമ്യക്	Rule-Coverage	Legacy Master #3427
+samyamanam	സംയമനം	Rule-Coverage	Legacy Master #3428
+samyoajana	സംയോജന	Core	Legacy Master #3429
+samyOgam	സംയോഗം	Core	Legacy Master #3430
+samyOjana	സംയോജന	Core	Legacy Master #3431
+samyuktham	സംയുക്തം	Core	Legacy Master #3432
+saN--DE	സൺ-ഡേ	Rule-Coverage	Legacy Master #3433
+saN-DE	സൺഡേ	Rule-Coverage	Legacy Master #3434
+SaSi	ശശി	Rule-Coverage	Legacy Master #3435
+sathyajithrrE	സത്യജിത്റേ	Core	Legacy Master #3437
+sentrel	സെൻട്രെൽ	Core	Legacy Master #3438
+seyrEn	സെയ്രേൻ	Core	Legacy Master #3439
+sh--ta	ഷ്-റ്റ	Core	Legacy Master #3440
+sh-ka	ഷ്‌ക	Core	Legacy Master #3441
+sh-ma	ഷ്‌മ	Core	Legacy Master #3442
+sh-NA	ഷ്‌ണാ	Rule-Coverage	Legacy Master #3443
+sh-na	ഷ്‌ന	Core	Legacy Master #3444
+sh-NE	ഷ്‌ണേ	Rule-Coverage	Legacy Master #3445
+sh-nha	ഷ്‌ണ	Rule-Coverage	Legacy Master #3446
+sh-nhe	ഷ്‌ണെ	Rule-Coverage	Legacy Master #3447
+sh-nhi	ഷ്‌ണി	Rule-Coverage	Legacy Master #3448
+sh-nho	ഷ്‌ണൊ	Rule-Coverage	Legacy Master #3449
+sh-nhu	ഷ്‌ണു	Rule-Coverage	Legacy Master #3450
+sh-NI	ഷ്‌ണീ	Rule-Coverage	Legacy Master #3451
+sh-NO	ഷ്‌ണോ	Rule-Coverage	Legacy Master #3452
+sh-NU	ഷ്‌ണൂ	Rule-Coverage	Legacy Master #3453
+sh-Nu	ഷ്‌ണു	Core	Legacy Master #3454
+sh-pa	ഷ്‌പ	Core	Legacy Master #3455
+sh-pha	ഷ്‌ഫ	Core	Legacy Master #3456
+sh-ra	ഷ്‌ര	Core	Legacy Master #3457
+sh-ta	ഷ്‌റ്റ	Rule-Coverage	Legacy Master #3458
+sh-tta	ഷ്‌ട	Core	Legacy Master #3459
+sh-ttha	ഷ്‌ഠ	Core	Legacy Master #3460
+sh-u	ഷ്ഉ	Core	Legacy Master #3461
+sh-uu	ഷ്ഊ	Core	Legacy Master #3462
+sh-va	ഷ്‌വ	Core	Legacy Master #3463
+sh-ya	ഷ്‌യ	Core	Legacy Master #3464
+sh`ka	ഷ്ക	Core	Legacy Master #3465
+sh`ma	ഷ്മ	Core	Legacy Master #3466
+sh`na	ഷ്ന	Core	Legacy Master #3467
+sh`nha	ഷ്ണ	Core	Legacy Master #3468
+sh`pa	ഷ്പ	Core	Legacy Master #3469
+sh`pha	ഷ്ഫ	Core	Legacy Master #3470
+sh`ra	ഷ‌്ര	Glyph-Shaping	Unicode 17.0 glyph-shaping parity
+sh`ta	ഷ്റ്റ	Glyph-Shaping	Disambiguates alveolar t after sh without ZWNJ (use sh-ta for ZWNJ)
+sh`tta	ഷ്ട	Core	Legacy Master #3473
+sh`ttha	ഷ്ഠ	Core	Legacy Master #3474
+sh`u	ഷ‌ു	Core	Legacy Master #3475
+sh`uu	ഷ‌ൂ	Core	Legacy Master #3476
+sh`va	ഷ‌്വ	Glyph-Shaping	Unicode 17.0 glyph-shaping parity
+sh`ya	ഷ‌്യ	Glyph-Shaping	Unicode 17.0 glyph-shaping parity
+shaaram	ഷാരം	Rule-Coverage	Legacy Master #3479
+sheyn	ഷെയ്ൻ	Core	Legacy Master #3480
+sheyri	ഷെയ്രി	Core	Legacy Master #3481
+shka	ഷ്ക	Core	Legacy Master #3482
+shma	ഷ്മ	Core	Legacy Master #3484
+shnha	ഷ്ണ	Core	Legacy Master #3486
+shpa	ഷ്പ	Core	Legacy Master #3487
+shpha	ഷ്ഫ	Core	Legacy Master #3489
+shra	ഷ്ര	Core	Legacy Master #3490
+shtta	ഷ്ട	Core	Legacy Master #3492
+shttha	ഷ്ഠ	Core	Legacy Master #3493
+shu	ഷു	Core	Legacy Master #3494
+shuu	ഷൂ	Core	Legacy Master #3496
+shva	ഷ്വ	Core	Legacy Master #3498
+shya	ഷ്യ	Core	Legacy Master #3500
+si--i--o	സി-ഇ-ഒ	Rule-Coverage	Legacy Master #3502
+si--I--o	സി-ഈ-ഒ	Rule-Coverage	Legacy Master #3503
+si--o	സി-ഒ	Rule-Coverage	Legacy Master #3504
+si-i-o	സിഇഒ	Rule-Coverage	Legacy Master #3505
+si-I-o	സിഈഒ	Rule-Coverage	Legacy Master #3506
+si-o	സിഒ	Rule-Coverage	Legacy Master #3507
+siin	സീൻ	Rule-Coverage	Legacy Master #3508
+sIl	സീൽ	Rule-Coverage	Legacy Master #3510
+silvar	സിൽവർ	Core	Legacy Master #3512
+simgilh--laif	സിംഗിൾ-ലൈഫ്	Rule-Coverage	Legacy Master #3513
+simgilh-laif	സിംഗിൾലൈഫ്	Rule-Coverage	Legacy Master #3514
+siRinch	സിറിഞ്ച്	Rule-Coverage	Legacy Master #3515
+sitkoam	സിറ്റ്കോം	Core	Legacy Master #3516
+ska	സ്ക	Core	Legacy Master #3517
+skha	സ്ഖ	Core	Legacy Master #3519
+sla	സ്ല	Core	Legacy Master #3521
+sma	സ്മ	Core	Legacy Master #3523
+sna	സ്ന	Core	Legacy Master #3525
+soaftnes	സോഫ്റ്റ്നെസ്	Core	Legacy Master #3527
+sOft-veyar	സോഫ്റ്റ്‌വെയർ	Core	Legacy Master #3528
+sOLAr	സോളാർ	Rule-Coverage	Legacy Master #3529
+spa	സ്പ	Core	Legacy Master #3530
+spha	സ്ഫ	Core	Legacy Master #3532
+spoarts	സ്പോർട്സ്	Rule-Coverage	Legacy Master #3534
+spOrts	സ്പോർട്സ്	Core	Legacy Master #3535
+sr	സൃ	Core	Legacy Master #3536
+sra	സ്ര	Core	Legacy Master #3537
+srAv	സ്രാവ്	Core	Legacy Master #3539
+ssa	സ്സ	Core	Legacy Master #3541
+sta	സ്റ്റ	Core	Legacy Master #3543
+steem	സ്റ്റീം	Core	Legacy Master #3545
+stha	സ്ത	Core	Legacy Master #3546
+sthha	സ്ഥ	Core	Legacy Master #3548
+sthree	സ്ത്രീ	Rule-Coverage	Legacy Master #3549
+street	സ്ട്രീറ്റ്	Core	Legacy Master #3550
+stres	സ്ട്രെസ്	Rule-Coverage	Legacy Master #3551
+strimg	സ്ട്രിംഗ്	Rule-Coverage	Legacy Master #3552
+strO	സ്ട്രോ	Core	Legacy Master #3553
+stta	സ്ട	Core	Legacy Master #3555
+sttreet	സ്ട്രീറ്റ്	Core	Legacy Master #3557
+su	സു	Core	Legacy Master #3558
+sub-hi	സുബ്ഹി	Rule-Coverage	Legacy Master #3559
+surEsh	സുരേഷ്	Rule-Coverage	Legacy Master #3560
+suu	സൂ	Core	Legacy Master #3562
+sva	സ്വ	Core	Legacy Master #3564
+svaathanthrya	സ്വാതന്ത്ര്യ	Rule-Coverage	Legacy Master #3565
+svam	സ്വം	Rule-Coverage	Legacy Master #3566
+svaram	സ്വരം	Rule-Coverage	Legacy Master #3568
+sya	സ്യ	Core	Legacy Master #3570
+T-ha	ട്ഹ	Core	Legacy Master #3573
+t-ha	റ്റ്ഹ	Core	Legacy Master #3574
+t-hta	റ്റ്ഹ്റ്റ	Core	Legacy Master #3577
+t-htha	റ്റ്ഹ്ത	Core	Legacy Master #3578
+t-hwa	റ്റ്ഹ്വ	Core	Legacy Master #3579
+t-tha	റ്റ്ത	Core	Legacy Master #3586
+t-tta	റ്റ്ട	Core	Legacy Master #3587
+t#ai	റൈറ	Rule-Coverage	Legacy Master #3588
+t#au#	റെറൗ	Rule-Coverage	Legacy Master #3589
+T`ha	ട്ഹ	Core	Legacy Master #3611
+t`ha	റ്റ്ഹ	Core	Legacy Master #3612
+t`hta	റ്റ്ഹ്റ്റ	Core	Legacy Master #3615
+t`htha	റ്റ്ഹ്ത	Core	Legacy Master #3616
+t`hwa	റ്റ്ഹ്വ	Core	Legacy Master #3617
+t`R`	റ്റ‌്ര്	Glyph-Shaping	Unicode 17.0 glyph-shaping parity
+t`rr	റ്റ്റ്	Rule-Coverage	Legacy Master #3627
+t`rrO	റ്റ്റോ	Rule-Coverage	Legacy Master #3628
+t`tha	റ്റ്ത	Core	Legacy Master #3631
+t`tta	റ്റ്ട	Core	Legacy Master #3632
+TENimng	ടേണിംങ്	Rule-Coverage	Legacy Master #3634
+th-bh	ത്‌ഭ്	Rule-Coverage	Legacy Master #3635
+th-bha	ത്‌ഭ	Core	Legacy Master #3636
+th-ha	ത്ഹ	Core	Legacy Master #3637
+th-hwa	ത്ഹ്വ	Core	Legacy Master #3638
+th-la	ത്‌ല	Core	Legacy Master #3639
+th-lo	ത്‌ലൊ	Rule-Coverage	Legacy Master #3640
+th-ma	ത്‌മ	Core	Legacy Master #3641
+th-mI	ത്‌മീ	Rule-Coverage	Legacy Master #3642
+th-mU	ത്‌മൂ	Rule-Coverage	Legacy Master #3643
+th-na	ത്‌ന	Core	Legacy Master #3644
+th-ne	ത്‌നെ	Rule-Coverage	Legacy Master #3645
+th-nE	ത്‌നേ	Rule-Coverage	Legacy Master #3646
+th-nI	ത്‌നീ	Rule-Coverage	Legacy Master #3647
+th-no	ത്‌നൊ	Rule-Coverage	Legacy Master #3648
+th-nO	ത്‌നോ	Rule-Coverage	Legacy Master #3649
+th-nu	ത്‌നു	Rule-Coverage	Legacy Master #3650
+th-nU	ത്‌നൂ	Rule-Coverage	Legacy Master #3651
+th-r	ത്ർ	Core	Legacy Master #3652
+th-ra	ത്‌ര	Core	Legacy Master #3653
+th-sa	ത്‌സ	Core	Legacy Master #3654
+th-ta	ത്റ്റ	Core	Legacy Master #3655
+th-tha	ത്‌ത	Rule-Coverage	Legacy Master #3656
+th-thha	ത്‌ഥ	Core	Legacy Master #3657
+th-u	ത്ഉ	Core	Legacy Master #3658
+th-uu	ത്ഊ	Core	Legacy Master #3659
+th-va	ത്‌വ	Core	Legacy Master #3660
+th-wa	ത്‌വ	Core	Legacy Master #3661
+th-ya	ത്‌യ	Core	Legacy Master #3662
+th`	ത്	Core	Legacy Master #3663
+th`bha	ത്ഭ	Core	Legacy Master #3664
+th`ha	ത്ഹ	Core	Legacy Master #3665
+th`hwa	ത്ഹ്വ	Core	Legacy Master #3666
+th`la	ത‌്ല	Glyph-Shaping	Unicode 17.0 glyph-shaping parity
+th`ma	ത്മ	Core	Legacy Master #3668
+th`na	ത്ന	Core	Legacy Master #3669
+th`r	ത‌ൃ	Core	Legacy Master #3670
+th`ra	ത‌്ര	Glyph-Shaping	Unicode 17.0 glyph-shaping parity
+th`sa	ത്സ	Core	Legacy Master #3672
+th`ta	ത്റ്റ	Core	Legacy Master #3673
+th`tha	ത്ത	Core	Legacy Master #3674
+th`thha	ത്ഥ	Core	Legacy Master #3675
+th`u	ത‌ു	Core	Legacy Master #3676
+th`uu	ത‌ൂ	Core	Legacy Master #3677
+th`va	ത‌്വ	Glyph-Shaping	Unicode 17.0 glyph-shaping parity
+th`wa	ത‌്വ	Glyph-Shaping	Unicode 17.0 glyph-shaping parity
+th`ya	ത‌്യ	Glyph-Shaping	Unicode 17.0 glyph-shaping parity
+thaayruchi	തായ്രുചി	Core	Legacy Master #3681
+thaazh-vaaram	താഴ്‌വാരം	Core	Legacy Master #3682
+thaazh-voa	താഴ്‌വോ	Core	Legacy Master #3683
+thaazh`voa	താഴ‌്വോ	Core	Legacy Master #3684
+thaazhvaaram	താഴ്വാരം	Core	Legacy Master #3685
+thah-liya	തഹ്‌ലിയ	Core	Legacy Master #3686
+thamizh-naaT	തമിഴ്‌നാട്	Rule-Coverage	Legacy Master #3687, #3688
+thamizh-nAT	തമിഴ്‌നാട്	Rule-Coverage	Legacy Master #3689
+thamizh`naaT	തമിഴ്നാട്	Core	Legacy Master #3690
+thant#eattam	തൻേറടം	Rule-Coverage	Legacy Master #3691
+thathta	തത്ത	Rule-Coverage	Legacy Master #3692
+thaththa	തത്ത	Rule-Coverage	Legacy Master #3693
+thbha	ത്ഭ	Core	Legacy Master #3694
+thh-la	ഥ്ല	Core	Legacy Master #3695
+thh-ma	ഥ്‌മ	Core	Legacy Master #3696
+thh-na	ഥ്‌ന	Core	Legacy Master #3697
+thh-ra	ഥ്‌ര	Core	Legacy Master #3698
+thh-u	ഥ്ഉ	Core	Legacy Master #3699
+thh-uu	ഥ്ഊ	Core	Legacy Master #3700
+thh-wa	ഥ്‌വ	Core	Legacy Master #3701
+thh-ya	ഥ്‌യ	Core	Legacy Master #3702
+thh`la	ഥ‌്ല	Glyph-Shaping	Unicode 17.0 glyph-shaping parity
+thh`ma	ഥ്മ	Core	Legacy Master #3704
+thh`na	ഥ്ന	Core	Legacy Master #3705
+thh`ra	ഥ‌്ര	Glyph-Shaping	Unicode 17.0 glyph-shaping parity
+thh`u	ഥ‌ു	Core	Legacy Master #3707
+thh`uu	ഥ‌ൂ	Core	Legacy Master #3708
+thh`wa	ഥ‌്വ	Glyph-Shaping	Unicode 17.0 glyph-shaping parity
+thh`ya	ഥ‌്യ	Glyph-Shaping	Unicode 17.0 glyph-shaping parity
+thhla	ഥ്ല	Core	Legacy Master #3711
+thhma	ഥ്മ	Core	Legacy Master #3712
+thhna	ഥ്ന	Core	Legacy Master #3713
+thhra	ഥ്ര	Core	Legacy Master #3714
+thhu	ഥു	Core	Legacy Master #3715
+thhuu	ഥൂ	Core	Legacy Master #3717
+thhya	ഥ്യ	Core	Legacy Master #3718
+thiv-re	തിവ്‌രെ	Rule-Coverage	Legacy Master #3719
+thla	ത്ല	Core	Legacy Master #3720
+thma	ത്മ	Core	Legacy Master #3722
+thna	ത്ന	Core	Legacy Master #3724
+thnya	ത്ന്യ	Core	Legacy Master #3726
+thOLUr	തോളൂർ	Rule-Coverage	Legacy Master #3727
+thOlvi	തോൽവി	Core	Legacy Master #3728
+thr	തൃ	Core	Legacy Master #3729
+thra	ത്ര	Core	Legacy Master #3730
+thrI	ത്രീ	Core	Legacy Master #3732
+thrshnha	തൃഷ്ണ	Core	Legacy Master #3734
+thsa	ത്സ	Core	Legacy Master #3735
+tht-ha	ത്ത്ഹ	Core	Legacy Master #3737
+tht`ha	ത്ത്ഹ	Core	Legacy Master #3738
+ththa	ത്ത	Core	Legacy Master #3739
+ththha	ത്ഥ	Core	Legacy Master #3740
+thu	തു	Core	Legacy Master #3741
+thuttangngi	തുടങ്ങി	Core	Legacy Master #3743
+thuu	തൂ	Core	Legacy Master #3744
+thva	ത്വ	Core	Legacy Master #3746
+thya	ത്യ	Core	Legacy Master #3748
+ti	റ്റി	Core	Legacy Master #3750
+TlA	ട്ലാ	Core	Legacy Master #3752
+Tle	ട്ലെ	Core	Legacy Master #3754
+TlE	ട്ലേ	Core	Legacy Master #3755
+Tli	ട്ലി	Core	Legacy Master #3758
+TlI	ട്ലീ	Core	Legacy Master #3759
+Tlo	ട്ലൊ	Core	Legacy Master #3762
+TlO	ട്ലോ	Core	Legacy Master #3763
+Tlu	ട്ലു	Core	Legacy Master #3766
+TlU	ട്ലൂ	Core	Legacy Master #3767
+TOL	ടോൾ	Rule-Coverage	Legacy Master #3770
+tr	റ്റൃ	Rule-Coverage	Legacy Master #3772
+tR	റ്റൃ	Core	Legacy Master #3773
+tra	റ്റ്ര	Core	Legacy Master #3774
+traam	റ്റ്രാം	Core	Legacy Master #3775
+TrOL	ട്രോൾ	Rule-Coverage	Legacy Master #3777
+trr	റ്റ്‌റ്	Rule-Coverage	Legacy Master #3779
+tt-ha	ട്ഹ	Core	Legacy Master #3780
+tt-r	ട്ർ	Core	Legacy Master #3781
+tt-ra	ട്‌ര	Core	Legacy Master #3782
+tt-ta	ട്റ്റ	Core	Legacy Master #3783
+tt-tta	ട്‌ട	Rule-Coverage	Legacy Master #3784
+tt-u	ട്ഉ	Core	Legacy Master #3785
+tt-uu	ട്ഊ	Core	Legacy Master #3786
+tt-va	ട്‌വ	Core	Legacy Master #3787
+tt-ya	ട്‌യ	Core	Legacy Master #3788
+tt`ha	ട്ഹ	Core	Legacy Master #3789
+tt`r	ട‌ൃ	Core	Legacy Master #3790
+tt`ra	ട‌്ര	Glyph-Shaping	Unicode 17.0 glyph-shaping parity
+tt`ta	ട്റ്റ	Core	Legacy Master #3792
+tt`tta	ട്ട	Core	Legacy Master #3793
+tt`u	ട‌ു	Core	Legacy Master #3794
+tt`uu	ട‌ൂ	Core	Legacy Master #3795
+tt`va	ട‌്വ	Glyph-Shaping	Unicode 17.0 glyph-shaping parity
+tt`ya	ട‌്യ	Glyph-Shaping	Unicode 17.0 glyph-shaping parity
+ttaab-let	ടാബ്‌ലെറ്റ്	Core	Legacy Master #3798
+tth-u	ഠ്ഉ	Core	Legacy Master #3799
+tth-uu	ഠ്ഊ	Core	Legacy Master #3800
+tth-ya	ഠ്‌യ	Core	Legacy Master #3801
+tth`u	ഠ‌ു	Core	Legacy Master #3802
+tth`uu	ഠ‌ൂ	Core	Legacy Master #3803
+tth`ya	ഠ‌്യ	Glyph-Shaping	Unicode 17.0 glyph-shaping parity
+tthu	ഠു	Core	Legacy Master #3805
+tthuu	ഠൂ	Core	Legacy Master #3807
+tthya	ഠ്യ	Core	Legacy Master #3808
+ttoak-shoa	ടോക്‌ഷോ	Core	Legacy Master #3809
+ttr	ടൃ	Core	Legacy Master #3810
+ttra	ട്ര	Core	Legacy Master #3811
+ttraans-leat	ട്രാൻസ്‌ലേറ്റ്	Core	Legacy Master #3812
+ttrE	ട്രേ	Core	Legacy Master #3814
+ttrip	ട്രിപ്	Core	Legacy Master #3816
+tttta	ട്ട	Core	Legacy Master #3817
+ttu	ടു	Core	Legacy Master #3818
+ttuu	ടൂ	Core	Legacy Master #3820
+ttva	ട്വ	Core	Legacy Master #3822
+ttvitar	ട്വിറ്റർ	Core	Legacy Master #3824
+ttya	ട്യ	Core	Legacy Master #3825
+u-u	ഉഉ	Core	Legacy Master #3827
+U-U	ഊഊ	Core	Legacy Master #3828
+u-uu	ഉഊ	Core	Legacy Master #3829
+uaa	ഊൗ	Elongation	Legacy Master #3833
+uaTTi	ഊട്ടി	Rule-Coverage	Legacy Master #3835
+ul-kka	ഉൽക്ക	Core	Legacy Master #3836
+ul`-kka	ഉല്‌ക്ക	Core	Legacy Master #3837
+ul`kka	ഉല്ക്ക	Core	Horizontal LA+VIRAMA+KKA via backtick
+ula	ഉല	Rule-Coverage	Legacy Master #3839
+ulhlha	ഉള്ള	Rule-Coverage	Legacy Master #3841
+ulkka	ഉൽക്ക	Core	Legacy Master #3842
+uLla	ഉള്ള	Rule-Coverage	Legacy Master #3843
+uLLa	ഉള്ള	Rule-Coverage	Legacy Master #3844
+ullh	ഉള്ള്	Rule-Coverage	Legacy Master #3847
+um-m	ഉംം	Elongation	Legacy Master #3852
+um-m-m	ഉംംം	Elongation	Legacy Master #3853
+umma	ഉമ്മ	Rule-Coverage	Legacy Master #3855
+unhma	ഉണ്മ	Rule-Coverage	Legacy Master #3857
+unhta	ഉണ്ട	Rule-Coverage	Legacy Master #3858
+unnam	ഉന്നം	Rule-Coverage	Legacy Master #3859
+untta	ഉണ്ട	Rule-Coverage	Legacy Master #3860
+Ura	ഊര	Rule-Coverage	Legacy Master #3861
+ushNam	ഉഷ്ണം	Core	Legacy Master #3863
+UU	ഊൗ	Elongation	Legacy Master #3864
+uu-rr	ഊഋ	Core	Legacy Master #3865
+uu-u	ഊഉ	Core	Legacy Master #3866
+uurjam	ഊർജം	Rule-Coverage	Legacy Master #3868
+uurvvaram	ഊർവ്വരം	Core	Legacy Master #3870
+uuttt	ഊട്ട്	Rule-Coverage	Legacy Master #3871
+uuu	ഊൗ	Elongation	Legacy Master #3872
+uuuuuuu	ഊൗൗൗൗൗ	Elongation	Legacy Master #3874
+uv-voa	ഉവ്‌വോ	Core	Legacy Master #3875
+uv`voa	ഉവ‌്വോ	Rule-Coverage	Legacy Master #3876
+uVa	ഉവ്വ	Rule-Coverage	Legacy Master #3877
+uW	ഉവ്വ്	Rule-Coverage	Legacy Master #3879
+v-la	വ്‌ല	Core	Legacy Master #3881
+v-r	വ്ർ	Core	Legacy Master #3882
+v-ra	വ്‌ര	Core	Legacy Master #3883
+v-u	വ്ഉ	Core	Legacy Master #3884
+v-uu	വ്ഊ	Core	Legacy Master #3885
+v-va	വ്‌വ	Core	Legacy Master #3886
+v-ya	വ്‌യ	Core	Legacy Master #3887
+v`la	വ‌്ല	Glyph-Shaping	Unicode 17.0 glyph-shaping parity
+v`r	വ‌ൃ	Core	Legacy Master #3889
+v`ra	വ‌്ര	Glyph-Shaping	Unicode 17.0 glyph-shaping parity
+v`u	വ‌ു	Core	Legacy Master #3891
+v`uu	വ‌ൂ	Core	Legacy Master #3892
+v`va	വ‌്വ	Core	Legacy Master #3893
+v`wa	വ‌്വ	Rule-Coverage	Legacy Master #3894
+v`ya	വ‌്യ	Glyph-Shaping	Unicode 17.0 glyph-shaping parity
+va-n	വൻ	Core	Legacy Master #3896
+vAA	വാാ	Elongation	Legacy Master #3897
+vaaa	വാാ	Elongation	Legacy Master #3898
+vaaL	വാൾ	Rule-Coverage	Legacy Master #3900
+vaal-miiki	വാൽമീകി	Core	Legacy Master #3901
+vaal`-miiki	വാല്‌മീകി	Core	Legacy Master #3902
+vaal`miiki	വാല്മീകി	Core	Horizontal LA+VIRAMA+MA via backtick
+vaalh	വാൾ	Rule-Coverage	Legacy Master #3906
+vaalmiiki	വാൽമീകി	Core	Legacy Master #3907
+vaangmayam	വാങ്മയം	Core	Legacy Master #3909
+vaanrrIdt	വാൻറീഡ്	Core	Legacy Master #3910
+vaarththa	വാർത്ത	Rule-Coverage	Legacy Master #3912
+vaathth	വാത്ത്	Core	Legacy Master #3913
+vaayrOgam	വായ്രോഗം	Core	Legacy Master #3914
+vaaZ	വാഴ്	Rule-Coverage	Legacy Master #3915
+vais-mens	വൈസ്‌മെൻസ്	Rule-Coverage	Legacy Master #3917
+vala	വല	Rule-Coverage	Legacy Master #3918
+van--durantham	വൻ-ദുരന്തം	Rule-Coverage	Legacy Master #3920
+van-durantham	വൻദുരന്തം	Rule-Coverage	Legacy Master #3921
+van-yavanika	വൻയവനിക	Core	Legacy Master #3922
+vaNNam	വണ്ണം	Rule-Coverage	Legacy Master #3923
+vaNnam	വണ്ണം	Rule-Coverage	Legacy Master #3924
+varaN-NtO	വരൺണ്ടോ	Core	Legacy Master #3926
+varaN`NtO	വരണ്ണ്ടോ	Rule-Coverage	Legacy Master #3927
+varaN~NTO	വരണ്ണ്ടോ	Rule-Coverage	Legacy Master #3928
+varanh-nhtoa	വരൺണ്ടോ	Core	Legacy Master #3929
+varanh`nhtoa	വരണ്‌ണ്ടോ	Core	Legacy Master #3930
+vargam	വർഗം	Rule-Coverage	Legacy Master #3931
+varNam	വർണം	Rule-Coverage	Legacy Master #3932
+varumlloa	വരുംല്ലോ	Rule-Coverage	Legacy Master #3933
+varuu	വരൂ	Rule-Coverage	Legacy Master #3934
+vay-yea	വയ്‌യേ	Core	Legacy Master #3935
+vay`yea	വയ‌്യേ	Rule-Coverage	Legacy Master #3936
+vaYa	വയ്യ	Rule-Coverage	Legacy Master #3937
+vayarrkatti	വയറ്കടി	Core	Legacy Master #3939
+vayy#E	വയ‌്യേ	Rule-Coverage	Legacy Master #3940
+vayy#ea	വയ‌്യേ	Core	Legacy Master #3941
+vayya#	വയ‌്യ	Rule-Coverage	Legacy Master #3942
+vazam	വശം	Rule-Coverage	Legacy Master #3943
+ve-LLam	വെള്ളം	Core	Legacy Master #3944
+veLLam	വെള്ളം	Core	Fixed valid spelling of വെള്ളം (replaced invalid ve`LLam)
+veanhta	വേണ്ട	Core	Legacy Master #3946
+vENamnn	വേണംന്ന്	Rule-Coverage	Legacy Master #3948
+vENta	വേണ്ട	Core	Legacy Master #3949
+vERshan	വേറ്ഷൻ	Core	Legacy Master #3950
+veyl	വെയ്ൽ	Core	Legacy Master #3951
+veyt	വെയ്റ്റ്	Core	Legacy Master #3953
+vidtdthi	വിഡ്ഢി	Rule-Coverage	Legacy Master #3956
+vil--vaTTam	വിൽ-വട്ടം	Rule-Coverage	Legacy Master #3957
+vil-mar	വിൽമർ	Core	Legacy Master #3958
+vil-vaTTam	വിൽവട്ടം	Rule-Coverage	Legacy Master #3959
+viLi	വിളി	Rule-Coverage	Legacy Master #3960
+vilvaadri	വില്വാദ്രി	Rule-Coverage	Legacy Master #3962
+vilyam	വില്യം	Rule-Coverage	Legacy Master #3963
+vla	വ്ല	Core	Legacy Master #3965
+vr	വൃ	Core	Legacy Master #3967
+vra	വ്ര	Core	Legacy Master #3968
+vu	വു	Core	Legacy Master #3970
+vuu	വൂ	Core	Legacy Master #3972
+vva	വ്വ	Core	Legacy Master #3974
+vya	വ്യ	Core	Legacy Master #3976
+w-wa	വ്‌വ	Core	Legacy Master #3978
+w`wa	വ‌്വ	Core	Legacy Master #3979
+waashimgtaN	വാഷിംഗ്റ്റൺ	Core	Legacy Master #3980
+waashimgttaN	വാഷിംഗ്ടൺ	Core	Legacy Master #3981
+waaTs-aapp	വാട്സ്ആപ്പ്	Core	Legacy Master #3982
+waatsaap	വാറ്റ്സാപ്	Core	Legacy Master #3983
+wala	വല	Rule-Coverage	Legacy Master #3984
+xa	ക്സ	Rule-Coverage	Legacy Master #3986
+xrr`	ക്സ്റ്	Core	Legacy Master #3988
+y-cha	യ്‌ച	Core	Legacy Master #3989
+y-ka	യ്‌ക	Core	Legacy Master #3990
+y-ma	യ്‌മ	Core	Legacy Master #3991
+y-n	യ്‌ൻ	Core	Legacy Master #3992
+y-na	യ്‌ന	Core	Legacy Master #3993
+y-pa	യ്‌പ	Core	Legacy Master #3994
+y-ra	യ്‌ര	Core	Legacy Master #3995
+y-Ra	യ്റ	Core	Legacy Master #3996
+y-tha	യ്‌ത	Core	Legacy Master #3997
+y-u	യ്ഉ	Core	Legacy Master #3998
+y-uu	യ്ഊ	Core	Legacy Master #3999
+y-va	യ്‌വ	Core	Legacy Master #4000
+y-ya	യ്‌യ	Core	Legacy Master #4001
+y`cha	യ്ച	Core	Legacy Master #4002
+y`ka	യ്ക	Core	Legacy Master #4003
+y`ma	യ്മ	Core	Legacy Master #4004
+y`n	യ്ൻ	Core	Legacy Master #4005
+y`na	യ്ന	Core	Legacy Master #4006
+y`pa	യ്പ	Core	Legacy Master #4007
+y`ra	യ‌്ര	Glyph-Shaping	Unicode 17.0 glyph-shaping parity
+y`Ra	യ്റ	Core	Legacy Master #4009
+y`tha	യ്ത	Core	Legacy Master #4010
+y`u	യ‌ു	Core	Legacy Master #4011
+y`uu	യ‌ൂ	Core	Legacy Master #4012
+y`va	യ‌്വ	Core	Legacy Master #4013
+y`ya	യ‌്യ	Core	Legacy Master #4014
+yadu	യദു	Rule-Coverage	Legacy Master #4015
+ycha	യ്ച	Core	Legacy Master #4017
+yka	യ്ക	Core	Legacy Master #4019
+yl	യ്ൽ	Rule-Coverage	Legacy Master #4021
+yma	യ്മ	Core	Legacy Master #4023
+yn`	യ്ന്	Core	Legacy Master #4025
+yna	യ്ന	Core	Legacy Master #4026
+ypa	യ്പ	Core	Legacy Master #4028
+yra	യ്ര	Core	Legacy Master #4030
+ytha	യ്ത	Core	Legacy Master #4032
+yu	യു	Core	Legacy Master #4034
+yu--e--i	യു-എ-ഇ	Rule-Coverage	Legacy Master #4035
+yu--E--i	യു-ഏ-ഇ	Rule-Coverage	Legacy Master #4036
+yu-e-i	യുഎഇ	Rule-Coverage	Legacy Master #4037
+yu-E-i	യുഏഇ	Rule-Coverage	Legacy Master #4038
+yuu	യൂ	Core	Legacy Master #4040
+yva	യ്വ	Core	Legacy Master #4042
+yy#a	യ‌്യ	Core	Legacy Master #4044
+yya	യ്യ	Core	Legacy Master #4045
+yya#	യ‌്യ	Core	Legacy Master #4046
+z-cha	ശ്‌ച	Core	Legacy Master #4048
+z-chha	ശ്‌ഛ	Core	Legacy Master #4049
+z-ha	ശ്ഹ	Core	Legacy Master #4050
+z-hva	ശ്ഹ്വ	Core	Legacy Master #4051
+z-la	ശ്‌ല	Core	Legacy Master #4052
+z-ma	ശ്‌മ	Core	Legacy Master #4053
+z-na	ശ്‌ന	Core	Legacy Master #4054
+z-r	ശ്ർ	Core	Legacy Master #4055
+z-ra	ശ്‌ര	Core	Legacy Master #4056
+z-u	ശ്ഉ	Core	Legacy Master #4057
+z-uu	ശ്ഊ	Core	Legacy Master #4058
+z-va	ശ്‌വ	Core	Legacy Master #4059
+z-ya	ശ്‌യ	Core	Legacy Master #4060
+z-za	ശ്‌ശ	Rule-Coverage	Legacy Master #4061
+z`cha	ശ്ച	Core	Legacy Master #4062
+z`chha	ശ്ഛ	Core	Legacy Master #4063
+z`ha	ശ്ഹ	Core	Legacy Master #4064
+z`hva	ശ്ഹ്വ	Core	Legacy Master #4065
+z`la	ശ‌്ല	Glyph-Shaping	Unicode 17.0 glyph-shaping parity
+z`ma	ശ്മ	Core	Legacy Master #4067
+z`na	ശ്ന	Core	Legacy Master #4068
+z`r	ശ‌ൃ	Core	Legacy Master #4069
+z`ra	ശ‌്ര	Glyph-Shaping	Unicode 17.0 glyph-shaping parity
+z`u	ശ‌ു	Core	Legacy Master #4071
+z`uu	ശ‌ൂ	Core	Legacy Master #4072
+z`va	ശ‌്വ	Glyph-Shaping	Unicode 17.0 glyph-shaping parity
+z`ya	ശ‌്യ	Glyph-Shaping	Unicode 17.0 glyph-shaping parity
+z`za	ശ്ശ	Core	Legacy Master #4075
+zaarng-ga	ശാർങ്ഗ	Core	Legacy Master #4076
+zaarng`ga	ശാർങ്ഗ	Rule-Coverage	Legacy Master #4077
+zcha	ശ്ച	Core	Legacy Master #4078
+zchha	ശ്ഛ	Core	Legacy Master #4080
+zh-cha	ഴ്‌ച	Core	Legacy Master #4081
+zh-ka	ഴ്‌ക	Core	Legacy Master #4082
+zh-ma	ഴ്‌മ	Core	Legacy Master #4083
+zh-na	ഴ്‌ന	Core	Legacy Master #4084
+zh-pa	ഴ്‌പ	Core	Legacy Master #4085
+zh-sa	ഴ്‌സ	Core	Legacy Master #4086
+zh-tha	ഴ്‌ത	Core	Legacy Master #4087
+zh-u	ഴ്ഉ	Core	Legacy Master #4088
+zh-uu	ഴ്ഊ	Core	Legacy Master #4089
+zh-va	ഴ്‌വ	Core	Legacy Master #4090
+zh`cha	ഴ്ച	Core	Legacy Master #4091
+zh`ka	ഴ്ക	Core	Legacy Master #4092
+zh`ma	ഴ്മ	Core	Legacy Master #4093
+zh`na	ഴ്ന	Core	Legacy Master #4094
+zh`pa	ഴ്പ	Core	Legacy Master #4095
+zh`sa	ഴ്സ	Core	Legacy Master #4096
+zh`tha	ഴ്ത	Core	Legacy Master #4097
+zh`u	ഴ‌ു	Core	Legacy Master #4098
+zh`uu	ഴ‌ൂ	Core	Legacy Master #4099
+zh`va	ഴ‌്വ	Core	Legacy Master #4100
+zhcha	ഴ്ച	Core	Legacy Master #4101
+zhka	ഴ്ക	Core	Legacy Master #4102
+zhma	ഴ്മ	Core	Legacy Master #4104
+zhna	ഴ്ന	Core	Legacy Master #4106
+zhpa	ഴ്പ	Core	Legacy Master #4108
+zhsa	ഴ്സ	Core	Legacy Master #4110
+zhtha	ഴ്ത	Core	Legacy Master #4112
+zhu	ഴു	Core	Legacy Master #4113
+zhuu	ഴൂ	Core	Legacy Master #4115
+zhva	ഴ്വ	Core	Legacy Master #4117
+zla	ശ്ല	Core	Legacy Master #4119
+zma	ശ്മ	Core	Legacy Master #4121
+zna	ശ്ന	Core	Legacy Master #4123
+zr	ശൃ	Core	Legacy Master #4125
+zra	ശ്ര	Core	Legacy Master #4126
+zu	ശു	Core	Legacy Master #4128
+zuu	ശൂ	Core	Legacy Master #4130
+zva	ശ്വ	Core	Legacy Master #4132
+zya	ശ്യ	Core	Legacy Master #4134
+zza	ശ്ശ	Core	Legacy Master #4136
+3#1#	൩൧#	Phase0-BugFix	Verifies digits excluded from auto-ambi
+k~mo	ക്മൊ	Phase0-BugFix	Mozhi extension AqB: explicit virama forms conjunct ക്മൊ (use k-mo / k-mO for ZWNJ break)
+k~mO	ക്മോ	Phase0-BugFix	Mozhi extension AqB: explicit virama forms conjunct ക്മോ (use k-mo / k-mO for ZWNJ break)
+klaas-mOn	ക്ലാസ്‌മോൻ	Phase0-BugFix	Real Malayalam word fixing missing ZWNJ for ം + O
+k-Re	ക്റെ	Phase0-BugFix	Fixes missing Re after {Sep} (previously leaked '-')
+k--Re	ക്-റെ	Phase0-BugFix	Fixes missing Re after — (previously leaked '—')
+a-Re	അറെ	Phase0-BugFix	Post-separator Re after vowel
+a--Re	അ-റെ	Phase0-BugFix	Post-dash Re after vowel
+k-Rr	ക്റൃ	Phase0-BugFix	Fixes missing Rr after {Sep} (previously leaked '-')
+k--Rr	ക്-റൃ	Phase0-BugFix	Fixes missing Rr after — (previously leaked '—')
+k~R~	ക‌്ര്	Glyph-Shaping	Unicode 17.0 glyph-shaping parity
+k~Rq	ക‌്ര്	Glyph-Shaping	Unicode 17.0 glyph-shaping parity
+n~R~	ന‌്ര്	Glyph-Shaping	Unicode 17.0 glyph-shaping parity
+R~R~	റ‌്ര്	Glyph-Shaping	Unicode 17.0 glyph-shaping parity
+\41a	❶🅰	Commit-Style	Sticky Squared \4 mode stays Squared after circled digit 1
+\4A1a	🅰❶🅰	Commit-Style	Sticky Squared \4 mode stays Squared across letters and digits
+\40A	⓿🅰	Commit-Style	Sticky Squared \4 mode stays Squared after circled digit 0
+\31a	❶𝔞	Commit-Style	Fraktur after shared digit ❶
+\3A1a	𝔄❶𝔞	Commit-Style	Fraktur across shared digit ❶
+\30A	⓿𝔄	Commit-Style	Fraktur uppercase after shared digit ⓿
+\1chat	𝒸𝒽𝒶𝓉	Commit-Style	{commit} prevents Malayalam ch lookback inside Script
+\2Math	𝕄𝕒𝕥𝕙	Commit-Style	{commit} prevents Malayalam th lookback inside Double-Struck
+\3that	𝔱𝔥𝔞𝔱	Commit-Style	{commit} prevents Malayalam th lookback inside Fraktur
+\4chat	🅲🅷🅰🆃	Commit-Style	{commit} prevents Malayalam ch lookback inside Squared
+n-ccha	ൻച്ഛ	Commit-Style	Start.cch works after separator without +cc override
+n--ccha	ൻ-ച്ഛ	Commit-Style	Start.cch works after em-dash without +cc override
+k~ae	ക്ഏ	Commit-Style	{commit} on IndepVowel lets ae compose via അ+e
+p#	പ഼	Phase0-BugFix	Cycle step 1/3: virama ് -> ഼
+p##	പ഻	Phase0-BugFix	Cycle step 2/3: ഼ -> ഻
+p###	പ്	Phase0-BugFix	Cycle step 3/3 (wrap): ഻ -> ്
+m#	ൔ	Phase0-BugFix	Anusvara cycle step 1/5: ം -> ൔ
+m#####	ം	Standalone-Sign	Anusvara cycle step 5/5 (wrap): ഄ -> ം
+:heart	❤️	Shortcodes	Shortcode exact match
+:heart?	🧡	Related	Related emoji ? cycling step 1
+:sunf	🌻	Shortcodes	Shortcode live prefix prediction
+n`#	ന഼	Rule-BugFix	Explicit virama ന് + # cycles to circular virama ന഼ (never ഩ്)
+n`##	ന഻	Rule-BugFix	Explicit virama ന് + ## cycles to vertical virama ന഻ (never ഩ്)
+n`###	ന്	Rule-BugFix	Explicit virama ന് + ### wraps back to standard virama ന് (never ഩ്)
+n`####	ന഼	Rule-BugFix	Explicit virama ന് + #### stays on ന virama ring (never ഩ്)
+n`#####	ന഻	Rule-BugFix	Explicit virama ന് + ##### stays on ന virama ring (never ഩ്)
+n`######	ന്	Rule-BugFix	Explicit virama ന് + ###### wraps to ന് (never ഩ്)
+n~#	ന഼	Rule-BugFix	Tilde explicit virama ന് + # cycles to ന഼ (never ഩ്)
+n~##	ന഻	Rule-BugFix	Tilde explicit virama ന് + ## cycles to ന഻ (never ഩ്)
+n~###	ന്	Rule-BugFix	Tilde explicit virama ന് + ### wraps to ന് (never ഩ്)
+nq#	ന഼	Rule-BugFix	q explicit virama ന് + # cycles to ന഼ (never ഩ്)
+n#	ഩ്	Rule-BugFix	Chillu ൻ + # enters archaic alveolar nasal ഩ് (U+0D29 U+0D4D)
+n##	ഩ഼	Rule-BugFix	Chillu ൻ + ## cycles ഩ with circular virama ◌഼ (U+0D29 U+0D3C)
+n###	ഩ഻	Rule-BugFix	Chillu ൻ + ### cycles ഩ with vertical virama ◌഻ (U+0D29 U+0D3B)
+n####	ഩ്	Rule-BugFix	Chillu ൻ + #### wraps ഩ back to standard virama ഩ്
+n#####	ഩ഼	Rule-BugFix	Chillu ൻ + ##### stays on ഩ virama ring (ഩ഼)
+n######	ഩ഻	Rule-BugFix	Chillu ൻ + ###### stays on ഩ virama ring (ഩ഻)
+n#######	ഩ്	Rule-BugFix	Chillu ൻ + ####### wraps back to ഩ്
+an##	അഩ഼	Rule-BugFix	Medial chillu ൻ + ## cycles to ഩ഼ (U+0D29 U+0D3C)
+an###	അഩ഻	Rule-BugFix	Medial chillu ൻ + ### cycles to ഩ഻ (U+0D29 U+0D3B)
+n#a	ഩ	Rule-BugFix	Archaic alveolar nasal ഩ് + a opens to vowel-inherent ഩ (U+0D29)
+ky	കൈ	Rule-Coverage	Consonant + y yields diphthong ◌ൈ (U+0D48) before word end or consonant
+pythrkam	പൈതൃകം	Rule-Coverage	y for ◌ൈ alongside r for ◌ൃ in pythrkam -> പൈതൃകം
+dyvam	ദൈവം	Rule-Coverage	y for ◌ൈ before consonant in dyvam -> ദൈവം
+vydyan	വൈദ്യൻ	Rule-Coverage	y for ◌ൈ before consonant + post-base y before vowel in vydyan -> വൈദ്യൻ
+kylaasam	കൈലാസം	Rule-Coverage	y for ◌ൈ before consonant in kylaasam -> കൈലാസം
+thylam	തൈലം	Rule-Coverage	y for ◌ൈ after digraph th in thylam -> തൈലം
+nyr	നൈർ	Rule-Coverage	Chillu ൻ + y yields നൈ before consonant
+fry	ഫ്രൈ	Rule-Coverage	Virama + ry yields post-base ◌്രൈ at word end (fry -> ഫ്രൈ)
+Dry	ഡ്രൈ	Rule-Coverage	Virama + ry yields post-base ◌്രൈ at word end (Dry -> ഡ്രൈ)
+Try	ട്രൈ	Rule-Coverage	Virama + ry yields post-base ◌്രൈ at word end (Try -> ട്രൈ)
+fly	ഫ്ലൈ	Rule-Coverage	Consonant cluster + y yields ◌ൈ at word end (fly -> ഫ്ലൈ)
+styl	സ്റ്റൈൽ	Rule-Coverage	Consonant cluster + y yields ◌ൈ before consonant (styl -> സ്റ്റൈൽ)
+ky~	ക്യ്	Rule-Coverage	Explicit virama after ◌ൈ yields post-base ◌്യ് (ky~ -> ക്യ്)
+ky~a	ക്യ്അ	Rule-Coverage	Explicit virama + independent vowel after ◌ൈ resolves to ◌്യ്അ cleanly
+ky~aa	ക്യ്ആ	Rule-Coverage	Explicit virama + long independent vowel after ◌ൈ resolves to ◌്യ്ആ cleanly
+k_ya	ക‍്യ	Glyph-Shaping	Stacked joiner + y preserves ZWJ post-base ◌്യ instead of ◌ൈ
+k_~ya	ക‌്യ	Glyph-Shaping	Disconnected joiner + y preserves ZWNJ post-base ◌്യ instead of ◌ൈ
+kai-opp	കൈഒപ്പ്	Rule-Coverage	Hyphen separates ◌ൈ from following independent vowel in compounds
+kyyil	കൈയിൽ	Rule-Coverage	Double y after consonant yields ◌ൈ + യ് (kyyil -> കൈയിൽ)
+k-rga	ക്ർഗ	Rule-BugFix	Uniform r-chillu + g after virama (matches k-rka -> ക്ർക)
+R~a	റ്അ	Rule-BugFix	Vocalic R + explicit a -> റ്അ
+R`a	റ്അ	Rule-BugFix	Vocalic R + backtick a -> റ്അ
+Rqa	റ്അ	Rule-BugFix	Vocalic R + q a -> റ്അ
+R~aa	റ്ആ	Rule-BugFix	Vocalic R + ~aa -> റ്ആ via {commit}
+R~ai	റ്ഐ	Rule-BugFix	Vocalic R + ~ai -> റ്ഐ via {commit}
+R~au	റ്ഔ	Rule-BugFix	Vocalic R + ~au -> റ്ഔ via {commit}
+h~h	ഹ്ഹ്	Rule-BugFix	ഹ in {Break}h class: h~h -> ഹ്ഹ്
+h~ha	ഹ്ഹ	Rule-BugFix	ഹ in {Break}h class: h~ha -> ഹ്ഹ (matches h-ha)
+k~u	ക‌ു	Glyph-Shaping	Unicode 17.0 glyph-shaping parity (connected ZWJ sign)
+k~U	ക‌ൂ	Glyph-Shaping	Unicode 17.0 glyph-shaping parity (connected ZWJ sign)
+k~r	ക‌ൃ	Glyph-Shaping	Unicode 17.0 glyph-shaping parity (connected ZWJ sign)
+avanq	അവന്	Glyph-Shaping	Unicode 17.0 glyph-shaping parity
+qya	്യ	Standalone-Sign	Intentional standalone diacritic/sign or cycle wrap-around
+qra	്ര	Standalone-Sign	Intentional standalone diacritic/sign or cycle wrap-around
+++~ya	‍്യ	Glyph-Shaping	Unicode 17.0 glyph-shaping parity
+++~ra	‍്ര	Glyph-Shaping	Unicode 17.0 glyph-shaping parity
+rqva	ര്വ	Glyph-Shaping	Unicode 17.0 glyph-shaping parity
+r~va	ര്വ	Glyph-Shaping	Unicode 17.0 glyph-shaping parity
+kqra	ക‌്ര	Glyph-Shaping	Unicode 17.0 glyph-shaping parity
+thqla	ത‌്ല	Glyph-Shaping	Unicode 17.0 glyph-shaping parity
+yqya	യ‌്യ	Glyph-Shaping	Unicode 17.0 glyph-shaping parity
+kqya	ക‌്യ	Glyph-Shaping	Unicode 17.0 glyph-shaping parity
+l_ma	ല‍്മ	Glyph-Shaping	Uniform ZWJ subscript stack on ല via _
+th_pa	ത‍്പ	Glyph-Shaping	Unicode 17.0 glyph-shaping parity
+N_pa	ണ‍്പ	Glyph-Shaping	Unicode 17.0 glyph-shaping parity
+pp_pa	പ്പ‍്പ	Glyph-Shaping	Unicode 17.0 glyph-shaping parity
+y_ra	യ‍്ര	Glyph-Shaping	Unicode 17.0 glyph-shaping parity
+k_qra	ക‌്ര	Glyph-Shaping	Unicode 17.0 glyph-shaping parity (disconnected ZWNJ)
+k_~ra	ക‌്ര	Glyph-Shaping	Unicode 17.0 glyph-shaping parity (disconnected ZWNJ)
+k_qya	ക‌്യ	Glyph-Shaping	Unicode 17.0 glyph-shaping parity (disconnected ZWNJ)
+k_qva	ക‌്വ	Glyph-Shaping	Unicode 17.0 glyph-shaping parity (disconnected ZWNJ)
+th_qla	ത‌്ല	Glyph-Shaping	Unicode 17.0 glyph-shaping parity (disconnected ZWNJ)
+pOy-varU	പോയ്‌വരൂ	Glyph-Shaping	Unicode 17.0 glyph-shaping parity
+pon-thaaram	പൊൻതാരം	Glyph-Shaping	Unicode 17.0 glyph-shaping parity
+oun-_sa	ഔൻ‍്സ	Glyph-Shaping	Unicode 17.0 glyph-shaping parity
+n-_ra	ൻ‍്ര	Glyph-Shaping	Unicode 17.0 glyph-shaping parity
+vaal~-miiki	വാല്‌മീകി	Glyph-Shaping	Unicode 17.0 glyph-shaping parity
+r#va	ൎവ	Glyph-Shaping	Unicode 17.0 glyph-shaping parity
+t#qra	റ‍റ്ര	Glyph-Shaping	Option 6B: connected RA sign on old horizontal RRA+ZWJ+RRA (beyond Unicode 17.0)
+t#_ra	ററ‍്ര	Glyph-Shaping	Unicode 17.0 glyph-shaping parity
+ka++~ra	ക‍്ര	Glyph-Shaping	Unicode 17.0 glyph-shaping parity
+ka||~ra	ക‌്ര	Glyph-Shaping	Unicode 17.0 glyph-shaping parity
+n++~sa	ൻ‍്സ	Glyph-Shaping	Unicode 17.0 glyph-shaping parity
+TaXi	ടക്സി	Audit-Fix	Ruleset audit regression test
+maX	മക്സ്	Audit-Fix	Ruleset audit regression test
+boX	ബൊക്സ്	Audit-Fix	Ruleset audit regression test
+foX	ഫൊക്സ്	Audit-Fix	Ruleset audit regression test
+paXhE	പക്ഷേ	Audit-Fix	Ruleset audit regression test
+O_o	🤨	Audit-Fix	Ruleset audit regression test
+mahaa--rgvEdam	മഹാ-ഋഗ്വേദം	Audit-Fix	Ruleset audit regression test
+mahaa--rshi	മഹാ-ഋഷി	Audit-Fix	Ruleset audit regression test
+padm	പദ്മ്	Audit-Fix	Ruleset audit regression test
+pad-mam	പദ്മം	Audit-Fix	Ruleset audit regression test
+R~i	റ്ഇ	Audit-Fix	Ruleset audit regression test
+R~e	റ്എ	Audit-Fix	Ruleset audit regression test
+n~Ra	ന്റ	Audit-Fix	Ruleset audit regression test
+k-oa	ക്ഓ	Audit-Fix	Ruleset audit regression test
+1/2#	൴	Digits	Traditional Malayalam fraction 1/2 (U+0D74)
+1/4#	൳	Digits	Traditional Malayalam fraction 1/4 (U+0D73)
+3/4#	൵	Digits	Traditional Malayalam fraction 3/4 (U+0D75)
+1/8#	൷	Digits	Traditional Malayalam fraction 1/8 (U+0D77)
+1/16#	൶	Digits	Traditional Malayalam fraction 1/16 (U+0D76)
+3/16#	൸	Digits	Traditional Malayalam fraction 3/16 (U+0D78)
+1/5#	൞	Digits	Traditional Malayalam fraction 1/5 (U+0D5E)
+1/10#	൜	Digits	Traditional Malayalam fraction 1/10 (U+0D5C)
+1/20#	൛	Digits	Traditional Malayalam fraction 1/20 (U+0D5B)
+3/20#	൝	Digits	Traditional Malayalam fraction 3/20 (U+0D5D)
+1/40#	൙	Digits	Traditional Malayalam fraction 1/40 (U+0D59)
+1/80#	മ	Digits	Traditional Malayalam fraction 1/80 kaani
+3/80#	൚	Digits	Traditional Malayalam fraction 3/80 (U+0D5A)
+1/160#	൘	Digits	Traditional Malayalam fraction 1/160 (U+0D58)
+1/320#	പ്ത	Digits	Traditional Malayalam fraction 1/320 muntiri
+100#	൱	Digits	Malayalam archaic numeral hundred (U+0D71)
+1000#	൲	Digits	Malayalam archaic numeral thousand (U+0D72)
+I#	ൟ	Archival	Archaic letter II (U+0D5F; Maps.Variant)
+I#So	ൟശൊ	Archival	Granthappura archaic word ൟശൊ
+y#	ൕ	Archival	Archaic chillu y (U+0D55)
+Z#	ൖ	Archival	Archaic chillu lll (U+0D56)
+t##	ഺ്	Archival	Old-orthography റ്റ് chain step 2/2 (U+0D3A + virama)
+ta##	ഺ	Archival	Old-orthography റ്റ chain step 2/2 (U+0D3A)
+$100	₹100	Symbols	Indian Rupee currency sign (U+20B9)
+<-	←	Symbols	Leftwards arrow (U+2190)
+<->	↔	Symbols	Left-right arrow (U+2194)
+<=	⇐	Symbols	Leftwards double arrow (U+21D0)
+=>	⇒	Symbols	Rightwards double arrow (U+21D2)
+<=>	⇔	Symbols	Left-right double arrow (U+21D4)
+/\	🙏	Emoticons	Namaste / folded hands emoticon
+:'(	😢	Emoticons	Crying face emoticon
+:')	😂	Emoticons	Tears of joy emoticon
+:(	🙁	Emoticons	Frowning face emoticon
+:)	😊	Emoticons	Smiling face emoticon
+:*	😘	Emoticons	Kissing face emoticon
+:/	🤔	Emoticons	Thinking face emoticon
+:D	😃	Emoticons	Grinning face emoticon
+:O	😳	Emoticons	Flushed face emoticon
+:P	😛	Emoticons	Tongue-out face emoticon
+:S	😟	Emoticons	Worried face emoticon
+:\	😕	Emoticons	Confused face emoticon
+;)	😉	Emoticons	Winking face emoticon
+<3	❤️	Emoticons	Red heart emoticon
+>:(	😡	Emoticons	Angry face emoticon
+>:)	😈	Emoticons	Smiling devil emoticon
+^,	👍	Emoticons	Thumbs-up emoticon
+|O	🤦	Emoticons	Facepalm emoticon
+\o/	👏	Emoticons	Two-arms cheer emoticon via literal escape
+o/	ഒ/	Emoticons	Bare o/ stays Malayalam ഒ/ (does not hijack into 👏)
+\foo/	foo/	Literal	O(1) eng2 2-char pre-delim prevents o/ emoticon hijack in \foo/
+\go/link	go/link	Literal	O(1) eng2 2-char pre-delim preserves \go/link verbatim
+xD	😆	Emoticons	Laughing emoticon after x -> ക്സ്
+B)	😎	Emoticons	Sunglasses emoticon after B -> ബ്ബ്
+k_~u	ക‌ു	Glyph-Shaping	Row 10 disconnected u sign via -~ (ZWNJ)
+k_~U	ക‌ൂ	Glyph-Shaping	Row 10 disconnected uu sign via -~ (ZWNJ)
+k_~r	ക‌ൃ	Glyph-Shaping	Row 10 disconnected vocalic-R sign via -~ (ZWNJ)
+k_~R	ക‌ൃ	Glyph-Shaping	Row 10 disconnected vocalic-R sign via -~R (ZWNJ)
+k~r#	ക‌ൄ	Glyph-Shaping	Connected long vocalic-R sign (ZWJ + ◌ൄ; clean under Meta.Suspect)
+k_~r#	ക‌ൄ	Glyph-Shaping	Disconnected long vocalic-R sign (ZWNJ + ◌ൄ; clean under Meta.Suspect)
+k_~l#	കൢ	Glyph-Shaping	M1 fix: vocalic-L sign strips preceding ZWNJ cleanly
+N-_Ta	ൺ‍്ട	Glyph-Shaping	Row 13 chillu ൺ + stacked subscript via -_
+r-_ka	ർ‍്ക	Glyph-Shaping	Row 13 chillu ർ + stacked subscript via -_
+l-_pa	ൽ‍്പ	Glyph-Shaping	Row 13 chillu ൽ + stacked subscript via -_
+L-_ka	ൾ‍്ക	Glyph-Shaping	Row 13 chillu ൾ + stacked subscript via -_
+k#-_sa	ൿ‍്സ	Glyph-Shaping	Row 13 chillu ൿ + stacked subscript via -_
+th-pa	ത്പ	Glyph-Shaping	C1 fix: Row 11 ligature break th-pa via PlainCons
+k-pa	ക്പ	Glyph-Shaping	C1 fix: Row 11 ligature break k-pa via PlainCons
+k-Ta	ക്‌ട	Glyph-Shaping	C1 fix: Row 11 ligature break k-Ta via PlainCons
+T-Ta	ട്‌ട	Glyph-Shaping	C1 fix: Row 11 key-alias parity T-Ta == T-tta
+S-Sa	ശ്‌ശ	Glyph-Shaping	C1 fix: Row 11 key-alias parity S-Sa == z-za
+N~-Ta	ണ്‌ട	Glyph-Shaping	C1 fix: Row 14 chillu-base break N~-Ta
+N~-Da	ണ്‌ഡ	Glyph-Shaping	C1 fix: Row 14 chillu-base break N~-Da
+n~-da	ന്‌ദ	Glyph-Shaping	C1 fix: Row 14 chillu-base break n~-da
+n~-Ra	ന്‌റ	Glyph-Shaping	C1 fix: Row 14 ligature break n~-Ra
+n~-R	ന്‌റ്	Glyph-Shaping	C1 fix: Row 14 ligature break n~-R
+l~-pa	ല്‌പ	Glyph-Shaping	C1 fix: Row 14 chillu-base break l~-pa
+d-ga	ദ്ഗ	Glyph-Shaping	C1 fix: Row 11 ligature break d-ga
+kmla	ക്മ്ല	Glyph-Shaping	C1 fix: മ added to #231 removes spurious ZWNJ in kmla
+k~cha	ക്ച	Rule-BugFix	Mozhi extension AqB: explicit virama forms conjunct ക്ച (use - or x for ZWNJ break)
+n~cha	ന്ച	Rule-BugFix	C2 fix: context-scoped ambi fixes n~cha (no longer ന്ഛ)
+k~chha	ക്ഛ	Rule-BugFix	Mozhi extension AqB: explicit virama forms conjunct ക്ഛ (use - or x for ZWNJ break)
+k~ccha	ക്ച്ഛ	Rule-BugFix	Mozhi extension AqB: explicit virama forms conjunct ക്ച്ഛ (use - or x for ZWNJ break)
+k_n	ക‍്ന്	Glyph-Shaping	C3 fix: stacked bare n stays base ന് after ZWJ+◌്
+k_nja	ക‍്ഞ	Glyph-Shaping	C3 fix: stacked n+j forms palatal ഞ് after ZWJ+◌്
+k_lka	ക‍്ല്ക	Glyph-Shaping	C3 fix: stacked medial l stays base ല് in 3-cons cluster
+k_Lka	ക‍്ള്ക	Glyph-Shaping	C3 fix: stacked medial L stays base ള് in 3-cons cluster
+k_Nta	ക‍്ണ്ട	Glyph-Shaping	C3 fix: stacked medial N stays base ണ് in 3-cons cluster
+N_ta	ണ‍്ട	Glyph-Shaping	C3 fix: retroflex t assimilates to ട് across ZWJ+◌്
+k_r_ya	ക‍്ര‍്യ	Glyph-Shaping	C3 fix: universal ◌ൃ|_ rule stacks 3rd consonant after ◌്ര
+n-_r	ൻ‍്ര്	Glyph-Shaping	C3 fix: chillu-subscript r stays ര് instead of ◌ൃ
+n-_lka	ൻ‍്ല്ക	Glyph-Shaping	C3 fix: chillu-subscript medial l stays ല്
+k~r~a	ക‌്ര്അ	Rule-BugFix	M3 fix: ◌ൃ + explicit independent vowel a resolves cleanly
+k~r~aa	ക‌്ര്ആ	Rule-BugFix	M3 fix: seal on ◌ൃ + explicit IndepVowel composes ആ cleanly
+k_~r~a	ക‌്ര്അ	Rule-BugFix	M3 fix: disconnected ◌ൃ + explicit independent vowel a
+kr~a	ക്ര്അ	Rule-BugFix	M3 fix: plain ◌ൃ + explicit independent vowel a
+k#~	ക്	Rule-BugFix	m1 fix: chillu ൿ + explicit virama opens to ക്
+n~||tt	ന്‌ട്	Rule-BugFix	Dead #295 deleted: explicit || ZWNJ preserved on n~||tt
+n~||ttha	ന്‌ഠ	Rule-BugFix	Dead #295 deleted: explicit || ZWNJ preserved on n~||ttha
+kRi	ക്റി	Rule-BugFix	P10 fix: R + vowel i uses hard റ uniformly across all 10 vowels
+kRI	ക്റീ	Rule-BugFix	P10 fix: R + vowel I uses hard റ uniformly
+kRu	ക്റു	Rule-BugFix	P10 fix: R + vowel u uses hard റ uniformly
+kRo	ക്റൊ	Rule-BugFix	P10 fix: R + vowel o uses hard റ uniformly
+kRE	ക്റേ	Rule-BugFix	P10 fix: R + vowel E uses hard റ uniformly
+aN~ha	അണ്ഹ	Rule-BugFix	P8 generalization: OpenableBase + explicit h opens ൺ before ഹ
+\4OK1A	🅾🅺❶🅰	Commit-Style	Sticky Squared \4 mode stays Squared across circled digits
+praar#ththhana	പ്രാൎത്ഥന	Archival	Granthappura archival dot reph ൎ (U+0D4E)
+sankIr#ththanam	സങ്കീൎത്തനം	Archival	Granthappura archival dot reph ൎ in സങ്കീൎത്തനം
+mOkshamaar#ggam	മോക്ഷമാൎഗ്ഗം	Archival	Granthappura archival dot reph ൎ in മോക്ഷമാൎഗ്ഗം
+pEru~	പേരു്	Archival	Granthappura archival samvruthokaram ◌ു്
+koNTu~	കൊണ്ടു്	Archival	Granthappura archival samvruthokaram ◌ു് in കൊണ്ടു്
+chErnnathu~	ചേർന്നതു്	Archival	Granthappura archival samvruthokaram ◌ു് in ചേർന്നതു്
+mak#millan	മൿമില്ലൻ	Archival	Granthappura archival chillu ൿ (U+0D7F)
+pau#lOs	പൌലോസ്	Archival	Granthappura archaic two-part au sign ◌ൌ (U+0D4C)
+1#903	൧൯൦൩	Archival	Granthappura archival Malayalam year ൧൯൦൩
+1956-l	1956-ൽ	Core	Real-world Latin year + Malayalam locative ordinal
+20-~aam	20-ാം	Core	Real-world Latin digit ordinal with hyphen preserved
+2#0-~aam	൨൦-ാം	Core	Malayalam digit ordinal with hyphen preserved (split Explicit-aa fix)
+vaalantain	വാലൻ്റൈൻ	Core	Valid spelling of Valentine replacing corrupted vaalan-ntain
+enthaaaa	എന്താാാ	Elongation	Real-world conversational chat elongation
+ayyOOO	അയ്യോോോ	Elongation	Real-world conversational chat elongation on ◌ോ
+mOnEEE	മോനേേേ	Elongation	Real-world conversational chat elongation on ◌േ
+skuuL	സ്കൂൾ	Core	Common modern loanword സ്കൂൾ
+DOkTar	ഡോക്ടർ	Core	Common modern loanword ഡോക്ടർ
+kampyuuTTar	കമ്പ്യൂട്ടർ	Core	Common modern loanword കമ്പ്യൂട്ടർ
+Taaksi	ടാക്സി	Core	Standard Malayalam loanword ടാക്സി
+\WhatsApp-il	WhatsApp-ഇൽ	Literal	Mixed English literal escape with Malayalam suffix
+\Linux-inte	Linux-ഇൻ്റെ	Literal	Mixed English literal escape with Malayalam possessive
+**malayaaLam**	**മലയാളം**	Core	Inline Markdown bold around Malayalam word
+namaskaaram! :namaste	നമസ്കാരം! 🙏	Multi-Word	Multi-word space-commit boundary with shortcode
+\Mozhi 2	Mozhi 2	Multi-Word	Multi-word space-commit with literal escape and digit
+kavATam:theeram	കവാടം:തീരം	Core	Colon shortcode-prefix lookahead falls back cleanly to റ്റ്|h -> ത്
+:heart????	💙	Related	Related-emoji multi-step cycling (step 4 of :heart)
+k`r`a	ക‌്ര്അ	Shaping	Connected post-base ra + virama + indep vowel a (ZWJ)
+k`r#	ക‌ൄ	Shaping	Disconnected reformed long vocalic-R sign via ZWJ
+k_`u	ക‌ു	Shaping	Disconnected reformed u sign via -` (ZWNJ)
+k_`U	ക‌ൂ	Shaping	Disconnected reformed uu sign via -` (ZWNJ)
+k_`r	ക‌ൃ	Shaping	Disconnected reformed vocalic-R via -` (ZWNJ)
+axa	അക്സ	Core	x after a vowel is ക്സ (adjacent vowels need the hyphen: a-a)
+duxa	ദുക്സ	Core	x after a vowel sign is ക്സ (ദുഅ needs the hyphen: du-a)
+n`-va	ന്‌വ	Shaping	Explicit virama + hyphen inserts ZWNJ break on chillu letter
+lq-miiki	ല്‌മീകി	Shaping	Mobile q- inserts ZWNJ break before m on chillu letter
+l`-miiki	ല്‌മീകി	Shaping	Primary `- inserts ZWNJ break before m on chillu letter
+ky`	ക്യ്	Core	Primary backtick forces explicit ◌്യ് after ◌ൈ
+ky`a	ക്യ്അ	Core	Primary backtick + a forces ◌്യ്അ
+ky`aa	ക്യ്ആ	Core	Primary backtick + aa forces ◌്യ്ആ
+kanttham	കണ്ഠം	Core	Aspirated retroflex cluster ntth -> ണ്ഠ്
+nttha	ണ്ഠ	Core	Medial nttha -> ണ്ഠ
+souTH	സൗത്ത്	Core	Dependent ou behaves as au (◌ൗ)
+hou	ഹൗ	Core	Dependent ou -> ◌ൗ
+mounam	മൗനം	Core	Dependent ou in everyday Malayalam word
+CHa	ച്ച	Core	Geminate CHa mirrors THa
+koCHi	കൊച്ചി	Core	Geminate CH in everyday Malayalam word
+aCH	അച്ച്	Core	Word-final CH -> ച്ച്
+lwma	ൽവ്മ	Core	Clean Core: live w is always natural വ് (use l_ma for subscript stack)
+dwyarththham	ദ്വ്യർത്ഥം	Core	Clean Core: natural w in consonant cluster before y
+vilwam	വില്വം	Core	Clean Core: natural w in lexical ല്വ് conjunct
+uwwa	ഉവ്വ	Core	Clean Core: double w forms natural വ്വ
+sewa	സെവ	Core	Clean Core: natural w after vowel sign
+k_`ra	ക‌്ര	Shaping	Disconnected post-base ra via -` (ZWNJ)
+k_qu	ക‌ു	Shaping	Mobile -q disconnected vowel sign u (ZWNJ)
+th_la	ത‍്ല	Shaping	Subscript stacking via _ (ZWJ; distinct from connected th`la)
+th_`la	ത‌്ല	Shaping	Disconnected post-base l sign via -` (ZWNJ)
+pon-wila	പൊൻവില	Core	Chillu + separator + w + vowel resolves to natural വ
+dhwani	ധ്വനി	Core	Natural consonant + w + vowel (no legacy w-doubling)
+thwam	ത്വം	Core	Natural consonant + w + vowel (no legacy w-doubling)
+dwandwa	ദ്വന്ദ്വ	Core	Natural consonant + w + vowel (no legacy w-doubling)
+swantham	സ്വന്തം	Core	Natural consonant + w + vowel
+sarwam	സർവം	Core	Chillu ർ + w + vowel resolves to ർവ
+samwaadam	സംവാദം	Core	Anusvara + w + vowel resolves to ◌ംവ
+alwa	അൽവ	Core	Chillu ൽ + w + vowel resolves to ൽവ
+kaNwan	കണ്വൻ	Core	Chillu ൺ + w + vowel resolves to ണ്വ
+anwEshaNam	അന്വേഷണം	Core	Chillu ൻ + w + vowel resolves to ന്വ
+Rwa	ഋവ	Core	Vocalic R + w + vowel resolves to ഋവ
+k_`uu	ക‌ൂ	Glyph-Shaping	Clean Core: disconnected reformed ◌ൂ via -`uu (ZWNJ)
+k_quu	ക‌ൂ	Glyph-Shaping	Clean Core: mobile -q disconnected reformed ◌ൂ via uu (ZWNJ)
+k_qU	ക‌ൂ	Glyph-Shaping	Clean Core: mobile -q disconnected reformed ◌ൂ via U (ZWNJ)
+k_qr	ക‌ൃ	Glyph-Shaping	Clean Core: mobile -q disconnected reformed ◌ൃ (ZWNJ)
+k_`r#	ക‌ൄ	Glyph-Shaping	Clean Core: disconnected reformed ◌ൄ via -`r# (ZWNJ)
+k_qr#	ക‌ൄ	Glyph-Shaping	Clean Core: mobile -q disconnected reformed ◌ൄ (ZWNJ)
+k_`ya	ക‌്യ	Glyph-Shaping	Clean Core: disconnected post-base ◌്യ via -`ya (ZWNJ)
+k_`va	ക‌്വ	Glyph-Shaping	Clean Core: disconnected post-base ◌്വ via -`va (ZWNJ)
+l_`u	ല‌ു	Glyph-Shaping	Clean Core: disconnected ◌ു on openable chillu base ൽ (ZWNJ)
+kqr	ക‌ൃ	Glyph-Shaping	Mozhi extension T02: kqr -> connected ◌ൃ (ZWJ)
+kqu	ക‌ു	Glyph-Shaping	Mozhi extension T02: kqu -> connected ◌ു (ZWJ)
+kquu	ക‌ൂ	Glyph-Shaping	Mozhi extension T02: kquu -> connected ◌ൂ (ZWJ)
+kqr#	ക‌ൄ	Glyph-Shaping	Mozhi extension T02: kqr# -> connected ◌ൄ (ZWJ)
+pqpa	പ്പ	Glyph-Shaping	Mozhi extension T03: AqB forms conjunct without ZWNJ
+mqpa	മ്പ	Glyph-Shaping	Mozhi extension T03: AqB forms conjunct without ZWNJ
+jqja	ജ്ജ	Glyph-Shaping	Mozhi extension T03: AqB forms conjunct without ZWNJ
+kqcha	ക്ച	Glyph-Shaping	Mozhi extension T03: AqB forms conjunct without ZWNJ
+LqLa	ള്ള	Glyph-Shaping	Mozhi extension T03: explicit ള് + L forms conjunct without ZWNJ
+NqNa	ണ്ണ	Glyph-Shaping	Mozhi extension T03: explicit ണ് + N forms conjunct without ZWNJ
+vaal_miiki	വാല‍്മീകി	Glyph-Shaping	Mozhi extension T09: subscript stacking via _ (ZWJ)
+y_`ya	യ‌്യ	Glyph-Shaping	Clean Core: disconnected ◌്യ via -`ya (ZWNJ)
+r_`va	ര‌്വ	Glyph-Shaping	Clean Core: disconnected ◌്വ via -`va (ZWNJ)
+k-cha	ക്ച	Glyph-Shaping	Separator ligature break before ch -> ZWNJ
+k-ccha	ക്ച്ഛ	Rule-BugFix	Separator ligature break before cch -> ZWNJ
+k-chha	ക്ഛ	Rule-BugFix	Separator ligature break before chh -> ZWNJ
+k-mo	ക്‌മൊ	Phase0-BugFix	Separator ZWNJ break for ം + o
+k-mO	ക്‌മോ	Phase0-BugFix	Separator ZWNJ break for ം + O
+L`-La	ള്‌ള	Rule-Coverage	Explicit virama + separator ZWNJ break on ൾ
+Lq-La	ള്‌ള	Glyph-Shaping	Mobile q- mid-word chandrakkala break on ൾ
+N`-Na	ണ്‌ണ	Rule-Coverage	Explicit virama + separator ZWNJ break on ൺ
+Nq-Na	ണ്‌ണ	Glyph-Shaping	Mobile q- mid-word chandrakkala break on ൺ
+varaN`-NtO	വരണ്‌ണ്ടോ	Rule-Coverage	Explicit ണ് + separator before ണ്ട -> ZWNJ
+kr`-ya	ക്ര്‌യ	Rule-Coverage	Explicit virama + separator ZWNJ break before y after kr
+pon-naaT	പൊൻനാട്	Rule-BugFix	Chillu + hyphen + n + vowel keeps chillu
+++qya	‍്യ	Glyph-Shaping	Mozhi extension T05: standalone connected ya sign (ZWJ)
+ew	എവ്	Core	w after a vowel is always വ് (ew no longer gives ഏ; use ea or E)
+ow	ഒവ്	Core	w after a vowel is always വ് (ow no longer gives ഓ; use oa or O)
+kew	കെവ്	Core	w after a vowel sign is always വ് (kew no longer gives കേ)
+kow	കൊവ്	Core	w after a vowel sign is always വ് (kow no longer gives കോ)
+box	ബൊക്സ്	Core	x after a vowel sign is ക്സ് (no literal Latin x)
+taxi	റ്റക്സി	Core	x between vowels is ക്സ (not a separator)
+maarxist	മാർക്സിസ്റ്റ്	Core	Clean Core: live x is always ക്സ് even after chillu ർ
+ponxthaaram	പൊൻക്സ്താരം	Core	Clean Core: live x is always ക്സ് (use pon-thaaram for chillu break)
+next	നെക്സ്റ്റ്	Core	x after a vowel and before a consonant is ക്സ്
+exam	എക്സം	Core	x after an independent vowel is ക്സ
+paxhi	പക്ഷി	Core	xh after a vowel is ക്ഷ
+maarx	മാർക്സ്	Core	x after a consonant at the end of a word is ക്സ്
+maarxisam	മാർക്സിസം	Core	x after a consonant and before a vowel is ക്സ
+a-a	അഅ	Core	Hyphen separates adjacent vowels
+khur-aan	ഖുർആൻ	Core	Hyphen keeps the chillu before an independent vowel
+avan-njaan	അവൻഞാൻ	Core	Chillu + hyphen + nj starts a single ഞ
+nq-Ra	ന്‌റ	Glyph-Shaping	Explicit virama + hyphen + hard R inserts a ZWNJ break
+3c	3ച്	Core	Clean Core: live c is always natural ച് (use 3# for ൩)
+kocci	കൊച്ചി	Core	Clean Core: double c is always ച്ച
+rcva	ർച്വ	Core	Clean Core: live c after r is always ച് (use r#va for ൎവ)
+3chakram	3ചക്രം	Core	Digit + ch keeps the Latin digit and writes ച
+bhaar#yya	ഭാൎയ്യ	Archival	Dot reph ◌ൎ via # before y
+sUr#yan	സൂൎയൻ	Archival	Dot reph ◌ൎ via # before y
+dur#balam	ദുൎബലം	Archival	Dot reph ◌ൎ via # before b
+gar#bham	ഗൎഭം	Archival	Dot reph ◌ൎ via # before bh
+dhar#mmam	ധൎമ്മം	Archival	Dot reph ◌ൎ via # inside a word
+m##	ഀ	Standalone-Sign	Anusvara rotation step 2: combining anusvara above via ##
+m###	ഁ	Standalone-Sign	Anusvara rotation step 3: candrabindu via ###
+m####	ഄ	Archival	Anusvara rotation step 4: vertical bar virama via ####
+carcca	ചർച്ച	Core	c before c is ച: no dot reph
+arcana	അർചന	Core	c before a vowel is ച: no dot reph
+aazhca	ആഴ്ച	Core	c before a vowel is ച: no archaic chillu ൖ
+accan	അച്ചൻ	Core	cc after initial അ is ച്ച: no avagraha
+acyuthan	അച്യുതൻ	Core	c before y is ച: no avagraha
+Icca	ഈച്ച	Core	cc after ഈ is ച്ച: no archaic ൟ
+paRaccil	പറച്ചിൽ	Core	cc after പറ is ച്ച: no para sign
+anucitham	അനുചിതം	Core	c before a vowel after നു is ച: no date mark
+kaalamceythu	കാലംചെയ്തു	Core	c before a vowel after anusvara is ച: no chillu m
+pc	പ്ച്	Core	c never cycles the virama (only # does)
+maarc	മാർച്	Core	Word-final rc stays ർച് (no dangling dot reph)
+tOrc	റ്റോർച്	Core	Word-final rc stays ർച് (no dangling dot reph)
+nqra	ന‌്ര	Glyph-Shaping	Option B #1: mobile q connected RA sign
+n_ra	ന‍്ര	Glyph-Shaping	Option B #2: full subscript RA below NA (ZWJ)
+n_`ra	ന‌്ര	Glyph-Shaping	Option B #3: disconnected RA sign on NA (ZWNJ)
+n_qra	ന‌്ര	Glyph-Shaping	Option B #3: mobile q disconnected RA sign on NA
+n`-ra	ന്‌ര	Glyph-Shaping	Option B #4: chandrakkala between NA and RA
+nq-ra	ന്‌ര	Glyph-Shaping	Option B #4: mobile q chandrakkala
+n-`ra	ൻ‌്ര	Glyph-Shaping	Option B #6: disconnected RA sign on CHILLU-N
+n-qra	ൻ‌്ര	Glyph-Shaping	Option B #6: mobile q disconnected RA sign on CHILLU-N
+n-_`ra	ൻ‌്ര	Glyph-Shaping	Option B #6 alias: CHILLU-N + disconnected RA
+n-`ya	ൻ‌്യ	Glyph-Shaping	Chillu + disconnected YA sign
+n-`va	ൻ‌്വ	Glyph-Shaping	Chillu + disconnected VA sign
+n-`la	ൻ‌്ല	Glyph-Shaping	Chillu + disconnected LA sign
+n_`u	ന‌ു	Glyph-Shaping	Option B disconnected u on chillu base
+n_`r	ന‌ൃ	Glyph-Shaping	Option B disconnected vocalic R on chillu base
+ath`lat	അത‌്ലറ്റ്	Glyph-Shaping	Issue 1: minimal ZWJ omitted on TA+LA
+L`la	ള‌്ല	Glyph-Shaping	Curled LA sign via ZWNJ on non-default LLA+LA (distinct from L_la ZWJ)
+r`la	ര‌്ല	Glyph-Shaping	Curled LA sign via ZWNJ on non-default RA+LA (distinct from r_la ZWJ)
+sar`vam	സര്വം	Glyph-Shaping	Issue 1: minimal ZWJ omitted on RA+VA
+l-_ma	ൽ‍്മ	Glyph-Shaping	Issue 8: CHILLU-L + subscript MA
+vaal-_miiki	വാൽ‍്മീകി	Glyph-Shaping	Issue 8: വാൽ‍്മീകി subscript MA under CHILLU-L
+l_ka	ല‍്ക	Glyph-Shaping	Uniform ZWJ subscript stack on ല via _
+l_ga	ല‍്ഗ	Glyph-Shaping	Uniform ZWJ subscript stack on ല via _
+l_ca	ല‍്ച	Glyph-Shaping	Uniform ZWJ subscript stack on ല via _
+l_cha	ല‍്ച	Glyph-Shaping	Uniform ZWJ subscript stack on ല via _
+l_tha	ല‍്ത	Glyph-Shaping	Uniform ZWJ subscript stack on ല via _
+l_pa	ല‍്പ	Glyph-Shaping	Uniform ZWJ subscript stack on ല via _
+l_fa	ല‍്ഫ	Glyph-Shaping	Uniform ZWJ subscript stack on ല via _
+l_ba	ല‍്ബ	Glyph-Shaping	Uniform ZWJ subscript stack on ല via _
+h-ha	ഹ്ഹ	Glyph-Shaping	Issue 1: non-ligaturing HA-HA omits ZWNJ
+h-ka	ഹ്ക	Glyph-Shaping	Issue 1: non-ligaturing HA-KA omits ZWNJ
+k-Ka	ക്‌ക്ക	Rule-Coverage	Minimal ZWNJ ligaturing geminate K
+k-xa	ക്‌ക്സ	Rule-Coverage	Minimal ZWNJ ligaturing x
+s-Qa	സ്‌ഖ	Rule-Coverage	Minimal ZWNJ ligaturing Q
+g-Ga	ഗ്‌ഗ്ഗ	Rule-Coverage	Minimal ZWNJ ligaturing G
+c-Ca	ച്‌ച്ച	Rule-Coverage	Minimal ZWNJ ligaturing C
+ch-ccha	ച്‌ച്ഛ	Rule-Coverage	Minimal ZWNJ ligaturing cch
+j-Ja	ജ്‌ജ്ജ	Rule-Coverage	Minimal ZWNJ ligaturing J
+p-Pa	പ്‌പ്പ	Rule-Coverage	Minimal ZWNJ ligaturing P
+p-fa	പ്‌ഫ	Rule-Coverage	Minimal ZWNJ ligaturing f
+b-Ba	ബ്‌ബ്ബ	Rule-Coverage	Minimal ZWNJ ligaturing B
+th-Fa	ത്‌ഭ	Rule-Coverage	Minimal ZWNJ ligaturing F
+sh-sha	ഷ്‌ഷ	Rule-Coverage	Minimal ZWNJ ligaturing sh
+k-Va	ക്‌വ്വ	Rule-Coverage	Minimal ZWNJ ligaturing V
+k-Ya	ക്‌യ്യ	Rule-Coverage	Minimal ZWNJ ligaturing Y
+k-Ma	ക്‌മ്മ	Rule-Coverage	Minimal ZWNJ ligaturing M
+sambhavam	സംഭവം	Core	Issue 6: contextual anusvara before ഭ
+TAxi	ടാക്സി	Core	Issue 9: standard Malayalam spelling for taxi
+bOx	ബോക്സ്	Core	Issue 9: standard Malayalam spelling for box
+pon-`aam	പൊൻ-ാം	Standalone-Sign	Ordinal suffix after chillu stays intact
+k_rra	ക്റ	Rule-Coverage	Stacked vocalic-R + r resolves cleanly to plain virama + റ
+k_`rra	ക്റ	Rule-Coverage	Disconnected vocalic-R + r resolves cleanly to plain virama + റ
+nal_ki	നല‍്കി	Glyph-Shaping	Uniform ZWJ subscript stack on ല via _
+zul_kam	ശുല‍്കം	Glyph-Shaping	Uniform ZWJ subscript stack on ല via _
+zul`kam	ശുല്കം	Glyph-Shaping	Horizontal LA+VIRAMA+KA via backtick
+l`ma	ല്മ	Glyph-Shaping	Horizontal LA+VIRAMA+MA via backtick
+t#`ra	റ‍റ്ര	Glyph-Shaping	Option 6B: connected RA sign on old horizontal RRA+ZWJ+RRA
+at#`ra	അറ‍റ്ര	Glyph-Shaping	Option 6B: word-medial connected RA sign on old horizontal RRA+ZWJ+RRA
+L_la	ള‍്ല	Glyph-Shaping	Full subscript LA via ZWJ on LLA (distinct from L`la ZWNJ)
+r_la	ര‍്ല	Glyph-Shaping	Full subscript LA via ZWJ on RA (distinct from r`la ZWNJ)
+r_va	ര‍്വ	Glyph-Shaping	Full subscript VA under RA via ZWJ
+n_va	ന‍്വ	Glyph-Shaping	Full subscript VA under NA via ZWJ
+zh_va	ഴ‍്വ	Glyph-Shaping	Full subscript VA under LLLA via ZWJ
+l_va	ല‍്വ	Glyph-Shaping	Full subscript VA under LA via ZWJ
+v_va	വ‍്വ	Glyph-Shaping	Full subscript VA under VA via ZWJ
+y_va	യ‍്വ	Glyph-Shaping	Full subscript VA under YA via ZWJ
+y_ya	യ‍്യ	Glyph-Shaping	Full subscript YA under YA via ZWJ
+L`va	ള്വ	Glyph-Shaping	Connected post-base VA on opened LLA chillu
+N`ra	ണ്ര	Glyph-Shaping	Connected RA on opened NNA chillu
+L`ra	ള്ര	Glyph-Shaping	Connected RA on opened LLA chillu
+r_`ra	ര‌്ര	Glyph-Shaping	Disconnected RA on RA via _`

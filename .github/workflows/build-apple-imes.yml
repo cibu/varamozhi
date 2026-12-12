@@ -1,0 +1,80 @@
+name: Build Apple Varamozhi Keyboards
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'apple/**'
+      - '.github/workflows/build-apple-imes.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-apple-imes
+  cancel-in-progress: true
+
+jobs:
+  build-macos:
+    name: Build MacBook Keyboard (macOS universal)
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build and test macOS IME
+        env:
+          WEBAPP_HTML: ${{ github.workspace }}/index.html
+        run: |
+          chmod +x apple/macos/scripts/build_macos.sh
+          ./apple/macos/scripts/build_macos.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: macos-dist
+          path: |
+            apple/macos/dist/VaramozhiKeyboard-macOS.pkg
+            apple/macos/dist/VaramozhiKeyboard-macOS.zip
+          if-no-files-found: error
+
+  build-ios:
+    name: Build & Test iPhone Keyboard (iOS)
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install XcodeGen
+        run: brew install xcodegen
+      - name: Test and build iOS IME
+        run: |
+          chmod +x apple/ios/scripts/build_ios.sh
+          ./apple/ios/scripts/build_ios.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ios-dist
+          path: |
+            apple/ios/dist/VaramozhiKeyboard-iOS.ipa
+            apple/ios/dist/VaramozhiKeyboard-iOS-Xcode.zip
+          if-no-files-found: error
+
+  publish-release:
+    name: Publish Apple Release Assets
+    needs: [build-macos, build-ios]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: release-assets
+          merge-multiple: true
+      - name: Upload to latest-apple release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          ls -lh release-assets/
+          NOTES="100% offline native Varamozhi Keyboard builds for macOS (universal arm64 + x86_64) and iOS (iPhone & iPad), built from commit ${GITHUB_SHA:0:7}."
+          if gh release view latest-apple >/dev/null 2>&1; then
+            gh release upload latest-apple release-assets/* --clobber
+            gh release edit latest-apple --title "Varamozhi Keyboard for MacBook & iPhone" --notes "${NOTES}"
+          else
+            gh release create latest-apple release-assets/* \
+              --title "Varamozhi Keyboard for MacBook & iPhone" \
+              --notes "${NOTES}"
+          fi
