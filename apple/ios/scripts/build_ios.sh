@@ -20,7 +20,7 @@ emit_failure_summary() {
     echo "=== FAILED (rc=${rc}) — last 40 lines ==="
     tail -n 40 "${LOG_FILE}" || true
     local summary
-    summary="$(tail -n 25 "${LOG_FILE}" | tr '\n' ' ' | sed 's/  */ /g' | cut -c1-900 || true)"
+    summary="$(tail -n 15 "${LOG_FILE}" | tr '\n' ' ' | sed 's/  */ /g' | tail -c 900 || true)"
     echo "::error::rc=${rc}: ${summary}"
   fi
 }
@@ -30,33 +30,55 @@ run_logged() {
   "$@" 2>&1 | tee -a "${LOG_FILE}"
 }
 
-echo "==> Xcode version & SDKs:" | tee -a "${LOG_FILE}"
+echo "==> Xcode version & iOS Simulator SDK:" | tee -a "${LOG_FILE}"
 run_logged xcodebuild -version
-run_logged xcodebuild -showsdks
+IOS_SIM_SDK="$(xcrun --sdk iphonesimulator --show-sdk-version)"
+echo "iphonesimulator SDK version: ${IOS_SIM_SDK}" | tee -a "${LOG_FILE}"
 
 echo "==> Generating VaramozhiKeyboard.xcodeproj..." | tee -a "${LOG_FILE}"
 (cd "${ROOT}" && run_logged xcodegen generate)
 
-echo "==> Listing available iOS Simulators..." | tee -a "${LOG_FILE}"
-SIM_JSON="$(xcrun simctl list devices available -j)"
-SIM_DEST="$(python3 -c '
-import json, subprocess, sys
+echo "==> Discovering eligible iOS Simulator matching SDK <= ${IOS_SIM_SDK}..." | tee -a "${LOG_FILE}"
+SIM_DEST="$(IOS_SIM_SDK="${IOS_SIM_SDK}" python3 - <<'PYEOF'
+import json, os, subprocess, sys
+
+def ver_tuple(v):
+    return tuple(int(x) for x in v.split(".") if x.isdigit())
+
+sdk_ver = ver_tuple(os.environ.get("IOS_SIM_SDK", "99.0"))
 runtimes = json.loads(subprocess.check_output(["xcrun", "simctl", "list", "runtimes", "-j"]))["runtimes"]
+devices_by_rt = json.loads(subprocess.check_output(["xcrun", "simctl", "list", "devices", "available", "-j"]))["devices"]
+
 ios_rts = [r for r in runtimes if r.get("isAvailable") and "iOS" in r.get("identifier", "")]
-ios_rts.sort(key=lambda r: tuple(int(x) for x in r.get("version", "0").split(".") if x.isdigit()), reverse=True)
-devices_by_rt = json.loads(sys.stdin.read())["devices"]
-for rt in ios_rts:
-    for d in devices_by_rt.get(rt["identifier"], []):
+eligible = [r for r in ios_rts if ver_tuple(r.get("version", "0")) <= sdk_ver]
+candidates = eligible if eligible else ios_rts
+candidates.sort(key=lambda r: ver_tuple(r.get("version", "0")), reverse=True)
+
+for rt in candidates:
+    devs = devices_by_rt.get(rt["identifier"], [])
+    for d in devs:
         if d.get("isAvailable") and "iPhone" in d.get("name", ""):
             print("platform=iOS Simulator,id=" + d["udid"])
             sys.exit(0)
-for rt in ios_rts:
-    for d in devices_by_rt.get(rt["identifier"], []):
+    for d in devs:
         if d.get("isAvailable"):
             print("platform=iOS Simulator,id=" + d["udid"])
             sys.exit(0)
-print("generic/platform=iOS Simulator")
-' <<< "${SIM_JSON}")"
+
+# Fallback: create a fresh iPhone simulator on the best matching iOS runtime.
+if candidates:
+    rt_id = candidates[0]["identifier"]
+    dtypes = json.loads(subprocess.check_output(["xcrun", "simctl", "list", "devicetypes", "-j"]))["devicetypes"]
+    for dt in dtypes:
+        if "iPhone" in dt.get("name", ""):
+            udid = subprocess.check_output(["xcrun", "simctl", "create", "VaramozhiTestPhone", dt["identifier"], rt_id]).decode().strip()
+            print("platform=iOS Simulator,id=" + udid)
+            sys.exit(0)
+
+print("NO_SIMULATOR_FOUND", file=sys.stderr)
+sys.exit(1)
+PYEOF
+)"
 echo "Selected Simulator destination: ${SIM_DEST}" | tee -a "${LOG_FILE}"
 
 echo "==> Running XCTest suite (3,684 v2 parity + repositioned cursor + 26x32 picker + 118/118 Unicode)..." | tee -a "${LOG_FILE}"
