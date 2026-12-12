@@ -79,21 +79,93 @@ final class GlideDecoder {
   }
 
   func decode(xs: [Float], ys: [Float], fallbackEngine: VaramozhiCoreEngine?) -> String? {
+    decodeCandidates(xs: xs, ys: ys, fallbackEngine: fallbackEngine, maxResults: 1).first
+  }
+
+  func decodeCandidates(
+    xs: [Float], ys: [Float], fallbackEngine: VaramozhiCoreEngine?, maxResults: Int
+  ) -> [String] {
     let count = min(xs.count, ys.count)
-    guard count >= 2 else { return nil }
+    guard count >= 2, maxResults > 0 else { return [] }
 
     var uX = Array(repeating: Float(0), count: Self.resampleN)
     var uY = Array(repeating: Float(0), count: Self.resampleN)
     let strokeLen = Self.resample(inX: xs, inY: ys, n: count, outX: &uX, outY: &uY)
-    guard strokeLen >= 0.45 else { return nil }
+    guard strokeLen >= 0.45 else { return [] }
 
     var uNormX = Array(repeating: Float(0), count: Self.resampleN)
     var uNormY = Array(repeating: Float(0), count: Self.resampleN)
     Self.normalizeShape(inX: uX, inY: uY, outX: &uNormX, outY: &uNormY)
 
     let corners = Self.extractTurningPoints(uX: uX, uY: uY)
-    let startKeys = nearestKeys(x: xs[0], y: ys[0], maxCount: 3, maxRadius: Self.startEndRadius)
-    let endKeys = nearestKeys(x: xs[count - 1], y: ys[count - 1], maxCount: 3, maxRadius: Self.startEndRadius)
+    var bestByWord: [String: Float] = [:]
+    bestByWord.reserveCapacity(64)
+
+    scoreBuckets(
+      startX: xs[0], startY: ys[0], endX: xs[count - 1], endY: ys[count - 1],
+      uX: uX, uY: uY, uNormX: uNormX, uNormY: uNormY,
+      strokeLen: strokeLen, corners: corners,
+      maxNearKeys: 3, radius: Self.startEndRadius,
+      minLenRatio: 0.40, maxLenRatio: 2.25, extraPenalty: 0,
+      bestByWord: &bestByWord
+    )
+
+    if maxResults > 1 && bestByWord.count < maxResults {
+      scoreBuckets(
+        startX: xs[0], startY: ys[0], endX: xs[count - 1], endY: ys[count - 1],
+        uX: uX, uY: uY, uNormX: uNormX, uNormY: uNormY,
+        strokeLen: strokeLen, corners: corners,
+        maxNearKeys: 5, radius: 2.35,
+        minLenRatio: 0.28, maxLenRatio: 2.85, extraPenalty: 0.35,
+        bestByWord: &bestByWord
+      )
+    }
+
+    let ranked = bestByWord.sorted { $0.value < $1.value }
+
+    var oovWord: String?
+    if let eng = fallbackEngine {
+      let extracted = extractCornerKeySequence(xs: xs, ys: ys, count: count, corners: corners)
+      if extracted.count >= 2 {
+        let ml = eng.transliterateWord(extracted)
+        if !ml.isEmpty { oovWord = ml }
+      }
+    }
+
+    var out: [String] = []
+    out.reserveCapacity(min(maxResults, ranked.count + 1))
+    let bestScore = ranked.first?.value ?? Float.greatestFiniteMagnitude
+    let oovPresent = oovWord.map { bestByWord[$0] != nil } ?? false
+
+    if let oov = oovWord, !oovPresent, bestScore > Self.maxAcceptScore {
+      out.append(oov)
+    }
+    for (word, _) in ranked {
+      if out.count >= maxResults { break }
+      out.append(word)
+    }
+    if let oov = oovWord, !oovPresent, bestScore <= Self.maxAcceptScore, maxResults > 1 {
+      if bestScore > 0.22 {
+        let insertAt = min(2, out.count)
+        out.insert(oov, at: insertAt)
+        if out.count > maxResults { out.removeLast() }
+      } else if out.count < maxResults {
+        out.append(oov)
+      }
+    }
+    return out
+  }
+
+  private func scoreBuckets(
+    startX: Float, startY: Float, endX: Float, endY: Float,
+    uX: [Float], uY: [Float], uNormX: [Float], uNormY: [Float],
+    strokeLen: Float, corners: [(Float, Float)],
+    maxNearKeys: Int, radius: Float,
+    minLenRatio: Float, maxLenRatio: Float, extraPenalty: Float,
+    bestByWord: inout [String: Float]
+  ) {
+    let startKeys = nearestKeys(x: startX, y: startY, maxCount: maxNearKeys, maxRadius: radius)
+    let endKeys = nearestKeys(x: endX, y: endY, maxCount: maxNearKeys, maxRadius: radius)
 
     var tX = Array(repeating: Float(0), count: Self.resampleN)
     var tY = Array(repeating: Float(0), count: Self.resampleN)
@@ -101,9 +173,6 @@ final class GlideDecoder {
     var tNormY = Array(repeating: Float(0), count: Self.resampleN)
     var rawKX = Array(repeating: Float(0), count: 20)
     var rawKY = Array(repeating: Float(0), count: 20)
-
-    var bestWord: String?
-    var bestScore = Float.greatestFiniteMagnitude
 
     for sk in startKeys {
       for ek in endKeys {
@@ -121,7 +190,7 @@ final class GlideDecoder {
           }
           if !ok { continue }
           let tmplLen = Self.polylineLength(xs: rawKX, ys: rawKY, n: kLen)
-          if tmplLen < strokeLen * 0.40 || tmplLen > strokeLen * 2.25 { continue }
+          if tmplLen < strokeLen * minLenRatio || tmplLen > strokeLen * maxLenRatio { continue }
 
           _ = Self.resample(inX: rawKX, inY: rawKY, n: kLen, outX: &tX, outY: &tY)
           Self.normalizeShape(inX: tX, inY: tY, outX: &tNormX, outY: &tNormY)
@@ -165,27 +234,16 @@ final class GlideDecoder {
 
           let lenPen = 0.25 * abs(strokeLen - tmplLen) / max(1.0, strokeLen)
           let freqPrior = -0.22 * (Float(e.rank) / 1000.0)
-          let score = 0.62 * locDist + 0.38 * shapeDist + lenPen + vertexMiss + cornerMiss + freqPrior
-          if score < bestScore {
-            bestScore = score
-            bestWord = e.word
+          let score =
+            0.62 * locDist + 0.38 * shapeDist + lenPen + vertexMiss + cornerMiss + freqPrior + extraPenalty
+          if let prev = bestByWord[e.word] {
+            if score < prev { bestByWord[e.word] = score }
+          } else {
+            bestByWord[e.word] = score
           }
         }
       }
     }
-
-    if let best = bestWord, bestScore <= Self.maxAcceptScore {
-      return best
-    }
-
-    if let eng = fallbackEngine {
-      let extracted = extractCornerKeySequence(xs: xs, ys: ys, count: count, corners: corners)
-      if extracted.count >= 2 {
-        let ml = eng.transliterateWord(extracted)
-        if !ml.isEmpty { return ml }
-      }
-    }
-    return bestWord
   }
 
   private func extractCornerKeySequence(

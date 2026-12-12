@@ -104,7 +104,7 @@ void TestEnglishModeToggle() {
 
 int main() {
   auto rs = GetEmbeddedRuleSet();
-  assert(rs && rs->fingerprint == 0xc24b76fa578b906eULL);
+  assert(rs && rs->fingerprint == 0x3b330dd11c448093ULL);
   TestBasicTransliteration();
   TestBackspaceInsideComposition();
   TestRepositionedCursorContext();

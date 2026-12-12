@@ -12,16 +12,17 @@ protocol KeyboardViewDelegate: AnyObject {
   func keyboardDidMoveCursor(_ direction: Int)
   func keyboardDidSyncGlideKeyLayout(_ lowerAscii: Character, normX: Float, normY: Float)
   func keyboardDidPreviewGlide(xs: [Float], ys: [Float]) -> String?
-  func keyboardDidCommitGlide(xs: [Float], ys: [Float])
+  func keyboardDidDecodeGlideCandidates(xs: [Float], ys: [Float], maxResults: Int) -> [String]
+  func keyboardDidCommitGlideWord(_ word: String)
 }
 
-/// Compact square-key QWERTY, 4-pane Malayalam symbols, and sticky 4x9 diagonal-shaded
-/// Malayalam long-press picker mirroring Android Varamozhi Keyboard v1.6.1.
+/// Compact square-key QWERTY, 4-pane Malayalam symbols, sticky 4x9 diagonal-shaded
+/// Malayalam long-press picker, 4-direction principled flicks, and full-pane glide suggestions.
 final class KeyboardView: UIView {
   weak var delegate: KeyboardViewDelegate?
 
   private enum Page {
-    case alpha, sym1, sym2, sym3, sym4, mlPicker
+    case alpha, sym1, sym2, sym3, sym4, mlPicker, glidePicker
   }
 
   private enum ShiftState {
@@ -30,51 +31,125 @@ final class KeyboardView: UIView {
 
   private enum KeyCode {
     case text, direct, shift, backspace, pageSym1, pageSym2, pageSym3, pageSym4, pageAlpha
-    case globe, space, enter, pickerAlt, pickerClose
+    case globe, space, enter, pickerAlt, pickerClose, glideWord
   }
 
   private enum GestureState {
-    case none, flickUp, flickDown, glide
+    case none, flickUp, flickDown, flickLeft, flickRight, glide
+    var isFlick: Bool {
+      switch self {
+      case .flickUp, .flickDown, .flickLeft, .flickRight: return true
+      default: return false
+      }
+    }
+    var arrow: String {
+      switch self {
+      case .flickUp: return "↑"
+      case .flickDown: return "↓"
+      case .flickLeft: return "←"
+      case .flickRight: return "→"
+      default: return ""
+      }
+    }
   }
 
+  private static let maxGlideCandidates = 24
+
+  // Principled 4-direction Mozhi flick maps matching Android v1.8.0:
+  //   ↑ Up    = Shift / Uppercase (X)
+  //   ← Left  = Aspirated (x+h) / front diphthong
+  //   → Right = Shift + Aspirated (X+h) / alt vowel
+  //   ↓ Down  = Double (xx) / vocalic-R sign / nasal cluster / independent vowels
   private static let flickUp: [String: MalayalamPickerCatalog.Alt] = [
-    "t": .init(label: "ട", text: "ട", direct: true),
-    "d": .init(label: "ഡ", text: "ഡ", direct: true),
-    "n": .init(label: "ണ", text: "ണ", direct: true),
-    "l": .init(label: "ള", text: "ള", direct: true),
-    "r": .init(label: "റ", text: "റ", direct: true),
-    "s": .init(label: "ശ", text: "ശ", direct: true),
-    "z": .init(label: "ശ", text: "ശ", direct: true),
-    "k": .init(label: "ഖ", text: "ഖ", direct: true),
-    "g": .init(label: "ഘ", text: "ഘ", direct: true),
-    "c": .init(label: "ഛ", text: "ഛ", direct: true),
-    "j": .init(label: "ഝ", text: "ഝ", direct: true),
-    "p": .init(label: "ഫ", text: "ഫ", direct: true),
-    "b": .init(label: "ഭ", text: "ഭ", direct: true),
-    "m": .init(label: "മ്മ", text: "മ്മ", direct: true),
-    "h": .init(label: "\u{00A0}\u{0D03}", text: "\u{0D03}", direct: true),
+    "`": .init(label: "~", text: "~", direct: false),
     "a": .init(label: "ആ", text: "A", direct: false),
     "e": .init(label: "ഏ", text: "E", direct: false),
     "i": .init(label: "ഈ", text: "I", direct: false),
     "o": .init(label: "ഓ", text: "O", direct: false),
     "u": .init(label: "ഊ", text: "U", direct: false),
+    "t": .init(label: "ട്", text: "T", direct: false),
+    "d": .init(label: "ഡ്", text: "D", direct: false),
+    "n": .init(label: "ൺ", text: "N", direct: false),
+    "l": .init(label: "ൾ", text: "L", direct: false),
+    "r": .init(label: "ഋ", text: "R", direct: false),
+    "s": .init(label: "ശ്", text: "S", direct: false),
+    "z": .init(label: "ഴ്", text: "Z", direct: false),
+    "k": .init(label: "ക്ക്", text: "K", direct: false),
+    "g": .init(label: "ഗ്ഗ്", text: "G", direct: false),
+    "c": .init(label: "ച്ച്", text: "C", direct: false),
+    "j": .init(label: "ജ്ജ്", text: "J", direct: false),
+    "p": .init(label: "പ്പ്", text: "P", direct: false),
+    "b": .init(label: "ബ്ബ്", text: "B", direct: false),
+    "m": .init(label: "മ്മ്", text: "M", direct: false),
+    "v": .init(label: "വ്വ്", text: "V", direct: false),
+    "w": .init(label: "വ്വ്", text: "W", direct: false),
+    "y": .init(label: "യ്യ്", text: "Y", direct: false),
+    "f": .init(label: "ഭ്", text: "F", direct: false),
+    "h": .init(label: "\u{00A0}\u{0D03}", text: "H", direct: false),
+    "x": .init(label: "ക്സ്", text: "X", direct: false),
+  ]
+
+  private static let flickLeft: [String: MalayalamPickerCatalog.Alt] = [
+    "`": .init(label: "ZWNJ", text: "||", direct: false),
+    "k": .init(label: "ഖ്", text: "kh", direct: false),
+    "g": .init(label: "ഘ്", text: "gh", direct: false),
+    "c": .init(label: "ഛ്", text: "chh", direct: false),
+    "j": .init(label: "ഝ്", text: "jh", direct: false),
+    "t": .init(label: "ത്", text: "th", direct: false),
+    "d": .init(label: "ധ്", text: "dh", direct: false),
+    "p": .init(label: "ഫ്", text: "ph", direct: false),
+    "b": .init(label: "ഭ്", text: "bh", direct: false),
+    "s": .init(label: "ഷ്", text: "sh", direct: false),
+    "z": .init(label: "ഴ്", text: "zh", direct: false),
+    "x": .init(label: "ക്ഷ്", text: "xh", direct: false),
+    "h": .init(label: "\u{00A0}\u{0D03}", text: "hh", direct: false),
+    "n": .init(label: "ഞ്", text: "nj", direct: false),
+    "a": .init(label: "ഐ", text: "ai", direct: false),
+    "e": .init(label: "ഐ", text: "ai", direct: false),
+    "i": .init(label: "ഐ", text: "ai", direct: false),
+    "o": .init(label: "ഔ", text: "au", direct: false),
+    "u": .init(label: "ഔ", text: "au", direct: false),
+  ]
+
+  private static let flickRight: [String: MalayalamPickerCatalog.Alt] = [
+    "`": .init(label: "ZWJ", text: "++", direct: false),
+    "t": .init(label: "ഠ്", text: "Th", direct: false),
+    "d": .init(label: "ഢ്", text: "Dh", direct: false),
+    "c": .init(label: "ച്ഛ്", text: "Ch", direct: false),
+    "s": .init(label: "ഴ്", text: "Sh", direct: false),
+    "n": .init(label: "ണ്ണ്", text: "Nh", direct: false),
+    "l": .init(label: "ള്ള്", text: "llh", direct: false),
+    "k": .init(label: "ക്ഷ്", text: "ksh", direct: false),
+    "g": .init(label: "ങ്", text: "ng", direct: false),
+    "j": .init(label: "ജ്ഞ്", text: "jnj", direct: false),
+    "b": .init(label: "ബ്ഭ്", text: "Bh", direct: false),
+    "x": .init(label: "ക്ഷ്", text: "Xh", direct: false),
+    "a": .init(label: "ഔ", text: "au", direct: false),
+    "e": .init(label: "ഈ", text: "ee", direct: false),
+    "o": .init(label: "ഊ", text: "oo", direct: false),
+    "u": .init(label: "ഋ", text: "R", direct: false),
   ]
 
   private static let flickDown: [String: MalayalamPickerCatalog.Alt] = [
-    "t": .init(label: "ഡ", text: "ഡ", direct: true),
-    "d": .init(label: "ധ", text: "ധ", direct: true),
-    "n": .init(label: "ഞ", text: "ഞ", direct: true),
-    "l": .init(label: "ൾ", text: "ൾ", direct: true),
+    "`": .init(label: "_", text: "_", direct: false),
+    "t": .init(label: "ഥ്", text: "thh", direct: false),
+    "d": .init(label: "ദ്ദ്", text: "dd", direct: false),
+    "n": .init(label: "ന്ന്", text: "nn", direct: false),
+    "l": .init(label: "ല്ല്", text: "ll", direct: false),
+    "s": .init(label: "സ്സ്", text: "ss", direct: false),
+    "z": .init(label: "ശ്ശ്", text: "zz", direct: false),
     "r": .init(label: "\u{00A0}\u{0D43}", text: "\u{0D43}", direct: true),
-    "s": .init(label: "ഷ", text: "ഷ", direct: true),
-    "k": .init(label: "ക്ഷ", text: "ക്ഷ", direct: true),
-    "g": .init(label: "ങ", text: "ങ", direct: true),
-    "c": .init(label: "ച്ച", text: "ച്ച", direct: true),
-    "j": .init(label: "ജ്ഞ", text: "ജ്ഞ", direct: true),
-    "p": .init(label: "പ്പ", text: "പ്പ", direct: true),
-    "m": .init(label: "\u{00A0}\u{0D02}", text: "\u{0D02}", direct: true),
-    "a": .init(label: "ഐ", text: "ai", direct: false),
-    "o": .init(label: "ഔ", text: "au", direct: false),
+    "k": .init(label: "ൿ", text: "k#", direct: false),
+    "g": .init(label: "ങ്ങ്", text: "nng", direct: false),
+    "c": .init(label: "ഞ്ച്", text: "nch", direct: false),
+    "j": .init(label: "ഞ്ജ്", text: "njj", direct: false),
+    "p": .init(label: "മ്പ്", text: "mp", direct: false),
+    "m": .init(label: "മ്പ്", text: "mp", direct: false),
+    "a": .init(label: "അ", text: "അ", direct: true),
+    "e": .init(label: "എ", text: "എ", direct: true),
+    "i": .init(label: "ഇ", text: "ഇ", direct: true),
+    "o": .init(label: "ഒ", text: "ഒ", direct: true),
+    "u": .init(label: "ഉ", text: "ഉ", direct: true),
   ]
 
   private struct Palette {
@@ -208,6 +283,7 @@ final class KeyboardView: UIView {
   private var page: Page = .alpha
   private var pickerBaseKey: String?
   private var pickerJustOpened = false
+  private var glideCandidates: [String] = []
   private var shiftState: ShiftState = .off
   private var lastShiftTapTime: TimeInterval = 0
   private var malayalamMode = true
@@ -278,10 +354,11 @@ final class KeyboardView: UIView {
     malayalamMode = malayalam
     showGlobeKey = showGlobe
     returnTitle = nextReturn
-    if !malayalam && page == .mlPicker {
+    if !malayalam && (page == .mlPicker || page == .glidePicker) {
       page = .alpha
       pickerBaseKey = nil
       pickerJustOpened = false
+      glideCandidates = []
     }
     rebuildKeys()
     layoutKeys(width: bounds.width)
@@ -289,10 +366,11 @@ final class KeyboardView: UIView {
   }
 
   func exitMalayalamPicker() {
-    if page == .mlPicker || pickerBaseKey != nil {
+    if page == .mlPicker || page == .glidePicker || pickerBaseKey != nil || !glideCandidates.isEmpty {
       page = .alpha
       pickerBaseKey = nil
       pickerJustOpened = false
+      glideCandidates = []
       rebuildKeys()
       layoutKeys(width: bounds.width)
       setNeedsDisplay()
@@ -319,6 +397,9 @@ final class KeyboardView: UIView {
     super.layoutSubviews()
     if bounds.width > 0 {
       keyHeight = computeSquareKeyHeight(forWidth: bounds.width)
+      if page == .glidePicker {
+        rebuildKeys()
+      }
       layoutKeys(width: bounds.width)
       setNeedsDisplay()
     }
@@ -407,10 +488,91 @@ final class KeyboardView: UIView {
     return row
   }
 
+  private func buildGlidePickerRows() {
+    let totalRows = MalayalamPickerCatalog.gridRows
+    let closeWeight: CGFloat = 1.8
+    let width = bounds.width > 0 ? bounds.width : 390
+    let usableW = width - 2 * sidePad
+    let unitW = max(28, usableW / 10.0)
+    let font = UIFont.systemFont(ofSize: min(16.0, keyHeight * 0.45), weight: .regular)
+    let attrs: [NSAttributedString.Key: Any] = [.font: font]
+
+    let count = glideCandidates.count
+    let desiredW: [CGFloat] = glideCandidates.map { word in
+      let textW = (word as NSString).size(withAttributes: attrs).width
+      let units = (textW + 14) / unitW
+      return max(1.85, min(4.6, units))
+    }
+
+    var rowIndices: [[Int]] = Array(repeating: [], count: totalRows)
+    var cursor = 0
+    for r in 0..<totalRows where cursor < count {
+      let budget: CGFloat = (r == totalRows - 1) ? (10.0 - closeWeight) : 10.0
+      let minItems = (r == totalRows - 1) ? 1 : 2
+      var used: CGFloat = 0
+      while cursor < count {
+        let w = desiredW[cursor]
+        if !rowIndices[r].isEmpty && rowIndices[r].count >= minItems && used + w > budget + 0.35 {
+          break
+        }
+        rowIndices[r].append(cursor)
+        used += w
+        cursor += 1
+        if used >= budget - 0.15 { break }
+      }
+    }
+
+    if count > 0 && count <= 8 && rowIndices[totalRows - 1].isEmpty {
+      rowIndices = Array(repeating: [], count: totalRows)
+      let perRow = max(1, (count + totalRows - 1) / totalRows)
+      var idx = 0
+      for r in 0..<totalRows where idx < count {
+        let cap = (r == totalRows - 1) ? max(1, perRow - 1) : perRow
+        for _ in 0..<cap where idx < count {
+          rowIndices[r].append(idx)
+          idx += 1
+        }
+      }
+      while idx < count {
+        rowIndices[totalRows - 1].append(idx)
+        idx += 1
+      }
+    }
+
+    for r in 0..<totalRows {
+      let idxs = rowIndices[r]
+      var row: [Key] = []
+      let rowWeightSum = idxs.reduce(CGFloat(0)) { $0 + desiredW[$1] }
+      let targetSpan: CGFloat = (r == totalRows - 1) ? (10.0 - closeWeight) : 10.0
+      var acc: CGFloat = 0
+      for (pos, i) in idxs.enumerated() {
+        let w = rowWeightSum > 0 ? (desiredW[i] / rowWeightSum) * targetSpan : targetSpan
+        let midXFrac = Float((acc + w * 0.5) / 10.0)
+        let shade: Float = (r == 0 && pos == 0)
+          ? 0.0
+          : max(0.0, min(1.0, (Float(r) / Float(totalRows - 1)) * 0.62 + midXFrac * 0.48))
+        let word = glideCandidates[i]
+        row.append(Key(code: .glideWord, value: word, label: word, pickerShade: shade, weight: w))
+        acc += w
+      }
+      if r == totalRows - 1 {
+        if row.isEmpty {
+          row.append(Key(code: .direct, value: "", label: "", pickerShade: 1.0, weight: 10.0 - closeWeight, special: true))
+        }
+        row.append(Key(code: .pickerClose, weight: closeWeight, special: true))
+      }
+      if !row.isEmpty { rows.append(row) }
+    }
+  }
+
   private func rebuildKeys() {
     rows.removeAll(keepingCapacity: true)
     if page == .mlPicker {
       buildMalayalamPickerRows()
+      return
+    }
+    if page == .glidePicker {
+      buildGlidePickerRows()
       return
     }
     switch page {
@@ -455,7 +617,7 @@ final class KeyboardView: UIView {
       rows.append(makeDirectRow(SymbolPanes.sym4Row2))
       rows.append(makeSymbolThirdRow(switchCode: .pageSym1, switchLabel: "#1൧", values: SymbolPanes.sym4Row3))
 
-    case .mlPicker:
+    case .mlPicker, .glidePicker:
       break
     }
 
@@ -508,7 +670,7 @@ final class KeyboardView: UIView {
         }
         x += kw + keyGapX
       }
-      if page == .mlPicker && r == rows.count - 1 && row.count >= 2 {
+      if (page == .mlPicker || page == .glidePicker) && r == rows.count - 1 && row.count >= 2 {
         let closeKey = row[row.count - 1]
         let prevKey = row[row.count - 2]
         if closeKey.code == .pickerClose {
@@ -545,7 +707,7 @@ final class KeyboardView: UIView {
   override func touchesBegan(_ touches: Set<UITouch>, with event: UIEvent?) {
     guard let touch = touches.first else { return }
     if activeTouch != nil, let prev = activeKey,
-       !pickerJustOpened, page != .mlPicker, !spaceDragging, gestureState == .none,
+       !pickerJustOpened, page != .mlPicker, page != .glidePicker, !spaceDragging, gestureState == .none,
        prev.code != .backspace, prev.code != .shift {
       commitKey(prev)
     }
@@ -555,7 +717,7 @@ final class KeyboardView: UIView {
     spaceAnchorX = pt.x
     let key = findKey(at: pt)
     if let k = key, page == .alpha, malayalamMode, shiftState == .off,
-       k.code == .text, let pk = k.pickerKey, pk != "`" {
+       k.code == .text, k.pickerKey != nil {
       gestureStartKey = k
       gestureDownPt = pt
       appendGlidePoint(pt, under: k)
@@ -620,11 +782,22 @@ final class KeyboardView: UIView {
       let xs = glideNormX
       let ys = glideNormY
       cancelTouchState()
-      delegate?.keyboardDidCommitGlide(xs: xs, ys: ys)
+      let cands = delegate?.keyboardDidDecodeGlideCandidates(
+        xs: xs, ys: ys, maxResults: Self.maxGlideCandidates
+      ) ?? []
+      if !cands.isEmpty {
+        glideCandidates = cands
+        page = .glidePicker
+        feedback.impactOccurred()
+        rebuildKeys()
+        layoutKeys(width: bounds.width)
+        setNeedsDisplay()
+      }
       return
     }
-    if (gestureState == .flickUp || gestureState == .flickDown), let picked = activeFlickAlt {
+    if gestureState.isFlick, let picked = activeFlickAlt {
       cancelTouchState()
+      feedback.impactOccurred()
       if picked.direct {
         delegate?.keyboardDidInsertDirect(picked.text)
       } else {
@@ -654,6 +827,8 @@ final class KeyboardView: UIView {
     }
     let dx = pt.x - gestureDownPt.x
     let dy = pt.y - gestureDownPt.y
+    let absDx = abs(dx)
+    let absDy = abs(dy)
     let dist = hypot(dx, dy)
 
     if dist >= 14 || gesturePathLen >= 16 {
@@ -667,18 +842,35 @@ final class KeyboardView: UIView {
       return true
     }
 
-    let upAlt = Self.flickUp[base]
-    let downAlt = Self.flickDown[base]
-    let vertical = abs(dy) >= 1.5 * abs(dx)
-    let straight = gesturePathLen <= dist * 1.28 + 6
-    let candFlick = dy < 0 ? upAlt : downAlt
-    let briskUpOffTop = vertical && straight && dy < 0 && candFlick != nil && pt.y < topPad
-    let inFlickRange = dist >= 18 && (briskUpOffTop || dist <= keyHeight * 1.55)
+    let canGlide = (base != "`")
+    let vertical = absDy >= 1.5 * absDx
+    let horizontal = absDx >= 1.5 * absDy
+    let straight = gesturePathLen <= dist * 1.24 + 5
 
-    let enterGlide = !briskUpOffTop && (
-      gesturePathLen > keyHeight * 1.65
+    var candState: GestureState = .none
+    var candFlick: MalayalamPickerCatalog.Alt?
+    if vertical {
+      candState = dy < 0 ? .flickUp : .flickDown
+      candFlick = dy < 0 ? Self.flickUp[base] : Self.flickDown[base]
+    } else if horizontal {
+      candState = dx < 0 ? .flickLeft : .flickRight
+      candFlick = dx < 0 ? Self.flickLeft[base] : Self.flickRight[base]
+    }
+
+    let briskOffEdge = straight && candFlick != nil && (
+      (candState == .flickUp && pt.y < topPad)
+        || (candState == .flickDown && pt.y > bounds.height - bottomPad)
+        || (candState == .flickLeft && pt.x < sidePad)
+        || (candState == .flickRight && pt.x > bounds.width - sidePad)
+    )
+
+    let maxFlickDist = vertical ? (keyHeight * 1.45) : (max(30, lastUnitW) * 1.18)
+    let inFlickRange = dist >= 18 && (briskOffEdge || dist <= maxFlickDist)
+
+    let enterGlide = canGlide && !briskOffEdge && (
+      gesturePathLen > maxFlickDist * 1.08
         || glideVisitedKeys.count >= 3
-        || (dist >= 24 && (!vertical || !straight || candFlick == nil) && pt.y >= -8)
+        || (dist >= 24 && ((!vertical && !horizontal) || !straight || candFlick == nil) && pt.y >= -8)
     )
 
     if enterGlide {
@@ -690,12 +882,10 @@ final class KeyboardView: UIView {
       return true
     }
 
-    if vertical && straight && inFlickRange, let flick = candFlick {
-      let nextState: GestureState = dy < 0 ? .flickUp : .flickDown
-      if gestureState != nextState || activeFlickAlt != flick {
-        gestureState = nextState
+    if (vertical || horizontal) && straight && inFlickRange, let flick = candFlick {
+      if gestureState != candState || activeFlickAlt != flick {
+        gestureState = candState
         activeFlickAlt = flick
-        feedback.impactOccurred()
         setNeedsDisplay()
       }
       return true
@@ -861,6 +1051,16 @@ final class KeyboardView: UIView {
       rebuildKeys()
       layoutKeys(width: bounds.width)
       setNeedsDisplay()
+    case .glideWord:
+      page = .alpha
+      glideCandidates = []
+      if !key.value.isEmpty {
+        delegate?.keyboardDidCommitGlideWord(key.value)
+        releaseOneShotShift()
+      }
+      rebuildKeys()
+      layoutKeys(width: bounds.width)
+      setNeedsDisplay()
     case .pickerClose:
       exitMalayalamPicker()
     }
@@ -910,10 +1110,15 @@ final class KeyboardView: UIView {
       if let preview = glidePreviewText, !preview.isEmpty {
         drawFloatingBadge(text: preview, centerX: bounds.midX, topY: topPad + 2, in: ctx)
       }
-    } else if (gestureState == .flickUp || gestureState == .flickDown),
+    } else if gestureState.isFlick,
               let flick = activeFlickAlt, let startKey = gestureStartKey {
       let badgeTop = max(topPad + 2, startKey.bounds.minY - 38)
-      drawFloatingBadge(text: flick.label, centerX: startKey.bounds.midX, topY: badgeTop, in: ctx)
+      drawFloatingBadge(
+        text: "\(gestureState.arrow) \(flick.label)",
+        centerX: startKey.bounds.midX,
+        topY: badgeTop,
+        in: ctx
+      )
     }
   }
 
@@ -992,7 +1197,7 @@ final class KeyboardView: UIView {
       bg = palette.accentBg
     } else if key.code == .pickerClose {
       bg = palette.pickerCloseBg
-    } else if key.code == .pickerAlt && key.pickerShade >= 0 {
+    } else if (key.code == .pickerAlt || key.code == .glideWord) && key.pickerShade >= 0 {
       bg = pickerFill(shade: key.pickerShade)
     } else if key.special {
       bg = palette.specialBg
@@ -1027,7 +1232,7 @@ final class KeyboardView: UIView {
       color = palette.actionInk
     } else if key.code == .space {
       color = palette.mutedInk
-    } else if key.code == .pickerAlt && key.pickerShade >= 0 {
+    } else if (key.code == .pickerAlt || key.code == .glideWord) && key.pickerShade >= 0 {
       color = blendColor(palette.pickerInkNear, palette.pickerInkFar, t: CGFloat(key.pickerShade))
     } else {
       color = palette.ink
@@ -1044,6 +1249,8 @@ final class KeyboardView: UIView {
       || key.code == .pageSym4 || key.code == .pageAlpha || key.code == .globe {
       fontSize = text.count >= 4 ? 11.5 : 13.5
       weight = .medium
+    } else if key.code == .glideWord {
+      fontSize = min(16.0, keyHeight * 0.45)
     } else if key.code == .pickerAlt {
       fontSize = text.count >= 3 ? 14 : 16.5
     } else if key.code == .direct {

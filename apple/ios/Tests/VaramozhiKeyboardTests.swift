@@ -5,7 +5,7 @@ final class VaramozhiKeyboardTests: XCTestCase {
 
   func testEmbeddedRuleSetFingerprint() {
     let engine = VaramozhiCoreEngine.shared
-    XCTAssertEqual(engine.fingerprintHex, "c24b76fa578b906e")
+    XCTAssertEqual(engine.fingerprintHex, "3b330dd11c448093")
     XCTAssertGreaterThan(engine.ruleCount, 1500)
   }
 
@@ -42,7 +42,9 @@ final class VaramozhiKeyboardTests: XCTestCase {
         }
       }
     }
-    XCTAssertEqual(total, 3684, "Expected all 3,684 official v2 test rows")
+    XCTAssertEqual(total, 3690, "Expected all 3,690 official v2 test rows")
+    XCTAssertEqual(engine.transliterateWord("ndt"), "ൻഡ്")
+    XCTAssertEqual(engine.transliterateWord("ndth"), "ൻഢ്")
     XCTAssertTrue(failures.isEmpty, "Parity mismatches:\n\(failures.joined(separator: "\n"))")
   }
 
@@ -233,7 +235,9 @@ final class VaramozhiKeyboardTests: XCTestCase {
     }
     for (path, expect) in [("ente", "എൻ്റെ"), ("malayalam", "മലയാളം"), ("njan", "ഞാൻ"), ("varamozhi", "വരമൊഴി")] {
       let (xs, ys) = makeSwipe(path)
-      XCTAssertEqual(dec.decode(xs: xs, ys: ys, fallbackEngine: .shared), expect, "glide \(path)")
+      let cands = dec.decodeCandidates(xs: xs, ys: ys, fallbackEngine: .shared, maxResults: 24)
+      XCTAssertGreaterThanOrEqual(cands.count, 8, "full-pane candidates for \(path)")
+      XCTAssertEqual(cands.first, expect, "glide \(path)")
     }
   }
 }

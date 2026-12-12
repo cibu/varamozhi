@@ -245,51 +245,52 @@
     const RELEASES = {
       android: {
         name: "Android",
-        version: "1.7.0",
+        version: "1.8.0",
         primaryUrl: "downloads/VaramozhiIME.apk",
-        primaryLabel: "Download APK (v1.7.0)",
+        primaryLabel: "Download APK (v1.8.0)",
         installHint: "Open the downloaded APK and tap Update. Your settings stay intact and the app requests zero permissions.",
         notes: [
-          "Added 100% offline gesture (glide) writing across keys (for example e → n → t → e produces എൻ്റെ) with a live floating word preview, auto-spacing, and 1-tap Backspace undo.",
-          "Added quick vertical key flicks: flick up or down on keys for retroflexes, aspirates, sibilants, and long vowels (such as t↑ ട, t↓ ഡ, d↑ ഡ, d↓ ധ, s↑ ശ, s↓ ഷ, k↑ ഖ, k↓ ക്ഷ, and vowels ↑ long).",
-          "Kept the app 100% offline with zero network permissions (~362 KB APK)."
+          "Updated Mozhi rules so ndt produces ൻഡ് (and ndth produces ൻഢ്) instead of ന്ഡ്.",
+          "Upgraded gesture (glide) writing to open a full keyboard pane of ranked Malayalam suggestions (shaded top-left to bottom-right with × to cancel, matching the long-press picker).",
+          "Expanded key flicks to all 4 directions with a consistent Mozhi principle: ↑ Shift/Uppercase (X), ← aspirated (+h), → Shift+h (Xh), ↓ double/sign/independent vowel.",
+          "Renamed the keyboard under Varamozhi Keyboard to Malayalam (Mozhi)."
         ]
       },
       ios: {
         name: "iPhone & iPad",
-        version: "1.1.0",
+        version: "1.2.0",
         primaryUrl: "https://github.com/cibu/varamozhi/releases/download/latest-apple/VaramozhiKeyboard-iOS.ipa",
-        primaryLabel: "Download .ipa (v1.1.0)",
+        primaryLabel: "Download .ipa (v1.2.0)",
         secondaryUrl: "https://github.com/cibu/varamozhi/releases/download/latest-apple/VaramozhiKeyboard-iOS-Xcode.zip",
         secondaryLabel: "Xcode project (.zip)",
         installHint: "Install the new .ipa with AltStore, SideStore, or Sideloadly, or rebuild from the Xcode project.",
         notes: [
-          "Added 100% offline gesture (glide) writing across keys (for example e → n → t → e produces എൻ്റെ) with a live floating preview badge, auto-spacing, and 1-tap Backspace undo.",
-          "Added quick up/down key flicks (t↑ ട, t↓ ഡ, d↑ ഡ, d↓ ധ, s↑ ശ, s↓ ഷ, k↑ ഖ, k↓ ക്ഷ, and vowels ↑ long) while keeping Allow Full Access off."
+          "Updated Mozhi rules so ndt produces ൻഡ് (and ndth produces ൻഢ്) instead of ന്ഡ്.",
+          "Upgraded gesture (glide) writing to open a full keyboard pane of ranked Malayalam suggestions with × to cancel.",
+          "Expanded key flicks to all 4 directions (↑ Shift, ← +h, → Shift+h, ↓ double/sign/independent vowel) and named the keyboard Malayalam (Mozhi)."
         ]
       },
       windows: {
         name: "Windows 10 / 11",
-        version: "1.3.1",
+        version: "1.3.2",
         primaryUrl: "downloads/VaramozhiIME-Setup.exe",
-        primaryLabel: "Download installer (v1.3.1)",
+        primaryLabel: "Download installer (v1.3.2)",
         installHint: "Run VaramozhiIME-Setup.exe to upgrade in place over your existing installation.",
         notes: [
-          "Added Check for updates to the taskbar right-click menu.",
-          "Refreshed the bundled offline typing guide.",
-          "100% offline with built-in Mozhi 2 rules and no background network access."
+          "Updated built-in Mozhi rules so ndt produces ൻഡ് (and ndth produces ൻഢ്) instead of ന്ഡ്.",
+          "Refreshed the bundled offline typing guide."
         ]
       },
       macos: {
         name: "MacBook (macOS 12+)",
-        version: "1.0.1",
+        version: "1.0.2",
         primaryUrl: "https://github.com/cibu/varamozhi/releases/download/latest-apple/VaramozhiKeyboard-macOS.pkg",
-        primaryLabel: "Download .pkg (v1.0.1)",
+        primaryLabel: "Download .pkg (v1.0.2)",
         secondaryUrl: "https://github.com/cibu/varamozhi/releases/download/latest-apple/VaramozhiKeyboard-macOS.zip",
         secondaryLabel: "Manual .zip",
         installHint: "Run the .pkg installer to upgrade in place. Log out and back in if macOS keeps the older input source active.",
         notes: [
-          "Added Check for updates to the input source menu.",
+          "Updated built-in Mozhi rules so ndt produces ൻഡ് (and ndth produces ൻഢ്) instead of ന്ഡ്.",
           "Refreshed the bundled offline typing guide."
         ]
       }

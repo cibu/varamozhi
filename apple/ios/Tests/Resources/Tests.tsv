@@ -3683,3 +3683,9 @@ L`va	ള്വ	Glyph-Shaping	Connected post-base VA on opened LLA chillu
 N`ra	ണ്ര	Glyph-Shaping	Connected RA on opened NNA chillu
 L`ra	ള്ര	Glyph-Shaping	Connected RA on opened LLA chillu
 r_`ra	ര‌്ര	Glyph-Shaping	Disconnected RA on RA via _`
+ndt	ൻഡ്	Core	Lowercase ndt yields chillu ൻഡ് matching nD
+ndta	ൻഡ	Core	Lowercase ndta yields chillu ൻഡ matching nDa
+ndth	ൻഢ്	Core	Lowercase ndth yields chillu ൻഢ് matching nDh
+ndtha	ൻഢ	Core	Lowercase ndtha yields chillu ൻഢ matching nDha
+landtan	ലൻഡൻ	Core	Lowercase ndt in common loanword ലൻഡൻ
+frandt	ഫ്രൻഡ്	Core	Lowercase ndt in common loanword ഫ്രൻഡ്

@@ -5,7 +5,7 @@ A 100% offline native macOS `InputMethodKit` input method implementing phonetic 
 ## Features
 
 - Universal binary (`arm64` Apple Silicon + `x86_64` Intel, macOS 12.0+).
-- Built-in compiled Mozhi 2 ruleset (`0xc24b76fa578b906e`), zero network calls.
+- Built-in compiled Mozhi 2 ruleset (`0x3b330dd11c448093`), zero network calls.
 - `Ctrl + Space` or `F12` toggles Malayalam / English mode.
 - Repositioned-cursor vowel attachment (placing the cursor after `സ` in `സനിൽ` and typing `u` produces `സുനിൽ`).
 - Menu bar actions: **Malayalam typing**, **Typing guide**.

@@ -21,10 +21,10 @@ struct SwiftLogicRunner {
 
     // 1. Fingerprint & rule count
     let engine = VaramozhiCoreEngine.shared
-    assertEq(engine.fingerprintHex, "c24b76fa578b906e", "fingerprint")
+    assertEq(engine.fingerprintHex, "3b330dd11c448093", "fingerprint")
     if engine.ruleCount <= 1500 { fail("ruleCount too small: \(engine.ruleCount)") }
 
-    // 2. All 3,684 official v2 Tests.tsv cases
+    // 2. All 3,690 official v2 Tests.tsv cases
     let content = try String(contentsOfFile: testsTsvPath, encoding: .utf8)
     func stripLeadingApos(_ s: String) -> String {
       guard s.count >= 2, s.first == "'" else { return s }
@@ -51,8 +51,11 @@ struct SwiftLogicRunner {
         failures.append("row \(idx + 1): '\(inp)' -> '\(got)' (expected '\(exp)')")
       }
     }
-    assertEq(total, 3684, "Tests.tsv count")
+    assertEq(total, 3690, "Tests.tsv count")
     if !failures.isEmpty { fail("Parity failures:\n\(failures.joined(separator: "\n"))") }
+    assertEq(engine.transliterateWord("ndt"), "ൻഡ്", "ndt -> ൻഡ്")
+    assertEq(engine.transliterateWord("ndth"), "ൻഢ്", "ndth -> ൻഢ്")
+    assertEq(engine.transliterateWord("landtan"), "ലൻഡൻ", "landtan -> ലൻഡൻ")
     print("[PASS] Official v2 parity: \(total)/\(total) (fingerprint=\(engine.fingerprintHex))")
 
     // 3. Repositioned-cursor context & Backspace restore
@@ -227,10 +230,11 @@ struct SwiftLogicRunner {
       ]
       for (path, expect) in glideCases {
         let (xs, ys) = makeSwipe(path)
-        let got = dec.decode(xs: xs, ys: ys, fallbackEngine: engine) ?? ""
-        assertEq(got, expect, "glide \(path)")
+        let cands = dec.decodeCandidates(xs: xs, ys: ys, fallbackEngine: engine, maxResults: 24)
+        if cands.count < 8 { fail("glide \(path) returned too few candidates: \(cands.count)") }
+        assertEq(cands.first ?? "", expect, "glide \(path)")
       }
-      print("[PASS] Glide decoder (\(dec.entryCount) paths): \(glideCases.count)/\(glideCases.count) words including e->n->t->e => എൻ്റെ")
+      print("[PASS] Glide decoder (\(dec.entryCount) paths): \(glideCases.count)/\(glideCases.count) full-pane candidate lists including e->n->t->e => എൻ്റെ")
     }
     print("ALL IOS SWIFT + C++17 LOGIC TESTS PASSED")
   }

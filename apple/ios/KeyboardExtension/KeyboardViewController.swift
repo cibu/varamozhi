@@ -286,15 +286,22 @@ final class KeyboardViewController: UIInputViewController, KeyboardViewDelegate 
     return dec.decode(xs: xs, ys: ys, fallbackEngine: session.engine)
   }
 
-  func keyboardDidCommitGlide(xs: [Float], ys: [Float]) {
-    guard isTransliterating() else { return }
+  func keyboardDidDecodeGlideCandidates(
+    xs: [Float], ys: [Float], maxResults: Int
+  ) -> [String] {
+    guard isTransliterating() else { return [] }
     if glideDecoder == nil,
        let url = Bundle.main.url(forResource: "mozhi_glide_dict", withExtension: "txt") {
       glideDecoder = try? GlideDecoder.load(fromFile: url.path)
     }
-    guard let dec = glideDecoder,
-          let word = dec.decode(xs: xs, ys: ys, fallbackEngine: session.engine),
-          !word.isEmpty else { return }
+    guard let dec = glideDecoder else { return [] }
+    return dec.decodeCandidates(
+      xs: xs, ys: ys, fallbackEngine: session.engine, maxResults: maxResults
+    )
+  }
+
+  func keyboardDidCommitGlideWord(_ word: String) {
+    guard !word.isEmpty else { return }
     resetComposing()
     var needsSpace = false
     if let before = textDocumentProxy.documentContextBeforeInput, let prev = before.unicodeScalars.last {

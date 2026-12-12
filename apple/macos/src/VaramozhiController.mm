@@ -204,7 +204,7 @@ static BOOL gMalayalamEnabled = YES;
 
   auto rs = varamozhi::GetEmbeddedRuleSet();
   NSString *statusTitle =
-      [NSString stringWithFormat:@"Varamozhi Keyboard 1.0.1 • %zu built-in rules",
+      [NSString stringWithFormat:@"Varamozhi Keyboard 1.0.2 • %zu built-in rules",
                                  rs ? rs->stats.sheet_rules : static_cast<size_t>(0)];
   NSMenuItem *statusItem = [[NSMenuItem alloc] initWithTitle:statusTitle
                                                       action:nil
@@ -243,7 +243,7 @@ static BOOL gMalayalamEnabled = YES;
 - (void)openUpdateCheck:(id)sender {
   (void)sender;
   NSString *ver =
-      [[NSBundle mainBundle] objectForInfoDictionaryKey:@"CFBundleShortVersionString"] ?: @"1.0.1";
+      [[NSBundle mainBundle] objectForInfoDictionaryKey:@"CFBundleShortVersionString"] ?: @"1.0.2";
   NSString *urlStr =
       [NSString stringWithFormat:@"https://cibu.github.io/varamozhi/update.html?p=macos&v=%@", ver];
   NSURL *url = [NSURL URLWithString:urlStr];

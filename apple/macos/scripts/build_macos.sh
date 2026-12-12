@@ -8,7 +8,7 @@ BUILD_DIR="${ROOT}/build"
 DIST_DIR="${ROOT}/dist"
 APP_NAME="Varamozhi Keyboard.app"
 APP_DIR="${BUILD_DIR}/${APP_NAME}"
-VERSION="1.0.1"
+VERSION="1.0.2"
 
 rm -rf "${BUILD_DIR}" "${DIST_DIR}"
 mkdir -p "${APP_DIR}/Contents/MacOS" "${APP_DIR}/Contents/Resources/en.lproj" "${DIST_DIR}"
