@@ -245,28 +245,27 @@
     const RELEASES = {
       android: {
         name: "Android",
-        version: "1.6.4",
+        version: "1.7.0",
         primaryUrl: "downloads/VaramozhiIME.apk",
-        primaryLabel: "Download APK (v1.6.4)",
+        primaryLabel: "Download APK (v1.7.0)",
         installHint: "Open the downloaded APK and tap Update. Your settings stay intact and the app requests zero permissions.",
         notes: [
-          "Removed disconnected chillu/anusvara sequences and clusters that render with a visible virama in Noto Sans Malayalam from the long-press picker.",
-          "Widened the bottom-right close (×) button to 2 columns with edge-touch locking and system-gesture exclusion so taps work reliably on every corner.",
-          "Grouped paired vowels, vowel signs, and consonant families cleanly with an unbroken top-left to bottom-right color gradient and no dotted circles."
+          "Added 100% offline gesture (glide) writing across keys (for example e → n → t → e produces എൻ്റെ) with a live floating word preview, auto-spacing, and 1-tap Backspace undo.",
+          "Added quick vertical key flicks: flick up or down on keys for retroflexes, aspirates, sibilants, and long vowels (such as t↑ ട, t↓ ഡ, d↑ ഡ, d↓ ധ, s↑ ശ, s↓ ഷ, k↑ ഖ, k↓ ക്ഷ, and vowels ↑ long).",
+          "Kept the app 100% offline with zero network permissions (~362 KB APK)."
         ]
       },
       ios: {
         name: "iPhone & iPad",
-        version: "1.0.2",
+        version: "1.1.0",
         primaryUrl: "https://github.com/cibu/varamozhi/releases/download/latest-apple/VaramozhiKeyboard-iOS.ipa",
-        primaryLabel: "Download .ipa (v1.0.2)",
+        primaryLabel: "Download .ipa (v1.1.0)",
         secondaryUrl: "https://github.com/cibu/varamozhi/releases/download/latest-apple/VaramozhiKeyboard-iOS-Xcode.zip",
         secondaryLabel: "Xcode project (.zip)",
         installHint: "Install the new .ipa with AltStore, SideStore, or Sideloadly, or rebuild from the Xcode project.",
         notes: [
-          "Removed disconnected chillu/anusvara sequences and visible-virama clusters from the long-press picker.",
-          "Widened the bottom-right close (×) button to 2 columns with generous corner touch tolerance.",
-          "Grouped paired vowels, signs, and consonant families with an unbroken diagonal gradient and no dotted circles."
+          "Added 100% offline gesture (glide) writing across keys (for example e → n → t → e produces എൻ്റെ) with a live floating preview badge, auto-spacing, and 1-tap Backspace undo.",
+          "Added quick up/down key flicks (t↑ ട, t↓ ഡ, d↑ ഡ, d↓ ധ, s↑ ശ, s↓ ഷ, k↑ ഖ, k↓ ക്ഷ, and vowels ↑ long) while keeping Allow Full Access off."
         ]
       },
       windows: {

@@ -48,12 +48,13 @@ run_logged swiftc -O \
   "${ROOT}/Shared/MozhiSession.swift" \
   "${ROOT}/Shared/SymbolPanes.swift" \
   "${ROOT}/Shared/MalayalamPickerCatalog.swift" \
+  "${ROOT}/Shared/GlideDecoder.swift" \
   "${ROOT}/scripts/run_swift_logic_tests.swift" \
   "${BUILD_DIR}/test_obj/"*.o \
   -lc++ -framework Foundation \
   -o "${BUILD_DIR}/varamozhi_ios_logic_test"
 
-run_logged "${BUILD_DIR}/varamozhi_ios_logic_test" "${ROOT}/Tests/Resources/Tests.tsv"
+run_logged "${BUILD_DIR}/varamozhi_ios_logic_test" "${ROOT}/Tests/Resources/Tests.tsv" "${ROOT}/Shared/Resources/mozhi_glide_dict.txt"
 
 echo "==> 2/5 Generating VaramozhiKeyboard.xcodeproj..." | tee -a "${LOG_FILE}"
 (cd "${ROOT}" && run_logged xcodegen generate)

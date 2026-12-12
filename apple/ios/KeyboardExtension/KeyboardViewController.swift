@@ -6,6 +6,8 @@ import UIKit
 /// Malayalam Unicode block symbol panes.
 final class KeyboardViewController: UIInputViewController, KeyboardViewDelegate {
   private let session = MozhiSession(engine: .shared)
+  private var glideDecoder: GlideDecoder?
+  private var lastGlidedText = ""
   private var keyboardView: KeyboardView!
   private var heightConstraint: NSLayoutConstraint?
   private var userMalayalamMode = true
@@ -32,6 +34,17 @@ final class KeyboardViewController: UIInputViewController, KeyboardViewDelegate 
       hc,
     ])
     syncKeyboardState()
+    loadGlideDecoderAsync()
+  }
+
+  private func loadGlideDecoderAsync() {
+    DispatchQueue.global(qos: .userInitiated).async { [weak self] in
+      guard let url = Bundle.main.url(forResource: "mozhi_glide_dict", withExtension: "txt"),
+            let dec = try? GlideDecoder.load(fromFile: url.path) else { return }
+      DispatchQueue.main.async {
+        self?.glideDecoder = dec
+      }
+    }
   }
 
   override func viewDidLayoutSubviews() {
@@ -151,6 +164,7 @@ final class KeyboardViewController: UIInputViewController, KeyboardViewDelegate 
   // MARK: - KeyboardViewDelegate
 
   func keyboardDidTapText(_ text: String) {
+    lastGlidedText = ""
     guard !text.isEmpty else { return }
     let hasWhitespace = text.unicodeScalars.contains { CharacterSet.whitespacesAndNewlines.contains($0) }
     if isTransliterating() && !hasWhitespace {
@@ -179,14 +193,33 @@ final class KeyboardViewController: UIInputViewController, KeyboardViewDelegate 
   }
 
   func keyboardDidInsertDirect(_ text: String) {
+    lastGlidedText = ""
     guard !text.isEmpty else { return }
-    resetComposing()
+    let attachSign = text.unicodeScalars.first.map(MozhiSession.isMalayalamCombiningSign) ?? false
+    if session.isComposing {
+      let base = session.output
+      resetComposing()
+      if attachSign, base.unicodeScalars.last?.value == 0x0D4D {
+        lastEditTime = CACurrentMediaTime()
+        textDocumentProxy.deleteBackward()
+      }
+      lastEditTime = CACurrentMediaTime()
+      textDocumentProxy.insertText(text)
+      lastEditTime = CACurrentMediaTime()
+      return
+    }
+    if attachSign, let before = textDocumentProxy.documentContextBeforeInput,
+       before.unicodeScalars.last?.value == 0x0D4D {
+      lastEditTime = CACurrentMediaTime()
+      textDocumentProxy.deleteBackward()
+    }
     lastEditTime = CACurrentMediaTime()
     textDocumentProxy.insertText(text)
     lastEditTime = CACurrentMediaTime()
   }
 
   func keyboardDidTapSpace() {
+    lastGlidedText = ""
     resetComposing()
     lastEditTime = CACurrentMediaTime()
     textDocumentProxy.insertText(" ")
@@ -194,6 +227,14 @@ final class KeyboardViewController: UIInputViewController, KeyboardViewDelegate 
   }
 
   func keyboardDidTapBackspace() {
+    if !lastGlidedText.isEmpty {
+      let toDelete = lastGlidedText
+      lastGlidedText = ""
+      lastEditTime = CACurrentMediaTime()
+      deleteSuffix(toDelete, expectedPrefixBefore: "")
+      lastEditTime = CACurrentMediaTime()
+      return
+    }
     if session.isComposing {
       let prev = displayedOutput
       session.backspace()
@@ -210,6 +251,7 @@ final class KeyboardViewController: UIInputViewController, KeyboardViewDelegate 
   }
 
   func keyboardDidTapEnter() {
+    lastGlidedText = ""
     resetComposing()
     lastEditTime = CACurrentMediaTime()
     textDocumentProxy.insertText("\n")
@@ -217,18 +259,54 @@ final class KeyboardViewController: UIInputViewController, KeyboardViewDelegate 
   }
 
   func keyboardDidTapGlobe() {
+    lastGlidedText = ""
     resetComposing()
     advanceToNextInputMode()
   }
 
   func keyboardDidToggleLanguage() {
+    lastGlidedText = ""
     resetComposing()
     userMalayalamMode.toggle()
     syncKeyboardState()
   }
 
   func keyboardDidMoveCursor(_ direction: Int) {
+    lastGlidedText = ""
     resetComposing()
     textDocumentProxy.adjustTextPosition(byCharacterOffset: direction)
+  }
+
+  func keyboardDidSyncGlideKeyLayout(_ lowerAscii: Character, normX: Float, normY: Float) {
+    glideDecoder?.setKeyPosition(lowerAscii, normX: normX, normY: normY)
+  }
+
+  func keyboardDidPreviewGlide(xs: [Float], ys: [Float]) -> String? {
+    guard isTransliterating(), let dec = glideDecoder else { return nil }
+    return dec.decode(xs: xs, ys: ys, fallbackEngine: session.engine)
+  }
+
+  func keyboardDidCommitGlide(xs: [Float], ys: [Float]) {
+    guard isTransliterating() else { return }
+    if glideDecoder == nil,
+       let url = Bundle.main.url(forResource: "mozhi_glide_dict", withExtension: "txt") {
+      glideDecoder = try? GlideDecoder.load(fromFile: url.path)
+    }
+    guard let dec = glideDecoder,
+          let word = dec.decode(xs: xs, ys: ys, fallbackEngine: session.engine),
+          !word.isEmpty else { return }
+    resetComposing()
+    var needsSpace = false
+    if let before = textDocumentProxy.documentContextBeforeInput, let prev = before.unicodeScalars.last {
+      let openPunct: Set<UInt32> = [0x28, 0x5B, 0x7B, 0x22, 0x27, 0x2F]
+      if !CharacterSet.whitespacesAndNewlines.contains(prev) && !openPunct.contains(prev.value) {
+        needsSpace = true
+      }
+    }
+    let toCommit = needsSpace ? (" " + word) : word
+    lastEditTime = CACurrentMediaTime()
+    textDocumentProxy.insertText(toCommit)
+    lastEditTime = CACurrentMediaTime()
+    lastGlidedText = toCommit
   }
 }

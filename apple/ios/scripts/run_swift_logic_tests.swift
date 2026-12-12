@@ -190,6 +190,48 @@ struct SwiftLogicRunner {
       fail("Malayalam Unicode block coverage \(covered.count)/118, missing: \(missing)")
     }
     print("[PASS] Unicode 17.0 Malayalam block coverage: 118/118")
+
+    // 6. Offline Glide gesture decoder (e -> n -> t -> e => എൻ്റെ, etc.)
+    if CommandLine.arguments.count >= 3 {
+      let dictPath = CommandLine.arguments[2]
+      let dec = try GlideDecoder.load(fromFile: dictPath)
+      if dec.entryCount < 10000 { fail("Glide dict too small: \(dec.entryCount)") }
+      let rows = ["qwertyuiop", "asdfghjkl", "zxcvbnm"]
+      let xOff: [Float] = [0.5, 1.0, 2.0]
+      func center(_ ch: Character) -> (Float, Float) {
+        for (r, row) in rows.enumerated() {
+          if let idx = row.firstIndex(of: ch) {
+            return (xOff[r] + Float(row.distance(from: row.startIndex, to: idx)), Float(r))
+          }
+        }
+        fail("Unknown key \(ch)")
+      }
+      func makeSwipe(_ s: String) -> ([Float], [Float]) {
+        let pts = s.map(center)
+        var xs: [Float] = [], ys: [Float] = []
+        for i in 0..<(pts.count - 1) {
+          for step in 0..<5 {
+            let t = Float(step) / 5.0
+            xs.append(pts[i].0 + t * (pts[i + 1].0 - pts[i].0))
+            ys.append(pts[i].1 + t * (pts[i + 1].1 - pts[i].1))
+          }
+        }
+        xs.append(pts.last!.0); ys.append(pts.last!.1)
+        return (xs, ys)
+      }
+      let glideCases: [(String, String)] = [
+        ("ente", "എൻ്റെ"), ("ninte", "നിൻ്റെ"), ("thante", "തൻ്റെ"),
+        ("njan", "ഞാൻ"), ("ningal", "നിങ്ങൾ"), ("avan", "അവൻ"),
+        ("malayalam", "മലയാളം"), ("keralam", "കേരളം"), ("namaskaram", "നമസ്കാരം"),
+        ("varamozhi", "വരമൊഴി"), ("ivide", "ഇവിടെ"), ("undu", "ഉണ്ട്"),
+      ]
+      for (path, expect) in glideCases {
+        let (xs, ys) = makeSwipe(path)
+        let got = dec.decode(xs: xs, ys: ys, fallbackEngine: engine) ?? ""
+        assertEq(got, expect, "glide \(path)")
+      }
+      print("[PASS] Glide decoder (\(dec.entryCount) paths): \(glideCases.count)/\(glideCases.count) words including e->n->t->e => എൻ്റെ")
+    }
     print("ALL IOS SWIFT + C++17 LOGIC TESTS PASSED")
   }
 }

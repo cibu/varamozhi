@@ -10,6 +10,9 @@ protocol KeyboardViewDelegate: AnyObject {
   func keyboardDidTapGlobe()
   func keyboardDidToggleLanguage()
   func keyboardDidMoveCursor(_ direction: Int)
+  func keyboardDidSyncGlideKeyLayout(_ lowerAscii: Character, normX: Float, normY: Float)
+  func keyboardDidPreviewGlide(xs: [Float], ys: [Float]) -> String?
+  func keyboardDidCommitGlide(xs: [Float], ys: [Float])
 }
 
 /// Compact square-key QWERTY, 4-pane Malayalam symbols, and sticky 4x9 diagonal-shaded
@@ -29,6 +32,50 @@ final class KeyboardView: UIView {
     case text, direct, shift, backspace, pageSym1, pageSym2, pageSym3, pageSym4, pageAlpha
     case globe, space, enter, pickerAlt, pickerClose
   }
+
+  private enum GestureState {
+    case none, flickUp, flickDown, glide
+  }
+
+  private static let flickUp: [String: MalayalamPickerCatalog.Alt] = [
+    "t": .init(label: "ട", text: "ട", direct: true),
+    "d": .init(label: "ഡ", text: "ഡ", direct: true),
+    "n": .init(label: "ണ", text: "ണ", direct: true),
+    "l": .init(label: "ള", text: "ള", direct: true),
+    "r": .init(label: "റ", text: "റ", direct: true),
+    "s": .init(label: "ശ", text: "ശ", direct: true),
+    "z": .init(label: "ശ", text: "ശ", direct: true),
+    "k": .init(label: "ഖ", text: "ഖ", direct: true),
+    "g": .init(label: "ഘ", text: "ഘ", direct: true),
+    "c": .init(label: "ഛ", text: "ഛ", direct: true),
+    "j": .init(label: "ഝ", text: "ഝ", direct: true),
+    "p": .init(label: "ഫ", text: "ഫ", direct: true),
+    "b": .init(label: "ഭ", text: "ഭ", direct: true),
+    "m": .init(label: "മ്മ", text: "മ്മ", direct: true),
+    "h": .init(label: "\u{00A0}\u{0D03}", text: "\u{0D03}", direct: true),
+    "a": .init(label: "ആ", text: "A", direct: false),
+    "e": .init(label: "ഏ", text: "E", direct: false),
+    "i": .init(label: "ഈ", text: "I", direct: false),
+    "o": .init(label: "ഓ", text: "O", direct: false),
+    "u": .init(label: "ഊ", text: "U", direct: false),
+  ]
+
+  private static let flickDown: [String: MalayalamPickerCatalog.Alt] = [
+    "t": .init(label: "ഡ", text: "ഡ", direct: true),
+    "d": .init(label: "ധ", text: "ധ", direct: true),
+    "n": .init(label: "ഞ", text: "ഞ", direct: true),
+    "l": .init(label: "ൾ", text: "ൾ", direct: true),
+    "r": .init(label: "\u{00A0}\u{0D43}", text: "\u{0D43}", direct: true),
+    "s": .init(label: "ഷ", text: "ഷ", direct: true),
+    "k": .init(label: "ക്ഷ", text: "ക്ഷ", direct: true),
+    "g": .init(label: "ങ", text: "ങ", direct: true),
+    "c": .init(label: "ച്ച", text: "ച്ച", direct: true),
+    "j": .init(label: "ജ്ഞ", text: "ജ്ഞ", direct: true),
+    "p": .init(label: "പ്പ", text: "പ്പ", direct: true),
+    "m": .init(label: "\u{00A0}\u{0D02}", text: "\u{0D02}", direct: true),
+    "a": .init(label: "ഐ", text: "ai", direct: false),
+    "o": .init(label: "ഔ", text: "au", direct: false),
+  ]
 
   private struct Palette {
     var tray: UIColor
@@ -175,6 +222,20 @@ final class KeyboardView: UIView {
   private var longPressTimer: Timer?
   private var backspaceTimer: Timer?
   private let feedback = UIImpactFeedbackGenerator(style: .light)
+
+  // Flick & Glide gesture state
+  private var gestureStartKey: Key?
+  private var gestureDownPt: CGPoint = .zero
+  private var gesturePathLen: CGFloat = 0
+  private var gestureState: GestureState = .none
+  private var activeFlickAlt: MalayalamPickerCatalog.Alt?
+  private var glidePxPts: [CGPoint] = []
+  private var glideNormX: [Float] = []
+  private var glideNormY: [Float] = []
+  private var glideVisitedKeys = Set<String>()
+  private var lastGlidePreviewTime: TimeInterval = 0
+  private var glidePreviewText: String?
+  private var lastUnitW: CGFloat = 36
 
   override init(frame: CGRect) {
     super.init(frame: frame)
@@ -423,6 +484,8 @@ final class KeyboardView: UIView {
   private func layoutKeys(width: CGFloat) {
     guard width > 0 else { return }
     let usableW = width - 2 * sidePad
+    lastUnitW = max(1, (usableW - 9 * keyGapX) / 10.0)
+    let rowPitch = max(1, keyHeight + keyGapY)
     var y = topPad
     for (r, row) in rows.enumerated() {
       let totalWeight = row.reduce(CGFloat(0)) { $0 + $1.weight }
@@ -438,6 +501,11 @@ final class KeyboardView: UIView {
         let hitBottom = r == rows.count - 1 ? max(bounds.height, y + keyHeight + bottomPad) + 48 : y + keyHeight + keyGapY / 2
         key.hitBounds = CGRect(
           x: hitLeft, y: hitTop, width: hitRight - hitLeft, height: hitBottom - hitTop)
+        if page == .alpha, let pk = key.pickerKey, pk.count == 1, let ch = pk.first, ch >= "a", ch <= "z" {
+          let nx = Float((key.bounds.midX - sidePad) / max(1, lastUnitW + keyGapX))
+          let ny = Float((key.bounds.midY - topPad - keyHeight * 0.5) / rowPitch)
+          delegate?.keyboardDidSyncGlideKeyLayout(ch, normX: nx, normY: ny)
+        }
         x += kw + keyGapX
       }
       if page == .mlPicker && r == rows.count - 1 && row.count >= 2 {
@@ -477,7 +545,7 @@ final class KeyboardView: UIView {
   override func touchesBegan(_ touches: Set<UITouch>, with event: UIEvent?) {
     guard let touch = touches.first else { return }
     if activeTouch != nil, let prev = activeKey,
-       !pickerJustOpened, page != .mlPicker, !spaceDragging,
+       !pickerJustOpened, page != .mlPicker, !spaceDragging, gestureState == .none,
        prev.code != .backspace, prev.code != .shift {
       commitKey(prev)
     }
@@ -486,6 +554,12 @@ final class KeyboardView: UIView {
     activeTouch = touch
     spaceAnchorX = pt.x
     let key = findKey(at: pt)
+    if let k = key, page == .alpha, malayalamMode, shiftState == .off,
+       k.code == .text, let pk = k.pickerKey, pk != "`" {
+      gestureStartKey = k
+      gestureDownPt = pt
+      appendGlidePoint(pt, under: k)
+    }
     switchActiveKey(key, anchorX: pt.x)
     if key != nil {
       feedback.impactOccurred()
@@ -523,6 +597,9 @@ final class KeyboardView: UIView {
         return
       }
     }
+    if handleAlphaGestureMove(pt) {
+      return
+    }
 
     let moved = pt.y >= -16 ? findKey(at: pt) : nil
     if moved !== activeKey {
@@ -539,11 +616,131 @@ final class KeyboardView: UIView {
       setNeedsDisplay()
       return
     }
+    if gestureState == .glide && glideNormX.count >= 2 {
+      let xs = glideNormX
+      let ys = glideNormY
+      cancelTouchState()
+      delegate?.keyboardDidCommitGlide(xs: xs, ys: ys)
+      return
+    }
+    if (gestureState == .flickUp || gestureState == .flickDown), let picked = activeFlickAlt {
+      cancelTouchState()
+      if picked.direct {
+        delegate?.keyboardDidInsertDirect(picked.text)
+      } else {
+        delegate?.keyboardDidTapText(picked.text)
+      }
+      releaseOneShotShift()
+      return
+    }
     let released = activeKey
     let skip = spaceDragging || backspaceRepeated
     cancelTouchState()
     if let released, !skip {
       commitKey(released)
+    }
+  }
+
+  private func handleAlphaGestureMove(_ pt: CGPoint) -> Bool {
+    guard let startKey = gestureStartKey, page == .alpha, malayalamMode, let base = startKey.pickerKey else {
+      return false
+    }
+    let prevPt = glidePxPts.last ?? gestureDownPt
+    let seg = hypot(pt.x - prevPt.x, pt.y - prevPt.y)
+    if seg >= 3 {
+      gesturePathLen += seg
+      let under = pt.y >= -16 ? findKey(at: pt) : nil
+      appendGlidePoint(pt, under: under)
+    }
+    let dx = pt.x - gestureDownPt.x
+    let dy = pt.y - gestureDownPt.y
+    let dist = hypot(dx, dy)
+
+    if dist >= 14 || gesturePathLen >= 16 {
+      longPressTimer?.invalidate()
+      longPressTimer = nil
+    }
+
+    if gestureState == .glide {
+      updateGlidePreview()
+      setNeedsDisplay()
+      return true
+    }
+
+    let upAlt = Self.flickUp[base]
+    let downAlt = Self.flickDown[base]
+    let vertical = abs(dy) >= 1.5 * abs(dx)
+    let straight = gesturePathLen <= dist * 1.28 + 6
+    let candFlick = dy < 0 ? upAlt : downAlt
+    let briskUpOffTop = vertical && straight && dy < 0 && candFlick != nil && pt.y < topPad
+    let inFlickRange = dist >= 18 && (briskUpOffTop || dist <= keyHeight * 1.55)
+
+    let enterGlide = !briskUpOffTop && (
+      gesturePathLen > keyHeight * 1.65
+        || glideVisitedKeys.count >= 3
+        || (dist >= 24 && (!vertical || !straight || candFlick == nil) && pt.y >= -8)
+    )
+
+    if enterGlide {
+      gestureState = .glide
+      activeFlickAlt = nil
+      activeKey = nil
+      updateGlidePreview()
+      setNeedsDisplay()
+      return true
+    }
+
+    if vertical && straight && inFlickRange, let flick = candFlick {
+      let nextState: GestureState = dy < 0 ? .flickUp : .flickDown
+      if gestureState != nextState || activeFlickAlt != flick {
+        gestureState = nextState
+        activeFlickAlt = flick
+        feedback.impactOccurred()
+        setNeedsDisplay()
+      }
+      return true
+    }
+
+    if dist < 18 && gestureState != .none {
+      gestureState = .none
+      activeFlickAlt = nil
+      setNeedsDisplay()
+      return true
+    }
+    return dist >= 12
+  }
+
+  private func appendGlidePoint(_ pt: CGPoint, under: Key?) {
+    if let pk = under?.pickerKey, pk.count == 1, pk != "`" {
+      glideVisitedKeys.insert(pk)
+    }
+    if glidePxPts.count >= 160 {
+      var newPts = [glidePxPts[0]]
+      var newX = [glideNormX[0]]
+      var newY = [glideNormY[0]]
+      var i = 2
+      while i < glidePxPts.count {
+        newPts.append(glidePxPts[i])
+        newX.append(glideNormX[i])
+        newY.append(glideNormY[i])
+        i += 2
+      }
+      glidePxPts = newPts
+      glideNormX = newX
+      glideNormY = newY
+    }
+    let rowPitch = max(1, keyHeight + keyGapY)
+    glidePxPts.append(pt)
+    glideNormX.append(Float((pt.x - sidePad) / max(1, lastUnitW + keyGapX)))
+    glideNormY.append(Float((pt.y - topPad - keyHeight * 0.5) / rowPitch))
+  }
+
+  private func updateGlidePreview() {
+    let now = CACurrentMediaTime()
+    if now - lastGlidePreviewTime < 0.045 || glideNormX.count < 2 { return }
+    lastGlidePreviewTime = now
+    if let word = delegate?.keyboardDidPreviewGlide(xs: glideNormX, ys: glideNormY), !word.isEmpty {
+      glidePreviewText = word
     }
   }
 
@@ -607,6 +804,15 @@ final class KeyboardView: UIView {
     pickerJustOpened = false
     spaceDragging = false
     backspaceRepeated = false
+    gestureStartKey = nil
+    gestureState = .none
+    activeFlickAlt = nil
+    gesturePathLen = 0
+    glidePxPts.removeAll(keepingCapacity: true)
+    glideNormX.removeAll(keepingCapacity: true)
+    glideNormY.removeAll(keepingCapacity: true)
+    glideVisitedKeys.removeAll(keepingCapacity: true)
+    glidePreviewText = nil
     setNeedsDisplay()
   }
 
@@ -699,6 +905,53 @@ final class KeyboardView: UIView {
         drawKey(key, in: ctx)
       }
     }
+    if gestureState == .glide && glidePxPts.count >= 2 {
+      drawGlideTrail(in: ctx)
+      if let preview = glidePreviewText, !preview.isEmpty {
+        drawFloatingBadge(text: preview, centerX: bounds.midX, topY: topPad + 2, in: ctx)
+      }
+    } else if (gestureState == .flickUp || gestureState == .flickDown),
+              let flick = activeFlickAlt, let startKey = gestureStartKey {
+      let badgeTop = max(topPad + 2, startKey.bounds.minY - 38)
+      drawFloatingBadge(text: flick.label, centerX: startKey.bounds.midX, topY: badgeTop, in: ctx)
+    }
+  }
+
+  private func drawGlideTrail(in ctx: CGContext) {
+    ctx.saveGState()
+    ctx.setLineCap(.round)
+    ctx.setLineJoin(.round)
+    let start = max(1, glidePxPts.count - 36)
+    let span = max(1, glidePxPts.count - start)
+    for i in start..<glidePxPts.count {
+      let frac = CGFloat(i - start + 1) / CGFloat(span)
+      palette.accentBg.withAlphaComponent(0.18 + 0.72 * frac).setStroke()
+      ctx.setLineWidth(2.2 + 4.8 * frac)
+      ctx.beginPath()
+      ctx.move(to: glidePxPts[i - 1])
+      ctx.addLine(to: glidePxPts[i])
+      ctx.strokePath()
+    }
+    ctx.restoreGState()
+  }
+
+  private func drawFloatingBadge(text: String, centerX: CGFloat, topY: CGFloat, in ctx: CGContext) {
+    let font = UIFont.systemFont(ofSize: 18, weight: .semibold)
+    let size = (text as NSString).size(withAttributes: [.font: font])
+    let w = min(bounds.width - 24, max(44, size.width + 24))
+    let h: CGFloat = 34
+    let left = max(8, min(bounds.width - w - 8, centerX - w / 2))
+    let box = CGRect(x: left, y: topY, width: w, height: h)
+    let path = UIBezierPath(roundedRect: box, cornerRadius: 8)
+    palette.accentBg.setFill()
+    path.fill()
+    let drawRect = CGRect(
+      x: box.minX + (box.width - size.width) / 2,
+      y: box.minY + (box.height - size.height) / 2,
+      width: size.width,
+      height: size.height
+    )
+    (text as NSString).draw(in: drawRect, withAttributes: [.font: font, .foregroundColor: palette.accentInk])
   }
 
   private func blendColor(_ a: UIColor, _ b: UIColor, t: CGFloat) -> UIColor {

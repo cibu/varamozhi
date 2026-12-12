@@ -199,4 +199,41 @@ final class VaramozhiKeyboardTests: XCTestCase {
     XCTAssertEqual(covered.count, 118, "Missing Malayalam code points: \(missing)")
     XCTAssertTrue(missing.isEmpty, "Missing Malayalam code points: \(missing)")
   }
+
+  func testOfflineGlideDecoder() throws {
+    let url = try XCTUnwrap(
+      Bundle.main.url(forResource: "mozhi_glide_dict", withExtension: "txt"),
+      "Bundled mozhi_glide_dict.txt missing"
+    )
+    let dec = try GlideDecoder.load(fromFile: url.path)
+    XCTAssertGreaterThan(dec.entryCount, 10000)
+
+    let rows = ["qwertyuiop", "asdfghjkl", "zxcvbnm"]
+    let xOff: [Float] = [0.5, 1.0, 2.0]
+    func center(_ ch: Character) -> (Float, Float) {
+      for (r, row) in rows.enumerated() {
+        if let idx = row.firstIndex(of: ch) {
+          return (xOff[r] + Float(row.distance(from: row.startIndex, to: idx)), Float(r))
+        }
+      }
+      return (0, 0)
+    }
+    func makeSwipe(_ s: String) -> ([Float], [Float]) {
+      let pts = s.map(center)
+      var xs: [Float] = [], ys: [Float] = []
+      for i in 0..<(pts.count - 1) {
+        for step in 0..<5 {
+          let t = Float(step) / 5.0
+          xs.append(pts[i].0 + t * (pts[i + 1].0 - pts[i].0))
+          ys.append(pts[i].1 + t * (pts[i + 1].1 - pts[i].1))
+        }
+      }
+      xs.append(pts.last!.0); ys.append(pts.last!.1)
+      return (xs, ys)
+    }
+    for (path, expect) in [("ente", "എൻ്റെ"), ("malayalam", "മലയാളം"), ("njan", "ഞാൻ"), ("varamozhi", "വരമൊഴി")] {
+      let (xs, ys) = makeSwipe(path)
+      XCTAssertEqual(dec.decode(xs: xs, ys: ys, fallbackEngine: .shared), expect, "glide \(path)")
+    }
+  }
 }
