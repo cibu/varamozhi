@@ -1,3 +1,4 @@
+import CoreText
 import UIKit
 
 protocol KeyboardViewDelegate: AnyObject {
@@ -282,7 +283,7 @@ final class KeyboardView: UIView {
 
   private func makeAlphaKey(_ base: String, upper: Bool) -> Key {
     let ch = base == "`" ? (upper ? "~" : "`") : (upper ? base.uppercased() : base)
-    let label = (base == "`" && malayalamMode && !upper) ? "\u{0D4D}" : ch
+    let label = (base == "`" && malayalamMode && !upper) ? "\u{00A0}\u{0D4D}" : ch
     if malayalamMode && MalayalamPickerCatalog.hasKey(base) {
       return Key(code: .text, value: ch, label: label, pickerKey: base)
     }
@@ -297,7 +298,6 @@ final class KeyboardView: UIView {
       row.reserveCapacity(MalayalamPickerCatalog.gridCols)
       for c in 0..<MalayalamPickerCatalog.gridCols {
         if let tile = matrix[r][c] {
-          let pinned = tile.shade < 0
           row.append(
             Key(
               code: .pickerAlt,
@@ -305,7 +305,7 @@ final class KeyboardView: UIView {
               pickerAlt: tile.alt,
               pickerShade: tile.shade,
               weight: 1.0,
-              special: pinned
+              special: false
             ))
         } else {
           row.append(Key(code: .pickerClose, weight: 1.0, special: true))
@@ -379,7 +379,7 @@ final class KeyboardView: UIView {
       rows.append(makeDirectRow(SymbolPanes.sym3Row2))
       rows.append(
         makeSymbolThirdRow(
-          switchCode: .pageSym4, switchLabel: "൹ൠ\u{25CC}\u{0D3C}", values: SymbolPanes.sym3Row3))
+          switchCode: .pageSym4, switchLabel: "൹ൠ൏", values: SymbolPanes.sym3Row3))
 
     case .sym4:
       rows.append(makeDirectRow(SymbolPanes.sym4Row1))
@@ -728,11 +728,11 @@ final class KeyboardView: UIView {
     case .pickerClose:
       drawCloseIcon(in: r, ctx: ctx, color: palette.pickerCloseInk)
     default:
-      drawLabel(for: key, in: r)
+      drawLabel(for: key, in: r, ctx: ctx)
     }
   }
 
-  private func drawLabel(for key: Key, in rect: CGRect) {
+  private func drawLabel(for key: Key, in rect: CGRect, ctx: CGContext) {
     let text = key.label
     guard !text.isEmpty else { return }
 
@@ -764,9 +764,43 @@ final class KeyboardView: UIView {
       fontSize = 16.5
     }
 
+    let maxW = rect.width - 4
+    // Optically center NBSP-prefixed combining marks using tight ink bounds so invisible NBSP
+    // advance width never shifts signs off-center or shrinks them unnecessarily.
+    if text.unicodeScalars.first?.value == 0x00A0 && text.unicodeScalars.count > 1 {
+      var font = UIFont.systemFont(ofSize: fontSize, weight: weight)
+      func makeLine(_ f: UIFont) -> CTLine {
+        let attrs: [NSAttributedString.Key: Any] = [
+          .font: f,
+          .foregroundColor: color,
+          NSAttributedString.Key(kCTForegroundColorAttributeName as String): color.cgColor,
+        ]
+        return CTLineCreateWithAttributedString(NSAttributedString(string: text, attributes: attrs))
+      }
+      ctx.saveGState()
+      ctx.translateBy(x: rect.midX, y: rect.midY)
+      ctx.scaleBy(x: 1, y: -1)
+      ctx.textMatrix = .identity
+      ctx.textPosition = .zero
+      var line = makeLine(font)
+      var imgBounds = CTLineGetImageBounds(line, ctx)
+      if imgBounds.width > maxW && maxW > 6 {
+        let scale = max(0.65, maxW / imgBounds.width)
+        font = UIFont.systemFont(ofSize: fontSize * scale, weight: weight)
+        line = makeLine(font)
+        imgBounds = CTLineGetImageBounds(line, ctx)
+      }
+      if !imgBounds.isEmpty {
+        ctx.textPosition = CGPoint(x: -imgBounds.midX, y: -imgBounds.midY)
+        CTLineDraw(line, ctx)
+        ctx.restoreGState()
+        return
+      }
+      ctx.restoreGState()
+    }
+
     var font = UIFont.systemFont(ofSize: fontSize, weight: weight)
     let attrs: [NSAttributedString.Key: Any] = [.font: font, .foregroundColor: color]
-    let maxW = rect.width - 4
     var size = (text as NSString).size(withAttributes: attrs)
     if size.width > maxW && maxW > 6 {
       let scale = max(0.65, maxW / size.width)

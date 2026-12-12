@@ -101,29 +101,58 @@ final class VaramozhiKeyboardTests: XCTestCase {
     XCTAssertTrue(keys.contains("`"))
     XCTAssertFalse(keys.contains("q"))
 
+    let curatedKeys: Set<String> = ["a", "e", "i", "o", "u", "`"]
     for key in keys {
       let matrix = MalayalamPickerCatalog.buildMatrix(for: key)
       XCTAssertEqual(matrix.count, 4)
       XCTAssertEqual(matrix[0].count, 9)
-      // Bottom row pins ◌്, ◌േ, ◌ോ at [3][5..7] and leaves [3][8] nil for cancel.
-      XCTAssertEqual(matrix[3][5]?.alt.label, "\u{25CC}\u{0D4D}")
-      XCTAssertEqual(matrix[3][6]?.alt.label, "\u{25CC}\u{0D47}")
-      XCTAssertEqual(matrix[3][7]?.alt.label, "\u{25CC}\u{0D4B}")
-      XCTAssertNil(matrix[3][8])
+      XCTAssertNil(matrix[3][8], "\(key) bottom-right must be nil for cancel")
 
-      let tiles = MalayalamPickerCatalog.buildSortedTiles(for: key)
-      XCTAssertEqual(tiles.count, 32)
       var labels = Set<String>()
-      var prevDist = -1.0
-      for t in tiles {
-        XCTAssertTrue(labels.insert(t.alt.label).inserted, "Duplicate label \(t.alt.label) in \(key)")
-        XCTAssertGreaterThan(t.distance, prevDist, "Non-increasing distance in \(key)")
-        prevDist = t.distance
+      for r in 0..<4 {
+        for c in 0..<9 {
+          if r == 3 && c == 8 { continue }
+          guard let t = matrix[r][c] else {
+            XCTFail("Unexpected nil tile at (\(r),\(c)) in \(key)")
+            continue
+          }
+          XCTAssertTrue(labels.insert(t.alt.label).inserted, "Duplicate label \(t.alt.label) in \(key)")
+          XCTAssertFalse(t.alt.label.contains("\u{25CC}"), "Dotted circle in \(t.alt.label) on \(key)")
+          XCTAssertNotEqual(t.alt.text, "\u{0D4D}", "Standalone virama should not appear in \(key) picker")
+          XCTAssertGreaterThanOrEqual(t.shade, 0)
+          XCTAssertLessThanOrEqual(t.shade, 1)
+          if c > 0, let left = matrix[r][c - 1] {
+            XCTAssertGreaterThan(t.shade, left.shade, "Row shade must increase at (\(r),\(c)) on \(key)")
+          }
+          if r > 0, let up = matrix[r - 1][c] {
+            XCTAssertGreaterThan(t.shade, up.shade, "Col shade must increase at (\(r),\(c)) on \(key)")
+          }
+        }
+      }
+      XCTAssertEqual(labels.count, 35)
+      XCTAssertEqual(matrix[0][0]?.shade, 0)
+      XCTAssertEqual(matrix[3][7]?.shade ?? -1, 1, accuracy: 1e-4)
+      if !curatedKeys.contains(key) {
+        XCTAssertEqual(matrix[3][6]?.alt.label, "\u{00A0}\u{0D47}")
+        XCTAssertEqual(matrix[3][7]?.alt.label, "\u{00A0}\u{0D4B}")
       }
     }
 
+    // Visually and functionally paired vowels/signs stay adjacent.
+    let eMat = MalayalamPickerCatalog.buildMatrix(for: "e")
+    XCTAssertEqual(eMat[0][0]?.alt.text, "എ")
+    XCTAssertEqual(eMat[0][1]?.alt.text, "ഏ")
+    XCTAssertEqual(eMat[0][2]?.alt.text, "\u{0D46}")
+    XCTAssertEqual(eMat[0][3]?.alt.text, "\u{0D47}")
+
+    let oMat = MalayalamPickerCatalog.buildMatrix(for: "o")
+    XCTAssertEqual(oMat[0][0]?.alt.text, "ഒ")
+    XCTAssertEqual(oMat[0][1]?.alt.text, "ഓ")
+    XCTAssertEqual(oMat[0][2]?.alt.text, "\u{0D4A}")
+    XCTAssertEqual(oMat[0][3]?.alt.text, "\u{0D4B}")
+
     // Strict tier ordering for 's': must include ക്ഷ, ശ, ശ്ശ, സ്ത്ര before any phonetic neighbor.
-    let sLabels = MalayalamPickerCatalog.buildSortedTiles(for: "s").map(\.alt.label)
+    let sLabels = MalayalamPickerCatalog.buildMatrix(for: "s").flatMap { $0 }.compactMap { $0?.alt.label }
     XCTAssertTrue(sLabels.contains("ക്ഷ"), "s picker missing ക്ഷ")
     XCTAssertTrue(sLabels.contains("ശ"), "s picker missing ശ")
     XCTAssertTrue(sLabels.contains("ശ്ശ"), "s picker missing ശ്ശ")

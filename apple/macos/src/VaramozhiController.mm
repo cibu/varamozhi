@@ -194,11 +194,17 @@ static BOOL gMalayalamEnabled = YES;
   guideItem.target = self;
   [menu addItem:guideItem];
 
+  NSMenuItem *updateItem = [[NSMenuItem alloc] initWithTitle:@"Check for updates…"
+                                                      action:@selector(openUpdateCheck:)
+                                               keyEquivalent:@""];
+  updateItem.target = self;
+  [menu addItem:updateItem];
+
   [menu addItem:[NSMenuItem separatorItem]];
 
   auto rs = varamozhi::GetEmbeddedRuleSet();
   NSString *statusTitle =
-      [NSString stringWithFormat:@"Varamozhi Keyboard 1.0.0 • %zu built-in rules",
+      [NSString stringWithFormat:@"Varamozhi Keyboard 1.0.1 • %zu built-in rules",
                                  rs ? rs->stats.sheet_rules : static_cast<size_t>(0)];
   NSMenuItem *statusItem = [[NSMenuItem alloc] initWithTitle:statusTitle
                                                       action:nil
@@ -232,6 +238,18 @@ static BOOL gMalayalamEnabled = YES;
   }
   [[NSWorkspace sharedWorkspace]
       openURL:[NSURL URLWithString:@"https://cibu.github.io/varamozhi/#guide"]];
+}
+
+- (void)openUpdateCheck:(id)sender {
+  (void)sender;
+  NSString *ver =
+      [[NSBundle mainBundle] objectForInfoDictionaryKey:@"CFBundleShortVersionString"] ?: @"1.0.1";
+  NSString *urlStr =
+      [NSString stringWithFormat:@"https://cibu.github.io/varamozhi/update.html?p=macos&v=%@", ver];
+  NSURL *url = [NSURL URLWithString:urlStr];
+  if (url) {
+    [[NSWorkspace sharedWorkspace] openURL:url];
+  }
 }
 
 @end

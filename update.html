@@ -1,0 +1,400 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Varamozhi Keyboard Updates</title>
+  <style>
+    :root {
+      --bg: #faf7f2;
+      --surface: #ffffff;
+      --subtle: #f3ece0;
+      --border: #dfd8cc;
+      --ink: #16213a;
+      --muted: #566070;
+      --accent: #16213a;
+      --accent-ink: #faf7f2;
+      --warm: #e09f3e;
+      --ok-bg: #ecf7f4;
+      --ok-border: #2a9d8f;
+      --ok-ink: #175c54;
+      --upd-bg: #fdf5e4;
+      --upd-border: #d99126;
+      --upd-ink: #6b4308;
+    }
+    [data-theme="dark"] {
+      --bg: #141923;
+      --surface: #1d2535;
+      --subtle: #263348;
+      --border: #2d384d;
+      --ink: #f4f1ea;
+      --muted: #94a3b8;
+      --accent: #e09f3e;
+      --accent-ink: #16213a;
+      --warm: #e09f3e;
+      --ok-bg: #162d2c;
+      --ok-border: #2a9d8f;
+      --ok-ink: #9ae6db;
+      --upd-bg: #2e2416;
+      --upd-border: #e09f3e;
+      --upd-ink: #fce6ba;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Malayalam", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+    .wrap {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 28px 18px 44px;
+    }
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: inherit;
+    }
+    .badge {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      background: #16213a;
+      color: #faf7f2;
+      display: grid;
+      place-items: center;
+      font-size: 26px;
+      font-weight: 700;
+      border-bottom: 3px solid #e09f3e;
+      flex-shrink: 0;
+    }
+    .brand h1 {
+      margin: 0;
+      font-size: 20px;
+      line-height: 1.2;
+    }
+    .brand p {
+      margin: 2px 0 0;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .theme-btn {
+      background: var(--surface);
+      color: var(--ink);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 7px 12px;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      margin-bottom: 18px;
+    }
+    .status {
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 14.5px;
+      font-weight: 600;
+      margin-bottom: 16px;
+      border: 1px solid var(--border);
+      background: var(--subtle);
+    }
+    .status.ok {
+      background: var(--ok-bg);
+      border-color: var(--ok-border);
+      color: var(--ok-ink);
+    }
+    .status.update {
+      background: var(--upd-bg);
+      border-color: var(--upd-border);
+      color: var(--upd-ink);
+    }
+    .meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 18px;
+      font-size: 13.5px;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+    .meta strong { color: var(--ink); }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 14px 0 12px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 11px 18px;
+      border-radius: 10px;
+      text-decoration: none;
+      font-size: 14.5px;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      color: var(--ink);
+      background: var(--surface);
+    }
+    .btn.primary {
+      background: var(--accent);
+      color: var(--accent-ink);
+      border-color: transparent;
+    }
+    .hint {
+      font-size: 13px;
+      color: var(--muted);
+      margin: 0;
+    }
+    h2 {
+      margin: 0 0 10px;
+      font-size: 16px;
+    }
+    ul.notes {
+      margin: 8px 0 0;
+      padding-left: 20px;
+      font-size: 14px;
+      color: var(--ink);
+    }
+    ul.notes li { margin: 5px 0; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+    }
+    .plat {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .plat-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .plat-title { font-weight: 600; font-size: 14.5px; }
+    .ver { font-size: 12.5px; color: var(--muted); font-family: ui-monospace, monospace; }
+    .plat-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 2px; }
+    .plat-links a {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink);
+      text-decoration: none;
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--subtle);
+    }
+    footer {
+      margin-top: 24px;
+      font-size: 13px;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    footer a { color: inherit; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="./">
+        <div class="badge" aria-hidden="true">വ</div>
+        <div>
+          <h1>Varamozhi Keyboard</h1>
+          <p>Offline Malayalam keyboards · Update check</p>
+        </div>
+      </a>
+      <button class="theme-btn" id="themeToggle" type="button">Dark</button>
+    </header>
+
+    <main id="content"></main>
+
+    <footer>
+      <span>100% offline keyboards with zero network permissions.</span>
+      <a href="./#guide">Open Varamozhi Guide</a>
+    </footer>
+  </div>
+
+  <script>
+    const RELEASES = {
+      android: {
+        name: "Android",
+        version: "1.6.3",
+        primaryUrl: "downloads/VaramozhiIME.apk",
+        primaryLabel: "Download APK (v1.6.3)",
+        installHint: "Open the downloaded APK and tap Update. Your settings stay intact and the app requests zero permissions.",
+        notes: [
+          "Removed standalone virama (്) from the long-press picker since it now lives on the main top-left keycap.",
+          "Grouped visually and functionally related keys together (such as എ ഏ, െ േ, ഒ ഓ, ൊ ോ, and consonant families).",
+          "Made the top-left to bottom-right picker color gradient smooth across all 35 character tiles with no exceptions.",
+          "Removed dotted circles on sign keycaps using invisible NBSP shaping with optical centering.",
+          "Added Check for updates and Typing guide links on the setup screen."
+        ]
+      },
+      ios: {
+        name: "iPhone & iPad",
+        version: "1.0.1",
+        primaryUrl: "https://github.com/cibu/varamozhi/releases/download/latest-apple/VaramozhiKeyboard-iOS.ipa",
+        primaryLabel: "Download .ipa (v1.0.1)",
+        secondaryUrl: "https://github.com/cibu/varamozhi/releases/download/latest-apple/VaramozhiKeyboard-iOS-Xcode.zip",
+        secondaryLabel: "Xcode project (.zip)",
+        installHint: "Install the new .ipa with AltStore, SideStore, or Sideloadly, or rebuild from the Xcode project.",
+        notes: [
+          "Removed standalone virama (്) from the long-press picker and eliminated dotted circles on sign keycaps.",
+          "Grouped paired vowels, vowel signs, and consonant families cleanly with an unbroken diagonal color gradient.",
+          "Added Check updates link and version display in the companion app while keeping Allow Full Access off."
+        ]
+      },
+      windows: {
+        name: "Windows 10 / 11",
+        version: "1.3.1",
+        primaryUrl: "downloads/VaramozhiIME-Setup.exe",
+        primaryLabel: "Download installer (v1.3.1)",
+        installHint: "Run VaramozhiIME-Setup.exe to upgrade in place over your existing installation.",
+        notes: [
+          "Added Check for updates to the taskbar right-click menu.",
+          "Refreshed the bundled offline typing guide.",
+          "100% offline with built-in Mozhi 2 rules and no background network access."
+        ]
+      },
+      macos: {
+        name: "MacBook (macOS 12+)",
+        version: "1.0.1",
+        primaryUrl: "https://github.com/cibu/varamozhi/releases/download/latest-apple/VaramozhiKeyboard-macOS.pkg",
+        primaryLabel: "Download .pkg (v1.0.1)",
+        secondaryUrl: "https://github.com/cibu/varamozhi/releases/download/latest-apple/VaramozhiKeyboard-macOS.zip",
+        secondaryLabel: "Manual .zip",
+        installHint: "Run the .pkg installer to upgrade in place. Log out and back in if macOS keeps the older input source active.",
+        notes: [
+          "Added Check for updates to the input source menu.",
+          "Refreshed the bundled offline typing guide."
+        ]
+      }
+    };
+
+    function parseSemver(v) {
+      if (!v) return null;
+      const m = String(v).trim().replace(/^v/i, "").match(/^(\d+)(?:\.(\d+))?(?:\.(\d+))?/);
+      if (!m) return null;
+      return [Number(m[1] || 0), Number(m[2] || 0), Number(m[3] || 0)];
+    }
+
+    function compareSemver(a, b) {
+      for (let i = 0; i < 3; i++) {
+        if (a[i] !== b[i]) return a[i] - b[i];
+      }
+      return 0;
+    }
+
+    function esc(s) {
+      return String(s).replace(/[&<>"']/g, c => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;"
+      })[c]);
+    }
+
+    function render() {
+      const params = new URLSearchParams(location.search);
+      const platKey = (params.get("p") || "").toLowerCase();
+      const installedRaw = params.get("v") || "";
+      const rel = RELEASES[platKey];
+      const root = document.getElementById("content");
+
+      let html = "";
+      if (rel) {
+        const cur = parseSemver(installedRaw);
+        const latest = parseSemver(rel.version);
+        const hasUpdate = cur && latest && compareSemver(cur, latest) < 0;
+        const upToDate = cur && latest && compareSemver(cur, latest) >= 0;
+
+        let statusClass = "";
+        let statusText = "Latest " + rel.name + " release: v" + rel.version;
+        if (hasUpdate) {
+          statusClass = "update";
+          statusText = "Update available for " + rel.name + ": v" + cur.join(".") + " → v" + rel.version;
+        } else if (upToDate) {
+          statusClass = "ok";
+          statusText = "You are up to date on " + rel.name + " (v" + cur.join(".") + ")";
+        }
+
+        const primaryClass = upToDate ? "btn" : "btn primary";
+        const primaryLabel = upToDate ? "Re-download v" + rel.version : rel.primaryLabel;
+
+        html += '<section class="card">';
+        html += '<div class="status ' + statusClass + '">' + esc(statusText) + '</div>';
+        html += '<div class="meta">';
+        if (cur) html += '<span>Installed: <strong>v' + esc(cur.join(".")) + '</strong></span>';
+        html += '<span>Latest: <strong>v' + esc(rel.version) + '</strong></span>';
+        html += '</div>';
+        html += '<div class="actions">';
+        html += '<a class="' + primaryClass + '" href="' + esc(rel.primaryUrl) + '">' + esc(primaryLabel) + '</a>';
+        if (rel.secondaryUrl) {
+          html += '<a class="btn" href="' + esc(rel.secondaryUrl) + '">' + esc(rel.secondaryLabel) + '</a>';
+        }
+        html += '</div>';
+        html += '<p class="hint">' + esc(rel.installHint) + '</p>';
+        html += '<h2 style="margin-top:18px;">What is new in v' + esc(rel.version) + '</h2>';
+        html += '<ul class="notes">' + rel.notes.map(n => '<li>' + esc(n) + '</li>').join("") + '</ul>';
+        html += '</section>';
+      }
+
+      html += '<section class="card">';
+      html += '<h2>' + (rel ? 'Other platforms' : 'Latest Varamozhi Keyboard downloads') + '</h2>';
+      html += '<div class="grid">';
+      for (const [k, item] of Object.entries(RELEASES)) {
+        if (k === platKey) continue;
+        html += '<div class="plat">';
+        html += '<div class="plat-head"><span class="plat-title">' + esc(item.name) + '</span><span class="ver">v' + esc(item.version) + '</span></div>';
+        html += '<div class="plat-links">';
+        html += '<a href="' + esc(item.primaryUrl) + '">' + esc(item.primaryLabel.replace(/\s*\(v[^)]+\)/, "")) + '</a>';
+        if (item.secondaryUrl) {
+          html += '<a href="' + esc(item.secondaryUrl) + '">' + esc(item.secondaryLabel) + '</a>';
+        }
+        html += '</div></div>';
+      }
+      html += '</div></section>';
+      root.innerHTML = html;
+    }
+
+    const themeBtn = document.getElementById("themeToggle");
+    function applyTheme(mode) {
+      document.documentElement.dataset.theme = mode;
+      themeBtn.textContent = mode === "dark" ? "Light" : "Dark";
+      try { localStorage.setItem("varamozhi_update_theme", mode); } catch (e) {}
+    }
+    const savedTheme = (() => { try { return localStorage.getItem("varamozhi_update_theme"); } catch (e) { return null; } })();
+    const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+    applyTheme(savedTheme || (prefersDark ? "dark" : "light"));
+    themeBtn.addEventListener("click", () => {
+      applyTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark");
+    });
+
+    render();
+  </script>
+</body>
+</html>

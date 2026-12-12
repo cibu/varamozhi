@@ -28,6 +28,10 @@ struct ContentView: View {
     }
   }
 
+  private var appVersion: String {
+    (Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String) ?? "1.0.1"
+  }
+
   private var headerCard: some View {
     HStack(spacing: 14) {
       ZStack {
@@ -41,7 +45,7 @@ struct ContentView: View {
       VStack(alignment: .leading, spacing: 4) {
         Text("വരമൊഴി കീബോർഡ്")
           .font(.headline)
-        Text("Phonetic Malayalam typing for iPhone & iPad")
+        Text("Phonetic Malayalam typing · v\(appVersion)")
           .font(.subheadline)
           .foregroundStyle(.secondary)
       }
@@ -59,14 +63,25 @@ struct ContentView: View {
       stepRow(1, "Open Settings → General → Keyboard → Keyboards.")
       stepRow(2, "Tap Add New Keyboard… and choose Varamozhi Keyboard.")
       stepRow(3, "Tap the globe button in any app to switch to Varamozhi Keyboard.")
-      Link(destination: URL(string: "https://cibu.github.io/varamozhi/#guide")!) {
-        Label("Open typing guide", systemImage: "book")
-          .font(.subheadline.weight(.semibold))
-          .frame(maxWidth: .infinity)
-          .padding(.vertical, 10)
-          .background(Color(red: 22/255, green: 33/255, blue: 58/255))
-          .foregroundStyle(.white)
-          .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
+      HStack(spacing: 10) {
+        Link(destination: URL(string: "https://cibu.github.io/varamozhi/update.html?p=ios&v=\(appVersion)")!) {
+          Label("Check updates", systemImage: "arrow.down.circle")
+            .font(.subheadline.weight(.semibold))
+            .frame(maxWidth: .infinity)
+            .padding(.vertical, 10)
+            .background(Color(uiColor: .tertiarySystemFill))
+            .foregroundStyle(.primary)
+            .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
+        }
+        Link(destination: URL(string: "https://cibu.github.io/varamozhi/#guide")!) {
+          Label("Typing guide", systemImage: "book")
+            .font(.subheadline.weight(.semibold))
+            .frame(maxWidth: .infinity)
+            .padding(.vertical, 10)
+            .background(Color(red: 22/255, green: 33/255, blue: 58/255))
+            .foregroundStyle(.white)
+            .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
+        }
       }
       .padding(.top, 4)
     }

@@ -1,6 +1,6 @@
 import Foundation
 
-/// Shared symbol-pane layout matching Android Varamozhi Keyboard v1.6.1.
+/// Shared symbol-pane layout matching Android Varamozhi Keyboard v1.6.3.
 /// Covers all 118 Unicode 17.0 Malayalam block code points (U+0D00 to U+0D7F) across the 4 symbol
 /// panes and the long-press picker catalog.
 enum SymbolPanes {
@@ -33,7 +33,7 @@ enum SymbolPanes {
   static func displayLabelForDirect(_ raw: String) -> String {
     let scalars = raw.unicodeScalars
     if scalars.count == 1, let s = scalars.first, MozhiSession.isMalayalamCombiningSign(s) {
-      return "\u{25CC}" + raw
+      return "\u{00A0}" + raw
     }
     return raw
   }

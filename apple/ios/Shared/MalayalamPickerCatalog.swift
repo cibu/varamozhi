@@ -1,15 +1,48 @@
 import Foundation
 
-/// Exact Swift mirror of Android `MalayalamPickerCatalog.java` (v1.6.1).
-/// Computes a strictly unique articulatory phonetic distance from a pressed Latin key to every
-/// candidate Malayalam letter, combining sign, and everyday reformed-script cluster, prioritizes
-/// all key-sequence-containing clusters before phonetic neighbors, pins ◌്, ◌േ, ◌ോ in the bottom
-/// row `[3][5..7]`, and leaves `[3][8]` nil for the cancel (`×`) key.
+/// Builds the 4x9 sticky Malayalam long-press picker matrix for every alpha key.
+/// Exact Swift port of Android Varamozhi Keyboard v1.6.3 `MalayalamPickerCatalog.java`.
+///
+/// Key invariants:
+/// - Combining signs use an invisible NBSP (U+00A0) shaping prefix so CoreText suppresses the
+///   dotted circle (U+25CC) while preserving authentic Malayalam shaping.
+/// - Standalone virama (U+0D4D) is omitted because the top-left keycap already displays it.
+/// - Visually and functionally related keys stay adjacent (e.g. എ ഏ, െ േ, ഒ ഓ, ൊ ോ,
+///   plain/geminate/aspirate/chillu families, and leading-consonant cluster families), filled
+///   row-by-row without tearing pairs apart.
+/// - On consonant keys, every cluster containing the pressed letter (case-insensitively, e.g.
+///   s/S including ക്ഷ and സ്ത്ര) is exhausted before phonetically close neighbors, with േ and ോ
+///   placed together at [3][6..7].
+/// - Every character tile's `shade` strictly follows the unbroken diagonal gradient from top-left
+///   (0, 0) = 0.0 to bottom-right (3, 7) = 1.0 with zero exceptions, leaving [3][8] nil for ×.
 enum MalayalamPickerCatalog {
   static let gridRows = 4
   static let gridCols = 9
-  static let pinnedTailCount = 3
-  static let pickerSlots = gridRows * gridCols - pinnedTailCount - 1  // 32
+  static let pinnedTailCount = 2
+  static let totalTiles = gridRows * gridCols - 1 // 35 tiles + [3][8] cancel
+  static let pickerSlots = totalTiles - pinnedTailCount // 33 ranked + േ, ോ
+
+  private static let signPrefix = "\u{00A0}"
+
+  private static let signA = sign("\u{0D3E}")
+  private static let signI = sign("\u{0D3F}")
+  private static let signII = sign("\u{0D40}")
+  private static let signU = sign("\u{0D41}")
+  private static let signUU = sign("\u{0D42}")
+  private static let signR = sign("\u{0D43}")
+  private static let signE = sign("\u{0D46}")
+  private static let signEE = sign("\u{0D47}")
+  private static let signAI = sign("\u{0D48}")
+  private static let signO = sign("\u{0D4A}")
+  private static let signOO = sign("\u{0D4B}")
+  private static let signAU = sign("\u{0D57}")
+  private static let signAnusvara = sign("\u{0D02}")
+  private static let signVisarga = sign("\u{0D03}")
+  private static let signRa = sign("\u{0D4D}\u{0D30}")
+  private static let signYa = sign("\u{0D4D}\u{0D2F}")
+  private static let signVa = sign("\u{0D4D}\u{0D35}")
+
+  private static let pinnedSigns: [Alt] = [signEE, signOO]
 
   struct Alt: Equatable {
     let label: String
@@ -17,14 +50,13 @@ enum MalayalamPickerCatalog {
     let direct: Bool
   }
 
-  struct Tile {
+  struct Tile: Equatable {
     let alt: Alt
     let distance: Double
-    /// Normalized distance in `[0, 1]` (0 closest top-left, 1 farthest), or `-1` for pinned tail signs.
     let shade: Float
   }
 
-  private struct Phone: Equatable {
+  private struct Phone {
     let vowel: Bool
     let a: Double
     let b: Double
@@ -39,217 +71,368 @@ enum MalayalamPickerCatalog {
     let sign: Bool
     let chillu: Bool
     let geminate: Bool
-    let phones: [UnicodeScalar]
+    let aspGeminate: Bool
+    let singleFamily: Bool
+    let phones: [UInt32]
 
     init(alt: Alt, rank: Int) {
       self.alt = alt
       self.rank = rank
-      self.sign = alt.label.unicodeScalars.first?.value == 0x25CC
-      var pb: [UnicodeScalar] = []
+      self.sign = alt.label.unicodeScalars.first?.value == 0x00A0
+      var pb: [UInt32] = []
+      pb.reserveCapacity(4)
       var hasChillu = false
-      for ch in alt.label.unicodeScalars {
-        if let ph = MalayalamPickerCatalog.phones[ch] {
-          pb.append(ch)
+      for sc in alt.label.unicodeScalars {
+        if sc.value == 0x0D4D {
+          continue
+        }
+        if let ph = MalayalamPickerCatalog.phones[sc.value] {
+          pb.append(sc.value)
           if ph.chillu { hasChillu = true }
         }
-      }
-      // Collapse post-base virama from consonant signs (◌്ര, ◌്യ, ◌്വ) so their core phoneme leads.
-      if pb.count >= 2 && pb[0].value == 0x0D4D {
-        pb.removeFirst()
       }
       self.phones = pb
       self.chillu = hasChillu && pb.count == 1
       self.geminate = pb.count == 2 && pb[0] == pb[1]
+      var ag = false
+      if pb.count == 2 && !self.geminate,
+         let p0 = MalayalamPickerCatalog.phones[pb[0]],
+         let p1 = MalayalamPickerCatalog.phones[pb[1]],
+         !p0.vowel && !p1.vowel && abs(p0.a - p1.a) < 0.005
+           && p0.b == 0.0 && p1.b == 0.0 && p0.c == p1.c && p0.d == 0.0 && p1.d == 1.0 {
+        ag = true
+      }
+      self.aspGeminate = ag
+      self.singleFamily = pb.count == 1 || self.geminate || self.aspGeminate
     }
   }
 
-  private struct Scored {
-    let alt: Alt
-    var distance: Double
-    let order: Int
+  private struct GroupedEntry {
+    let cand: Candidate
+    let rawDist: Double
+    let roleOrder: Int
   }
 
-  static let pinnedSigns: [Alt] = [
-    sign("\u{0D4D}"),  // ◌് virama
-    sign("\u{0D47}"),  // ◌േ long ee
-    sign("\u{0D4B}"),  // ◌ോ long oo
-  ]
+  private final class Bucket {
+    let priority: Int
+    var bestDist: Double = .greatestFiniteMagnitude
+    var firstRank: Int = .max
+    var entries: [GroupedEntry] = []
 
-  private static let phones: [UnicodeScalar: Phone] = buildPhones()
+    init(priority: Int) {
+      self.priority = priority
+    }
+
+    func add(_ e: GroupedEntry) {
+      entries.append(e)
+      if e.rawDist < bestDist { bestDist = e.rawDist }
+      if e.cand.rank < firstRank { firstRank = e.cand.rank }
+    }
+  }
+
+  private static let phones: [UInt32: Phone] = buildPhones()
   private static let primary: [String: [Alt]] = buildPrimary()
-  private static let targetPhones: [String: [UnicodeScalar]] = buildTargetPhones()
+  private static let targetPhones: [String: [UInt32]] = buildTargetPhones()
+  private static let curatedGrids: [String: [Alt]] = buildCuratedGrids()
   private static let universe: [Candidate] = buildUniverse()
-  private static let diagonalSlots: [(Int, Int)] = buildDiagonalSlots()
 
   static var allKeys: [String] {
-    Array(primary.keys).sorted()
+    Array(Set(primary.keys).union(curatedGrids.keys)).sorted()
   }
 
   static func hasKey(_ base: String) -> Bool {
-    primary[base] != nil
+    primary[base] != nil || curatedGrids[base] != nil
+  }
+
+  /// Strictly monotonic diagonal shade from top-left (0, 0) = 0.0 to bottom-right (3, 7) = 1.0.
+  static func gridShade(row r: Int, col c: Int) -> Float {
+    let maxDiag = 1.0 + Float(gridCols - 2) / Float(gridCols - 1)
+    let diag = Float(r) / Float(gridRows - 1) + Float(c) / Float(gridCols - 1)
+    return max(0, min(1, diag / maxDiag))
   }
 
   static func buildMatrix(for base: String) -> [[Tile?]] {
-    var matrix = Array(repeating: Array<Tile?>(repeating: nil, count: gridCols), count: gridRows)
-    guard primary[base] != nil else { return matrix }
-    let ordered = buildSortedTiles(for: base)
-    for (i, tile) in ordered.enumerated() {
-      let (r, c) = diagonalSlots[i]
-      matrix[r][c] = tile
+    if !hasKey(base) {
+      return Array(repeating: Array(repeating: nil, count: gridCols), count: gridRows)
     }
-    let pinStartCol = gridCols - 1 - pinnedTailCount
-    for (i, pin) in pinnedSigns.enumerated() {
-      matrix[gridRows - 1][pinStartCol + i] = Tile(alt: pin, distance: -1.0, shade: -1.0)
+    if let curated = curatedGrids[base] {
+      return fillRowMajor(curated)
     }
-    return matrix
+    let ordered = buildGroupedConsonantList(for: base)
+    var flat = Array(ordered.prefix(pickerSlots))
+    flat.append(contentsOf: pinnedSigns)
+    return fillRowMajor(flat)
   }
 
-  static func buildSortedTiles(for base: String) -> [Tile] {
-    guard let prim = primary[base], let targets = targetPhones[base] else { return [] }
-    var primaryIdx: [String: Int] = [:]
-    primaryIdx.reserveCapacity(prim.count)
-    for (i, alt) in prim.enumerated() {
-      primaryIdx[alt.label] = i
-    }
-    let vowelKey = "aeiou".contains(base)
-    var scored: [Scored] = []
-    scored.reserveCapacity(universe.count)
-    for cand in universe {
-      if isPinnedSign(cand.alt.label) { continue }
-      let dist = computeDistance(
-        base: base, vowelKey: vowelKey, targets: targets, primaryIdx: primaryIdx, cand: cand)
-      scored.append(Scored(alt: cand.alt, distance: dist, order: cand.rank))
-    }
-    scored.sort { a, b in
-      if a.distance != b.distance { return a.distance < b.distance }
-      return a.order < b.order
-    }
-    let count = min(pickerSlots, scored.count)
-    var picked = Array(scored.prefix(count))
-    for i in 1..<picked.count {
-      if picked[i].distance <= picked[i - 1].distance {
-        picked[i].distance = picked[i - 1].distance + 0.001
+  private static func fillRowMajor(_ flat: [Alt]) -> [[Tile?]] {
+    var matrix: [[Tile?]] = Array(repeating: Array(repeating: nil, count: gridCols), count: gridRows)
+    var idx = 0
+    for r in 0..<gridRows {
+      for c in 0..<gridCols {
+        if r == gridRows - 1 && c == gridCols - 1 { continue }
+        if idx < flat.count {
+          matrix[r][c] = Tile(
+            alt: flat[idx],
+            distance: Double(idx) * 0.03,
+            shade: gridShade(row: r, col: c)
+          )
+        }
+        idx += 1
       }
     }
-    let minD = picked[0].distance
-    let span = max(1e-6, picked[count - 1].distance - minD)
-    var tiles: [Tile] = []
-    tiles.reserveCapacity(count)
-    for i in 0..<count {
-      let d = picked[i].distance
-      let distNorm = Float(max(0.0, min(1.0, (d - minD) / span)))
-      let rankNorm: Float = count > 1 ? Float(i) / Float(count - 1) : 0
-      let shade: Float = 0.60 * distNorm + 0.40 * rankNorm
-      tiles.append(Tile(alt: picked[i].alt, distance: d, shade: shade))
-    }
-    return tiles
+    return matrix
   }
 
   private static func isPinnedSign(_ label: String) -> Bool {
     pinnedSigns.contains { $0.label == label }
   }
 
-  private static func computeDistance(
-    base: String,
-    vowelKey: Bool,
-    targets: [UnicodeScalar],
-    primaryIdx: [String: Int],
-    cand: Candidate
-  ) -> Double {
-    let freqBias = Double(cand.rank) * 0.00025
-    if let pIdx = primaryIdx[cand.alt.label] {
-      let step = min(0.048, 0.24 / Double(max(1, primaryIdx.count)))
-      return Double(pIdx) * step + freqBias * 0.1
-    }
-    if cand.alt.label == "`" || cand.phones.isEmpty {
-      return 9.0 + freqBias
-    }
-    if base == "`" && (cand.chillu || cand.sign) {
-      return (cand.chillu ? 0.30 : 0.48) + freqBias * 2.0
+  private static func buildGroupedConsonantList(for base: String) -> [Alt] {
+    let prim = primary[base] ?? []
+    let targets = targetPhones[base] ?? []
+    var result: [Alt] = []
+    result.reserveCapacity(pickerSlots)
+    var seen = Set<String>()
+    for pin in pinnedSigns { seen.insert(pin.label) }
+
+    // Tier 0: hand-grouped primary family for this key.
+    for alt in prim {
+      if seen.insert(alt.label).inserted {
+        result.append(alt)
+      }
     }
 
-    var minD = Double.greatestFiniteMagnitude
+    // Partition remaining candidates into Tier 1 (pressed key letter / target phoneme)
+    // and Tier 2 (phonetically close families).
+    var tier1Order: [String] = []
+    var tier1Buckets: [String: Bucket] = [:]
+    var tier2Order: [String] = []
+    var tier2Buckets: [String: Bucket] = [:]
+
+    for cand in universe {
+      if seen.contains(cand.alt.label) || isPinnedSign(cand.alt.label) || cand.phones.isEmpty {
+        continue
+      }
+      var minD = Double.greatestFiniteMagnitude
+      for p in cand.phones {
+        let d = minPhoneDistToTargets(p, targets: targets)
+        if d < minD { minD = d }
+      }
+      let matchesKey = containsKeyLetter(cand, base: base) || minD < 0.001
+      let role = roleOrder(cand)
+      if matchesKey {
+        let key: String
+        let priority: Int
+        if cand.singleFamily {
+          key = "S:" + miniFamily(cand.phones[0])
+          priority = 0
+        } else if let suffixTag = trailingCombiningTag(base: base, cand: cand) {
+          key = "C:" + suffixTag
+          priority = 2
+        } else if targets.contains(cand.phones[0]) {
+          key = "C:LEAD_\(cand.phones[0])"
+          priority = 1
+        } else {
+          key = "C:TRAIL"
+          priority = 3
+        }
+        let bucket: Bucket
+        if let existing = tier1Buckets[key] {
+          bucket = existing
+        } else {
+          bucket = Bucket(priority: priority)
+          tier1Buckets[key] = bucket
+          tier1Order.append(key)
+        }
+        bucket.add(GroupedEntry(cand: cand, rawDist: rawCandidateDist(base: base, targets: targets, cand: cand, minD: minD), roleOrder: role))
+      } else {
+        let key: String
+        let priority: Int
+        if base == "h" && isAspiratedConsonant(cand) && cand.singleFamily {
+          key = "2A:" + miniFamily(cand.phones[0])
+          priority = 0
+        } else if cand.singleFamily {
+          key = "2S:" + miniFamily(cand.phones[0])
+          priority = 1
+        } else {
+          key = "2C:\(cand.phones[0])"
+          priority = 2
+        }
+        let bucket: Bucket
+        if let existing = tier2Buckets[key] {
+          bucket = existing
+        } else {
+          bucket = Bucket(priority: priority)
+          tier2Buckets[key] = bucket
+          tier2Order.append(key)
+        }
+        bucket.add(GroupedEntry(cand: cand, rawDist: rawCandidateDist(base: base, targets: targets, cand: cand, minD: minD), roleOrder: role))
+      }
+    }
+
+    appendSortedBuckets(out: &result, seen: &seen, order: tier1Order, buckets: tier1Buckets)
+    appendSortedBuckets(out: &result, seen: &seen, order: tier2Order, buckets: tier2Buckets)
+    return result
+  }
+
+  private static func appendSortedBuckets(
+    out: inout [Alt],
+    seen: inout Set<String>,
+    order: [String],
+    buckets: [String: Bucket]
+  ) {
+    let list = order.compactMap { buckets[$0] }.sorted { a, b in
+      if a.priority != b.priority { return a.priority < b.priority }
+      if a.bestDist != b.bestDist { return a.bestDist < b.bestDist }
+      return a.firstRank < b.firstRank
+    }
+    for b in list {
+      let entries = b.entries.sorted { a, b in
+        if a.roleOrder != b.roleOrder { return a.roleOrder < b.roleOrder }
+        if a.rawDist != b.rawDist { return a.rawDist < b.rawDist }
+        return a.cand.rank < b.cand.rank
+      }
+      for e in entries {
+        if out.count >= pickerSlots { return }
+        if seen.insert(e.cand.alt.label).inserted {
+          out.append(e.cand.alt)
+        }
+      }
+    }
+  }
+
+  private static func rawCandidateDist(
+    base: String,
+    targets: [UInt32],
+    cand: Candidate,
+    minD: Double
+  ) -> Double {
+    let freqBias = Double(cand.rank) * 0.00025
+    if cand.singleFamily {
+      var d = minD
+      if cand.geminate { d += 0.015 }
+      else if cand.aspGeminate { d += 0.025 }
+      if cand.chillu { d += 0.03 }
+      if cand.sign { d += 0.04 }
+      if let leadPhone = phones[cand.phones[0]], leadPhone.vowel {
+        d += 1.25
+      }
+      return d + freqBias
+    }
+    var otherSum = 0.0
     var bestPos = 0
-    for (i, ch) in cand.phones.enumerated() {
-      let d = minPhoneDistToTargets(ch, targets: targets)
-      if d < minD {
-        minD = d
+    var best = Double.greatestFiniteMagnitude
+    for (i, p) in cand.phones.enumerated() {
+      let d = minPhoneDistToTargets(p, targets: targets)
+      if d < best {
+        best = d
         bestPos = i
       }
     }
-
-    if !vowelKey && (containsKeyLetter(cand, base: base) || minD < 0.001) {
-      let d: Double
-      if cand.phones.count == 1 {
-        var v = 0.26 + min(0.45, minD * 0.45)
-        if cand.chillu { v += 0.03 }
-        if cand.sign { v += 0.04 }
-        d = v
-      } else {
-        var otherSum = 0.0
-        for (i, ch) in cand.phones.enumerated() where i != bestPos {
-          otherSum += minPhoneDistToTargets(ch, targets: targets)
-        }
-        let otherAvg = otherSum / Double(cand.phones.count - 1)
-        d = 0.30
-          + (cand.geminate ? 0.02 : 0.06)
-          + (bestPos == 0 ? 0.0 : 0.05)
-          + 0.14 * otherAvg
-          + 0.12 * min(1.0, minD)
-      }
-      return min(0.92, d) + freqBias
-    }
-
-    if base == "h" && isAspiratedConsonant(cand) {
-      return (cand.phones.count == 1 ? 0.98 : 1.04) + freqBias * 2.0
-    }
-
-    let tierFloor = vowelKey ? 0.0 : 1.10
-    if cand.phones.count == 1 {
-      var d = tierFloor + 0.26 + minD
-      if cand.chillu { d += 0.04 }
-      if cand.sign { d += vowelKey ? 0.02 : 0.05 }
-      return d + freqBias
-    }
-
-    var otherSum = 0.0
-    for (i, ch) in cand.phones.enumerated() where i != bestPos {
-      otherSum += minPhoneDistToTargets(ch, targets: targets)
+    for (i, p) in cand.phones.enumerated() where i != bestPos {
+      otherSum += minPhoneDistToTargets(p, targets: targets)
     }
     let otherAvg = otherSum / Double(cand.phones.count - 1)
-    var d = tierFloor + 0.38 + minD + (cand.geminate ? 0.04 : 0.16) + 0.10 * otherAvg
+    var d = minD + 0.14 * otherAvg + (bestPos == 0 ? 0.0 : 0.06)
     if base == "x" && isKsCluster(cand.alt.label) {
-      d *= 0.60
-    }
-    if vowelKey {
-      d += 1.5
+      d *= 0.55
     }
     return d + freqBias
   }
 
+  private static func trailingCombiningTag(base: String, cand: Candidate) -> String? {
+    guard cand.phones.count >= 2 else { return nil }
+    let first = cand.phones[0]
+    let last = cand.phones[cand.phones.count - 1]
+    if base == "r" {
+      if last == 0x0D30 && first != 0x0D30 && first != 0x0D7C { return "TRAIL_RA" }
+      if last == 0x0D43 { return "TRAIL_RVOC" }
+    } else if base == "y" && last == 0x0D2F && first != 0x0D2F {
+      return "TRAIL_YA"
+    } else if (base == "v" || base == "w") && last == 0x0D35 && first != 0x0D35 {
+      return "TRAIL_VA"
+    } else if base == "l" && last == 0x0D32 && first != 0x0D32 {
+      return "TRAIL_LA"
+    }
+    return nil
+  }
+
+  private static func roleOrder(_ cand: Candidate) -> Int {
+    if !cand.singleFamily { return 10 }
+    if let p = phones[cand.phones[0]], p.vowel {
+      if cand.sign { return p.c > 0.5 ? 3 : 2 }
+      return p.c > 0.5 ? 1 : 0
+    }
+    if cand.sign { return 6 }
+    if cand.chillu { return 5 }
+    if cand.aspGeminate { return 4 }
+    let asp = (phones[cand.phones[0]]?.d ?? 0) > 0.5
+    if asp { return cand.geminate ? 4 : 3 }
+    if cand.phones[0] == 0x0D31 { return 2 } // റ
+    return cand.geminate ? 1 : 0
+  }
+
+  private static func miniFamily(_ ch: UInt32) -> String {
+    switch ch {
+    case 0x0D15, 0x0D16: return "K"
+    case 0x0D17, 0x0D18: return "G"
+    case 0x0D19: return "NG"
+    case 0x0D1A, 0x0D1B: return "C"
+    case 0x0D1C, 0x0D1D: return "J"
+    case 0x0D1E: return "NJ"
+    case 0x0D1F, 0x0D20: return "T_RET"
+    case 0x0D21, 0x0D22: return "D_RET"
+    case 0x0D23, 0x0D7A: return "N_RET"
+    case 0x0D24, 0x0D25: return "T_DEN"
+    case 0x0D26, 0x0D27: return "D_DEN"
+    case 0x0D28, 0x0D7B: return "N_DEN"
+    case 0x0D2A, 0x0D2B: return "P"
+    case 0x0D2C, 0x0D2D: return "B"
+    case 0x0D2E, 0x0D02: return "M"
+    case 0x0D2F: return "Y"
+    case 0x0D30, 0x0D31, 0x0D7C: return "R"
+    case 0x0D32, 0x0D7D: return "L"
+    case 0x0D33, 0x0D7E: return "LL"
+    case 0x0D35: return "V"
+    case 0x0D38: return "S"
+    case 0x0D36: return "SH_PAL"
+    case 0x0D37: return "SH_RET"
+    case 0x0D34: return "ZH"
+    case 0x0D39, 0x0D03: return "H"
+    case 0x0D05, 0x0D06, 0x0D3E: return "V_A"
+    case 0x0D07, 0x0D08, 0x0D3F, 0x0D40: return "V_I"
+    case 0x0D09, 0x0D0A, 0x0D41, 0x0D42: return "V_U"
+    case 0x0D0B, 0x0D43: return "V_R"
+    case 0x0D0E, 0x0D0F, 0x0D46, 0x0D47: return "V_E"
+    case 0x0D10, 0x0D48: return "V_AI"
+    case 0x0D12, 0x0D13, 0x0D4A, 0x0D4B: return "V_O"
+    case 0x0D14, 0x0D57: return "V_AU"
+    default: return "\(ch)"
+    }
+  }
+
   private static func containsKeyLetter(_ cand: Candidate, base: String) -> Bool {
-    guard base.count == 1, let ch = base.first, ch.isLetter else { return false }
-    let lower = Character(base.lowercased())
-    let upper = Character(base.uppercased())
+    guard base.count == 1, let lower = base.first, lower.isLetter else { return false }
+    let upper = Character(String(lower).uppercased())
     if !cand.alt.direct {
       return cand.alt.text.contains(lower) || cand.alt.text.contains(upper)
     }
     let lbl = cand.alt.label
     switch lower {
-    case "r": return lbl == "\u{25CC}\u{0D4D}\u{0D30}" || lbl == "\u{25CC}\u{0D43}" || lbl == "ഋ"
-    case "y": return lbl == "\u{25CC}\u{0D4D}\u{0D2F}"
-    case "v", "w": return lbl == "\u{25CC}\u{0D4D}\u{0D35}"
-    case "m": return lbl == "\u{25CC}\u{0D02}"
-    case "h": return lbl == "\u{25CC}\u{0D03}"
+    case "r": return lbl == signRa.label || lbl == signR.label || lbl == "ഋ"
+    case "y": return lbl == signYa.label
+    case "v", "w": return lbl == signVa.label
+    case "m": return lbl == signAnusvara.label
+    case "h": return lbl == signVisarga.label
     default: return false
     }
   }
 
-  private static func minPhoneDistToTargets(_ ch: UnicodeScalar, targets: [UnicodeScalar]) -> Double {
-    guard let p = phones[ch] else { return 2.5 }
+  private static func minPhoneDistToTargets(_ ch: UInt32, targets: [UInt32]) -> Double {
+    guard let p = phones[ch] else { return .greatestFiniteMagnitude }
     var best = Double.greatestFiniteMagnitude
-    for (i, tChar) in targets.enumerated() {
-      guard let t = phones[tChar] else { continue }
+    for (i, tCode) in targets.enumerated() {
+      guard let t = phones[tCode] else { continue }
       let d = phoneDist(t, p) + Double(i) * 0.035
       if d < best { best = d }
     }
@@ -257,7 +440,9 @@ enum MalayalamPickerCatalog {
   }
 
   private static func phoneDist(_ x: Phone, _ y: Phone) -> Double {
-    if x == y { return 0.0 }
+    if x.vowel == y.vowel && x.a == y.a && x.b == y.b && x.c == y.c && x.d == y.d && x.chillu == y.chillu {
+      return 0.0
+    }
     if !x.vowel && !y.vowel {
       return 2.95 * abs(x.a - y.a)
         + 0.78 * abs(x.b - y.b)
@@ -272,9 +457,7 @@ enum MalayalamPickerCatalog {
     }
     let v = x.vowel ? x : y
     let c = x.vowel ? y : x
-    if (c.chillu && c.a <= 0.06) || (c.a >= 0.99 && c.c < 0.5) {
-      return 0.42 + 0.25 * v.a
-    }
+    if (c.chillu && c.a <= 0.06) || (c.a >= 0.99 && c.c < 0.5) { return 0.42 + 0.25 * v.a }
     if c.b >= 0.88 && c.a >= 0.68 { return 0.72 + 0.55 * abs(v.b - 0.05) }
     if c.b >= 0.88 && c.a <= 0.18 { return 0.72 + 0.55 * abs(v.b - 0.95) }
     if c.b >= 0.70 && c.b <= 0.85 { return 0.96 + 0.40 * abs(v.a - 0.82) }
@@ -297,36 +480,55 @@ enum MalayalamPickerCatalog {
       || label == "സ്ത" || label == "ഷ്ട" || label == "സ്റ്റ"
   }
 
-  private static func buildDiagonalSlots() -> [(Int, Int)] {
-    var cells: [(Int, Int)] = []
-    cells.reserveCapacity(pickerSlots)
-    let pinStartCol = gridCols - 1 - pinnedTailCount
-    for r in 0..<gridRows {
-      for c in 0..<gridCols {
-        if r == gridRows - 1 && c >= pinStartCol { continue }
-        cells.append((r, c))
-      }
-    }
-    cells.sort { a, b in
-      let da = (Double(a.0) / Double(gridRows - 1)) + (Double(a.1) / Double(gridCols - 1))
-      let db = (Double(b.0) / Double(gridRows - 1)) + (Double(b.1) / Double(gridCols - 1))
-      if da != db { return da < db }
-      if a.0 != b.0 { return a.0 < b.0 }
-      return a.1 < b.1
-    }
-    return cells
+  private static func buildCuratedGrids() -> [String: [Alt]] {
+    let gA = [direct("അ"), direct("ആ"), signA]
+    let gE = [direct("എ"), direct("ഏ"), signE, signEE]
+    let gAI = [direct("ഐ"), signAI]
+    let gI = [direct("ഇ"), direct("ഈ"), signI, signII]
+    let gU = [direct("ഉ"), direct("ഊ"), signU, signUU]
+    let gO = [direct("ഒ"), direct("ഓ"), signO, signOO]
+    let gAU = [direct("ഔ"), signAU]
+    let gR = [direct("ഋ"), signR]
+    let gM = [signAnusvara]
+    let gH = [signVisarga]
+    let rowGlides = [
+      mozhi("യ", "ya"), mozhi("വ", "va"), mozhi("ഹ", "ha"),
+      mozhi("ൻ", "n"), mozhi("ൽ", "l"), mozhi("ർ", "r"), mozhi("ൾ", "L"), mozhi("ൺ", "N"),
+    ]
+    let rowGlidesRounded = [
+      mozhi("വ", "va"), mozhi("യ", "ya"), mozhi("ഹ", "ha"),
+      mozhi("ൻ", "n"), mozhi("ൽ", "l"), mozhi("ർ", "r"), mozhi("ൾ", "L"), mozhi("ൺ", "N"),
+    ]
+
+    let viramaGrid: [Alt] = [
+      // Row 0 (9): 5 chillus + 4 consonant/r signs
+      mozhi("ൻ", "n"), mozhi("ൽ", "l"), mozhi("ർ", "r"), mozhi("ൾ", "L"), mozhi("ൺ", "N"),
+      signRa, signYa, signVa, signR,
+      // Row 1 (9): all 9 core vowel signs paired
+      signA, signI, signII, signU, signUU, signE, signEE, signO, signOO,
+      // Row 2 (9): diphthong signs, yogavahas, vowels paired
+      signAI, signAU, signAnusvara, signVisarga,
+      direct("അ"), direct("ആ"), direct("ഇ"), direct("ഈ"), direct("ഋ"),
+      // Row 3 (8): remaining vowels paired
+      direct("ഉ"), direct("ഊ"), direct("എ"), direct("ഏ"),
+      direct("ഐ"), direct("ഒ"), direct("ഓ"), direct("ഔ"),
+    ]
+
+    return [
+      "a": gA + gE + gAI + gO + gAU + gR + gM + gI + gU + gH + rowGlides,
+      "e": gE + gAI + gA + gI + gO + gM + gU + gAU + gR + gH + rowGlides,
+      "i": gI + gAI + gA + gE + gU + gM + gO + gAU + gR + gH + rowGlides,
+      "o": gO + gAU + gA + gU + gE + gM + gI + gAI + gR + gH + rowGlides,
+      "u": gU + gAU + gA + gO + gI + gM + gE + gAI + gR + gH + rowGlidesRounded,
+      "`": viramaGrid,
+    ]
   }
 
-  private static func sc(_ s: String) -> UnicodeScalar {
-    s.unicodeScalars.first!
-  }
-
-  private static func buildPhones() -> [UnicodeScalar: Phone] {
-    var m: [UnicodeScalar: Phone] = [:]
+  private static func buildPhones() -> [UInt32: Phone] {
+    var m: [UInt32: Phone] = [:]
     func putC(_ s: String, _ place: Double, _ manner: Double, _ voiced: Double, _ asp: Double, _ chillu: Bool) {
-      m[sc(s)] = Phone(vowel: false, a: place, b: manner, c: voiced, d: asp, chillu: chillu)
+      m[s.unicodeScalars.first!.value] = Phone(vowel: false, a: place, b: manner, c: voiced, d: asp, chillu: chillu)
     }
-
     putC("പ", 0.00, 0.00, 0, 0, false)
     putC("ഫ", 0.00, 0.00, 0, 1, false)
     putC("ബ", 0.00, 0.00, 1, 0, false)
@@ -392,32 +594,16 @@ enum MalayalamPickerCatalog {
     let auDiph = Phone(vowel: true, a: 0.34, b: 0.84, c: 1, d: 1, chillu: false)
     let virama = Phone(vowel: true, a: 0.68, b: 0.54, c: 0, d: 0, chillu: false)
 
-    m[sc("അ")] = aShort
-    m[sc("ആ")] = aLong
-    m[sc("\u{0D3E}")] = aLong
-    m[sc("ഇ")] = iShort
-    m[sc("\u{0D3F}")] = iShort
-    m[sc("ഈ")] = iLong
-    m[sc("\u{0D40}")] = iLong
-    m[sc("ഉ")] = uShort
-    m[sc("\u{0D41}")] = uShort
-    m[sc("ഊ")] = uLong
-    m[sc("\u{0D42}")] = uLong
-    m[sc("ഋ")] = rVoc
-    m[sc("\u{0D43}")] = rVoc
-    m[sc("എ")] = eShort
-    m[sc("\u{0D46}")] = eShort
-    m[sc("ഏ")] = eLong
-    m[sc("\u{0D47}")] = eLong
-    m[sc("ഐ")] = aiDiph
-    m[sc("\u{0D48}")] = aiDiph
-    m[sc("ഒ")] = oShort
-    m[sc("\u{0D4A}")] = oShort
-    m[sc("ഓ")] = oLong
-    m[sc("\u{0D4B}")] = oLong
-    m[sc("ഔ")] = auDiph
-    m[sc("\u{0D57}")] = auDiph
-    m[sc("\u{0D4D}")] = virama
+    func putV(_ s: String, _ ph: Phone) { m[s.unicodeScalars.first!.value] = ph }
+    putV("അ", aShort); putV("ആ", aLong); putV("\u{0D3E}", aLong)
+    putV("ഇ", iShort); putV("\u{0D3F}", iShort); putV("ഈ", iLong); putV("\u{0D40}", iLong)
+    putV("ഉ", uShort); putV("\u{0D41}", uShort); putV("ഊ", uLong); putV("\u{0D42}", uLong)
+    putV("ഋ", rVoc); putV("\u{0D43}", rVoc)
+    putV("എ", eShort); putV("\u{0D46}", eShort); putV("ഏ", eLong); putV("\u{0D47}", eLong)
+    putV("ഐ", aiDiph); putV("\u{0D48}", aiDiph)
+    putV("ഒ", oShort); putV("\u{0D4A}", oShort); putV("ഓ", oLong); putV("\u{0D4B}", oLong)
+    putV("ഔ", auDiph); putV("\u{0D57}", auDiph)
+    putV("\u{0D4D}", virama)
     return m
   }
 
@@ -430,45 +616,24 @@ enum MalayalamPickerCatalog {
   }
 
   private static func sign(_ text: String) -> Alt {
-    Alt(label: "\u{25CC}" + text, text: text, direct: true)
+    Alt(label: signPrefix + text, text: text, direct: true)
   }
 
   private static func buildPrimary() -> [String: [Alt]] {
     [
-      "a": [
-        direct("അ"), direct("ആ"), sign("\u{0D3E}"), direct("ഏ"), sign("\u{0D47}"),
-        direct("ഐ"), sign("\u{0D48}"), direct("ഔ"), sign("\u{0D57}"), sign("\u{0D4D}"),
-      ],
-      "e": [
-        direct("എ"), sign("\u{0D46}"), direct("ഏ"), sign("\u{0D47}"),
-        direct("ഈ"), sign("\u{0D40}"), sign("\u{0D48}"),
-      ],
-      "i": [direct("ഇ"), sign("\u{0D3F}"), direct("ഈ"), sign("\u{0D40}")],
-      "o": [
-        direct("ഒ"), sign("\u{0D4A}"), direct("ഓ"), sign("\u{0D4B}"),
-        direct("ഊ"), sign("\u{0D42}"), direct("ഔ"), sign("\u{0D57}"),
-      ],
-      "u": [direct("ഉ"), sign("\u{0D41}"), direct("ഊ"), sign("\u{0D42}"), sign("\u{0D4D}")],
-      "`": [
-        sign("\u{0D02}"), sign("\u{0D03}"), mozhi("ൻ", "n"), mozhi("ൽ", "l"),
-        mozhi("ർ", "r"), mozhi("ൾ", "L"), mozhi("ൺ", "N"), mozhi("ഖ", "Qa"),
-      ],
-      "w": [mozhi("വ", "wa"), mozhi("വ്വ", "vva"), sign("\u{0D4D}\u{0D35}")],
-      "r": [
-        mozhi("ര", "ra"), mozhi("റ", "Ra"), mozhi("ർ", "r"),
-        direct("ഋ"), sign("\u{0D43}"), sign("\u{0D4D}\u{0D30}"),
-      ],
+      "w": [mozhi("വ", "wa"), mozhi("വ്വ", "vva"), signVa],
+      "r": [mozhi("ര", "ra"), mozhi("റ", "Ra"), mozhi("ർ", "r"), signRa, direct("ഋ"), signR],
       "t": [
         mozhi("ത", "tha"), mozhi("ത്ത", "ththa"), mozhi("ഥ", "thha"),
         mozhi("ട", "Ta"), mozhi("ട്ട", "TTa"), mozhi("ഠ", "Tha"),
         mozhi("റ്റ", "ta"), mozhi("ത്സ", "thsa"),
       ],
-      "y": [mozhi("യ", "ya"), mozhi("യ്യ", "yya"), sign("\u{0D4D}\u{0D2F}"), sign("\u{0D48}")],
-      "p": [mozhi("പ", "pa"), mozhi("പ്പ", "ppa"), mozhi("ഫ", "pha")],
+      "y": [mozhi("യ", "ya"), mozhi("യ്യ", "yya"), signYa],
+      "p": [mozhi("പ", "pa"), mozhi("പ്പ", "ppa"), mozhi("ഫ", "pha"), mozhi("ഫ്ഫ", "ffa")],
       "s": [
         mozhi("സ", "sa"), mozhi("സ്സ", "ssa"), mozhi("ശ", "Sa"), mozhi("ശ്ശ", "SSa"),
         mozhi("ഷ", "sha"), mozhi("സ്ത", "stha"), mozhi("സ്ത്ര", "sthra"),
-        mozhi("ഷ്ട", "shTa"), mozhi("സ്റ്റ", "sta"), mozhi("ശ്ച", "Scha"),
+        mozhi("സ്റ്റ", "sta"), mozhi("സ്ക", "ska"),
       ],
       "d": [
         mozhi("ദ", "da"), mozhi("ദ്ദ", "dda"), mozhi("ധ", "dha"), mozhi("ദ്ധ", "ddha"),
@@ -476,53 +641,52 @@ enum MalayalamPickerCatalog {
       ],
       "f": [mozhi("ഫ", "fa"), mozhi("ഫ്ഫ", "ffa"), mozhi("ഭ", "Fa")],
       "g": [mozhi("ഗ", "ga"), mozhi("ഗ്ഗ", "gga"), mozhi("ഘ", "gha"), mozhi("ഗ്ന", "gna")],
-      "h": [mozhi("ഹ", "ha"), sign("\u{0D03}"), mozhi("ഹ്മ", "hma"), mozhi("ഹ്ന", "hna")],
+      "h": [mozhi("ഹ", "ha"), signVisarga, mozhi("ഹ്മ", "hma"), mozhi("ഹ്ന", "hna")],
       "j": [mozhi("ജ", "ja"), mozhi("ജ്ജ", "jja"), mozhi("ഝ", "jha"), mozhi("ജ്ഞ", "jnja")],
-      "k": [mozhi("ക", "ka"), mozhi("ഖ", "kha"), mozhi("ക്ക", "kka"), mozhi("ക്ഷ", "ksha"), mozhi("ക്ത", "ktha")],
+      "k": [mozhi("ക", "ka"), mozhi("ക്ക", "kka"), mozhi("ഖ", "kha"), mozhi("ക്ഷ", "ksha"), mozhi("ക്ത", "ktha")],
       "l": [
         mozhi("ല", "la"), mozhi("ല്ല", "lla"), mozhi("ൽ", "l"),
         mozhi("ള", "La"), mozhi("ള്ള", "LLa"), mozhi("ൾ", "L"),
       ],
-      "z": [mozhi("ഴ", "zha"), mozhi("ശ", "za"), mozhi("ശ്ശ", "zza")],
-      "x": [mozhi("ക്സ", "xa")],
+      "z": [mozhi("ഴ", "zha"), mozhi("ഴ്വ", "zhva"), mozhi("ശ", "za"), mozhi("ശ്ശ", "zza")],
+      "x": [mozhi("ക്സ", "xa"), mozhi("ക്ഷ", "ksha")],
       "c": [mozhi("ച", "cha"), mozhi("ച്ച", "chcha"), mozhi("ഛ", "chha"), mozhi("ച്ഛ", "ccha")],
-      "v": [mozhi("വ", "va"), mozhi("വ്വ", "vva"), sign("\u{0D4D}\u{0D35}")],
+      "v": [mozhi("വ", "va"), mozhi("വ്വ", "vva"), signVa],
       "b": [mozhi("ബ", "ba"), mozhi("ബ്ബ", "bba"), mozhi("ഭ", "bha")],
       "n": [
         mozhi("ന", "na"), mozhi("ന്ന", "nna"), mozhi("ൻ", "n"),
         mozhi("ണ", "Na"), mozhi("ണ്ണ", "NNa"), mozhi("ൺ", "N"),
-        mozhi("ങ", "nga"), mozhi("ങ്ങ", "ngnga"), mozhi("ഞ", "nja"), mozhi("ഞ്ഞ", "njnja"),
-        mozhi("ങ്ക", "nka"), mozhi("ഞ്ച", "ncha"), mozhi("ണ്ട", "NTa"),
-        mozhi("ന്ത", "ntha"), mozhi("ന്ദ", "nda"), mozhi("ൻ്റ", "nta"),
+        mozhi("ങ", "nga"), mozhi("ങ്ങ", "ngnga"), mozhi("ങ്ക", "nka"),
+        mozhi("ഞ", "nja"), mozhi("ഞ്ഞ", "njnja"), mozhi("ഞ്ച", "ncha"),
+        mozhi("ണ്ട", "NTa"), mozhi("ന്ത", "ntha"), mozhi("ന്ദ", "nda"), mozhi("ൻ്റ", "nta"),
       ],
-      "m": [mozhi("മ", "ma"), mozhi("മ്മ", "mma"), mozhi("മ്പ", "mpa"), sign("\u{0D02}")],
+      "m": [mozhi("മ", "ma"), mozhi("മ്മ", "mma"), mozhi("മ്പ", "mpa"), signAnusvara],
     ]
   }
 
-  private static func buildTargetPhones() -> [String: [UnicodeScalar]] {
+  private static func buildTargetPhones() -> [String: [UInt32]] {
     let raw: [String: String] = [
       "a": "അആ", "e": "എഏ", "i": "ഇഈ", "o": "ഒഓ", "u": "ഉഊ",
       "k": "കഖ", "g": "ഗഘ", "c": "ചഛ", "j": "ജഝ", "t": "തടറ",
       "d": "ദഡധഢ", "n": "നണഞങൻൺ", "p": "പഫ", "f": "ഫഭപ", "b": "ബഭ",
       "m": "മ\u{0D02}", "r": "രറർ\u{0D43}", "l": "ലളൽൾ", "z": "ഴശ", "s": "സശഷ",
-      "h": "ഹ\u{0D03}", "y": "യ", "v": "വ", "w": "വ", "`": "\u{0D4D}\u{0D02}\u{0D03}",
-      "x": "കസഷ",
+      "h": "ഹ\u{0D03}", "y": "യ", "v": "വ", "w": "വ", "`": "\u{0D02}\u{0D03}", "x": "കസഷ",
     ]
-    return raw.mapValues { Array($0.unicodeScalars) }
+    return raw.mapValues { $0.unicodeScalars.map(\.value) }
   }
 
   private static func buildUniverse() -> [Candidate] {
-    var seen = Set<String>()
-    var ordered: [Alt] = []
+    var order: [String] = []
+    var seen: [String: Alt] = [:]
     func add(_ alt: Alt) {
-      if alt.label != "`" && seen.insert(alt.label).inserted {
-        ordered.append(alt)
+      if seen[alt.label] == nil {
+        seen[alt.label] = alt
+        order.append(alt.label)
       }
     }
-    // Iterate in deterministic key order matching Android catalog.
     let keyOrder = [
-      "a", "e", "i", "o", "u", "`", "w", "r", "t", "y", "p", "s", "d",
-      "f", "g", "h", "j", "k", "l", "z", "x", "c", "v", "b", "n", "m",
+      "w", "r", "t", "y", "p", "s", "d", "f", "g", "h",
+      "j", "k", "l", "z", "x", "c", "v", "b", "n", "m",
     ]
     for k in keyOrder {
       if let list = primary[k] {
@@ -530,45 +694,39 @@ enum MalayalamPickerCatalog {
       }
     }
     let clusters: [Alt] = [
-      mozhi("ക്ക", "kka"), mozhi("ങ്ക", "nka"), mozhi("ങ്ങ", "ngnga"), mozhi("ക്ഷ", "ksha"),
-      mozhi("ക്ത", "ktha"), mozhi("ച്ച", "chcha"), mozhi("ഞ്ച", "ncha"), mozhi("ഞ്ഞ", "njnja"),
-      mozhi("ജ്ഞ", "jnja"), mozhi("ഞ്ജ", "njja"), mozhi("ച്ഛ", "ccha"), mozhi("ശ്ച", "Scha"),
-      mozhi("ട്ട", "TTa"), mozhi("ണ്ട", "NTa"), mozhi("ണ്ണ", "NNa"), mozhi("ണ്ഡ", "NDa"),
-      mozhi("ഷ്ട", "shTa"), mozhi("സ്റ്റ", "sta"), mozhi("ഷ്ണ", "shNa"), mozhi("ത്ത", "ththa"),
-      mozhi("ന്ത", "ntha"), mozhi("ന്ന", "nna"), mozhi("ന്ദ", "nda"), mozhi("ന്ധ", "ndha"),
-      mozhi("ദ്ധ", "ddha"), mozhi("ദ്ദ", "dda"), mozhi("ത്ഥ", "ththha"), mozhi("സ്ത", "stha"),
-      mozhi("സ്ത്ര", "sthra"), mozhi("ൻ്റ", "nta"), mozhi("റ്റ", "ta"), mozhi("പ്പ", "ppa"),
-      mozhi("മ്പ", "mpa"), mozhi("മ്മ", "mma"), mozhi("ംബ", "mba"), mozhi("ബ്ബ", "bba"),
-      mozhi("ല്ല", "lla"), mozhi("ള്ള", "LLa"), mozhi("സ്സ", "ssa"), mozhi("ശ്ശ", "SSa"),
-      mozhi("ഗ്ഗ", "gga"), mozhi("ജ്ജ", "jja"), mozhi("ഡ്ഡ", "DDa"), mozhi("യ്യ", "yya"),
-      mozhi("വ്വ", "vva"), mozhi("ത്സ", "thsa"), mozhi("ക്സ", "ksa"), mozhi("സ്ക", "ska"),
-      mozhi("ഷ്ക", "shka"), mozhi("ൽക", "lka"), mozhi("ത്ക", "thka"), mozhi("സ്പ", "spa"),
-      mozhi("ഷ്പ", "shpa"), mozhi("ല്പ", "lpa"), mozhi("പ്ത", "ptha"), mozhi("ബ്ദ", "bda"),
-      mozhi("ബ്ജ", "bja"), mozhi("ത്മ", "thma"), mozhi("ന്മ", "nma"), mozhi("ണ്മ", "Nma"),
-      mozhi("സ്മ", "sma"), mozhi("ശ്മ", "Sma"), mozhi("ഹ്മ", "hma"), mozhi("ഗ്മ", "gma"),
-      mozhi("ക്മ", "kma"), mozhi("ദ്മ", "dma"), mozhi("ത്ന", "thna"), mozhi("സ്ന", "sna"),
-      mozhi("ഗ്ന", "gna"), mozhi("ഹ്ന", "hna"), mozhi("ക്ന", "kna"), mozhi("ത്ഭ", "thbha"),
-      mozhi("ദ്ഗ", "dga"), mozhi("ക്ര", "kra"), mozhi("പ്ര", "pra"), mozhi("ത്ര", "thra"),
-      mozhi("ദ്ര", "dra"), mozhi("ഗ്ര", "gra"), mozhi("ശ്ര", "Sra"), mozhi("ട്ര", "Tra"),
-      mozhi("ഡ്ര", "Dra"), mozhi("ബ്ര", "bra"), mozhi("ഭ്ര", "bhra"), mozhi("മ്ര", "mra"),
-      mozhi("സ്ര", "sra"), mozhi("ധ്ര", "dhra"), mozhi("വ്ര", "vra"), mozhi("ഹ്ര", "hra"),
-      mozhi("ക്യ", "kya"), mozhi("ത്യ", "thya"), mozhi("ദ്യ", "dya"), mozhi("ധ്യ", "dhya"),
-      mozhi("ന്യ", "nya"), mozhi("ണ്യ", "Nya"), mozhi("ര്യ", "rya"), mozhi("വ്യ", "vya"),
-      mozhi("ശ്യ", "Sya"), mozhi("ഷ്യ", "shya"), mozhi("സ്യ", "sya"), mozhi("മ്യ", "mya"),
-      mozhi("പ്യ", "pya"), mozhi("ഭ്യ", "bhya"), mozhi("ജ്യ", "jya"), mozhi("ഗ്യ", "gya"),
-      mozhi("ച്യ", "chya"), mozhi("ല്യ", "lya"), mozhi("ള്യ", "Lya"), mozhi("ഖ്യ", "khya"),
-      mozhi("ഹ്യ", "hya"), mozhi("സ്വ", "sva"), mozhi("ത്വ", "thva"), mozhi("ദ്വ", "dva"),
-      mozhi("ശ്വ", "Sva"), mozhi("ക്വ", "kva"), mozhi("ജ്വ", "jva"), mozhi("ന്വ", "nva"),
-      mozhi("ഴ്വ", "zhva"), mozhi("ഹ്വ", "hva"), mozhi("കൃ", "kr"), mozhi("തൃ", "thr"),
-      mozhi("ദൃ", "dr"), mozhi("പൃ", "pr"), mozhi("മൃ", "mr"), mozhi("വൃ", "vr"),
-      mozhi("സൃ", "sr"), mozhi("ഹൃ", "hr"), mozhi("നൃ", "nr"), mozhi("ബൃ", "br"),
-      mozhi("ഭൃ", "bhr"), mozhi("പ്ല", "pla"), mozhi("ക്ല", "kla"), mozhi("ഗ്ല", "gla"),
-      mozhi("ബ്ല", "bla"), mozhi("മ്ല", "mla"), mozhi("ശ്ല", "Sla"), mozhi("സ്ല", "sla"),
-      mozhi("ഹ്ല", "hla"), mozhi("ർമ", "rma"), mozhi("ർവ", "rva"),
+      mozhi("ക്ക", "kka"), mozhi("ങ്ക", "nka"), mozhi("ങ്ങ", "ngnga"), mozhi("ക്ഷ", "ksha"), mozhi("ക്ത", "ktha"),
+      mozhi("ച്ച", "chcha"), mozhi("ഞ്ച", "ncha"), mozhi("ഞ്ഞ", "njnja"), mozhi("ജ്ഞ", "jnja"), mozhi("ഞ്ജ", "njja"),
+      mozhi("ച്ഛ", "ccha"), mozhi("ശ്ച", "Scha"), mozhi("ട്ട", "TTa"), mozhi("ണ്ട", "NTa"), mozhi("ണ്ണ", "NNa"),
+      mozhi("ണ്ഡ", "NDa"), mozhi("ഷ്ട", "shTa"), mozhi("സ്റ്റ", "sta"), mozhi("ഷ്ണ", "shNa"), mozhi("ത്ത", "ththa"),
+      mozhi("ന്ത", "ntha"), mozhi("ന്ന", "nna"), mozhi("ന്ദ", "nda"), mozhi("ന്ധ", "ndha"), mozhi("ദ്ധ", "ddha"),
+      mozhi("ദ്ദ", "dda"), mozhi("ത്ഥ", "ththha"), mozhi("സ്ത", "stha"), mozhi("സ്ത്ര", "sthra"), mozhi("ൻ്റ", "nta"),
+      mozhi("റ്റ", "ta"), mozhi("പ്പ", "ppa"), mozhi("മ്പ", "mpa"), mozhi("മ്മ", "mma"), mozhi("ംബ", "mba"),
+      mozhi("ബ്ബ", "bba"), mozhi("ല്ല", "lla"), mozhi("ള്ള", "LLa"), mozhi("സ്സ", "ssa"), mozhi("ശ്ശ", "SSa"),
+      mozhi("ഗ്ഗ", "gga"), mozhi("ജ്ജ", "jja"), mozhi("ഡ്ഡ", "DDa"), mozhi("യ്യ", "yya"), mozhi("വ്വ", "vva"),
+      mozhi("ത്സ", "thsa"), mozhi("ക്സ", "ksa"), mozhi("സ്ക", "ska"), mozhi("ഷ്ക", "shka"), mozhi("ൽക", "lka"),
+      mozhi("ത്ക", "thka"), mozhi("സ്പ", "spa"), mozhi("ഷ്പ", "shpa"), mozhi("ല്പ", "lpa"), mozhi("പ്ത", "ptha"),
+      mozhi("ബ്ദ", "bda"), mozhi("ബ്ജ", "bja"), mozhi("ത്മ", "thma"), mozhi("ന്മ", "nma"), mozhi("ണ്മ", "Nma"),
+      mozhi("സ്മ", "sma"), mozhi("ശ്മ", "Sma"), mozhi("ഹ്മ", "hma"), mozhi("ഗ്മ", "gma"), mozhi("ക്മ", "kma"),
+      mozhi("ദ്മ", "dma"), mozhi("ത്ന", "thna"), mozhi("സ്ന", "sna"), mozhi("ഗ്ന", "gna"), mozhi("ഹ്ന", "hna"),
+      mozhi("ക്ന", "kna"), mozhi("ത്ഭ", "thbha"), mozhi("ദ്ഗ", "dga"), mozhi("ക്ര", "kra"), mozhi("പ്ര", "pra"),
+      mozhi("ത്ര", "thra"), mozhi("ദ്ര", "dra"), mozhi("ഗ്ര", "gra"), mozhi("ശ്ര", "Sra"), mozhi("ട്ര", "Tra"),
+      mozhi("ഡ്ര", "Dra"), mozhi("ബ്ര", "bra"), mozhi("ഭ്ര", "bhra"), mozhi("മ്ര", "mra"), mozhi("സ്ര", "sra"),
+      mozhi("ധ്ര", "dhra"), mozhi("വ്ര", "vra"), mozhi("ഹ്ര", "hra"), mozhi("ക്യ", "kya"), mozhi("ത്യ", "thya"),
+      mozhi("ദ്യ", "dya"), mozhi("ധ്യ", "dhya"), mozhi("ന്യ", "nya"), mozhi("ണ്യ", "Nya"), mozhi("ര്യ", "rya"),
+      mozhi("വ്യ", "vya"), mozhi("ശ്യ", "Sya"), mozhi("ഷ്യ", "shya"), mozhi("സ്യ", "sya"), mozhi("മ്യ", "mya"),
+      mozhi("പ്യ", "pya"), mozhi("ഭ്യ", "bhya"), mozhi("ജ്യ", "jya"), mozhi("ഗ്യ", "gya"), mozhi("ച്യ", "chya"),
+      mozhi("ല്യ", "lya"), mozhi("ള്യ", "Lya"), mozhi("ഖ്യ", "khya"), mozhi("ഹ്യ", "hya"), mozhi("സ്വ", "sva"),
+      mozhi("ത്വ", "thva"), mozhi("ദ്വ", "dva"), mozhi("ശ്വ", "Sva"), mozhi("ക്വ", "kva"), mozhi("ജ്വ", "jva"),
+      mozhi("ന്വ", "nva"), mozhi("ഴ്വ", "zhva"), mozhi("ഹ്വ", "hva"), mozhi("കൃ", "kr"), mozhi("തൃ", "thr"),
+      mozhi("ദൃ", "dr"), mozhi("പൃ", "pr"), mozhi("മൃ", "mr"), mozhi("വൃ", "vr"), mozhi("സൃ", "sr"),
+      mozhi("ഹൃ", "hr"), mozhi("നൃ", "nr"), mozhi("ബൃ", "br"), mozhi("ഭൃ", "bhr"), mozhi("പ്ല", "pla"),
+      mozhi("ക്ല", "kla"), mozhi("ഗ്ല", "gla"), mozhi("ബ്ല", "bla"), mozhi("മ്ല", "mla"), mozhi("ശ്ല", "Sla"),
+      mozhi("സ്ല", "sla"), mozhi("ഹ്ല", "hla"), mozhi("ർമ", "rma"), mozhi("ർവ", "rva"),
     ]
     for alt in clusters { add(alt) }
-    var out = ordered.enumerated().map { Candidate(alt: $0.element, rank: $0.offset) }
-    out.append(Candidate(alt: mozhi("`", "`"), rank: ordered.count))
-    return out
+    if let vowelA = curatedGrids["a"] {
+      for alt in vowelA { add(alt) }
+    }
+    return order.enumerated().map { Candidate(alt: seen[$0.element]!, rank: $0.offset) }
   }
 }
