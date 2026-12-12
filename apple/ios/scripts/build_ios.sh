@@ -105,6 +105,20 @@ if [[ ! -d "${APP_PATH}" ]]; then
   exit 1
 fi
 
+echo "==> Verifying Keyboard Extension Info.plist (NSExtension + RequestsOpenAccess=false)..." | tee -a "${LOG_FILE}"
+APPEX_PLIST="${APP_PATH}/PlugIns/Varamozhi Keyboard.appex/Info.plist"
+APPEX_PLIST="${APPEX_PLIST}" python3 - <<'PYEOF'
+import os, plistlib, sys
+with open(os.environ["APPEX_PLIST"], "rb") as f:
+    pl = plistlib.load(f)
+ext = pl.get("NSExtension", {})
+attrs = ext.get("NSExtensionAttributes", {})
+assert ext.get("NSExtensionPointIdentifier") == "com.apple.keyboard-service", f"Bad ext: {ext}"
+assert attrs.get("RequestsOpenAccess") is False, f"OpenAccess must be False: {attrs}"
+assert pl.get("CFBundleDisplayName") == "Varamozhi Keyboard", f"Bad display name: {pl}"
+print("Verified appex Info.plist: Varamozhi Keyboard, com.apple.keyboard-service, RequestsOpenAccess=False")
+PYEOF
+
 echo "==> Packaging dist/VaramozhiKeyboard-iOS.ipa..." | tee -a "${LOG_FILE}"
 IPA_STAGE="${BUILD_DIR}/ipa-stage"
 mkdir -p "${IPA_STAGE}/Payload"

@@ -20,8 +20,6 @@ targets:
     sources:
       - path: App
       - path: Shared
-    info:
-      path: App/Info.plist
     dependencies:
       - target: VaramozhiKeyboardExtension
         embed: true
@@ -44,8 +42,6 @@ targets:
     sources:
       - path: KeyboardExtension
       - path: Shared
-    info:
-      path: KeyboardExtension/Info.plist
     settings:
       base:
         PRODUCT_NAME: "Varamozhi Keyboard"
