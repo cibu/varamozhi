@@ -30,7 +30,7 @@ run_logged() {
   "$@" 2>&1 | tee -a "${LOG_FILE}"
 }
 
-echo "==> 1/5 Compiling and running Swift + C++17 shared logic suite (3,684 parity + cursor + 26x32 picker + 118/118 Unicode)..." | tee -a "${LOG_FILE}"
+echo "==> 1/5 Compiling and running Swift + C++17 shared logic suite (3,690 parity + cursor + 26x34 picker + 118/118 Unicode + full-pane glide)..." | tee -a "${LOG_FILE}"
 for src in utf_util.cpp rule_compiler.cpp embedded_rules.cpp mozhi_engine.cpp; do
   run_logged clang++ -std=c++17 -O2 -Wall -Wextra -Werror \
     -I"${ROOT}/Shared/Core" \
@@ -94,8 +94,8 @@ ext = pl.get("NSExtension", {})
 attrs = ext.get("NSExtensionAttributes", {})
 assert ext.get("NSExtensionPointIdentifier") == "com.apple.keyboard-service", f"Bad ext: {ext}"
 assert attrs.get("RequestsOpenAccess") is False, f"OpenAccess must be False: {attrs}"
-assert pl.get("CFBundleDisplayName") == "Varamozhi Keyboard", f"Bad display name: {pl}"
-print("Verified appex Info.plist: Varamozhi Keyboard, com.apple.keyboard-service, RequestsOpenAccess=False")
+assert pl.get("CFBundleDisplayName") == "Malayalam (Mozhi)", f"Bad display name: {pl}"
+print("Verified appex Info.plist: Malayalam (Mozhi), com.apple.keyboard-service, RequestsOpenAccess=False")
 PYEOF
 
 IPA_STAGE="${BUILD_DIR}/ipa-stage"
