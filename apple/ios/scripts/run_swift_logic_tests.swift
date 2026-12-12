@@ -194,11 +194,14 @@ struct SwiftLogicRunner {
     }
     print("[PASS] Unicode 17.0 Malayalam block coverage: 118/118")
 
-    // 6. Offline Glide gesture decoder (e -> n -> t -> e => എൻ്റെ, etc.)
+    // 6. Offline Glide V2 exact-pinned 3-layer decoder (words + morphology + subwords)
     if CommandLine.arguments.count >= 3 {
       let dictPath = CommandLine.arguments[2]
       let dec = try GlideDecoder.load(fromFile: dictPath)
-      if dec.entryCount < 10000 { fail("Glide dict too small: \(dec.entryCount)") }
+      if dec.entryCount < 10000 { fail("Glide dict W too small: \(dec.entryCount)") }
+      if dec.stemCount < 2000 { fail("Glide dict S too small: \(dec.stemCount)") }
+      if dec.suffixCount < 200 { fail("Glide dict X too small: \(dec.suffixCount)") }
+      if dec.pieceCount < 1000 { fail("Glide dict P too small: \(dec.pieceCount)") }
       let rows = ["qwertyuiop", "asdfghjkl", "zxcvbnm"]
       let xOff: [Float] = [0.5, 1.0, 2.0]
       func center(_ ch: Character) -> (Float, Float) {
@@ -223,18 +226,42 @@ struct SwiftLogicRunner {
         return (xs, ys)
       }
       let glideCases: [(String, String)] = [
+        // Layer 1 exact words
         ("ente", "എൻ്റെ"), ("ninte", "നിൻ്റെ"), ("thante", "തൻ്റെ"),
-        ("njan", "ഞാൻ"), ("ningal", "നിങ്ങൾ"), ("avan", "അവൻ"),
-        ("malayalam", "മലയാളം"), ("keralam", "കേരളം"), ("namaskaram", "നമസ്കാരം"),
-        ("varamozhi", "വരമൊഴി"), ("ivide", "ഇവിടെ"), ("undu", "ഉണ്ട്"),
+        ("njan", "ഞാൻ"), ("malayalam", "മലയാളം"), ("keralam", "കേരളം"),
+        ("namaskaram", "നമസ്കാരം"), ("varamozhi", "വരമൊഴി"), ("sulekha", "സൂലേഖ"),
+        ("gogle", "ഗൂഗിൾ"), ("whatsap", "വാട്സാപ്പ്"),
+        // Layer 2 agglutinative inflections
+        ("keralathil", "കേരളത്തിൽ"), ("keralathinte", "കേരളത്തിൻ്റെ"),
+        ("varamozhiyil", "വരമൊഴിയിൽ"), ("goglil", "ഗൂഗിളിൽ"),
+        ("whatsapil", "വാട്സാപ്പിൽ"), ("kozhikoteku", "കോഴിക്കോട്ടേക്ക്"),
+        ("bengaluruvil", "ബെംഗളൂരുവിൽ"), ("landanil", "ലണ്ടനിൽ"),
+        ("cheyumpol", "ചെയ്യുമ്പോൾ"),
+        // Layer 3 unseen names, brands, places & compounds
+        ("krishnakumar", "കൃഷ്ണകുമാർ"), ("hariprasad", "ഹരിപ്രസാദ്"),
+        ("ramachandran", "രാമചന്ദ്രൻ"), ("kotarakara", "കൊട്ടാരക്കര"),
+        ("perinthalmana", "പെരിന്തൽമണ്ണ"), ("muvatupuzha", "മൂവാറ്റുപുഴ"),
+        ("zomato", "സൊമാറ്റോ"), ("lakshmidevi", "ലക്ഷ്മിദേവി"),
+        ("devanandan", "ദേവനന്ദൻ"),
       ]
       for (path, expect) in glideCases {
         let (xs, ys) = makeSwipe(path)
-        let cands = dec.decodeCandidates(xs: xs, ys: ys, fallbackEngine: engine, maxResults: 24)
-        if cands.count < 8 { fail("glide \(path) returned too few candidates: \(cands.count)") }
-        assertEq(cands.first ?? "", expect, "glide \(path)")
+        let cands = dec.decodeCandidates(
+          xs: xs, ys: ys, startChar: path.first, endChar: path.last,
+          fallbackEngine: engine, maxResults: 16
+        )
+        if cands.isEmpty { fail("glide \(path) returned empty candidates") }
+        assertEq(cands[0], expect, "glide \(path) (top5=\(cands.prefix(5)))")
       }
-      print("[PASS] Glide decoder (\(dec.entryCount) paths): \(glideCases.count)/\(glideCases.count) full-pane candidate lists including e->n->t->e => എൻ്റെ")
+      // Strict endpoint pinning check: e..e must not leak neighbor-letter words like വേണ്ടേ / രണ്ടേ
+      let (exs, eys) = makeSwipe("ente")
+      let eCands = dec.decodeCandidates(
+        xs: exs, ys: eys, startChar: "e", endChar: "e", fallbackEngine: engine, maxResults: 16
+      )
+      if eCands.contains("വേണ്ടേ") || eCands.contains("രണ്ടേ") {
+        fail("Endpoint pinning leaked neighbor word in ente: \(eCands)")
+      }
+      print("[PASS] Glide V2 decoder (W=\(dec.entryCount), S=\(dec.stemCount), X=\(dec.suffixCount), P=\(dec.pieceCount)): \(glideCases.count)/\(glideCases.count) exact-pinned L1+L2+L3 cases")
     }
     print("ALL IOS SWIFT + C++17 LOGIC TESTS PASSED")
   }

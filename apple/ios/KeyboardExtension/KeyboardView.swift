@@ -11,8 +11,12 @@ protocol KeyboardViewDelegate: AnyObject {
   func keyboardDidToggleLanguage()
   func keyboardDidMoveCursor(_ direction: Int)
   func keyboardDidSyncGlideKeyLayout(_ lowerAscii: Character, normX: Float, normY: Float)
-  func keyboardDidPreviewGlide(xs: [Float], ys: [Float]) -> String?
-  func keyboardDidDecodeGlideCandidates(xs: [Float], ys: [Float], maxResults: Int) -> [String]
+  func keyboardDidPreviewGlide(
+    xs: [Float], ys: [Float], startChar: Character?, endChar: Character?
+  ) -> String?
+  func keyboardDidDecodeGlideCandidates(
+    xs: [Float], ys: [Float], startChar: Character?, endChar: Character?, maxResults: Int
+  ) -> [String]
   func keyboardDidCommitGlideWord(_ word: String)
 }
 
@@ -31,7 +35,7 @@ final class KeyboardView: UIView {
 
   private enum KeyCode {
     case text, direct, shift, backspace, pageSym1, pageSym2, pageSym3, pageSym4, pageAlpha
-    case globe, space, enter, pickerAlt, pickerClose, glideWord
+    case globe, space, enter, pickerAlt, pickerClose, glideWord, spacer
   }
 
   private enum GestureState {
@@ -302,6 +306,7 @@ final class KeyboardView: UIView {
   // Flick & Glide gesture state
   private var gestureStartKey: Key?
   private var gestureDownPt: CGPoint = .zero
+  private var lastTouchPt: CGPoint = .zero
   private var gesturePathLen: CGFloat = 0
   private var gestureState: GestureState = .none
   private var activeFlickAlt: MalayalamPickerCatalog.Alt?
@@ -522,7 +527,7 @@ final class KeyboardView: UIView {
       }
     }
 
-    if count > 0 && count <= 8 && rowIndices[totalRows - 1].isEmpty {
+    if count >= 4 && count <= 8 && rowIndices[totalRows - 1].isEmpty {
       rowIndices = Array(repeating: [], count: totalRows)
       let perRow = max(1, (count + totalRows - 1) / totalRows)
       var idx = 0
@@ -557,11 +562,13 @@ final class KeyboardView: UIView {
       }
       if r == totalRows - 1 {
         if row.isEmpty {
-          row.append(Key(code: .direct, value: "", label: "", pickerShade: 1.0, weight: 10.0 - closeWeight, special: true))
+          row.append(Key(code: .spacer, weight: 10.0 - closeWeight, special: true))
         }
         row.append(Key(code: .pickerClose, weight: closeWeight, special: true))
+      } else if row.isEmpty {
+        row.append(Key(code: .spacer, weight: 10.0, special: true))
       }
-      if !row.isEmpty { rows.append(row) }
+      rows.append(row)
     }
   }
 
@@ -695,7 +702,7 @@ final class KeyboardView: UIView {
 
   private func findKey(at pt: CGPoint) -> Key? {
     for row in rows {
-      for key in row where key.hitBounds.contains(pt) {
+      for key in row where key.code != .spacer && key.hitBounds.contains(pt) {
         return key
       }
     }
@@ -714,6 +721,7 @@ final class KeyboardView: UIView {
     cancelTouchState()
     let pt = touch.location(in: self)
     activeTouch = touch
+    lastTouchPt = pt
     spaceAnchorX = pt.x
     let key = findKey(at: pt)
     if let k = key, page == .alpha, malayalamMode, shiftState == .off,
@@ -731,6 +739,7 @@ final class KeyboardView: UIView {
   override func touchesMoved(_ touches: Set<UITouch>, with event: UIEvent?) {
     guard let touch = activeTouch, touches.contains(touch) else { return }
     let pt = touch.location(in: self)
+    lastTouchPt = pt
     if pickerJustOpened { return }
 
     if let key = activeKey, key.code == .space {
@@ -779,11 +788,18 @@ final class KeyboardView: UIView {
       return
     }
     if gestureState == .glide && glideNormX.count >= 2 {
+      let upPt = touch.location(in: self)
+      let endKey = upPt.y >= -16 ? findKey(at: upPt) : nil
+      if let lastPt = glidePxPts.last, hypot(upPt.x - lastPt.x, upPt.y - lastPt.y) >= 1 {
+        appendGlidePoint(upPt, under: endKey)
+      }
+      let startChar = Self.letterChar(of: gestureStartKey)
+      let endChar = Self.letterChar(of: endKey)
       let xs = glideNormX
       let ys = glideNormY
       cancelTouchState()
       let cands = delegate?.keyboardDidDecodeGlideCandidates(
-        xs: xs, ys: ys, maxResults: Self.maxGlideCandidates
+        xs: xs, ys: ys, startChar: startChar, endChar: endChar, maxResults: Self.maxGlideCandidates
       ) ?? []
       if !cands.isEmpty {
         glideCandidates = cands
@@ -925,11 +941,24 @@ final class KeyboardView: UIView {
     glideNormY.append(Float((pt.y - topPad - keyHeight * 0.5) / rowPitch))
   }
 
+  private static func letterChar(of key: Key?) -> Character? {
+    guard let key, key.code == .text, let pk = key.pickerKey, pk.count == 1,
+          let ch = pk.first, ch >= "a", ch <= "z", ch != "q" else {
+      return nil
+    }
+    return ch
+  }
+
   private func updateGlidePreview() {
     let now = CACurrentMediaTime()
     if now - lastGlidePreviewTime < 0.045 || glideNormX.count < 2 { return }
     lastGlidePreviewTime = now
-    if let word = delegate?.keyboardDidPreviewGlide(xs: glideNormX, ys: glideNormY), !word.isEmpty {
+    let startChar = Self.letterChar(of: gestureStartKey)
+    let under = lastTouchPt.y >= -16 ? findKey(at: lastTouchPt) : nil
+    let endChar = Self.letterChar(of: under)
+    if let word = delegate?.keyboardDidPreviewGlide(
+      xs: glideNormX, ys: glideNormY, startChar: startChar, endChar: endChar
+    ), !word.isEmpty {
       glidePreviewText = word
     }
   }
@@ -1063,6 +1092,8 @@ final class KeyboardView: UIView {
       setNeedsDisplay()
     case .pickerClose:
       exitMalayalamPicker()
+    case .spacer:
+      break
     }
   }
 
@@ -1181,6 +1212,7 @@ final class KeyboardView: UIView {
   }
 
   private func drawKey(_ key: Key, in ctx: CGContext) {
+    if key.code == .spacer { return }
     let pressed = (key === activeKey)
     let r = key.bounds
     let shadowRect = r.offsetBy(dx: 0, dy: 1)

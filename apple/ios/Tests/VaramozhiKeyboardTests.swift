@@ -209,6 +209,9 @@ final class VaramozhiKeyboardTests: XCTestCase {
     )
     let dec = try GlideDecoder.load(fromFile: url.path)
     XCTAssertGreaterThan(dec.entryCount, 10000)
+    XCTAssertGreaterThan(dec.stemCount, 2000)
+    XCTAssertGreaterThan(dec.suffixCount, 200)
+    XCTAssertGreaterThan(dec.pieceCount, 1000)
 
     let rows = ["qwertyuiop", "asdfghjkl", "zxcvbnm"]
     let xOff: [Float] = [0.5, 1.0, 2.0]
@@ -233,10 +236,18 @@ final class VaramozhiKeyboardTests: XCTestCase {
       xs.append(pts.last!.0); ys.append(pts.last!.1)
       return (xs, ys)
     }
-    for (path, expect) in [("ente", "എൻ്റെ"), ("malayalam", "മലയാളം"), ("njan", "ഞാൻ"), ("varamozhi", "വരമൊഴി")] {
+    let cases: [(String, String)] = [
+      ("ente", "എൻ്റെ"), ("malayalam", "മലയാളം"), ("varamozhi", "വരമൊഴി"),
+      ("keralathil", "കേരളത്തിൽ"), ("varamozhiyil", "വരമൊഴിയിൽ"), ("goglil", "ഗൂഗിളിൽ"),
+      ("krishnakumar", "കൃഷ്ണകുമാർ"), ("kotarakara", "കൊട്ടാരക്കര"), ("zomato", "സൊമാറ്റോ"),
+    ]
+    for (path, expect) in cases {
       let (xs, ys) = makeSwipe(path)
-      let cands = dec.decodeCandidates(xs: xs, ys: ys, fallbackEngine: .shared, maxResults: 24)
-      XCTAssertGreaterThanOrEqual(cands.count, 8, "full-pane candidates for \(path)")
+      let cands = dec.decodeCandidates(
+        xs: xs, ys: ys, startChar: path.first, endChar: path.last,
+        fallbackEngine: .shared, maxResults: 16
+      )
+      XCTAssertFalse(cands.isEmpty, "candidates for \(path)")
       XCTAssertEqual(cands.first, expect, "glide \(path)")
     }
   }

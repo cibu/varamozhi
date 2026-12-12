@@ -281,13 +281,17 @@ final class KeyboardViewController: UIInputViewController, KeyboardViewDelegate 
     glideDecoder?.setKeyPosition(lowerAscii, normX: normX, normY: normY)
   }
 
-  func keyboardDidPreviewGlide(xs: [Float], ys: [Float]) -> String? {
+  func keyboardDidPreviewGlide(
+    xs: [Float], ys: [Float], startChar: Character?, endChar: Character?
+  ) -> String? {
     guard isTransliterating(), let dec = glideDecoder else { return nil }
-    return dec.decode(xs: xs, ys: ys, fallbackEngine: session.engine)
+    return dec.decode(
+      xs: xs, ys: ys, startChar: startChar, endChar: endChar, fallbackEngine: session.engine
+    )
   }
 
   func keyboardDidDecodeGlideCandidates(
-    xs: [Float], ys: [Float], maxResults: Int
+    xs: [Float], ys: [Float], startChar: Character?, endChar: Character?, maxResults: Int
   ) -> [String] {
     guard isTransliterating() else { return [] }
     if glideDecoder == nil,
@@ -296,7 +300,8 @@ final class KeyboardViewController: UIInputViewController, KeyboardViewDelegate 
     }
     guard let dec = glideDecoder else { return [] }
     return dec.decodeCandidates(
-      xs: xs, ys: ys, fallbackEngine: session.engine, maxResults: maxResults
+      xs: xs, ys: ys, startChar: startChar, endChar: endChar,
+      fallbackEngine: session.engine, maxResults: maxResults
     )
   }
 
