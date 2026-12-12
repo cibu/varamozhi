@@ -293,10 +293,20 @@ final class KeyboardView: UIView {
   private func buildMalayalamPickerRows() {
     guard let base = pickerBaseKey else { return }
     let matrix = MalayalamPickerCatalog.buildMatrix(for: base)
+    let closeStartCol = MalayalamPickerCatalog.gridCols - MalayalamPickerCatalog.closeSpanCols
     for r in 0..<MalayalamPickerCatalog.gridRows {
       var row: [Key] = []
       row.reserveCapacity(MalayalamPickerCatalog.gridCols)
       for c in 0..<MalayalamPickerCatalog.gridCols {
+        if r == MalayalamPickerCatalog.gridRows - 1 && c == closeStartCol {
+          row.append(
+            Key(
+              code: .pickerClose,
+              weight: CGFloat(MalayalamPickerCatalog.closeSpanCols),
+              special: true
+            ))
+          break
+        }
         if let tile = matrix[r][c] {
           row.append(
             Key(
@@ -307,8 +317,6 @@ final class KeyboardView: UIView {
               weight: 1.0,
               special: false
             ))
-        } else {
-          row.append(Key(code: .pickerClose, weight: 1.0, special: true))
         }
       }
       rows.append(row)
@@ -424,13 +432,32 @@ final class KeyboardView: UIView {
       for (c, key) in row.enumerated() {
         let kw = unitW * key.weight
         key.bounds = CGRect(x: x, y: y, width: kw, height: keyHeight)
-        let hitLeft = c == 0 ? 0 : x - keyGapX / 2
-        let hitRight = c == row.count - 1 ? width : x + kw + keyGapX / 2
-        let hitTop = r == 0 ? 0 : y - keyGapY / 2
-        let hitBottom = r == rows.count - 1 ? bounds.height : y + keyHeight + keyGapY / 2
+        let hitLeft = c == 0 ? -24 : x - keyGapX / 2
+        let hitRight = c == row.count - 1 ? width + 24 : x + kw + keyGapX / 2
+        let hitTop = r == 0 ? -24 : y - keyGapY / 2
+        let hitBottom = r == rows.count - 1 ? max(bounds.height, y + keyHeight + bottomPad) + 48 : y + keyHeight + keyGapY / 2
         key.hitBounds = CGRect(
           x: hitLeft, y: hitTop, width: hitRight - hitLeft, height: hitBottom - hitTop)
         x += kw + keyGapX
+      }
+      if page == .mlPicker && r == rows.count - 1 && row.count >= 2 {
+        let closeKey = row[row.count - 1]
+        let prevKey = row[row.count - 2]
+        if closeKey.code == .pickerClose {
+          let bias = keyGapX * 0.5
+          closeKey.hitBounds = CGRect(
+            x: closeKey.hitBounds.minX - bias,
+            y: closeKey.hitBounds.minY,
+            width: closeKey.hitBounds.width + bias,
+            height: closeKey.hitBounds.height
+          )
+          prevKey.hitBounds = CGRect(
+            x: prevKey.hitBounds.minX,
+            y: prevKey.hitBounds.minY,
+            width: prevKey.hitBounds.width - bias,
+            height: prevKey.hitBounds.height
+          )
+        }
       }
       y += keyHeight + keyGapY
     }
@@ -490,8 +517,14 @@ final class KeyboardView: UIView {
       return
     }
     if activeKey?.code == .backspace { return }
+    if let key = activeKey, key.code == .pickerClose {
+      let slop: CGFloat = 18
+      if key.bounds.insetBy(dx: -slop, dy: -slop).contains(pt) {
+        return
+      }
+    }
 
-    let moved = pt.y >= 0 ? findKey(at: pt) : nil
+    let moved = pt.y >= -16 ? findKey(at: pt) : nil
     if moved !== activeKey {
       switchActiveKey(moved, anchorX: pt.x)
     }

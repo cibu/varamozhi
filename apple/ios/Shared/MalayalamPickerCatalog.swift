@@ -19,8 +19,9 @@ enum MalayalamPickerCatalog {
   static let gridRows = 4
   static let gridCols = 9
   static let pinnedTailCount = 2
-  static let totalTiles = gridRows * gridCols - 1 // 35 tiles + [3][8] cancel
-  static let pickerSlots = totalTiles - pinnedTailCount // 33 ranked + േ, ോ
+  static let closeSpanCols = 2 // Bottom-right × spans cols 7..8 for generous touch area
+  static let totalTiles = gridRows * gridCols - closeSpanCols // 34 tiles + wide ×
+  static let pickerSlots = totalTiles - pinnedTailCount // 32 ranked + േ, ോ
 
   private static let signPrefix = "\u{00A0}"
 
@@ -144,9 +145,9 @@ enum MalayalamPickerCatalog {
     primary[base] != nil || curatedGrids[base] != nil
   }
 
-  /// Strictly monotonic diagonal shade from top-left (0, 0) = 0.0 to bottom-right (3, 7) = 1.0.
+  /// Strictly monotonic diagonal shade from top-left (0, 0) = 0.0 to bottom-right (3, 6) = 1.0.
   static func gridShade(row r: Int, col c: Int) -> Float {
-    let maxDiag = 1.0 + Float(gridCols - 2) / Float(gridCols - 1)
+    let maxDiag = 1.0 + Float(gridCols - 1 - closeSpanCols) / Float(gridCols - 1)
     let diag = Float(r) / Float(gridRows - 1) + Float(c) / Float(gridCols - 1)
     return max(0, min(1, diag / maxDiag))
   }
@@ -167,9 +168,10 @@ enum MalayalamPickerCatalog {
   private static func fillRowMajor(_ flat: [Alt]) -> [[Tile?]] {
     var matrix: [[Tile?]] = Array(repeating: Array(repeating: nil, count: gridCols), count: gridRows)
     var idx = 0
+    let closeStartCol = gridCols - closeSpanCols
     for r in 0..<gridRows {
       for c in 0..<gridCols {
-        if r == gridRows - 1 && c == gridCols - 1 { continue }
+        if r == gridRows - 1 && c >= closeStartCol { continue }
         if idx < flat.count {
           matrix[r][c] = Tile(
             alt: flat[idx],
@@ -476,8 +478,7 @@ enum MalayalamPickerCatalog {
   }
 
   private static func isKsCluster(_ label: String) -> Bool {
-    label == "ക്ഷ" || label == "സ്ക" || label == "ഷ്ക" || label == "ത്സ"
-      || label == "സ്ത" || label == "ഷ്ട" || label == "സ്റ്റ"
+    label == "ക്ഷ" || label == "ത്സ" || label == "സ്റ്റ"
   }
 
   private static func buildCuratedGrids() -> [String: [Alt]] {
@@ -492,11 +493,11 @@ enum MalayalamPickerCatalog {
     let gM = [signAnusvara]
     let gH = [signVisarga]
     let rowGlides = [
-      mozhi("യ", "ya"), mozhi("വ", "va"), mozhi("ഹ", "ha"),
+      mozhi("യ", "ya"), mozhi("വ", "va"),
       mozhi("ൻ", "n"), mozhi("ൽ", "l"), mozhi("ർ", "r"), mozhi("ൾ", "L"), mozhi("ൺ", "N"),
     ]
     let rowGlidesRounded = [
-      mozhi("വ", "va"), mozhi("യ", "ya"), mozhi("ഹ", "ha"),
+      mozhi("വ", "va"), mozhi("യ", "ya"),
       mozhi("ൻ", "n"), mozhi("ൽ", "l"), mozhi("ർ", "r"), mozhi("ൾ", "L"), mozhi("ൺ", "N"),
     ]
 
@@ -508,10 +509,10 @@ enum MalayalamPickerCatalog {
       signA, signI, signII, signU, signUU, signE, signEE, signO, signOO,
       // Row 2 (9): diphthong signs, yogavahas, vowels paired
       signAI, signAU, signAnusvara, signVisarga,
-      direct("അ"), direct("ആ"), direct("ഇ"), direct("ഈ"), direct("ഋ"),
-      // Row 3 (8): remaining vowels paired
+      direct("അ"), direct("ആ"), direct("ഇ"), direct("ഈ"), direct("ഐ"),
+      // Row 3 (7): remaining vowels paired + 2-column ×
       direct("ഉ"), direct("ഊ"), direct("എ"), direct("ഏ"),
-      direct("ഐ"), direct("ഒ"), direct("ഓ"), direct("ഔ"),
+      direct("ഒ"), direct("ഓ"), direct("ഔ"),
     ]
 
     return [
@@ -629,17 +630,17 @@ enum MalayalamPickerCatalog {
         mozhi("റ്റ", "ta"), mozhi("ത്സ", "thsa"),
       ],
       "y": [mozhi("യ", "ya"), mozhi("യ്യ", "yya"), signYa],
-      "p": [mozhi("പ", "pa"), mozhi("പ്പ", "ppa"), mozhi("ഫ", "pha"), mozhi("ഫ്ഫ", "ffa")],
+      "p": [mozhi("പ", "pa"), mozhi("പ്പ", "ppa"), mozhi("ഫ", "pha")],
       "s": [
         mozhi("സ", "sa"), mozhi("സ്സ", "ssa"), mozhi("ശ", "Sa"), mozhi("ശ്ശ", "SSa"),
-        mozhi("ഷ", "sha"), mozhi("സ്ത", "stha"), mozhi("സ്ത്ര", "sthra"),
-        mozhi("സ്റ്റ", "sta"), mozhi("സ്ക", "ska"),
+        mozhi("ഷ", "sha"), mozhi("സ്റ്റ", "sta"), mozhi("ശ്ച", "Scha"),
+        mozhi("ത്സ", "thsa"), mozhi("ക്ഷ", "ksha"),
       ],
       "d": [
         mozhi("ദ", "da"), mozhi("ദ്ദ", "dda"), mozhi("ധ", "dha"), mozhi("ദ്ധ", "ddha"),
         mozhi("ഡ", "Da"), mozhi("ഡ്ഡ", "DDa"), mozhi("ഢ", "Dha"),
       ],
-      "f": [mozhi("ഫ", "fa"), mozhi("ഫ്ഫ", "ffa"), mozhi("ഭ", "Fa")],
+      "f": [mozhi("ഫ", "fa"), mozhi("ഭ", "Fa")],
       "g": [mozhi("ഗ", "ga"), mozhi("ഗ്ഗ", "gga"), mozhi("ഘ", "gha"), mozhi("ഗ്ന", "gna")],
       "h": [mozhi("ഹ", "ha"), signVisarga, mozhi("ഹ്മ", "hma"), mozhi("ഹ്ന", "hna")],
       "j": [mozhi("ജ", "ja"), mozhi("ജ്ജ", "jja"), mozhi("ഝ", "jha"), mozhi("ജ്ഞ", "jnja")],
@@ -649,7 +650,7 @@ enum MalayalamPickerCatalog {
         mozhi("ള", "La"), mozhi("ള്ള", "LLa"), mozhi("ൾ", "L"),
       ],
       "z": [mozhi("ഴ", "zha"), mozhi("ഴ്വ", "zhva"), mozhi("ശ", "za"), mozhi("ശ്ശ", "zza")],
-      "x": [mozhi("ക്സ", "xa"), mozhi("ക്ഷ", "ksha")],
+      "x": [mozhi("ക്ഷ", "ksha")],
       "c": [mozhi("ച", "cha"), mozhi("ച്ച", "chcha"), mozhi("ഛ", "chha"), mozhi("ച്ഛ", "ccha")],
       "v": [mozhi("വ", "va"), mozhi("വ്വ", "vva"), signVa],
       "b": [mozhi("ബ", "ba"), mozhi("ബ്ബ", "bba"), mozhi("ഭ", "bha")],
@@ -693,22 +694,22 @@ enum MalayalamPickerCatalog {
         for alt in list { add(alt) }
       }
     }
+    // True ligatures and attached forms in Noto Sans Malayalam / reformed-script fonts only.
     let clusters: [Alt] = [
       mozhi("ക്ക", "kka"), mozhi("ങ്ക", "nka"), mozhi("ങ്ങ", "ngnga"), mozhi("ക്ഷ", "ksha"), mozhi("ക്ത", "ktha"),
       mozhi("ച്ച", "chcha"), mozhi("ഞ്ച", "ncha"), mozhi("ഞ്ഞ", "njnja"), mozhi("ജ്ഞ", "jnja"), mozhi("ഞ്ജ", "njja"),
       mozhi("ച്ഛ", "ccha"), mozhi("ശ്ച", "Scha"), mozhi("ട്ട", "TTa"), mozhi("ണ്ട", "NTa"), mozhi("ണ്ണ", "NNa"),
-      mozhi("ണ്ഡ", "NDa"), mozhi("ഷ്ട", "shTa"), mozhi("സ്റ്റ", "sta"), mozhi("ഷ്ണ", "shNa"), mozhi("ത്ത", "ththa"),
+      mozhi("ണ്ഡ", "NDa"), mozhi("സ്റ്റ", "sta"), mozhi("ത്ത", "ththa"),
       mozhi("ന്ത", "ntha"), mozhi("ന്ന", "nna"), mozhi("ന്ദ", "nda"), mozhi("ന്ധ", "ndha"), mozhi("ദ്ധ", "ddha"),
-      mozhi("ദ്ദ", "dda"), mozhi("ത്ഥ", "ththha"), mozhi("സ്ത", "stha"), mozhi("സ്ത്ര", "sthra"), mozhi("ൻ്റ", "nta"),
-      mozhi("റ്റ", "ta"), mozhi("പ്പ", "ppa"), mozhi("മ്പ", "mpa"), mozhi("മ്മ", "mma"), mozhi("ംബ", "mba"),
+      mozhi("ദ്ദ", "dda"), mozhi("ത്ഥ", "ththha"), mozhi("ൻ്റ", "nta"),
+      mozhi("റ്റ", "ta"), mozhi("പ്പ", "ppa"), mozhi("മ്പ", "mpa"), mozhi("മ്മ", "mma"),
       mozhi("ബ്ബ", "bba"), mozhi("ല്ല", "lla"), mozhi("ള്ള", "LLa"), mozhi("സ്സ", "ssa"), mozhi("ശ്ശ", "SSa"),
       mozhi("ഗ്ഗ", "gga"), mozhi("ജ്ജ", "jja"), mozhi("ഡ്ഡ", "DDa"), mozhi("യ്യ", "yya"), mozhi("വ്വ", "vva"),
-      mozhi("ത്സ", "thsa"), mozhi("ക്സ", "ksa"), mozhi("സ്ക", "ska"), mozhi("ഷ്ക", "shka"), mozhi("ൽക", "lka"),
-      mozhi("ത്ക", "thka"), mozhi("സ്പ", "spa"), mozhi("ഷ്പ", "shpa"), mozhi("ല്പ", "lpa"), mozhi("പ്ത", "ptha"),
-      mozhi("ബ്ദ", "bda"), mozhi("ബ്ജ", "bja"), mozhi("ത്മ", "thma"), mozhi("ന്മ", "nma"), mozhi("ണ്മ", "Nma"),
-      mozhi("സ്മ", "sma"), mozhi("ശ്മ", "Sma"), mozhi("ഹ്മ", "hma"), mozhi("ഗ്മ", "gma"), mozhi("ക്മ", "kma"),
-      mozhi("ദ്മ", "dma"), mozhi("ത്ന", "thna"), mozhi("സ്ന", "sna"), mozhi("ഗ്ന", "gna"), mozhi("ഹ്ന", "hna"),
-      mozhi("ക്ന", "kna"), mozhi("ത്ഭ", "thbha"), mozhi("ദ്ഗ", "dga"), mozhi("ക്ര", "kra"), mozhi("പ്ര", "pra"),
+      mozhi("ത്സ", "thsa"), mozhi("ല്പ", "lpa"),
+      mozhi("ത്മ", "thma"), mozhi("ന്മ", "nma"), mozhi("ണ്മ", "Nma"),
+      mozhi("ഹ്മ", "hma"), mozhi("ഗ്മ", "gma"),
+      mozhi("ത്ന", "thna"), mozhi("ഗ്ന", "gna"), mozhi("ഹ്ന", "hna"),
+      mozhi("ത്ഭ", "thbha"), mozhi("ക്ര", "kra"), mozhi("പ്ര", "pra"),
       mozhi("ത്ര", "thra"), mozhi("ദ്ര", "dra"), mozhi("ഗ്ര", "gra"), mozhi("ശ്ര", "Sra"), mozhi("ട്ര", "Tra"),
       mozhi("ഡ്ര", "Dra"), mozhi("ബ്ര", "bra"), mozhi("ഭ്ര", "bhra"), mozhi("മ്ര", "mra"), mozhi("സ്ര", "sra"),
       mozhi("ധ്ര", "dhra"), mozhi("വ്ര", "vra"), mozhi("ഹ്ര", "hra"), mozhi("ക്യ", "kya"), mozhi("ത്യ", "thya"),
@@ -721,7 +722,7 @@ enum MalayalamPickerCatalog {
       mozhi("ദൃ", "dr"), mozhi("പൃ", "pr"), mozhi("മൃ", "mr"), mozhi("വൃ", "vr"), mozhi("സൃ", "sr"),
       mozhi("ഹൃ", "hr"), mozhi("നൃ", "nr"), mozhi("ബൃ", "br"), mozhi("ഭൃ", "bhr"), mozhi("പ്ല", "pla"),
       mozhi("ക്ല", "kla"), mozhi("ഗ്ല", "gla"), mozhi("ബ്ല", "bla"), mozhi("മ്ല", "mla"), mozhi("ശ്ല", "Sla"),
-      mozhi("സ്ല", "sla"), mozhi("ഹ്ല", "hla"), mozhi("ർമ", "rma"), mozhi("ർവ", "rva"),
+      mozhi("സ്ല", "sla"), mozhi("ഹ്ല", "hla"),
     ]
     for alt in clusters { add(alt) }
     if let vowelA = curatedGrids["a"] {

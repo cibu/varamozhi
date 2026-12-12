@@ -245,30 +245,28 @@
     const RELEASES = {
       android: {
         name: "Android",
-        version: "1.6.3",
+        version: "1.6.4",
         primaryUrl: "downloads/VaramozhiIME.apk",
-        primaryLabel: "Download APK (v1.6.3)",
+        primaryLabel: "Download APK (v1.6.4)",
         installHint: "Open the downloaded APK and tap Update. Your settings stay intact and the app requests zero permissions.",
         notes: [
-          "Removed standalone virama (്) from the long-press picker since it now lives on the main top-left keycap.",
-          "Grouped visually and functionally related keys together (such as എ ഏ, െ േ, ഒ ഓ, ൊ ോ, and consonant families).",
-          "Made the top-left to bottom-right picker color gradient smooth across all 35 character tiles with no exceptions.",
-          "Removed dotted circles on sign keycaps using invisible NBSP shaping with optical centering.",
-          "Added Check for updates and Typing guide links on the setup screen."
+          "Removed disconnected chillu/anusvara sequences and clusters that render with a visible virama in Noto Sans Malayalam from the long-press picker.",
+          "Widened the bottom-right close (×) button to 2 columns with edge-touch locking and system-gesture exclusion so taps work reliably on every corner.",
+          "Grouped paired vowels, vowel signs, and consonant families cleanly with an unbroken top-left to bottom-right color gradient and no dotted circles."
         ]
       },
       ios: {
         name: "iPhone & iPad",
-        version: "1.0.1",
+        version: "1.0.2",
         primaryUrl: "https://github.com/cibu/varamozhi/releases/download/latest-apple/VaramozhiKeyboard-iOS.ipa",
-        primaryLabel: "Download .ipa (v1.0.1)",
+        primaryLabel: "Download .ipa (v1.0.2)",
         secondaryUrl: "https://github.com/cibu/varamozhi/releases/download/latest-apple/VaramozhiKeyboard-iOS-Xcode.zip",
         secondaryLabel: "Xcode project (.zip)",
         installHint: "Install the new .ipa with AltStore, SideStore, or Sideloadly, or rebuild from the Xcode project.",
         notes: [
-          "Removed standalone virama (്) from the long-press picker and eliminated dotted circles on sign keycaps.",
-          "Grouped paired vowels, vowel signs, and consonant families cleanly with an unbroken diagonal color gradient.",
-          "Added Check updates link and version display in the companion app while keeping Allow Full Access off."
+          "Removed disconnected chillu/anusvara sequences and visible-virama clusters from the long-press picker.",
+          "Widened the bottom-right close (×) button to 2 columns with generous corner touch tolerance.",
+          "Grouped paired vowels, signs, and consonant families with an unbroken diagonal gradient and no dotted circles."
         ]
       },
       windows: {

@@ -102,22 +102,32 @@ struct SwiftLogicRunner {
     }
     print("[PASS] Repositioned-cursor context & Backspace restore: \(cursorCases.count)/\(cursorCases.count)")
 
-    // 4. Picker 26x35 matrices, unbroken diagonal gradient, zero dotted circles, zero virama, grouped pairs
+    // 4. Picker 26x34 matrices, 2-col ×, unbroken gradient, zero dotted circles/virama/disconnected clusters
     let keys = MalayalamPickerCatalog.allKeys
     assertEq(keys.count, 26, "picker key count")
     if !keys.contains("`") || keys.contains("q") { fail("picker must contain ` and not q") }
     let curatedKeys: Set<String> = ["a", "e", "i", "o", "u", "`"]
+    let forbiddenClusters: Set<String> = [
+      "ംബ", "ഫ്ഫ", "ർമ", "ർവ", "ദ്ഗ", "ഷ്ക", "ബ്ജ", "ക്സ", "ക്ന", "ക്മ",
+      "സ്ക", "ത്ക", "ൽക", "ബ്ദ", "സ്ന", "ഷ്ണ", "ദ്മ", "ശ്മ", "സ്ത്ര", "ഷ്ട",
+      "പ്ത", "സ്ത", "സ്പ", "ഷ്പ", "സ്മ",
+    ]
     for key in keys {
       let matrix = MalayalamPickerCatalog.buildMatrix(for: key)
-      if matrix[3][8] != nil { fail("\(key) bottom-right must be nil for cancel") }
+      if matrix[3][7] != nil || matrix[3][8] != nil {
+        fail("\(key) [3][7..8] must be nil for 2-column cancel")
+      }
       var seen = Set<String>()
       for r in 0..<4 {
         for c in 0..<9 {
-          if r == 3 && c == 8 { continue }
+          if r == 3 && c >= 7 { continue }
           guard let t = matrix[r][c] else { fail("nil tile at (\(r),\(c)) in \(key)") }
           if !seen.insert(t.alt.label).inserted { fail("duplicate tile \(t.alt.label) in \(key)") }
           if t.alt.label.contains("\u{25CC}") { fail("dotted circle in \(t.alt.label) on \(key)") }
           if t.alt.text == "\u{0D4D}" { fail("standalone virama in \(key) picker") }
+          if forbiddenClusters.contains(t.alt.label) {
+            fail("disconnected/visible-virama cluster \(t.alt.label) in \(key)")
+          }
           if t.shade < 0 || t.shade > 1 { fail("invalid shade \(t.shade) in \(key)") }
           if c > 0, let left = matrix[r][c - 1], !(t.shade > left.shade) {
             fail("non-increasing row shade at (\(r),\(c)) in \(key)")
@@ -127,12 +137,12 @@ struct SwiftLogicRunner {
           }
         }
       }
-      assertEq(seen.count, 35, "\(key) unique tile count")
+      assertEq(seen.count, 34, "\(key) unique tile count")
       if matrix[0][0]?.shade != 0 { fail("\(key) (0,0) shade != 0") }
-      if abs((matrix[3][7]?.shade ?? -1) - 1) > 1e-4 { fail("\(key) (3,7) shade != 1") }
+      if abs((matrix[3][6]?.shade ?? -1) - 1) > 1e-4 { fail("\(key) (3,6) shade != 1") }
       if !curatedKeys.contains(key) {
-        assertEq(matrix[3][6]?.alt.label, "\u{00A0}\u{0D47}", "\(key) pinned ee")
-        assertEq(matrix[3][7]?.alt.label, "\u{00A0}\u{0D4B}", "\(key) pinned oo")
+        assertEq(matrix[3][5]?.alt.label, "\u{00A0}\u{0D47}", "\(key) pinned ee")
+        assertEq(matrix[3][6]?.alt.label, "\u{00A0}\u{0D4B}", "\(key) pinned oo")
       }
     }
     let eMat = MalayalamPickerCatalog.buildMatrix(for: "e")
@@ -146,10 +156,10 @@ struct SwiftLogicRunner {
     assertEq(oMat[0][2]?.alt.text, "\u{0D4A}", "o[0][2]")
     assertEq(oMat[0][3]?.alt.text, "\u{0D4B}", "o[0][3]")
     let sLabels = MalayalamPickerCatalog.buildMatrix(for: "s").flatMap { $0 }.compactMap { $0?.alt.label }
-    for req in ["ക്ഷ", "ശ", "ശ്ശ", "സ്ത്ര"] {
+    for req in ["ക്ഷ", "ശ", "ശ്ശ", "സ്റ്റ", "ശ്ച"] {
       if !sLabels.contains(req) { fail("s picker missing \(req)") }
     }
-    print("[PASS] Picker matrices: 26x35 grouped tiles, unbroken gradient, zero dotted circles/virama, strict s/ക്ഷ tier")
+    print("[PASS] Picker matrices: 26x34 clean ligatures/attached forms, 2-col ×, unbroken gradient, strict s/ക്ഷ tier")
 
     // 5. Full 118/118 Unicode 17.0 Malayalam block coverage
     var covered = Set<UInt32>()

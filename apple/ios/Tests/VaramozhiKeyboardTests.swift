@@ -102,16 +102,22 @@ final class VaramozhiKeyboardTests: XCTestCase {
     XCTAssertFalse(keys.contains("q"))
 
     let curatedKeys: Set<String> = ["a", "e", "i", "o", "u", "`"]
+    let forbiddenClusters: Set<String> = [
+      "ംബ", "ഫ്ഫ", "ർമ", "ർവ", "ദ്ഗ", "ഷ്ക", "ബ്ജ", "ക്സ", "ക്ന", "ക്മ",
+      "സ്ക", "ത്ക", "ൽക", "ബ്ദ", "സ്ന", "ഷ്ണ", "ദ്മ", "ശ്മ", "സ്ത്ര", "ഷ്ട",
+      "പ്ത", "സ്ത", "സ്പ", "ഷ്പ", "സ്മ",
+    ]
     for key in keys {
       let matrix = MalayalamPickerCatalog.buildMatrix(for: key)
       XCTAssertEqual(matrix.count, 4)
       XCTAssertEqual(matrix[0].count, 9)
-      XCTAssertNil(matrix[3][8], "\(key) bottom-right must be nil for cancel")
+      XCTAssertNil(matrix[3][7], "\(key) [3][7] must be nil for 2-column cancel")
+      XCTAssertNil(matrix[3][8], "\(key) [3][8] must be nil for 2-column cancel")
 
       var labels = Set<String>()
       for r in 0..<4 {
         for c in 0..<9 {
-          if r == 3 && c == 8 { continue }
+          if r == 3 && c >= 7 { continue }
           guard let t = matrix[r][c] else {
             XCTFail("Unexpected nil tile at (\(r),\(c)) in \(key)")
             continue
@@ -119,6 +125,7 @@ final class VaramozhiKeyboardTests: XCTestCase {
           XCTAssertTrue(labels.insert(t.alt.label).inserted, "Duplicate label \(t.alt.label) in \(key)")
           XCTAssertFalse(t.alt.label.contains("\u{25CC}"), "Dotted circle in \(t.alt.label) on \(key)")
           XCTAssertNotEqual(t.alt.text, "\u{0D4D}", "Standalone virama should not appear in \(key) picker")
+          XCTAssertFalse(forbiddenClusters.contains(t.alt.label), "Disconnected/visible-virama cluster \(t.alt.label) in \(key)")
           XCTAssertGreaterThanOrEqual(t.shade, 0)
           XCTAssertLessThanOrEqual(t.shade, 1)
           if c > 0, let left = matrix[r][c - 1] {
@@ -129,12 +136,12 @@ final class VaramozhiKeyboardTests: XCTestCase {
           }
         }
       }
-      XCTAssertEqual(labels.count, 35)
+      XCTAssertEqual(labels.count, 34)
       XCTAssertEqual(matrix[0][0]?.shade, 0)
-      XCTAssertEqual(matrix[3][7]?.shade ?? -1, 1, accuracy: 1e-4)
+      XCTAssertEqual(matrix[3][6]?.shade ?? -1, 1, accuracy: 1e-4)
       if !curatedKeys.contains(key) {
-        XCTAssertEqual(matrix[3][6]?.alt.label, "\u{00A0}\u{0D47}")
-        XCTAssertEqual(matrix[3][7]?.alt.label, "\u{00A0}\u{0D4B}")
+        XCTAssertEqual(matrix[3][5]?.alt.label, "\u{00A0}\u{0D47}")
+        XCTAssertEqual(matrix[3][6]?.alt.label, "\u{00A0}\u{0D4B}")
       }
     }
 
@@ -151,12 +158,13 @@ final class VaramozhiKeyboardTests: XCTestCase {
     XCTAssertEqual(oMat[0][2]?.alt.text, "\u{0D4A}")
     XCTAssertEqual(oMat[0][3]?.alt.text, "\u{0D4B}")
 
-    // Strict tier ordering for 's': must include ക്ഷ, ശ, ശ്ശ, സ്ത്ര before any phonetic neighbor.
+    // Strict tier ordering for 's': must include ക്ഷ, ശ, ശ്ശ, സ്റ്റ, ശ്ച before phonetic neighbors.
     let sLabels = MalayalamPickerCatalog.buildMatrix(for: "s").flatMap { $0 }.compactMap { $0?.alt.label }
     XCTAssertTrue(sLabels.contains("ക്ഷ"), "s picker missing ക്ഷ")
     XCTAssertTrue(sLabels.contains("ശ"), "s picker missing ശ")
     XCTAssertTrue(sLabels.contains("ശ്ശ"), "s picker missing ശ്ശ")
-    XCTAssertTrue(sLabels.contains("സ്ത്ര"), "s picker missing സ്ത്ര")
+    XCTAssertTrue(sLabels.contains("സ്റ്റ"), "s picker missing സ്റ്റ")
+    XCTAssertTrue(sLabels.contains("ശ്ച"), "s picker missing ശ്ച")
   }
 
   func testFullMalayalamUnicodeBlockCoverage() {
