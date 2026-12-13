@@ -298,6 +298,76 @@ struct SwiftLogicRunner {
     } else {
       print("[SKIP] Glide decoder golden check: pass <model.bin> <glide_golden.tsv> to run it")
     }
+
+    // 7. Key geometry and color grid: match all 6,426 rows emitted by Android's KeyGeometryTest.
+    if CommandLine.arguments.count >= 5 {
+      let geoPath = CommandLine.arguments[4]
+      let geoText = try String(contentsOfFile: geoPath, encoding: .utf8)
+      var geo = KeyGeometry()
+      var geoRows = 0
+      var colorRows = 0
+      var geoMismatches = 0
+      func near(_ a: Float, _ b: Float) -> Bool { abs(a - b) <= 0.002 }
+      for rawLine in geoText.split(omittingEmptySubsequences: false, whereSeparator: \.isNewline) {
+        if rawLine.isEmpty || rawLine.hasPrefix("#") { continue }
+        let cols = rawLine.split(separator: "\t", omittingEmptySubsequences: false).map(String.init)
+        if cols[0] == "color" {
+          guard cols.count >= 5, let f = Int(cols[1]), let t = Int(cols[2]) else {
+            fail("Bad color golden line: \(rawLine)")
+          }
+          let c = KeyboardColors.colorOf(family: f, tone: t)
+          let ink = KeyboardColors.contrastInk(c)
+          let gotC = String(format: "%06X", c & 0xFFFFFF)
+          let gotInk = String(format: "%06X", ink & 0xFFFFFF)
+          colorRows += 1
+          if gotC != cols[3] || gotInk != cols[4] {
+            geoMismatches += 1
+            if geoMismatches <= 20 {
+              print("MISMATCH color (\(f),\(t)): expected \(cols[3])/\(cols[4]), got \(gotC)/\(gotInk)")
+            }
+          }
+        } else {
+          guard cols.count >= 14,
+                let cap = Int(cols[1]), let kh = Int(cols[2]),
+                let rg = Int(cols[3]), let bg = Int(cols[4]),
+                let w = Float(cols[5]),
+                let eCapH = Float(cols[6]), let eRowGap = Float(cols[7]),
+                let eTopPad = Float(cols[8]), let eBottomGap = Float(cols[9]),
+                let eSquare = Float(cols[10]), let eGlyph = Float(cols[11]),
+                let eHeight = Float(cols[12]), let eMaxH = Int(cols[13]) else {
+            fail("Bad geometry golden line: \(rawLine)")
+          }
+          let profile: KeyGeometry.Profile = cols[0] == "iphone" ? .iphone : .android
+          geo.compute(
+            profile: profile, keycap: cap, keyHeightDp: kh, rowGapDp: rg, bottomGapDp: bg,
+            widthPx: w, density: 1)
+          let gotMaxH = geo.maxKeyHeightDp(keycap: cap, density: 1)
+          geoRows += 1
+          let ok = near(geo.capH, eCapH) && near(geo.rowGap, eRowGap)
+            && near(geo.topPad, eTopPad) && near(geo.bottomGap, eBottomGap)
+            && near(geo.square, eSquare) && near(geo.glyphBasis, eGlyph)
+            && near(geo.height, eHeight) && gotMaxH == eMaxH
+          if !ok {
+            geoMismatches += 1
+            if geoMismatches <= 20 {
+              print("MISMATCH geo \(rawLine)")
+              print(String(
+                format: "  actual: %.3f %.3f %.3f %.3f %.3f %.3f %.3f %d",
+                geo.capH, geo.rowGap, geo.topPad, geo.bottomGap,
+                geo.square, geo.glyphBasis, geo.height, gotMaxH))
+            }
+          }
+        }
+      }
+      let totalRows = geoRows + colorRows
+      assertEq(totalRows, 6426, "geometry_golden.tsv row count")
+      if geoMismatches > 0 {
+        fail("Key geometry/color differs from Android golden file in \(geoMismatches) rows")
+      }
+      print("[PASS] Key geometry & colors match Android golden file: \(totalRows)/\(totalRows) rows (\(geoRows) geometry, \(colorRows) colors)")
+    } else {
+      print("[SKIP] Key geometry golden check: pass <geometry_golden.tsv> to run it")
+    }
     print("ALL IOS SWIFT + C++17 LOGIC TESTS PASSED")
   }
 }

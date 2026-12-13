@@ -9,7 +9,7 @@ enum SymbolPanes {
   static let row2Alpha = ["a", "s", "d", "f", "g", "h", "j", "k", "l"]
   static let row3Alpha = ["z", "x", "c", "v", "b", "n", "m"]
 
-  // Pane 1 (#1൧): digits, punctuation, and everyday signs.
+  // Pane 1 (1#൧): digits, punctuation, and everyday signs.
   static let sym1Row2 = ["`", "_", "-", "#", "\\", ":", "?", "/", "@", "."]
   static let sym1Row3 = ["+", "=", "(", ")", "'", "\"", ";", "!", "*"]
 

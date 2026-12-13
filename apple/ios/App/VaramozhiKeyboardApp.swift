@@ -56,7 +56,7 @@ struct ContentView: View {
   }
 
   private var appVersion: String {
-    (Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String) ?? "1.5.0"
+    (Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String) ?? "1.6.0"
   }
 
   private var manualUpdateUrl: URL {
@@ -193,7 +193,7 @@ struct ContentView: View {
       stepRow(1, "Open Settings → General → Keyboard → Keyboards.")
       stepRow(2, "Tap Add New Keyboard… and choose Varamozhi Keyboard.")
       stepRow(3, "Tap the globe button in any app to switch to Varamozhi Keyboard.")
-      stepRow(4, "Touch and hold #1൧ on the keyboard to choose its theme, keycaps, font and writing hand.")
+      stepRow(4, "Touch and hold 1#൧ on the keyboard to change its theme, keycaps, sizes, colors and fonts.")
     }
     .padding(14)
     .background(Color(uiColor: .secondarySystemGroupedBackground))

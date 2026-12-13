@@ -348,7 +348,10 @@ final class KeyboardViewController: UIInputViewController, KeyboardViewDelegate 
 
   func keyboardDidChangeSettings(_ settings: KeyboardSettings) {
     settings.save()
-    // The tall keycap changes the keyboard's height.
+    keyboardDidChangeHeight()
+  }
+
+  func keyboardDidChangeHeight() {
     let targetH = keyboardView.preferredHeight(forWidth: view.bounds.width)
     if let hc = heightConstraint, abs(hc.constant - targetH) > 0.5 {
       hc.constant = targetH

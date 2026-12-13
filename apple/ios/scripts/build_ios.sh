@@ -70,14 +70,16 @@ run_logged swiftc -O \
   "${ROOT}/Shared/SymbolPanes.swift" \
   "${ROOT}/Shared/MalayalamPickerCatalog.swift" \
   "${ROOT}/Shared/GlideDecoder.swift" \
+  "${ROOT}/Shared/KeyGeometry.swift" \
+  "${ROOT}/Shared/KeyboardColors.swift" \
   "${ROOT}/scripts/run_swift_logic_tests.swift" \
   "${BUILD_DIR}/test_obj/"*.o \
   -lc++ -framework Foundation \
   -o "${BUILD_DIR}/varamozhi_ios_logic_test"
 
-run_logged "${BUILD_DIR}/varamozhi_ios_logic_test" "${ROOT}/Tests/Resources/Tests.tsv" "${ROOT}/Shared/Resources/mozhi_glide_model.bin" "${ROOT}/Tests/Resources/glide_golden.tsv"
-# Surface the glide parity and timing line on the run page.
-grep -E "^\[PASS\] Glide" "${LOG_FILE}" | sed 's/^/::notice::/' || true
+run_logged "${BUILD_DIR}/varamozhi_ios_logic_test" "${ROOT}/Tests/Resources/Tests.tsv" "${ROOT}/Shared/Resources/mozhi_glide_model.bin" "${ROOT}/Tests/Resources/glide_golden.tsv" "${ROOT}/Tests/Resources/geometry_golden.tsv"
+# Surface the glide and geometry/color parity lines on the run page.
+grep -E "^\[PASS\] (Glide|Key geometry)" "${LOG_FILE}" | sed 's/^/::notice::/' || true
 
 echo "==> 2/5 Generating VaramozhiKeyboard.xcodeproj..." | tee -a "${LOG_FILE}"
 (cd "${ROOT}" && run_logged xcodegen generate)
