@@ -245,29 +245,29 @@
     const RELEASES = {
       android: {
         name: "Android",
-        version: "1.10.0",
+        version: "1.10.1",
         primaryUrl: "downloads/VaramozhiIME.apk",
-        primaryLabel: "Download APK (v1.10.0)",
+        primaryLabel: "Download APK (v1.10.1)",
         installHint: "Open the downloaded APK and tap Update. Your settings stay intact and the app requests zero permissions.",
         notes: [
-          "Removed free-form Latin fallback and multi-piece subword mashups so glide typing never emits nonsensical stacked-virama strings.",
-          "Added whole-akshara split-chunk gliding for long agglutinative words, names, and places (for example, glide thiru + vana + ntha + pu + ram to compose തിരുവനന്തപുരം).",
-          "Added an automatic Join / Space toggle next to × in the glide pane (with automatic -ം sandhi elision when attaching suffixes like കേരളം + ത്തിൽ -> കേരളത്തിൽ), defaulting to Join after a word chunk and Space after a standalone word.",
-          "Moved Check for updates and Typing guide near the top of the setup screen so no scrolling is needed."
+          "The floating progress popup while gliding now displays the Latin letters you glided through (for example sthu, thi, pa, tha, kar) instead of Malayalam guesses, making start/turn/end aiming clear.",
+          "Expanded whole-akshara glide coverage to all 36 Malayalam consonants (including letters that require doubling or Shift when typed, such as ഠ and ഥ on tha, ഛ on cha, ഢ on dha, and ങ on nga) plus all major conjuncts like സ്തു, സ്ഥ, സ്പ, and സ്ക so akshara-by-akshara gliding composes words like സ്തുതിപാഠകർ seamlessly.",
+          "Preserved up to 3 Malayalam homographs per deduped glide key so case/doubling pairs like കരി/കറി, കല/കള, and പടം/പാദം/പാഠം all appear in the suggestion pane.",
+          "Kept zero-permission Check for updates and Typing guide buttons at the top of the setup screen."
         ]
       },
       ios: {
         name: "iPhone & iPad",
-        version: "1.4.0",
+        version: "1.4.1",
         primaryUrl: "https://github.com/cibu/varamozhi/releases/download/latest-apple/VaramozhiKeyboard-iOS.ipa",
-        primaryLabel: "Download .ipa (v1.4.0)",
+        primaryLabel: "Download .ipa (v1.4.1)",
         secondaryUrl: "https://github.com/cibu/varamozhi/releases/download/latest-apple/VaramozhiKeyboard-iOS-Xcode.zip",
         secondaryLabel: "Xcode project (.zip)",
         installHint: "Install the new .ipa with AltStore, SideStore, or Sideloadly, or rebuild from the Xcode project.",
         notes: [
-          "Removed free-form Latin fallback and multi-piece subword mashups so glide typing never emits nonsensical stacked-virama strings.",
-          "Added whole-akshara split-chunk gliding (thiru + vana + ntha + pu + ram -> തിരുവനന്തപുരം) with an automatic Join / Space toggle next to × and -ം sandhi elision.",
-          "Moved the update status card to the top of the setup app with automatic version checking against version.json while keeping the keyboard extension 100% offline (Allow Full Access disabled)."
+          "The floating progress popup while gliding now displays the Latin letters you glided through (for example sthu, thi, pa, tha, kar) instead of Malayalam guesses.",
+          "Expanded whole-akshara glide coverage to all 36 Malayalam consonants (including ഠ, ഥ, ഛ, ഝ, ഢ, ങ without requiring doubled keys) plus all major conjuncts like സ്തു, enabling akshara-by-akshara gliding for words like സ്തുതിപാഠകർ.",
+          "Preserved up to 3 homographs per glide key and kept top-of-page automatic update checks with the keyboard extension 100% offline."
         ]
       },
       windows: {

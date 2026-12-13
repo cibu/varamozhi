@@ -320,8 +320,9 @@ final class KeyboardView: UIView {
   private var glidePxPts: [CGPoint] = []
   private var glideNormX: [Float] = []
   private var glideNormY: [Float] = []
+  private var glideKeyAt: [Character?] = []
+  private var glideTimes: [TimeInterval] = []
   private var glideVisitedKeys = Set<String>()
-  private var lastGlidePreviewTime: TimeInterval = 0
   private var glidePreviewText: String?
   private var lastUnitW: CGFloat = 36
 
@@ -955,21 +956,29 @@ final class KeyboardView: UIView {
       var newPts = [glidePxPts[0]]
       var newX = [glideNormX[0]]
       var newY = [glideNormY[0]]
+      var newKeys = [glideKeyAt[0]]
+      var newTimes = [glideTimes[0]]
       var i = 2
       while i < glidePxPts.count {
         newPts.append(glidePxPts[i])
         newX.append(glideNormX[i])
         newY.append(glideNormY[i])
+        newKeys.append(glideKeyAt[i])
+        newTimes.append(glideTimes[i])
         i += 2
       }
       glidePxPts = newPts
       glideNormX = newX
       glideNormY = newY
+      glideKeyAt = newKeys
+      glideTimes = newTimes
     }
     let rowPitch = max(1, keyHeight + keyGapY)
     glidePxPts.append(pt)
     glideNormX.append(Float((pt.x - sidePad) / max(1, lastUnitW + keyGapX)))
     glideNormY.append(Float((pt.y - topPad - keyHeight * 0.5) / rowPitch))
+    glideKeyAt.append(Self.letterChar(of: under))
+    glideTimes.append(CACurrentMediaTime())
   }
 
   private static func letterChar(of key: Key?) -> Character? {
@@ -981,17 +990,92 @@ final class KeyboardView: UIView {
   }
 
   private func updateGlidePreview() {
-    let now = CACurrentMediaTime()
-    if now - lastGlidePreviewTime < 0.045 || glideNormX.count < 2 { return }
-    lastGlidePreviewTime = now
-    let startChar = Self.letterChar(of: gestureStartKey)
-    let under = lastTouchPt.y >= -16 ? findKey(at: lastTouchPt) : nil
-    let endChar = Self.letterChar(of: under)
-    if let word = delegate?.keyboardDidPreviewGlide(
-      xs: glideNormX, ys: glideNormY, startChar: startChar, endChar: endChar
-    ), !word.isEmpty {
-      glidePreviewText = word
+    guard !glidePxPts.isEmpty else { return }
+    let letters = buildGlidedLetterPreview()
+    if !letters.isEmpty {
+      glidePreviewText = letters
     }
+  }
+
+  /// Builds the live Latin letter trace (start key + turning/dwell keys + current key under finger)
+  /// displayed in the floating badge while gliding.
+  private func buildGlidedLetterPreview() -> String {
+    var out = ""
+    var lastEmitted: Character? = nil
+    if let startChar = Self.letterChar(of: gestureStartKey) {
+      out.append(startChar)
+      lastEmitted = startChar
+    }
+
+    let n = glidePxPts.count
+    if n >= 3 {
+      let armDist: CGFloat = 18
+      let minArm: CGFloat = 10
+      let minCornerSpacing: CGFloat = 20
+      let minAngleRad: CGFloat = 36.0 * .pi / 180.0
+
+      var angles = Array(repeating: CGFloat(0), count: n)
+      for i in 1..<(n - 1) {
+        var a = i - 1
+        while a > 0 && hypot(glidePxPts[i].x - glidePxPts[a].x, glidePxPts[i].y - glidePxPts[a].y) < armDist {
+          a -= 1
+        }
+        var b = i + 1
+        while b < n - 1 && hypot(glidePxPts[b].x - glidePxPts[i].x, glidePxPts[b].y - glidePxPts[i].y) < armDist {
+          b += 1
+        }
+        let v1x = glidePxPts[i].x - glidePxPts[a].x
+        let v1y = glidePxPts[i].y - glidePxPts[a].y
+        let v2x = glidePxPts[b].x - glidePxPts[i].x
+        let v2y = glidePxPts[b].y - glidePxPts[i].y
+        let n1 = hypot(v1x, v1y)
+        let n2 = hypot(v2x, v2y)
+        if n1 < minArm || n2 < minArm { continue }
+        let cosV = max(-1.0, min(1.0, (v1x * v2x + v1y * v2y) / (n1 * n2)))
+        angles[i] = acos(cosV)
+      }
+
+      var mark = Array(repeating: false, count: n)
+      var lastMarkPt = glidePxPts[0]
+      for i in 1..<(n - 1) {
+        if angles[i] >= minAngleRad && angles[i] >= angles[i - 1] && angles[i] >= angles[i + 1]
+            && hypot(glidePxPts[i].x - lastMarkPt.x, glidePxPts[i].y - lastMarkPt.y) >= minCornerSpacing {
+          mark[i] = true
+          lastMarkPt = glidePxPts[i]
+        }
+      }
+
+      // Also capture deliberate dwells (>= 80ms on a collinear key without turning).
+      var runStart = 1
+      while runStart < n - 1 {
+        let k = glideKeyAt[runStart]
+        var runEnd = runStart
+        while runEnd + 1 < n - 1 && glideKeyAt[runEnd + 1] == k {
+          runEnd += 1
+        }
+        if k != nil && (glideTimes[runEnd] - glideTimes[runStart]) >= 0.08 {
+          mark[runStart] = true
+        }
+        runStart = runEnd + 1
+      }
+
+      for i in 1..<(n - 1) where mark[i] {
+        if let k = glideKeyAt[i], k != lastEmitted {
+          out.append(k)
+          lastEmitted = k
+        }
+      }
+    }
+
+    let under = lastTouchPt.y >= -16 ? findKey(at: lastTouchPt) : nil
+    if let curChar = Self.letterChar(of: under), curChar != lastEmitted {
+      out.append(curChar)
+    }
+
+    if out.count > 24 {
+      return String(out.suffix(24))
+    }
+    return out
   }
 
   override func touchesCancelled(_ touches: Set<UITouch>, with event: UIEvent?) {
@@ -1061,6 +1145,8 @@ final class KeyboardView: UIView {
     glidePxPts.removeAll(keepingCapacity: true)
     glideNormX.removeAll(keepingCapacity: true)
     glideNormY.removeAll(keepingCapacity: true)
+    glideKeyAt.removeAll(keepingCapacity: true)
+    glideTimes.removeAll(keepingCapacity: true)
     glideVisitedKeys.removeAll(keepingCapacity: true)
     glidePreviewText = nil
     setNeedsDisplay()

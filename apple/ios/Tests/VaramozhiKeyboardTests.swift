@@ -269,6 +269,26 @@ final class VaramozhiKeyboardTests: XCTestCase {
     }
     XCTAssertEqual(composed, "തിരുവനന്തപുരം നല്ല")
 
+    // Akshara-by-akshara composition of സ്തുതിപാഠകർ (sthu -> സ്തു, tha -> ഠ without letter doubling)
+    let sthuthiSteps: [(String, String)] = [
+      ("sthu", "സ്തു"), ("thi", "തി"), ("pa", "പാ"), ("tha", "ഠ"), ("kar", "കർ"), ("nala", "നല്ല"),
+    ]
+    prevJoin = false
+    var sthuthiOut = ""
+    for (part, want) in sthuthiSteps {
+      let (xs, ys) = makeSwipe(part)
+      let cands = dec.decodeCandidates(
+        xs: xs, ys: ys, startChar: part.first, endChar: part.last,
+        preferJoin: prevJoin, maxResults: 24
+      )
+      let picked = try XCTUnwrap(cands.first(where: { $0.word == want }), "missing \(want) in \(part)")
+      let attach = !sthuthiOut.isEmpty && (prevJoin || picked.boundSuffix)
+      if !sthuthiOut.isEmpty && !attach { sthuthiOut += " " }
+      sthuthiOut += picked.word
+      prevJoin = picked.joinPrefix
+    }
+    XCTAssertEqual(sthuthiOut, "സ്തുതിപാഠകർ നല്ല")
+
     // Adversarial gibberish check: random consonant swipes must reject cleanly.
     for junk in ["vshkhrj", "vshxkzj", "zxcvbj", "bghjxz"] {
       let (xs, ys) = makeSwipe(junk)

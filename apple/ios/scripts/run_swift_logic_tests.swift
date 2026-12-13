@@ -279,6 +279,35 @@ struct SwiftLogicRunner {
         prevJoin = top.joinPrefix
       }
       assertEq(composed, "തിരുവനന്തപുരം നല്ല", "split-chunk multi-glide")
+      // Akshara-by-akshara composition of സ്തുതിപാഠകർ (including sthu -> സ്തു and tha -> ഠ without letter doubling)
+      let sthuthiSteps: [(String, String)] = [
+        ("sthu", "സ്തു"), ("thi", "തി"), ("pa", "പാ"), ("tha", "ഠ"), ("kar", "കർ"), ("nala", "നല്ല"),
+      ]
+      prevJoin = false
+      var sthuthiOut = ""
+      for (part, want) in sthuthiSteps {
+        let (xs, ys) = makeSwipe(part)
+        let cands = dec.decodeCandidates(
+          xs: xs, ys: ys, startChar: part.first, endChar: part.last,
+          preferJoin: prevJoin, maxResults: 24
+        )
+        guard let picked = cands.first(where: { $0.word == want }) else {
+          fail("akshara \(part) missing \(want); got \(cands.prefix(10).map { $0.word })")
+        }
+        let attach = !sthuthiOut.isEmpty && (prevJoin || picked.boundSuffix)
+        if !sthuthiOut.isEmpty && !attach { sthuthiOut += " " }
+        sthuthiOut += picked.word
+        prevJoin = picked.joinPrefix
+      }
+      assertEq(sthuthiOut, "സ്തുതിപാഠകർ നല്ല", "akshara-by-akshara സ്തുതിപാഠകർ")
+      // Double-letter / case-folded homograph coverage check (e.g. പാഠം, പടം+പാദം, കള+കല)
+      let (pxs, pys) = makeSwipe("padam")
+      let padamWords = dec.decodeCandidates(
+        xs: pxs, ys: pys, startChar: "p", endChar: "m", preferJoin: false, maxResults: 16
+      ).map { $0.word }
+      if !padamWords.contains("പടം") || !padamWords.contains("പാദം") {
+        fail("padam missing homographs പടം/പാദം: \(padamWords)")
+      }
       // Adversarial gibberish check: random consonant swipes must reject cleanly instead of emitting salad
       for junk in ["vshkhrj", "vshxkzj", "zxcvbj", "bghjxz"] {
         let (xs, ys) = makeSwipe(junk)
@@ -290,7 +319,7 @@ struct SwiftLogicRunner {
           fail("gibberish swipe \(junk) unexpectedly produced \(cands.map { $0.word })")
         }
       }
-      print("[PASS] Glide V2 split-chunk decoder (W=\(dec.entryCount), S=\(dec.stemCount), X=\(dec.suffixCount), P=\(dec.pieceCount)): \(glideCases.count)/\(glideCases.count) L1+L2+L3 + തിരുവനന്തപുരം split + 0 gibberish")
+      print("[PASS] Glide V2 split-chunk decoder (W=\(dec.entryCount), S=\(dec.stemCount), X=\(dec.suffixCount), P=\(dec.pieceCount)): \(glideCases.count)/\(glideCases.count) L1+L2+L3 + തിരുവനന്തപുരം + സ്തുതിപാഠകർ + 0 gibberish")
     }
     print("ALL IOS SWIFT + C++17 LOGIC TESTS PASSED")
   }

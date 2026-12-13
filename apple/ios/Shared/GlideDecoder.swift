@@ -272,10 +272,14 @@ final class GlideDecoder {
     bestByWord.reserveCapacity(48)
 
     // Layer 1: Exact-pinned full word lexicon.
-    scoreLayer1Words(startIdx: startIdx, endIdx: endIdx, s: s, bestByWord: &bestByWord)
+    scoreLayer1Words(
+      startIdx: startIdx, endIdx: endIdx, s: s, preferJoin: preferJoin, bestByWord: &bestByWord
+    )
 
     // Layer 2: Exact-pinned compositional Malayalam stem + sandhi suffix morphology.
-    scoreLayer2Morphology(startIdx: startIdx, endIdx: endIdx, s: s, bestByWord: &bestByWord)
+    scoreLayer2Morphology(
+      startIdx: startIdx, endIdx: endIdx, s: s, preferJoin: preferJoin, bestByWord: &bestByWord
+    )
 
     // Layer 3A: Exact-pinned single whole-akshara subword chunks (for split gliding).
     scoreLayer3SingleChunks(
@@ -284,7 +288,7 @@ final class GlideDecoder {
 
     // Layer 3B: Exact-pinned curated 2-morpheme compounds (e.g. കൃഷ്ണകുമാർ, കൊട്ടാരക്കര).
     scoreLayer3TwoMorphemeCompounds(
-      startIdx: startIdx, endIdx: endIdx, s: s, bestByWord: &bestByWord
+      startIdx: startIdx, endIdx: endIdx, s: s, preferJoin: preferJoin, bestByWord: &bestByWord
     )
 
     guard !bestByWord.isEmpty else { return [] }
@@ -351,7 +355,8 @@ final class GlideDecoder {
   }
 
   private func scoreLayer1Words(
-    startIdx: Int, endIdx: Int, s: Scratch, bestByWord: inout [String: ScoredCandidate]
+    startIdx: Int, endIdx: Int, s: Scratch, preferJoin: Bool,
+    bestByWord: inout [String: ScoredCandidate]
   ) {
     let list = buckets[startIdx][endIdx]
     if list.isEmpty { return }
@@ -362,13 +367,15 @@ final class GlideDecoder {
       Self.putBetter(
         &bestByWord,
         cand: Candidate(word: e.word, isSubword: false, boundSuffix: false, joinPrefix: false),
-        score: score
+        score: score,
+        preferJoin: preferJoin
       )
     }
   }
 
   private func scoreLayer2Morphology(
-    startIdx: Int, endIdx: Int, s: Scratch, bestByWord: inout [String: ScoredCandidate]
+    startIdx: Int, endIdx: Int, s: Scratch, preferJoin: Bool,
+    bestByWord: inout [String: ScoredCandidate]
   ) {
     let stems = stemsByStart[startIdx]
     let suffixes = suffixesByEnd[endIdx]
@@ -410,7 +417,8 @@ final class GlideDecoder {
           cand: Candidate(
             word: st.mlBase + suf.mlSuffix, isSubword: false, boundSuffix: false, joinPrefix: false
           ),
-          score: score
+          score: score,
+          preferJoin: preferJoin
         )
       }
     }
@@ -427,19 +435,21 @@ final class GlideDecoder {
       if geo > 1.15 { continue }
       let boundSuf = (p.flags & Self.flagBoundSuffix) != 0
       let joinPre = (p.flags & Self.flagJoinPrefix) != 0
-      let baseOffset: Float = preferJoin ? -0.06 : (p.rank >= 900 ? 0.01 : 0.08)
+      let baseOffset: Float = preferJoin ? -0.06 : (boundSuf ? 0.14 : (p.rank >= 900 ? 0.01 : 0.08))
       let ctxBonus: Float = (preferJoin && (boundSuf || joinPre)) ? -0.08 : 0.0
       let score = geo - 0.18 * (Float(p.rank) / 1000.0) + baseOffset + ctxBonus
       Self.putBetter(
         &bestByWord,
         cand: Candidate(word: p.ml, isSubword: true, boundSuffix: boundSuf, joinPrefix: joinPre),
-        score: score
+        score: score,
+        preferJoin: preferJoin
       )
     }
   }
 
   private func scoreLayer3TwoMorphemeCompounds(
-    startIdx: Int, endIdx: Int, s: Scratch, bestByWord: inout [String: ScoredCandidate]
+    startIdx: Int, endIdx: Int, s: Scratch, preferJoin: Bool,
+    bestByWord: inout [String: ScoredCandidate]
   ) {
     let lefts = compLeftByStart[startIdx]
     let rights = compRightByEnd[endIdx]
@@ -475,7 +485,8 @@ final class GlideDecoder {
         Self.putBetter(
           &bestByWord,
           cand: Candidate(word: lp.ml + rp.ml, isSubword: false, boundSuffix: false, joinPrefix: false),
-          score: score
+          score: score,
+          preferJoin: preferJoin
         )
       }
     }
@@ -549,24 +560,25 @@ final class GlideDecoder {
   }
 
   private static func putBetter(
-    _ map: inout [String: ScoredCandidate], cand: Candidate, score: Float
+    _ map: inout [String: ScoredCandidate], cand: Candidate, score: Float, preferJoin: Bool
   ) {
     if let prev = map[cand.word] {
       if score < prev.score {
         let isSub = cand.isSubword && prev.cand.isSubword
+        let keepJoin = (isSub || preferJoin) ? (cand.joinPrefix || prev.cand.joinPrefix) : cand.joinPrefix
         let merged = Candidate(
           word: cand.word,
           isSubword: isSub,
           boundSuffix: cand.boundSuffix || prev.cand.boundSuffix,
-          joinPrefix: isSub ? (cand.joinPrefix || prev.cand.joinPrefix) : cand.joinPrefix
+          joinPrefix: keepJoin
         )
         map[cand.word] = ScoredCandidate(cand: merged, score: score)
-      } else if cand.boundSuffix {
+      } else if cand.boundSuffix || (preferJoin && cand.joinPrefix) {
         let merged = Candidate(
           word: prev.cand.word,
           isSubword: prev.cand.isSubword,
-          boundSuffix: true,
-          joinPrefix: prev.cand.joinPrefix
+          boundSuffix: prev.cand.boundSuffix || cand.boundSuffix,
+          joinPrefix: prev.cand.joinPrefix || (preferJoin && cand.joinPrefix)
         )
         map[cand.word] = ScoredCandidate(cand: merged, score: prev.score)
       }
