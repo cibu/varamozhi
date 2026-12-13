@@ -12,12 +12,12 @@ struct KeyGeometry {
     let maxSquareDp: Float
     let rectFactor: Float
     let whole: Bool
-  }
 
-  static let android = Profile(
-    gapsAcross: 10, scale: 1, minSquareDp: 34, maxSquareDp: 46, rectFactor: 1.28, whole: false)
-  static let iphone = Profile(
-    gapsAcross: 9, scale: 1.12, minSquareDp: 38, maxSquareDp: 54, rectFactor: 1.2, whole: true)
+    static let android = Profile(
+      gapsAcross: 10, scale: 1, minSquareDp: 34, maxSquareDp: 46, rectFactor: 1.28, whole: false)
+    static let iphone = Profile(
+      gapsAcross: 9, scale: 1.12, minSquareDp: 38, maxSquareDp: 54, rectFactor: 1.2, whole: true)
+  }
 
   static let capCircle = 0
   static let capSquare = 1
