@@ -199,7 +199,9 @@ struct SwiftLogicRunner {
     if CommandLine.arguments.count >= 4 {
       let modelPath = CommandLine.arguments[2]
       let goldenPath = CommandLine.arguments[3]
+      let loadStart = DispatchTime.now().uptimeNanoseconds
       let dec = try GlideDecoder.load(fromFile: modelPath)
+      let loadMs = Double(DispatchTime.now().uptimeNanoseconds - loadStart) / 1e6
       if dec.wordCount < 50000 { fail("Glide model has too few words: \(dec.wordCount)") }
       if dec.templateCount < 100000 {
         fail("Glide model has too few glide spellings: \(dec.templateCount)")
@@ -247,6 +249,7 @@ struct SwiftLogicRunner {
       let golden = try String(contentsOfFile: goldenPath, encoding: .utf8)
       var goldenCases = 0
       var goldenMismatches = 0
+      var decodeMs: [Double] = []
       for rawLine in golden.split(omittingEmptySubsequences: false, whereSeparator: \.isNewline) {
         if rawLine.isEmpty || rawLine.hasPrefix("#") { continue }
         let cols = rawLine.split(separator: "\t", omittingEmptySubsequences: false).map(String.init)
@@ -254,10 +257,12 @@ struct SwiftLogicRunner {
         let strokeKeys = cols[0]
         let left = cols[1]
         let (xs, ys) = stroke(strokeKeys)
+        let decodeStart = DispatchTime.now().uptimeNanoseconds
         let got = dec.decode(
           xs: xs, ys: ys, startChar: strokeKeys.first, endChar: strokeKeys.last,
           left: left, chunking: cols[2] == "1", maxResults: 24
         )
+        decodeMs.append(Double(DispatchTime.now().uptimeNanoseconds - decodeStart) / 1e6)
         let gotDefault = got.preferJoin ? "1" : "0"
         let gotSpace = got.space.prefix(6).map { $0.text }.joined(separator: "|")
         let gotJoin = got.join.prefix(6).map { "\($0.text):\($0.deleteLeft)" }
@@ -281,7 +286,15 @@ struct SwiftLogicRunner {
         fail("Glide decoder differs from the Android golden file in \(goldenMismatches) strokes")
       }
       let modelSize = "words=\(dec.wordCount), spellings=\(dec.templateCount), units=\(dec.unitCount)"
-      print("[PASS] Glide decoder matches the Android golden file: \(goldenCases)/\(goldenCases) strokes (\(modelSize), n-grams=\(dec.ngramCount))")
+      // How long the decoder takes on this machine, so a slow port shows up in the build log.
+      let sortedMs = decodeMs.sorted()
+      let timing = String(
+        format: "load %.0f ms; per stroke median %.2f ms, p95 %.2f ms, max %.2f ms",
+        loadMs,
+        sortedMs[sortedMs.count / 2],
+        sortedMs[min(sortedMs.count - 1, sortedMs.count * 95 / 100)],
+        sortedMs[sortedMs.count - 1])
+      print("[PASS] Glide decoder matches the Android golden file: \(goldenCases)/\(goldenCases) strokes (\(modelSize), n-grams=\(dec.ngramCount); \(timing))")
     } else {
       print("[SKIP] Glide decoder golden check: pass <model.bin> <glide_golden.tsv> to run it")
     }

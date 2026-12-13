@@ -245,29 +245,35 @@
     const RELEASES = {
       android: {
         name: "Android",
-        version: "1.10.1",
+        version: "1.11.0",
         primaryUrl: "downloads/VaramozhiIME.apk",
-        primaryLabel: "Download APK (v1.10.1)",
+        primaryLabel: "Download APK (v1.11.0)",
         installHint: "Open the downloaded APK and tap Update. Your settings stay intact and the app requests zero permissions.",
         notes: [
-          "The floating progress popup while gliding now displays the Latin letters you glided through (for example sthu, thi, pa, tha, kar) instead of Malayalam guesses, making start/turn/end aiming clear.",
-          "Expanded whole-akshara glide coverage to all 36 Malayalam consonants (including letters that require doubling or Shift when typed, such as ഠ and ഥ on tha, ഛ on cha, ഢ on dha, and ങ on nga) plus all major conjuncts like സ്തു, സ്ഥ, സ്പ, and സ്ക so akshara-by-akshara gliding composes words like സ്തുതിപാഠകർ seamlessly.",
-          "Preserved up to 3 Malayalam homographs per deduped glide key so case/doubling pairs like കരി/കറി, കല/കള, and പടം/പാദം/പാഠം all appear in the suggestion pane.",
-          "Kept zero-permission Check for updates and Typing guide buttons at the top of the setup screen."
+          "Glide now builds Malayalam the way the language does. Every known word takes its case endings in one stroke (യാസറിൻ്റെ, കേരളത്തിലേക്ക്), and a stroke that spells no listed word still offers its most likely readings (yasa gives യാസ and യശ).",
+          "Glide a long or new word in pieces. A stroke after a word continues it with the right sandhi: യാസർ + inte gives യാസറിൻ്റെ, കേരളം + il gives കേരളത്തിൽ, വഴി + il gives വഴിയിൽ. The button beside × switches between continuing the word and starting a new one, and one backspace undoes the whole stroke.",
+          "The word list grew from about 12,000 to 100,000 words, drawn from Malayalam Wikipedia, news and film subtitles. Everyday loanwords can also be glided in their English spelling: doctor, office and phone give ഡോക്ടർ, ഓഫീസ് and ഫോൺ.",
+          "Flick is now only straight up, for the Shift form of a key (t↑ gives ട്). Every other movement is a glide.",
+          "Keys are round and smaller by default with twice the space between rows. The whole cell still responds to touch.",
+          "New settings, in the app or by touching and holding #1൧ on the keyboard: three themes, four keycap shapes (round, square, rectangle, bare letters), four fonts, bold, and a left- or right-handed layout. The letters you glide over now show at the edge away from your writing hand.",
+          "The download is now 3.5 MB (was 0.6 MB) because of the larger language model. It still requests zero permissions."
         ]
       },
       ios: {
         name: "iPhone & iPad",
-        version: "1.4.1",
+        version: "1.5.0",
         primaryUrl: "https://github.com/cibu/varamozhi/releases/download/latest-apple/VaramozhiKeyboard-iOS.ipa",
-        primaryLabel: "Download .ipa (v1.4.1)",
+        primaryLabel: "Download .ipa (v1.5.0)",
         secondaryUrl: "https://github.com/cibu/varamozhi/releases/download/latest-apple/VaramozhiKeyboard-iOS-Xcode.zip",
         secondaryLabel: "Xcode project (.zip)",
         installHint: "Install the new .ipa with AltStore, SideStore, or Sideloadly, or rebuild from the Xcode project.",
         notes: [
-          "The floating progress popup while gliding now displays the Latin letters you glided through (for example sthu, thi, pa, tha, kar) instead of Malayalam guesses.",
-          "Expanded whole-akshara glide coverage to all 36 Malayalam consonants (including ഠ, ഥ, ഛ, ഝ, ഢ, ങ without requiring doubled keys) plus all major conjuncts like സ്തു, enabling akshara-by-akshara gliding for words like സ്തുതിപാഠകർ.",
-          "Preserved up to 3 homographs per glide key and kept top-of-page automatic update checks with the keyboard extension 100% offline."
+          "Glide now builds Malayalam the way the language does. Every known word takes its case endings in one stroke (യാസറിൻ്റെ, കേരളത്തിലേക്ക്), and a stroke that spells no listed word still offers its most likely readings (yasa gives യാസ and യശ).",
+          "Glide a long or new word in pieces. A stroke after a word continues it with the right sandhi: യാസർ + inte gives യാസറിൻ്റെ, കേരളം + il gives കേരളത്തിൽ. The button beside × switches between continuing the word and starting a new one, and one backspace undoes the whole stroke.",
+          "The word list grew from about 12,000 to 100,000 words. Everyday loanwords can also be glided in their English spelling: doctor, office and phone give ഡോക്ടർ, ഓഫീസ് and ഫോൺ.",
+          "Flick is now only straight up, for the Shift form of a key (t↑ gives ട്). Every other movement is a glide.",
+          "Keys are round and smaller by default with twice the space between rows. The whole cell still responds to touch.",
+          "New settings page inside the keyboard (touch and hold #1൧): three themes, four keycap shapes, four fonts, bold, and a left- or right-handed layout. The keyboard extension stays 100% offline."
         ]
       },
       windows: {

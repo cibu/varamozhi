@@ -3,19 +3,19 @@
   "updated": "2026-12-13",
   "platforms": {
     "android": {
-      "version": "1.10.1",
-      "versionCode": 17,
+      "version": "1.11.0",
+      "versionCode": 18,
       "url": "https://cibu.github.io/varamozhi/downloads/VaramozhiIME.apk",
       "updatePage": "https://cibu.github.io/varamozhi/update.html?p=android",
-      "summary": "Live glide popup now shows glided Latin letters (e.g. sthu) instead of Malayalam, and whole-akshara gliding now covers all 36 consonants (including doubled/shifted ഠ, ഥ, ഛ, ഝ, ഢ, ങ) and conjuncts like സ്തു."
+      "summary": "Glide rebuilt: a 100,000-word list, any word with any ending in one stroke, long words in pieces with sandhi (കേരളം + il gives കേരളത്തിൽ). Flick is now only upward. Round keys, themes, fonts and a left- or right-handed layout in the new settings."
     },
     "ios": {
-      "version": "1.4.1",
-      "build": 8,
+      "version": "1.5.0",
+      "build": 9,
       "url": "https://github.com/cibu/varamozhi/releases/download/latest-apple/VaramozhiKeyboard-iOS.ipa",
       "xcodeUrl": "https://github.com/cibu/varamozhi/releases/download/latest-apple/VaramozhiKeyboard-iOS-Xcode.zip",
       "updatePage": "https://cibu.github.io/varamozhi/update.html?p=ios",
-      "summary": "Live glide popup now shows glided Latin letters (e.g. sthu) instead of Malayalam, and whole-akshara gliding now covers all 36 consonants (including doubled/shifted ഠ, ഥ, ഛ, ഝ, ഢ, ങ) and conjuncts like സ്തു."
+      "summary": "Glide rebuilt: a 100,000-word list, any word with any ending in one stroke, long words in pieces with sandhi (കേരളം + il gives കേരളത്തിൽ). Flick is now only upward. Round keys, themes, fonts and a left- or right-handed layout in the new settings."
     },
     "windows": {
       "version": "1.3.2",

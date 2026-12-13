@@ -76,6 +76,8 @@ run_logged swiftc -O \
   -o "${BUILD_DIR}/varamozhi_ios_logic_test"
 
 run_logged "${BUILD_DIR}/varamozhi_ios_logic_test" "${ROOT}/Tests/Resources/Tests.tsv" "${ROOT}/Shared/Resources/mozhi_glide_model.bin" "${ROOT}/Tests/Resources/glide_golden.tsv"
+# Surface the glide parity and timing line on the run page.
+grep -E "^\[PASS\] Glide" "${LOG_FILE}" | sed 's/^/::notice::/' || true
 
 echo "==> 2/5 Generating VaramozhiKeyboard.xcodeproj..." | tee -a "${LOG_FILE}"
 (cd "${ROOT}" && run_logged xcodegen generate)
