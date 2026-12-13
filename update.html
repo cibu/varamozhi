@@ -245,35 +245,35 @@
     const RELEASES = {
       android: {
         name: "Android",
-        version: "1.11.0",
+        version: "1.12.0",
         primaryUrl: "downloads/VaramozhiIME.apk",
-        primaryLabel: "Download APK (v1.11.0)",
+        primaryLabel: "Download APK (v1.12.0)",
         installHint: "Open the downloaded APK and tap Update. Your settings stay intact and the app requests zero permissions.",
         notes: [
-          "Glide now builds Malayalam the way the language does. Every known word takes its case endings in one stroke (യാസറിൻ്റെ, കേരളത്തിലേക്ക്), and a stroke that spells no listed word still offers its most likely readings (yasa gives യാസ and യശ).",
-          "Glide a long or new word in pieces. A stroke after a word continues it with the right sandhi: യാസർ + inte gives യാസറിൻ്റെ, കേരളം + il gives കേരളത്തിൽ, വഴി + il gives വഴിയിൽ. The button beside × switches between continuing the word and starting a new one, and one backspace undoes the whole stroke.",
-          "The word list grew from about 12,000 to 100,000 words, drawn from Malayalam Wikipedia, news and film subtitles. Everyday loanwords can also be glided in their English spelling: doctor, office and phone give ഡോക്ടർ, ഓഫീസ് and ഫോൺ.",
-          "Flick is now only straight up, for the Shift form of a key (t↑ gives ട്). Every other movement is a glide.",
-          "Keys are round and smaller by default with twice the space between rows. The whole cell still responds to touch.",
-          "New settings, in the app or by touching and holding #1൧ on the keyboard: three themes, four keycap shapes (round, square, rectangle, bare letters), four fonts, bold, and a left- or right-handed layout. The letters you glide over now show at the edge away from your writing hand.",
-          "The download is now 3.5 MB (was 0.6 MB) because of the larger language model. It still requests zero permissions."
+          "Glide now understands everyday spellings alongside standard Mozhi, such as x for ക്സ് or ക്ഷ് (box, laxmi), g for ജ് (regi), c for ക് or സ് (car, cinema), z for സ് (zero), dh for ദ (dhaivam), ow for ഔ or ◌ൗ (gowri), and final y for ◌ി (kuty). Existing English loanword spellings stay built in.",
+          "The letters you pass while gliding now appear in a large, high-contrast bar in the middle of the screen so your hand stays clear of them.",
+          "New four-tab settings panel (Style, Size, Color, Font) with a live preview of the keyboard right underneath, opened from Customize keyboard look in the app or by touching and holding 1#൧ on the keyboard.",
+          "Adjust key height, row gap, and space under the space bar (each with its own reset arrow), and pick custom keycap and background colors separately for light and dark mode with automatic high-contrast labels.",
+          "Choose Malayalam and Latin fonts independently: Sulekha, Gayathri, Manjari, Noto Sans Malayalam, or Noto Serif Malayalam for Malayalam, paired with Inconsolata, Gelasio (open metric-compatible match for Georgia), or Noto Sans for Latin. Defaults are Sulekha and Inconsolata.",
+          "Hides the extra globe key whenever Android already shows its own keyboard switcher button below Enter, and renames the symbols key from #1൧ to 1#൧.",
+          "The download is now 4.1 MB (was 3.5 MB) to bundle the new fonts. It still requests zero permissions."
         ]
       },
       ios: {
         name: "iPhone & iPad",
-        version: "1.5.0",
+        version: "1.6.0",
         primaryUrl: "https://github.com/cibu/varamozhi/releases/download/latest-apple/VaramozhiKeyboard-iOS.ipa",
-        primaryLabel: "Download .ipa (v1.5.0)",
+        primaryLabel: "Download .ipa (v1.6.0)",
         secondaryUrl: "https://github.com/cibu/varamozhi/releases/download/latest-apple/VaramozhiKeyboard-iOS-Xcode.zip",
         secondaryLabel: "Xcode project (.zip)",
         installHint: "Install the new .ipa with AltStore, SideStore, or Sideloadly, or rebuild from the Xcode project.",
         notes: [
-          "Glide now builds Malayalam the way the language does. Every known word takes its case endings in one stroke (യാസറിൻ്റെ, കേരളത്തിലേക്ക്), and a stroke that spells no listed word still offers its most likely readings (yasa gives യാസ and യശ).",
-          "Glide a long or new word in pieces. A stroke after a word continues it with the right sandhi: യാസർ + inte gives യാസറിൻ്റെ, കേരളം + il gives കേരളത്തിൽ. The button beside × switches between continuing the word and starting a new one, and one backspace undoes the whole stroke.",
-          "The word list grew from about 12,000 to 100,000 words. Everyday loanwords can also be glided in their English spelling: doctor, office and phone give ഡോക്ടർ, ഓഫീസ് and ഫോൺ.",
-          "Flick is now only straight up, for the Shift form of a key (t↑ gives ട്). Every other movement is a glide.",
-          "Keys are round and smaller by default with twice the space between rows. The whole cell still responds to touch.",
-          "New settings page inside the keyboard (touch and hold #1൧): three themes, four keycap shapes, four fonts, bold, and a left- or right-handed layout. The keyboard extension stays 100% offline."
+          "Glide now understands everyday spellings alongside standard Mozhi, such as x for ക്സ് or ക്ഷ് (box, laxmi), g for ജ് (regi), c for ക് or സ് (car, cinema), z for സ് (zero), dh for ദ (dhaivam), ow for ഔ or ◌ൗ (gowri), and final y for ◌ി (kuty). Existing English loanword spellings stay built in.",
+          "The letters you pass while gliding now appear in a high-contrast bar across the space-bar row (iOS keyboard extensions stay inside their own bounds).",
+          "New four-tab settings panel (Style, Size, Color, Font) inside the keyboard (touch and hold 1#൧) with a live preview of the keys underneath.",
+          "Adjust key height, row gap, and space under the space bar (each with its own reset arrow), and pick custom keycap and background colors separately for light and dark mode with automatic high-contrast labels.",
+          "Choose Malayalam and Latin fonts independently: Sulekha, Gayathri, Manjari, Noto Sans Malayalam, or Noto Serif Malayalam for Malayalam, paired with Inconsolata, built-in Georgia, or Noto Sans for Latin. Defaults are Sulekha and Inconsolata.",
+          "Renames the symbols key from #1൧ to 1#൧. The keyboard extension stays 100% offline."
         ]
       },
       windows: {

@@ -3,19 +3,19 @@
   "updated": "2026-12-13",
   "platforms": {
     "android": {
-      "version": "1.11.0",
-      "versionCode": 18,
+      "version": "1.12.0",
+      "versionCode": 19,
       "url": "https://cibu.github.io/varamozhi/downloads/VaramozhiIME.apk",
       "updatePage": "https://cibu.github.io/varamozhi/update.html?p=android",
-      "summary": "Glide rebuilt: a 100,000-word list, any word with any ending in one stroke, long words in pieces with sandhi (കേരളം + il gives കേരളത്തിൽ). Flick is now only upward. Round keys, themes, fonts and a left- or right-handed layout in the new settings."
+      "summary": "Everyday glide spellings (x, g, c, z, dh, ow, final y), large centered glide-letters bar, four-tab settings with live preview (key height, row gap, bottom space, custom light/dark colors, 5 Malayalam and 3 Latin fonts), single globe key, and 1#൧ label."
     },
     "ios": {
-      "version": "1.5.0",
-      "build": 9,
+      "version": "1.6.0",
+      "build": 10,
       "url": "https://github.com/cibu/varamozhi/releases/download/latest-apple/VaramozhiKeyboard-iOS.ipa",
       "xcodeUrl": "https://github.com/cibu/varamozhi/releases/download/latest-apple/VaramozhiKeyboard-iOS-Xcode.zip",
       "updatePage": "https://cibu.github.io/varamozhi/update.html?p=ios",
-      "summary": "Glide rebuilt: a 100,000-word list, any word with any ending in one stroke, long words in pieces with sandhi (കേരളം + il gives കേരളത്തിൽ). Flick is now only upward. Round keys, themes, fonts and a left- or right-handed layout in the new settings."
+      "summary": "Everyday glide spellings (x, g, c, z, dh, ow, final y), space-bar row glide-letters bar, four-tab settings with live preview (key height, row gap, bottom space, custom light/dark colors, 5 Malayalam and 3 Latin fonts including built-in Georgia), and 1#൧ label."
     },
     "windows": {
       "version": "1.3.2",
