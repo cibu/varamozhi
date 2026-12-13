@@ -194,132 +194,96 @@ struct SwiftLogicRunner {
     }
     print("[PASS] Unicode 17.0 Malayalam block coverage: 118/118")
 
-    // 6. Offline Glide V2 exact-pinned 3-layer decoder (words + morphology + subwords)
-    if CommandLine.arguments.count >= 3 {
-      let dictPath = CommandLine.arguments[2]
-      let dec = try GlideDecoder.load(fromFile: dictPath)
-      if dec.entryCount < 10000 { fail("Glide dict W too small: \(dec.entryCount)") }
-      if dec.stemCount < 2000 { fail("Glide dict S too small: \(dec.stemCount)") }
-      if dec.suffixCount < 200 { fail("Glide dict X too small: \(dec.suffixCount)") }
-      if dec.pieceCount < 1000 { fail("Glide dict P too small: \(dec.pieceCount)") }
-      let rows = ["qwertyuiop", "asdfghjkl", "zxcvbnm"]
-      let xOff: [Float] = [0.5, 1.0, 2.0]
-      func center(_ ch: Character) -> (Float, Float) {
-        for (r, row) in rows.enumerated() {
-          if let idx = row.firstIndex(of: ch) {
-            return (xOff[r] + Float(row.distance(from: row.startIndex, to: idx)), Float(r))
-          }
-        }
-        fail("Unknown key \(ch)")
+    // 6. Offline glide decoder: every stroke of the golden file, which the Android Java decoder
+    // wrote, must come out the same here: the same default, new-word list and continuation list.
+    if CommandLine.arguments.count >= 4 {
+      let modelPath = CommandLine.arguments[2]
+      let goldenPath = CommandLine.arguments[3]
+      let dec = try GlideDecoder.load(fromFile: modelPath)
+      if dec.wordCount < 50000 { fail("Glide model has too few words: \(dec.wordCount)") }
+      if dec.templateCount < 100000 {
+        fail("Glide model has too few glide spellings: \(dec.templateCount)")
       }
-      func makeSwipe(_ s: String) -> ([Float], [Float]) {
-        let pts = s.map(center)
-        var xs: [Float] = [], ys: [Float] = []
-        for i in 0..<(pts.count - 1) {
-          for step in 0..<5 {
-            let t = Float(step) / 5.0
-            xs.append(pts[i].0 + t * (pts[i + 1].0 - pts[i].0))
-            ys.append(pts[i].1 + t * (pts[i + 1].1 - pts[i].1))
+      if dec.unitCount < 500 { fail("Glide model has too few spelling units: \(dec.unitCount)") }
+      if dec.ngramCount < 100000 { fail("Glide model has too few n-grams: \(dec.ngramCount)") }
+
+      let keyRows = ["qwertyuiop", "asdfghjkl", "zxcvbnm"]
+      let keyRowX: [Float] = [0.5, 1.0, 2.0]
+      func center(_ ch: Character) -> (Float, Float) {
+        for (r, row) in keyRows.enumerated() {
+          if let idx = row.firstIndex(of: ch) {
+            return (keyRowX[r] + Float(row.distance(from: row.startIndex, to: idx)), Float(r))
           }
         }
-        xs.append(pts.last!.0); ys.append(pts.last!.1)
+        fail("Not a letter key: \(ch)")
+      }
+      // Straight segments between key centers, sampled about every 0.15 key widths. This is
+      // stroke() of the Android GlideDecoderTest.java, point for point.
+      func stroke(_ strokeKeys: String) -> ([Float], [Float]) {
+        let chars = Array(strokeKeys)
+        if chars.isEmpty { fail("Golden glide case without keys") }
+        var xs: [Float] = []
+        var ys: [Float] = []
+        for i in 0..<(chars.count - 1) {
+          let a = center(chars[i])
+          let b = center(chars[i + 1])
+          let dx = b.0 - a.0
+          let dy = b.1 - a.1
+          let d = (dx * dx + dy * dy).squareRoot()
+          let steps = max(2, Int(d / 0.15 + 0.5))
+          for k in 0..<steps {
+            let t = Float(k) / Float(steps)
+            xs.append(a.0 + t * dx)
+            ys.append(a.1 + t * dy)
+          }
+        }
+        let last = center(chars[chars.count - 1])
+        xs.append(last.0)
+        ys.append(last.1)
         return (xs, ys)
       }
-      let glideCases: [(String, String)] = [
-        // Layer 1 exact words
-        ("ente", "എൻ്റെ"), ("ninte", "നിൻ്റെ"), ("thante", "തൻ്റെ"),
-        ("njan", "ഞാൻ"), ("malayalam", "മലയാളം"), ("keralam", "കേരളം"),
-        ("namaskaram", "നമസ്കാരം"), ("varamozhi", "വരമൊഴി"), ("sulekha", "സൂലേഖ"),
-        ("gogle", "ഗൂഗിൾ"), ("whatsap", "വാട്സാപ്പ്"),
-        // Layer 2 agglutinative inflections
-        ("keralathil", "കേരളത്തിൽ"), ("keralathinte", "കേരളത്തിൻ്റെ"),
-        ("varamozhiyil", "വരമൊഴിയിൽ"), ("goglil", "ഗൂഗിളിൽ"),
-        ("whatsapil", "വാട്സാപ്പിൽ"), ("kozhikoteku", "കോഴിക്കോട്ടേക്ക്"),
-        ("bengaluruvil", "ബെംഗളൂരുവിൽ"), ("landanil", "ലണ്ടനിൽ"),
-        ("cheyumpol", "ചെയ്യുമ്പോൾ"),
-        // Layer 3 unseen names, brands, places & 2-morpheme compounds
-        ("krishnakumar", "കൃഷ്ണകുമാർ"), ("hariprasad", "ഹരിപ്രസാദ്"),
-        ("ramachandran", "രാമചന്ദ്രൻ"), ("kotarakara", "കൊട്ടാരക്കര"),
-        ("perinthalmana", "പെരിന്തൽമണ്ണ"), ("muvatupuzha", "മൂവാറ്റുപുഴ"),
-        ("zomato", "സൊമാറ്റോ"), ("lakshmidevi", "ലക്ഷ്മിദേവി"),
-        ("devanandan", "ദേവനന്ദൻ"), ("shyamprasad", "ശ്യാംപ്രസാദ്"),
-      ]
-      for (path, expect) in glideCases {
-        let (xs, ys) = makeSwipe(path)
-        let cands = dec.decodeCandidates(
-          xs: xs, ys: ys, startChar: path.first, endChar: path.last,
-          preferJoin: false, maxResults: 16
+
+      // Columns: keys, left, chunking, continue-by-default, new-word list, continuation list.
+      let golden = try String(contentsOfFile: goldenPath, encoding: .utf8)
+      var goldenCases = 0
+      var goldenMismatches = 0
+      for rawLine in golden.split(omittingEmptySubsequences: false, whereSeparator: \.isNewline) {
+        if rawLine.isEmpty || rawLine.hasPrefix("#") { continue }
+        let cols = rawLine.split(separator: "\t", omittingEmptySubsequences: false).map(String.init)
+        guard cols.count >= 6 else { fail("Bad golden glide line: \(rawLine)") }
+        let strokeKeys = cols[0]
+        let left = cols[1]
+        let (xs, ys) = stroke(strokeKeys)
+        let got = dec.decode(
+          xs: xs, ys: ys, startChar: strokeKeys.first, endChar: strokeKeys.last,
+          left: left, chunking: cols[2] == "1", maxResults: 24
         )
-        if cands.isEmpty { fail("glide \(path) returned empty candidates") }
-        let words = cands.map { $0.word }
-        assertEq(words[0], expect, "glide \(path) (top5=\(words.prefix(5)))")
-      }
-      // Strict endpoint pinning check: e..e must not leak neighbor-letter words like വേണ്ടേ / രണ്ടേ
-      let (exs, eys) = makeSwipe("ente")
-      let eWords = dec.decodeCandidates(
-        xs: exs, ys: eys, startChar: "e", endChar: "e", preferJoin: false, maxResults: 16
-      ).map { $0.word }
-      if eWords.contains("വേണ്ടേ") || eWords.contains("രണ്ടേ") {
-        fail("Endpoint pinning leaked neighbor word in ente: \(eWords)")
-      }
-      // Split-chunk whole-akshara multi-glide test: thiru + vana + ntha + pu + ram + nala -> തിരുവനന്തപുരം നല്ല
-      let splitSeq = ["thiru", "vana", "ntha", "pu", "ram", "nala"]
-      var prevJoin = false
-      var composed = ""
-      for part in splitSeq {
-        let (xs, ys) = makeSwipe(part)
-        let cands = dec.decodeCandidates(
-          xs: xs, ys: ys, startChar: part.first, endChar: part.last,
-          preferJoin: prevJoin, maxResults: 16
-        )
-        guard let top = cands.first else { fail("split chunk \(part) returned empty") }
-        let attach = !composed.isEmpty && (prevJoin || top.boundSuffix)
-        if !composed.isEmpty && !attach { composed += " " }
-        composed += top.word
-        prevJoin = top.joinPrefix
-      }
-      assertEq(composed, "തിരുവനന്തപുരം നല്ല", "split-chunk multi-glide")
-      // Akshara-by-akshara composition of സ്തുതിപാഠകർ (including sthu -> സ്തു and tha -> ഠ without letter doubling)
-      let sthuthiSteps: [(String, String)] = [
-        ("sthu", "സ്തു"), ("thi", "തി"), ("pa", "പാ"), ("tha", "ഠ"), ("kar", "കർ"), ("nala", "നല്ല"),
-      ]
-      prevJoin = false
-      var sthuthiOut = ""
-      for (part, want) in sthuthiSteps {
-        let (xs, ys) = makeSwipe(part)
-        let cands = dec.decodeCandidates(
-          xs: xs, ys: ys, startChar: part.first, endChar: part.last,
-          preferJoin: prevJoin, maxResults: 24
-        )
-        guard let picked = cands.first(where: { $0.word == want }) else {
-          fail("akshara \(part) missing \(want); got \(cands.prefix(10).map { $0.word })")
-        }
-        let attach = !sthuthiOut.isEmpty && (prevJoin || picked.boundSuffix)
-        if !sthuthiOut.isEmpty && !attach { sthuthiOut += " " }
-        sthuthiOut += picked.word
-        prevJoin = picked.joinPrefix
-      }
-      assertEq(sthuthiOut, "സ്തുതിപാഠകർ നല്ല", "akshara-by-akshara സ്തുതിപാഠകർ")
-      // Double-letter / case-folded homograph coverage check (e.g. പാഠം, പടം+പാദം, കള+കല)
-      let (pxs, pys) = makeSwipe("padam")
-      let padamWords = dec.decodeCandidates(
-        xs: pxs, ys: pys, startChar: "p", endChar: "m", preferJoin: false, maxResults: 16
-      ).map { $0.word }
-      if !padamWords.contains("പടം") || !padamWords.contains("പാദം") {
-        fail("padam missing homographs പടം/പാദം: \(padamWords)")
-      }
-      // Adversarial gibberish check: random consonant swipes must reject cleanly instead of emitting salad
-      for junk in ["vshkhrj", "vshxkzj", "zxcvbj", "bghjxz"] {
-        let (xs, ys) = makeSwipe(junk)
-        let cands = dec.decodeCandidates(
-          xs: xs, ys: ys, startChar: junk.first, endChar: junk.last,
-          preferJoin: false, maxResults: 16
-        )
-        if !cands.isEmpty {
-          fail("gibberish swipe \(junk) unexpectedly produced \(cands.map { $0.word })")
+        let gotDefault = got.preferJoin ? "1" : "0"
+        let gotSpace = got.space.prefix(6).map { $0.text }.joined(separator: "|")
+        let gotJoin = got.join.prefix(6).map { "\($0.text):\($0.deleteLeft)" }
+          .joined(separator: "|")
+        goldenCases += 1
+        // The lists are compared byte for byte. Swift's String == would also accept a different
+        // spelling of the same letters (ൊ written as െ + ാ), and the two decoders must agree
+        // exactly.
+        let sameDefault = gotDefault == cols[3]
+        let sameSpace = gotSpace.utf8.elementsEqual(cols[4].utf8)
+        let sameJoin = gotJoin.utf8.elementsEqual(cols[5].utf8)
+        if !(sameDefault && sameSpace && sameJoin) {
+          goldenMismatches += 1
+          print("MISMATCH glide '\(strokeKeys)' after '\(left)' (chunking=\(cols[2]))")
+          print("  expected: continue=\(cols[3]) new=[\(cols[4])] join=[\(cols[5])]")
+          print("  actual:   continue=\(gotDefault) new=[\(gotSpace)] join=[\(gotJoin)]")
         }
       }
-      print("[PASS] Glide V2 split-chunk decoder (W=\(dec.entryCount), S=\(dec.stemCount), X=\(dec.suffixCount), P=\(dec.pieceCount)): \(glideCases.count)/\(glideCases.count) L1+L2+L3 + തിരുവനന്തപുരം + സ്തുതിപാഠകർ + 0 gibberish")
+      if goldenCases == 0 { fail("No glide cases in \(goldenPath)") }
+      if goldenMismatches > 0 {
+        fail("Glide decoder differs from the Android golden file in \(goldenMismatches) strokes")
+      }
+      let modelSize = "words=\(dec.wordCount), spellings=\(dec.templateCount), units=\(dec.unitCount)"
+      print("[PASS] Glide decoder matches the Android golden file: \(goldenCases)/\(goldenCases) strokes (\(modelSize), n-grams=\(dec.ngramCount))")
+    } else {
+      print("[SKIP] Glide decoder golden check: pass <model.bin> <glide_golden.tsv> to run it")
     }
     print("ALL IOS SWIFT + C++17 LOGIC TESTS PASSED")
   }

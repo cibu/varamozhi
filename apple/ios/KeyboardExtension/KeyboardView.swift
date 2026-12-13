@@ -11,24 +11,23 @@ protocol KeyboardViewDelegate: AnyObject {
   func keyboardDidToggleLanguage()
   func keyboardDidMoveCursor(_ direction: Int)
   func keyboardDidSyncGlideKeyLayout(_ lowerAscii: Character, normX: Float, normY: Float)
-  func keyboardDidPreviewGlide(
-    xs: [Float], ys: [Float], startChar: Character?, endChar: Character?
-  ) -> String?
-  func keyboardDidDecodeGlideCandidates(
+  /// Decodes a finished stroke into new-word and continuation suggestions.
+  func keyboardDidDecodeGlide(
     xs: [Float], ys: [Float], startChar: Character?, endChar: Character?, maxResults: Int
-  ) -> [GlideDecoder.Candidate]
-  func keyboardIsGlideJoinContext() -> Bool
-  func keyboardIsGlideJoinPreferred() -> Bool
-  func keyboardDidCommitGlideCandidate(_ candidate: GlideDecoder.Candidate, attachNoSpace: Bool)
+  ) -> GlideDecoder.Result
+  func keyboardDidCommitGlideCandidate(_ candidate: GlideDecoder.Candidate)
+  /// The user changed a setting on the keyboard's own settings page.
+  func keyboardDidChangeSettings(_ settings: KeyboardSettings)
 }
 
-/// Compact square-key QWERTY, 4-pane Malayalam symbols, sticky 4x9 diagonal-shaded
-/// Malayalam long-press picker, 4-direction principled flicks, and full-pane glide suggestions.
+/// Compact QWERTY, 4-pane Malayalam symbols, sticky 4x9 diagonal-shaded Malayalam long-press
+/// picker, an upward Shift flick, and full-pane glide suggestions. Theme, keycap shape, font and
+/// handedness come from `KeyboardSettings`; touching and holding `#1൧` opens the settings page.
 final class KeyboardView: UIView {
   weak var delegate: KeyboardViewDelegate?
 
   private enum Page {
-    case alpha, sym1, sym2, sym3, sym4, mlPicker, glidePicker
+    case alpha, sym1, sym2, sym3, sym4, mlPicker, glidePicker, settings
   }
 
   private enum ShiftState {
@@ -38,34 +37,17 @@ final class KeyboardView: UIView {
   private enum KeyCode {
     case text, direct, shift, backspace, pageSym1, pageSym2, pageSym3, pageSym4, pageAlpha
     case globe, space, enter, pickerAlt, pickerClose, glideWord, glideJoinToggle, spacer
+    case setting
   }
 
   private enum GestureState {
-    case none, flickUp, flickDown, flickLeft, flickRight, glide
-    var isFlick: Bool {
-      switch self {
-      case .flickUp, .flickDown, .flickLeft, .flickRight: return true
-      default: return false
-      }
-    }
-    var arrow: String {
-      switch self {
-      case .flickUp: return "↑"
-      case .flickDown: return "↓"
-      case .flickLeft: return "←"
-      case .flickRight: return "→"
-      default: return ""
-      }
-    }
+    case none, flickUp, glide
   }
 
   private static let maxGlideCandidates = 24
 
-  // Principled 4-direction Mozhi flick maps matching Android v1.8.0:
-  //   ↑ Up    = Shift / Uppercase (X)
-  //   ← Left  = Aspirated (x+h) / front diphthong
-  //   → Right = Shift + Aspirated (X+h) / alt vowel
-  //   ↓ Down  = Double (xx) / vocalic-R sign / nasal cluster / independent vowels
+  // The one flick: a short stroke straight up types the Shift form of the key (t↑ ട്, n↑ ൺ,
+  // a↑ ആ, k↑ ക്ക്). Every other movement is a glide, so the two never compete.
   private static let flickUp: [String: MalayalamPickerCatalog.Alt] = [
     "`": .init(label: "~", text: "~", direct: false),
     "a": .init(label: "ആ", text: "A", direct: false),
@@ -94,148 +76,6 @@ final class KeyboardView: UIView {
     "h": .init(label: "\u{00A0}\u{0D03}", text: "H", direct: false),
     "x": .init(label: "ക്സ്", text: "X", direct: false),
   ]
-
-  private static let flickLeft: [String: MalayalamPickerCatalog.Alt] = [
-    "`": .init(label: "ZWNJ", text: "||", direct: false),
-    "k": .init(label: "ഖ്", text: "kh", direct: false),
-    "g": .init(label: "ഘ്", text: "gh", direct: false),
-    "c": .init(label: "ഛ്", text: "chh", direct: false),
-    "j": .init(label: "ഝ്", text: "jh", direct: false),
-    "t": .init(label: "ത്", text: "th", direct: false),
-    "d": .init(label: "ധ്", text: "dh", direct: false),
-    "p": .init(label: "ഫ്", text: "ph", direct: false),
-    "b": .init(label: "ഭ്", text: "bh", direct: false),
-    "s": .init(label: "ഷ്", text: "sh", direct: false),
-    "z": .init(label: "ഴ്", text: "zh", direct: false),
-    "x": .init(label: "ക്ഷ്", text: "xh", direct: false),
-    "h": .init(label: "\u{00A0}\u{0D03}", text: "hh", direct: false),
-    "n": .init(label: "ഞ്", text: "nj", direct: false),
-    "a": .init(label: "ഐ", text: "ai", direct: false),
-    "e": .init(label: "ഐ", text: "ai", direct: false),
-    "i": .init(label: "ഐ", text: "ai", direct: false),
-    "o": .init(label: "ഔ", text: "au", direct: false),
-    "u": .init(label: "ഔ", text: "au", direct: false),
-  ]
-
-  private static let flickRight: [String: MalayalamPickerCatalog.Alt] = [
-    "`": .init(label: "ZWJ", text: "++", direct: false),
-    "t": .init(label: "ഠ്", text: "Th", direct: false),
-    "d": .init(label: "ഢ്", text: "Dh", direct: false),
-    "c": .init(label: "ച്ഛ്", text: "Ch", direct: false),
-    "s": .init(label: "ഴ്", text: "Sh", direct: false),
-    "n": .init(label: "ണ്ണ്", text: "Nh", direct: false),
-    "l": .init(label: "ള്ള്", text: "llh", direct: false),
-    "k": .init(label: "ക്ഷ്", text: "ksh", direct: false),
-    "g": .init(label: "ങ്", text: "ng", direct: false),
-    "j": .init(label: "ജ്ഞ്", text: "jnj", direct: false),
-    "b": .init(label: "ബ്ഭ്", text: "Bh", direct: false),
-    "x": .init(label: "ക്ഷ്", text: "Xh", direct: false),
-    "a": .init(label: "ഔ", text: "au", direct: false),
-    "e": .init(label: "ഈ", text: "ee", direct: false),
-    "o": .init(label: "ഊ", text: "oo", direct: false),
-    "u": .init(label: "ഋ", text: "R", direct: false),
-  ]
-
-  private static let flickDown: [String: MalayalamPickerCatalog.Alt] = [
-    "`": .init(label: "_", text: "_", direct: false),
-    "t": .init(label: "ഥ്", text: "thh", direct: false),
-    "d": .init(label: "ദ്ദ്", text: "dd", direct: false),
-    "n": .init(label: "ന്ന്", text: "nn", direct: false),
-    "l": .init(label: "ല്ല്", text: "ll", direct: false),
-    "s": .init(label: "സ്സ്", text: "ss", direct: false),
-    "z": .init(label: "ശ്ശ്", text: "zz", direct: false),
-    "r": .init(label: "\u{00A0}\u{0D43}", text: "\u{0D43}", direct: true),
-    "k": .init(label: "ൿ", text: "k#", direct: false),
-    "g": .init(label: "ങ്ങ്", text: "nng", direct: false),
-    "c": .init(label: "ഞ്ച്", text: "nch", direct: false),
-    "j": .init(label: "ഞ്ജ്", text: "njj", direct: false),
-    "p": .init(label: "മ്പ്", text: "mp", direct: false),
-    "m": .init(label: "മ്പ്", text: "mp", direct: false),
-    "a": .init(label: "അ", text: "അ", direct: true),
-    "e": .init(label: "എ", text: "എ", direct: true),
-    "i": .init(label: "ഇ", text: "ഇ", direct: true),
-    "o": .init(label: "ഒ", text: "ഒ", direct: true),
-    "u": .init(label: "ഉ", text: "ഉ", direct: true),
-  ]
-
-  private struct Palette {
-    var tray: UIColor
-    var topBorder: UIColor
-    var keyBg: UIColor
-    var keyPressed: UIColor
-    var keyShadow: UIColor
-    var specialBg: UIColor
-    var actionBg: UIColor
-    var actionInk: UIColor
-    var accentBg: UIColor
-    var accentInk: UIColor
-    var ink: UIColor
-    var mutedInk: UIColor
-    var pickerNear: UIColor
-    var pickerMid: UIColor
-    var pickerFar: UIColor
-    var pickerInkNear: UIColor
-    var pickerInkFar: UIColor
-    var pickerCloseBg: UIColor
-    var pickerCloseInk: UIColor
-
-    static func light() -> Palette {
-      Palette(
-        tray: hex(0xEAE4DA),
-        topBorder: hex(0xD9D1C5),
-        keyBg: hex(0xFAF7F2),
-        keyPressed: hex(0xE2DACD),
-        keyShadow: hex(0xC8BFB1),
-        specialBg: hex(0xDDD5C8),
-        actionBg: hex(0x16213A),
-        actionInk: hex(0xFAF7F2),
-        accentBg: hex(0xE09F3E),
-        accentInk: hex(0x16213A),
-        ink: hex(0x16213A),
-        mutedInk: hex(0x647082),
-        pickerNear: hex(0xF8DFAA),
-        pickerMid: hex(0xECE3D3),
-        pickerFar: hex(0xC8BFB0),
-        pickerInkNear: hex(0x16213A),
-        pickerInkFar: hex(0x16213A),
-        pickerCloseBg: hex(0x16213A),
-        pickerCloseInk: hex(0xFAF7F2)
-      )
-    }
-
-    static func dark() -> Palette {
-      Palette(
-        tray: hex(0x141923),
-        topBorder: hex(0x283245),
-        keyBg: hex(0x252E3F),
-        keyPressed: hex(0x344056),
-        keyShadow: hex(0x0D1118),
-        specialBg: hex(0x1D2535),
-        actionBg: hex(0xE09F3E),
-        actionInk: hex(0x16213A),
-        accentBg: hex(0xE09F3E),
-        accentInk: hex(0x16213A),
-        ink: hex(0xF4F1EA),
-        mutedInk: hex(0x94A3B8),
-        pickerNear: hex(0x425474),
-        pickerMid: hex(0x2C384E),
-        pickerFar: hex(0x1C2433),
-        pickerInkNear: hex(0xFCE6BA),
-        pickerInkFar: hex(0xA8B6CA),
-        pickerCloseBg: hex(0x2D384D),
-        pickerCloseInk: hex(0xEBC27A)
-      )
-    }
-
-    private static func hex(_ rgb: UInt32) -> UIColor {
-      UIColor(
-        red: CGFloat((rgb >> 16) & 0xFF) / 255.0,
-        green: CGFloat((rgb >> 8) & 0xFF) / 255.0,
-        blue: CGFloat(rgb & 0xFF) / 255.0,
-        alpha: 1.0
-      )
-    }
-  }
 
   private final class Key {
     let code: KeyCode
@@ -277,7 +117,7 @@ final class KeyboardView: UIView {
   private let bottomPad: CGFloat = 3
   private let sidePad: CGFloat = 3
   private let keyGapX: CGFloat = 3
-  private let keyGapY: CGFloat = 3
+  private let keyGapY: CGFloat = 6
   private let keyRadius: CGFloat = 5
   private let spaceDragThreshold: CGFloat = 16
   private let spaceStep: CGFloat = 14
@@ -286,12 +126,14 @@ final class KeyboardView: UIView {
   private let repeatInterval: TimeInterval = 0.055
   private let doubleTapShiftWindow: TimeInterval = 0.32
 
-  private var palette: Palette = .light()
+  private var palette = KeyboardSettings.palette(theme: .varamozhi, dark: false)
+  private(set) var settings = KeyboardSettings()
   private var rows: [[Key]] = []
   private var keyHeight: CGFloat = 44
   private var page: Page = .alpha
   private var pickerBaseKey: String?
   private var pickerJustOpened = false
+  private var glideResult = GlideDecoder.Result.empty
   private var glideCandidates: [GlideDecoder.Candidate] = []
   private var glideCanAttach = false
   private var glideAttachMode = false
@@ -348,14 +190,26 @@ final class KeyboardView: UIView {
 
   func preferredHeight(forWidth width: CGFloat) -> CGFloat {
     let basis: CGFloat = width > 0 ? width : 390
-    let kh = computeSquareKeyHeight(forWidth: basis)
+    let kh = computeKeyHeight(forWidth: basis)
     return ceil(topPad + 4 * kh + 3 * keyGapY + bottomPad)
   }
 
   func refreshTheme() {
     let isDark = traitCollection.userInterfaceStyle == .dark
-    palette = isDark ? .dark() : .light()
+    palette = KeyboardSettings.palette(theme: settings.theme, dark: isDark)
     backgroundColor = palette.tray
+    setNeedsDisplay()
+  }
+
+  /// Applies settings loaded at start or changed on the settings page.
+  func applySettings(_ next: KeyboardSettings) {
+    settings = next
+    refreshTheme()
+    if bounds.width > 0 {
+      keyHeight = computeKeyHeight(forWidth: bounds.width)
+    }
+    rebuildKeys()
+    layoutKeys(width: bounds.width)
     setNeedsDisplay()
   }
 
@@ -371,6 +225,7 @@ final class KeyboardView: UIView {
       page = .alpha
       pickerBaseKey = nil
       pickerJustOpened = false
+      glideResult = .empty
       glideCandidates = []
       glideCanAttach = false
       glideAttachMode = false
@@ -381,10 +236,13 @@ final class KeyboardView: UIView {
   }
 
   func exitMalayalamPicker() {
-    if page == .mlPicker || page == .glidePicker || pickerBaseKey != nil || !glideCandidates.isEmpty {
+    if page == .mlPicker || page == .glidePicker || page == .settings || pickerBaseKey != nil
+      || !glideCandidates.isEmpty
+    {
       page = .alpha
       pickerBaseKey = nil
       pickerJustOpened = false
+      glideResult = .empty
       glideCandidates = []
       glideCanAttach = false
       glideAttachMode = false
@@ -413,7 +271,7 @@ final class KeyboardView: UIView {
   override func layoutSubviews() {
     super.layoutSubviews()
     if bounds.width > 0 {
-      keyHeight = computeSquareKeyHeight(forWidth: bounds.width)
+      keyHeight = computeKeyHeight(forWidth: bounds.width)
       if page == .glidePicker {
         rebuildKeys()
       }
@@ -422,7 +280,13 @@ final class KeyboardView: UIView {
     }
   }
 
-  private func computeSquareKeyHeight(forWidth width: CGFloat) -> CGFloat {
+  private func computeKeyHeight(forWidth width: CGFloat) -> CGFloat {
+    let base = baseKeyHeight(forWidth: width)
+    return settings.keycap == .rect ? floor(base * 1.2) : base
+  }
+
+  /// Key height before the tall rectangle keycap stretches it.
+  private func baseKeyHeight(forWidth width: CGFloat) -> CGFloat {
     let colW = (width - 2 * sidePad - 9 * keyGapX) / 10.0
     return max(38, min(54, floor(colW * 1.12)))
   }
@@ -513,12 +377,12 @@ final class KeyboardView: UIView {
     let width = bounds.width > 0 ? bounds.width : 390
     let usableW = width - 2 * sidePad
     let unitW = max(28, usableW / 10.0)
-    let font = UIFont.systemFont(ofSize: min(16.0, keyHeight * 0.45), weight: .regular)
+    let font = settings.uiFont(size: min(16.0, keyHeight * 0.45))
     let attrs: [NSAttributedString.Key: Any] = [.font: font]
 
     let count = glideCandidates.count
     let labels: [String] = glideCandidates.map { cand in
-      glideAttachMode ? ("\u{2026}" + cand.word) : cand.word
+      glideAttachMode ? ("\u{2026}" + cand.text) : cand.text
     }
     let desiredW: [CGFloat] = labels.map { label in
       let textW = (label as NSString).size(withAttributes: attrs).width
@@ -577,7 +441,7 @@ final class KeyboardView: UIView {
         row.append(
           Key(
             code: .glideWord,
-            value: cand.word,
+            value: cand.text,
             label: labels[i],
             pickerShade: shade,
             glideCand: cand,
@@ -601,6 +465,61 @@ final class KeyboardView: UIView {
     }
   }
 
+  /// The settings page: four rows the height of the keyboard, drawn with the very look they
+  /// set, so each tap previews itself. Rows: theme, keycap shape, font, then hand, bold, close.
+  private func buildSettingsRows() {
+    rows.append(
+      KeyboardSettings.Theme.allCases.map {
+        Key(code: .setting, value: "t:\($0.rawValue)", label: $0.title, weight: 10.0 / 3.0)
+      })
+    rows.append(
+      KeyboardSettings.Keycap.allCases.map {
+        Key(code: .setting, value: "k:\($0.rawValue)", label: "a", weight: 2.5)
+      })
+    rows.append(
+      KeyboardSettings.Font.allCases.map {
+        Key(code: .setting, value: "f:\($0.rawValue)", label: "അ a", weight: 2.5)
+      })
+    rows.append([
+      Key(code: .setting, value: "h:1", label: "Left hand", weight: 2.7),
+      Key(code: .setting, value: "h:0", label: "Right hand", weight: 2.7),
+      Key(code: .setting, value: "b:1", label: "Bold", weight: 2.2),
+      Key(code: .pickerClose, weight: 2.4, special: true),
+    ])
+  }
+
+  /// Splits a settings key's value ("t:1") into the setting's letter and the choice.
+  private func settingParts(_ value: String) -> (group: Character, choice: Int) {
+    let group = value.first ?? "t"
+    let choice = Int(value.dropFirst(2)) ?? 0
+    return (group, choice)
+  }
+
+  private func isSettingChosen(_ value: String) -> Bool {
+    let (group, choice) = settingParts(value)
+    switch group {
+    case "t": return settings.theme.rawValue == choice
+    case "k": return settings.keycap.rawValue == choice
+    case "f": return settings.font.rawValue == choice
+    case "h": return settings.leftHanded == (choice == 1)
+    default: return settings.bold
+    }
+  }
+
+  private func changeSetting(_ value: String) {
+    let (group, choice) = settingParts(value)
+    var next = settings
+    switch group {
+    case "t": next.theme = KeyboardSettings.Theme(rawValue: choice) ?? .varamozhi
+    case "k": next.keycap = KeyboardSettings.Keycap(rawValue: choice) ?? .circle
+    case "f": next.font = KeyboardSettings.Font(rawValue: choice) ?? .system
+    case "h": next.leftHanded = choice == 1
+    default: next.bold.toggle()
+    }
+    applySettings(next)
+    delegate?.keyboardDidChangeSettings(next)
+  }
+
   private func rebuildKeys() {
     rows.removeAll(keepingCapacity: true)
     if page == .mlPicker {
@@ -609,6 +528,10 @@ final class KeyboardView: UIView {
     }
     if page == .glidePicker {
       buildGlidePickerRows()
+      return
+    }
+    if page == .settings {
+      buildSettingsRows()
       return
     }
     switch page {
@@ -653,7 +576,7 @@ final class KeyboardView: UIView {
       rows.append(makeDirectRow(SymbolPanes.sym4Row2))
       rows.append(makeSymbolThirdRow(switchCode: .pageSym1, switchLabel: "#1൧", values: SymbolPanes.sym4Row3))
 
-    case .mlPicker, .glidePicker:
+    case .mlPicker, .glidePicker, .settings:
       break
     }
 
@@ -706,7 +629,9 @@ final class KeyboardView: UIView {
         }
         x += kw + keyGapX
       }
-      if (page == .mlPicker || page == .glidePicker) && r == rows.count - 1 && row.count >= 2 {
+      if (page == .mlPicker || page == .glidePicker || page == .settings) && r == rows.count - 1
+        && row.count >= 2
+      {
         let closeKey = row[row.count - 1]
         let prevKey = row[row.count - 2]
         if closeKey.code == .pickerClose {
@@ -743,7 +668,8 @@ final class KeyboardView: UIView {
   override func touchesBegan(_ touches: Set<UITouch>, with event: UIEvent?) {
     guard let touch = touches.first else { return }
     if activeTouch != nil, let prev = activeKey,
-       !pickerJustOpened, page != .mlPicker, page != .glidePicker, !spaceDragging, gestureState == .none,
+       !pickerJustOpened, page != .mlPicker, page != .glidePicker, page != .settings,
+       !spaceDragging, gestureState == .none,
        prev.code != .backspace, prev.code != .shift {
       commitKey(prev)
     }
@@ -827,14 +753,15 @@ final class KeyboardView: UIView {
       let xs = glideNormX
       let ys = glideNormY
       cancelTouchState()
-      let cands = delegate?.keyboardDidDecodeGlideCandidates(
+      let result = delegate?.keyboardDidDecodeGlide(
         xs: xs, ys: ys, startChar: startChar, endChar: endChar, maxResults: Self.maxGlideCandidates
-      ) ?? []
-      if !cands.isEmpty {
-        glideCandidates = cands
-        glideCanAttach = delegate?.keyboardIsGlideJoinContext() ?? false
-        let preferJoin = delegate?.keyboardIsGlideJoinPreferred() ?? false
-        glideAttachMode = glideCanAttach && (preferJoin || cands[0].boundSuffix)
+      ) ?? .empty
+      if !result.isEmpty {
+        glideResult = result
+        // The toggle beside × switches between continuing the word and starting a new one.
+        glideCanAttach = !result.join.isEmpty && !result.space.isEmpty
+        glideAttachMode = result.space.isEmpty || (result.preferJoin && !result.join.isEmpty)
+        glideCandidates = glideAttachMode ? result.join : result.space
         page = .glidePicker
         feedback.impactOccurred()
         rebuildKeys()
@@ -843,7 +770,7 @@ final class KeyboardView: UIView {
       }
       return
     }
-    if gestureState.isFlick, let picked = activeFlickAlt {
+    if gestureState == .flickUp, let picked = activeFlickAlt {
       cancelTouchState()
       feedback.impactOccurred()
       if picked.direct {
@@ -890,35 +817,22 @@ final class KeyboardView: UIView {
       return true
     }
 
+    // A flick is a short, straight stroke upward. Anything else that travels is a glide.
     let canGlide = (base != "`")
-    let vertical = absDy >= 1.5 * absDx
-    let horizontal = absDx >= 1.5 * absDy
+    let upward = dy < 0 && absDy >= 1.5 * absDx
     let straight = gesturePathLen <= dist * 1.24 + 5
+    let candFlick: MalayalamPickerCatalog.Alt? = upward ? Self.flickUp[base] : nil
+    let briskOffEdge = straight && candFlick != nil && pt.y < topPad
 
-    var candState: GestureState = .none
-    var candFlick: MalayalamPickerCatalog.Alt?
-    if vertical {
-      candState = dy < 0 ? .flickUp : .flickDown
-      candFlick = dy < 0 ? Self.flickUp[base] : Self.flickDown[base]
-    } else if horizontal {
-      candState = dx < 0 ? .flickLeft : .flickRight
-      candFlick = dx < 0 ? Self.flickLeft[base] : Self.flickRight[base]
-    }
-
-    let briskOffEdge = straight && candFlick != nil && (
-      (candState == .flickUp && pt.y < topPad)
-        || (candState == .flickDown && pt.y > bounds.height - bottomPad)
-        || (candState == .flickLeft && pt.x < sidePad)
-        || (candState == .flickRight && pt.x > bounds.width - sidePad)
-    )
-
-    let maxFlickDist = vertical ? (keyHeight * 1.45) : (max(30, lastUnitW) * 1.18)
+    let maxFlickDist = (keyHeight + keyGapY) * 1.3
     let inFlickRange = dist >= 18 && (briskOffEdge || dist <= maxFlickDist)
 
+    // Glide once the stroke goes further than one row, touches 3+ keys, bends, or heads in
+    // any direction but up.
     let enterGlide = canGlide && !briskOffEdge && (
       gesturePathLen > maxFlickDist * 1.08
         || glideVisitedKeys.count >= 3
-        || (dist >= 24 && ((!vertical && !horizontal) || !straight || candFlick == nil) && pt.y >= -8)
+        || (dist >= 24 && (!straight || candFlick == nil) && pt.y >= -8)
     )
 
     if enterGlide {
@@ -930,9 +844,9 @@ final class KeyboardView: UIView {
       return true
     }
 
-    if (vertical || horizontal) && straight && inFlickRange, let flick = candFlick {
-      if gestureState != candState || activeFlickAlt != flick {
-        gestureState = candState
+    if straight && inFlickRange, let flick = candFlick {
+      if gestureState != .flickUp || activeFlickAlt != flick {
+        gestureState = .flickUp
         activeFlickAlt = flick
         setNeedsDisplay()
       }
@@ -1112,6 +1026,19 @@ final class KeyboardView: UIView {
           self.feedback.impactOccurred()
           self.delegate?.keyboardDidToggleLanguage()
         }
+      } else if key.code == .pageSym1 || key.code == .pageAlpha {
+        let held = key.code
+        longPressTimer = Timer.scheduledTimer(withTimeInterval: longPressDelay + 0.12, repeats: false) { [weak self] _ in
+          guard let self, self.activeKey?.code == held else { return }
+          self.pickerJustOpened = true
+          self.page = .settings
+          self.activeKey = nil
+          self.cancelTimers()
+          self.feedback.impactOccurred()
+          self.rebuildKeys()
+          self.layoutKeys(width: self.bounds.width)
+          self.setNeedsDisplay()
+        }
       } else if let pk = key.pickerKey {
         longPressTimer = Timer.scheduledTimer(withTimeInterval: longPressDelay, repeats: false) { [weak self] _ in
           guard let self, self.activeKey?.pickerKey == pk else { return }
@@ -1204,13 +1131,13 @@ final class KeyboardView: UIView {
       layoutKeys(width: bounds.width)
       setNeedsDisplay()
     case .glideWord:
-      let attach = glideCanAttach && glideAttachMode
       page = .alpha
+      glideResult = .empty
       glideCandidates = []
       glideCanAttach = false
       glideAttachMode = false
       if let cand = key.glideCand {
-        delegate?.keyboardDidCommitGlideCandidate(cand, attachNoSpace: attach)
+        delegate?.keyboardDidCommitGlideCandidate(cand)
         releaseOneShotShift()
       }
       rebuildKeys()
@@ -1219,11 +1146,14 @@ final class KeyboardView: UIView {
     case .glideJoinToggle:
       if glideCanAttach && page == .glidePicker {
         glideAttachMode.toggle()
+        glideCandidates = glideAttachMode ? glideResult.join : glideResult.space
         feedback.impactOccurred()
         rebuildKeys()
         layoutKeys(width: bounds.width)
         setNeedsDisplay()
       }
+    case .setting:
+      changeSetting(key.value)
     case .pickerClose:
       exitMalayalamPicker()
     case .spacer:
@@ -1273,14 +1203,20 @@ final class KeyboardView: UIView {
     if gestureState == .glide && glidePxPts.count >= 2 {
       drawGlideTrail(in: ctx)
       if let preview = glidePreviewText, !preview.isEmpty {
-        drawFloatingBadge(text: preview, centerX: bounds.midX, topY: topPad + 2, in: ctx)
+        // Right-handers glide from the right, so the letters go on the left where the hand
+        // does not cover them; left-handers get the mirror image.
+        drawFloatingBadge(
+          text: preview,
+          anchorX: settings.leftHanded ? bounds.width : 0,
+          topY: topPad + 2,
+          in: ctx)
       }
-    } else if gestureState.isFlick,
+    } else if gestureState == .flickUp,
               let flick = activeFlickAlt, let startKey = gestureStartKey {
       let badgeTop = max(topPad + 2, startKey.bounds.minY - 38)
       drawFloatingBadge(
-        text: "\(gestureState.arrow) \(flick.label)",
-        centerX: startKey.bounds.midX,
+        text: "↑ \(flick.label)",
+        anchorX: startKey.bounds.midX,
         topY: badgeTop,
         in: ctx
       )
@@ -1305,12 +1241,13 @@ final class KeyboardView: UIView {
     ctx.restoreGState()
   }
 
-  private func drawFloatingBadge(text: String, centerX: CGFloat, topY: CGFloat, in ctx: CGContext) {
-    let font = UIFont.systemFont(ofSize: 18, weight: .semibold)
+  /// A small badge centered on `anchorX`, kept inside the keyboard's left and right edges.
+  private func drawFloatingBadge(text: String, anchorX: CGFloat, topY: CGFloat, in ctx: CGContext) {
+    let font = settings.uiFont(size: 18, strong: true)
     let size = (text as NSString).size(withAttributes: [.font: font])
     let w = min(bounds.width - 24, max(44, size.width + 24))
     let h: CGFloat = 34
-    let left = max(8, min(bounds.width - w - 8, centerX - w / 2))
+    let left = max(8, min(bounds.width - w - 8, anchorX - w / 2))
     let box = CGRect(x: left, y: topY, width: w, height: h)
     let path = UIBezierPath(roundedRect: box, cornerRadius: 8)
     palette.accentBg.setFill()
@@ -1345,14 +1282,30 @@ final class KeyboardView: UIView {
       : blendColor(palette.pickerMid, palette.pickerFar, t: (s - 0.5) * 2)
   }
 
+  /// The drawn keycap inside a key's cell. Circular caps are deliberately smaller than the
+  /// cell so the eye aims at the middle of the key; the touch target stays the whole cell.
+  private func capRect(for key: Key, shape: KeyboardSettings.Keycap) -> CGRect {
+    let b = key.bounds
+    guard shape == .circle else { return b }
+    let d = min(b.width, b.height) * 0.88
+    let round = key.weight <= 1.05 && key.code != .setting
+    let halfW = round ? d / 2 : max(d / 2, b.width / 2 - (b.height - d) / 2)
+    return CGRect(x: b.midX - halfW, y: b.midY - d / 2, width: halfW * 2, height: d)
+  }
+
   private func drawKey(_ key: Key, in ctx: CGContext) {
     if key.code == .spacer { return }
+    if key.code == .setting {
+      drawSettingKey(key, in: ctx)
+      return
+    }
     let pressed = (key === activeKey)
-    let r = key.bounds
-    let shadowRect = r.offsetBy(dx: 0, dy: 1)
-    let shadowPath = UIBezierPath(roundedRect: shadowRect, cornerRadius: keyRadius)
-    palette.keyShadow.setFill()
-    shadowPath.fill()
+    // Pages whose key colors carry meaning (the shaded pickers) always keep a keycap.
+    let shaded = key.pickerShade >= 0 || key.code == .pickerClose || key.code == .glideJoinToggle
+    let shape = settings.keycap
+    let bare = shape == .bare && !shaded
+    let r = capRect(for: key, shape: shape == .bare ? .square : shape)
+    let radius = shape == .circle ? r.height / 2 : keyRadius
 
     let bg: UIColor
     if pressed {
@@ -1373,9 +1326,23 @@ final class KeyboardView: UIView {
       bg = palette.keyBg
     }
 
-    let path = UIBezierPath(roundedRect: r, cornerRadius: keyRadius)
-    bg.setFill()
-    path.fill()
+    if bare {
+      // No keycaps: only a pressed key, the action key and an active Shift show a shape.
+      let marked = pressed || key.code == .enter || (key.code == .shift && shiftState != .off)
+      if marked {
+        bg.setFill()
+        UIBezierPath(roundedRect: r, cornerRadius: keyRadius).fill()
+      } else if key.code == .space {
+        // The space bar still needs to be findable: a thin rule marks where it is.
+        palette.keyShadow.setFill()
+        ctx.fill(CGRect(x: r.minX + 10, y: r.maxY - 7, width: max(0, r.width - 20), height: 1.5))
+      }
+    } else {
+      palette.keyShadow.setFill()
+      UIBezierPath(roundedRect: r.offsetBy(dx: 0, dy: 1), cornerRadius: radius).fill()
+      bg.setFill()
+      UIBezierPath(roundedRect: r, cornerRadius: radius).fill()
+    }
 
     switch key.code {
     case .shift:
@@ -1403,7 +1370,7 @@ final class KeyboardView: UIView {
 
     let color: UIColor
     if key.code == .enter {
-      color = palette.actionInk
+      color = key === activeKey ? palette.ink : palette.actionInk
     } else if key.code == .space {
       color = palette.mutedInk
     } else if (key.code == .pickerAlt || key.code == .glideWord) && key.pickerShade >= 0 {
@@ -1413,16 +1380,16 @@ final class KeyboardView: UIView {
     }
 
     var fontSize: CGFloat = 19
-    var weight: UIFont.Weight = .regular
+    var strong = false
     if key.code == .space {
       fontSize = 13.5
     } else if key.code == .enter {
       fontSize = text.count > 1 ? 13 : 19
-      weight = .semibold
+      strong = true
     } else if key.code == .pageSym1 || key.code == .pageSym2 || key.code == .pageSym3
       || key.code == .pageSym4 || key.code == .pageAlpha || key.code == .globe {
       fontSize = text.count >= 4 ? 11.5 : 13.5
-      weight = .medium
+      strong = true
     } else if key.code == .glideWord {
       fontSize = min(16.0, keyHeight * 0.45)
     } else if key.code == .pickerAlt {
@@ -1430,18 +1397,25 @@ final class KeyboardView: UIView {
     } else if key.code == .direct {
       fontSize = 16.5
     }
+    drawText(text, in: rect, size: fontSize, color: color, strong: strong, ctx: ctx)
+  }
 
+  /// Draws `text` centered in `rect` in the chosen font, shrinking it to fit the width.
+  private func drawText(
+    _ text: String, in rect: CGRect, size fontSize: CGFloat, color: UIColor, strong: Bool,
+    ctx: CGContext, using look: KeyboardSettings? = nil
+  ) {
+    let look = look ?? settings
     let maxW = rect.width - 4
     // Optically center NBSP-prefixed combining marks using tight ink bounds so invisible NBSP
     // advance width never shifts signs off-center or shrinks them unnecessarily.
     if text.unicodeScalars.first?.value == 0x00A0 && text.unicodeScalars.count > 1 {
-      var font = UIFont.systemFont(ofSize: fontSize, weight: weight)
-      func makeLine(_ f: UIFont) -> CTLine {
-        let attrs: [NSAttributedString.Key: Any] = [
-          .font: f,
-          .foregroundColor: color,
-          NSAttributedString.Key(kCTForegroundColorAttributeName as String): color.cgColor,
-        ]
+      func makeLine(_ size: CGFloat) -> CTLine {
+        var attrs = look.textAttributes(size: size, color: color, strong: strong)
+        attrs[NSAttributedString.Key(kCTForegroundColorAttributeName as String)] = color.cgColor
+        if attrs[.strokeColor] != nil {
+          attrs[.strokeColor] = color.cgColor  // Core Text takes a CGColor here
+        }
         return CTLineCreateWithAttributedString(NSAttributedString(string: text, attributes: attrs))
       }
       ctx.saveGState()
@@ -1449,12 +1423,11 @@ final class KeyboardView: UIView {
       ctx.scaleBy(x: 1, y: -1)
       ctx.textMatrix = .identity
       ctx.textPosition = .zero
-      var line = makeLine(font)
+      var line = makeLine(fontSize)
       var imgBounds = CTLineGetImageBounds(line, ctx)
       if imgBounds.width > maxW && maxW > 6 {
         let scale = max(0.65, maxW / imgBounds.width)
-        font = UIFont.systemFont(ofSize: fontSize * scale, weight: weight)
-        line = makeLine(font)
+        line = makeLine(fontSize * scale)
         imgBounds = CTLineGetImageBounds(line, ctx)
       }
       if !imgBounds.isEmpty {
@@ -1466,13 +1439,12 @@ final class KeyboardView: UIView {
       ctx.restoreGState()
     }
 
-    var font = UIFont.systemFont(ofSize: fontSize, weight: weight)
-    let attrs: [NSAttributedString.Key: Any] = [.font: font, .foregroundColor: color]
+    var attrs = look.textAttributes(size: fontSize, color: color, strong: strong)
     var size = (text as NSString).size(withAttributes: attrs)
     if size.width > maxW && maxW > 6 {
       let scale = max(0.65, maxW / size.width)
-      font = UIFont.systemFont(ofSize: fontSize * scale, weight: weight)
-      size = (text as NSString).size(withAttributes: [.font: font, .foregroundColor: color])
+      attrs = look.textAttributes(size: fontSize * scale, color: color, strong: strong)
+      size = (text as NSString).size(withAttributes: attrs)
     }
     let drawRect = CGRect(
       x: rect.minX + (rect.width - size.width) / 2,
@@ -1480,7 +1452,75 @@ final class KeyboardView: UIView {
       width: size.width,
       height: size.height
     )
-    (text as NSString).draw(in: drawRect, withAttributes: [.font: font, .foregroundColor: color])
+    (text as NSString).draw(in: drawRect, withAttributes: attrs)
+  }
+
+  /// A key of the settings page: shows the choice itself, with the current one outlined.
+  private func drawSettingKey(_ key: Key, in ctx: CGContext) {
+    let (group, choice) = settingParts(key.value)
+    let chosen = isSettingChosen(key.value)
+    let pressed = (key === activeKey)
+    let box = key.bounds
+    let isDark = traitCollection.userInterfaceStyle == .dark
+
+    var bg = pressed ? palette.keyPressed : palette.keyBg
+    var fg = palette.ink
+    var shadow = palette.keyShadow
+    var accentDot: UIColor?
+    if group == "t" {
+      // A theme key is painted in that theme's own colors.
+      let swatch = KeyboardSettings.palette(
+        theme: KeyboardSettings.Theme(rawValue: choice) ?? .varamozhi, dark: isDark)
+      bg = swatch.keyBg
+      fg = swatch.ink
+      shadow = swatch.keyShadow
+      accentDot = swatch.accentBg
+    }
+    shadow.setFill()
+    UIBezierPath(roundedRect: box.offsetBy(dx: 0, dy: 1), cornerRadius: keyRadius).fill()
+    bg.setFill()
+    UIBezierPath(roundedRect: box, cornerRadius: keyRadius).fill()
+    if chosen {
+      let outline = UIBezierPath(roundedRect: box.insetBy(dx: 1.25, dy: 1.25), cornerRadius: keyRadius)
+      outline.lineWidth = 2.5
+      palette.accentBg.setStroke()
+      outline.stroke()
+    }
+
+    let textSize = min(14.0, keyHeight * 0.34)
+    switch group {
+    case "t":
+      // Name on the left, a dot of the theme's accent color on the right.
+      if let dot = accentDot {
+        dot.setFill()
+        ctx.fillEllipse(in: CGRect(x: box.maxX - 18, y: box.midY - 5, width: 10, height: 10))
+      }
+      let textRect = CGRect(x: box.minX, y: box.minY, width: max(10, box.width - 20), height: box.height)
+      drawText(key.label, in: textRect, size: textSize, color: fg, strong: false, ctx: ctx)
+    case "k":
+      // A miniature keycap of that shape with a letter on it.
+      let shape = KeyboardSettings.Keycap(rawValue: choice) ?? .circle
+      let d = min(box.height * 0.74, 30)
+      let w = shape == .rect ? d * 0.74 : d
+      let rad = shape == .circle ? d / 2 : 4
+      let cap = CGRect(x: box.midX - w / 2, y: box.midY - d / 2, width: w, height: d)
+      if shape != .bare {
+        palette.keyShadow.setFill()
+        UIBezierPath(roundedRect: cap.offsetBy(dx: 0, dy: 1), cornerRadius: rad).fill()
+        palette.specialBg.setFill()
+        UIBezierPath(roundedRect: cap, cornerRadius: rad).fill()
+      }
+      drawText(key.label, in: box, size: min(17, d * 0.6), color: fg, strong: false, ctx: ctx)
+    case "f":
+      // The sample is written in the font it selects.
+      var probe = settings
+      probe.font = KeyboardSettings.Font(rawValue: choice) ?? .system
+      drawText(
+        key.label, in: box, size: min(18, keyHeight * 0.42), color: fg, strong: false, ctx: ctx,
+        using: probe)
+    default:
+      drawText(key.label, in: box, size: textSize, color: fg, strong: group == "b", ctx: ctx)
+    }
   }
 
   private func drawShiftIcon(in r: CGRect, ctx: CGContext, color: UIColor) {

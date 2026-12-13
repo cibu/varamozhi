@@ -203,100 +203,96 @@ final class VaramozhiKeyboardTests: XCTestCase {
   }
 
   func testOfflineGlideDecoder() throws {
-    let url = try XCTUnwrap(
-      Bundle.main.url(forResource: "mozhi_glide_dict", withExtension: "txt"),
-      "Bundled mozhi_glide_dict.txt missing"
+    let modelUrl = try XCTUnwrap(
+      Bundle.main.url(forResource: "mozhi_glide_model", withExtension: "bin"),
+      "Bundled mozhi_glide_model.bin missing"
     )
-    let dec = try GlideDecoder.load(fromFile: url.path)
-    XCTAssertGreaterThan(dec.entryCount, 10000)
-    XCTAssertGreaterThan(dec.stemCount, 2000)
-    XCTAssertGreaterThan(dec.suffixCount, 200)
-    XCTAssertGreaterThan(dec.pieceCount, 1000)
+    let goldenUrl = try XCTUnwrap(
+      Bundle(for: type(of: self)).url(forResource: "glide_golden", withExtension: "tsv"),
+      "Bundled glide_golden.tsv missing"
+    )
+    let dec = try GlideDecoder.load(fromFile: modelUrl.path)
+    XCTAssertGreaterThanOrEqual(dec.wordCount, 50000)
+    XCTAssertGreaterThanOrEqual(dec.templateCount, 100000)
+    XCTAssertGreaterThanOrEqual(dec.unitCount, 500)
+    XCTAssertGreaterThanOrEqual(dec.ngramCount, 100000)
 
-    let rows = ["qwertyuiop", "asdfghjkl", "zxcvbnm"]
-    let xOff: [Float] = [0.5, 1.0, 2.0]
+    let keyRows = ["qwertyuiop", "asdfghjkl", "zxcvbnm"]
+    let keyRowX: [Float] = [0.5, 1.0, 2.0]
     func center(_ ch: Character) -> (Float, Float) {
-      for (r, row) in rows.enumerated() {
+      for (r, row) in keyRows.enumerated() {
         if let idx = row.firstIndex(of: ch) {
-          return (xOff[r] + Float(row.distance(from: row.startIndex, to: idx)), Float(r))
+          return (keyRowX[r] + Float(row.distance(from: row.startIndex, to: idx)), Float(r))
         }
       }
+      XCTFail("Not a letter key: \(ch)")
       return (0, 0)
     }
-    func makeSwipe(_ s: String) -> ([Float], [Float]) {
-      let pts = s.map(center)
-      var xs: [Float] = [], ys: [Float] = []
-      for i in 0..<(pts.count - 1) {
-        for step in 0..<5 {
-          let t = Float(step) / 5.0
-          xs.append(pts[i].0 + t * (pts[i + 1].0 - pts[i].0))
-          ys.append(pts[i].1 + t * (pts[i + 1].1 - pts[i].1))
+    // Straight segments between key centers, sampled about every 0.15 key widths. This is
+    // stroke() of the Android GlideDecoderTest.java, point for point.
+    func stroke(_ strokeKeys: String) -> ([Float], [Float]) {
+      let chars = Array(strokeKeys)
+      var xs: [Float] = []
+      var ys: [Float] = []
+      if chars.isEmpty {
+        return (xs, ys)
+      }
+      for i in 0..<(chars.count - 1) {
+        let a = center(chars[i])
+        let b = center(chars[i + 1])
+        let dx = b.0 - a.0
+        let dy = b.1 - a.1
+        let d = (dx * dx + dy * dy).squareRoot()
+        let steps = max(2, Int(d / 0.15 + 0.5))
+        for k in 0..<steps {
+          let t = Float(k) / Float(steps)
+          xs.append(a.0 + t * dx)
+          ys.append(a.1 + t * dy)
         }
       }
-      xs.append(pts.last!.0); ys.append(pts.last!.1)
+      let last = center(chars[chars.count - 1])
+      xs.append(last.0)
+      ys.append(last.1)
       return (xs, ys)
     }
-    let cases: [(String, String)] = [
-      ("ente", "എൻ്റെ"), ("malayalam", "മലയാളം"), ("varamozhi", "വരമൊഴി"),
-      ("keralathil", "കേരളത്തിൽ"), ("varamozhiyil", "വരമൊഴിയിൽ"), ("goglil", "ഗൂഗിളിൽ"),
-      ("krishnakumar", "കൃഷ്ണകുമാർ"), ("kotarakara", "കൊട്ടാരക്കര"), ("zomato", "സൊമാറ്റോ"),
-    ]
-    for (path, expect) in cases {
-      let (xs, ys) = makeSwipe(path)
-      let cands = dec.decodeCandidates(
-        xs: xs, ys: ys, startChar: path.first, endChar: path.last,
-        preferJoin: false, maxResults: 16
-      )
-      XCTAssertFalse(cands.isEmpty, "candidates for \(path)")
-      XCTAssertEqual(cands.first?.word, expect, "glide \(path)")
-    }
 
-    // Split-chunk whole-akshara multi-glide test: thiru + vana + ntha + pu + ram + nala -> തിരുവനന്തപുരം നല്ല
-    let splitSeq = ["thiru", "vana", "ntha", "pu", "ram", "nala"]
-    var prevJoin = false
-    var composed = ""
-    for part in splitSeq {
-      let (xs, ys) = makeSwipe(part)
-      let cands = dec.decodeCandidates(
-        xs: xs, ys: ys, startChar: part.first, endChar: part.last,
-        preferJoin: prevJoin, maxResults: 16
+    // Every stroke of the golden file, which the Android Java decoder wrote, must come out the
+    // same here. Columns: keys, left, chunking, continue-by-default, new-word list,
+    // continuation list.
+    let golden = try String(contentsOf: goldenUrl, encoding: .utf8)
+    var goldenCases = 0
+    for rawLine in golden.split(omittingEmptySubsequences: false, whereSeparator: \.isNewline) {
+      if rawLine.isEmpty || rawLine.hasPrefix("#") { continue }
+      let cols = rawLine.split(separator: "\t", omittingEmptySubsequences: false).map(String.init)
+      guard cols.count >= 6, !cols[0].isEmpty else {
+        XCTFail("Bad golden glide line: \(rawLine)")
+        continue
+      }
+      let strokeKeys = cols[0]
+      let left = cols[1]
+      let (xs, ys) = stroke(strokeKeys)
+      let got = dec.decode(
+        xs: xs, ys: ys, startChar: strokeKeys.first, endChar: strokeKeys.last,
+        left: left, chunking: cols[2] == "1", maxResults: 24
       )
-      let top = try XCTUnwrap(cands.first, "chunk \(part)")
-      let attach = !composed.isEmpty && (prevJoin || top.boundSuffix)
-      if !composed.isEmpty && !attach { composed += " " }
-      composed += top.word
-      prevJoin = top.joinPrefix
-    }
-    XCTAssertEqual(composed, "തിരുവനന്തപുരം നല്ല")
-
-    // Akshara-by-akshara composition of സ്തുതിപാഠകർ (sthu -> സ്തു, tha -> ഠ without letter doubling)
-    let sthuthiSteps: [(String, String)] = [
-      ("sthu", "സ്തു"), ("thi", "തി"), ("pa", "പാ"), ("tha", "ഠ"), ("kar", "കർ"), ("nala", "നല്ല"),
-    ]
-    prevJoin = false
-    var sthuthiOut = ""
-    for (part, want) in sthuthiSteps {
-      let (xs, ys) = makeSwipe(part)
-      let cands = dec.decodeCandidates(
-        xs: xs, ys: ys, startChar: part.first, endChar: part.last,
-        preferJoin: prevJoin, maxResults: 24
+      let gotSpace = got.space.prefix(6).map { $0.text }.joined(separator: "|")
+      let gotJoin = got.join.prefix(6).map { "\($0.text):\($0.deleteLeft)" }
+        .joined(separator: "|")
+      goldenCases += 1
+      let what = "glide '\(strokeKeys)' after '\(left)' (chunking=\(cols[2]))"
+      XCTAssertEqual(got.preferJoin, cols[3] == "1", "continue by default, \(what)")
+      // The lists are compared byte for byte. Swift's String == would also accept a different
+      // spelling of the same letters (ൊ written as െ + ാ), and the two decoders must agree
+      // exactly.
+      XCTAssertTrue(
+        gotSpace.utf8.elementsEqual(cols[4].utf8),
+        "new-word list, \(what): expected [\(cols[4])], got [\(gotSpace)]"
       )
-      let picked = try XCTUnwrap(cands.first(where: { $0.word == want }), "missing \(want) in \(part)")
-      let attach = !sthuthiOut.isEmpty && (prevJoin || picked.boundSuffix)
-      if !sthuthiOut.isEmpty && !attach { sthuthiOut += " " }
-      sthuthiOut += picked.word
-      prevJoin = picked.joinPrefix
-    }
-    XCTAssertEqual(sthuthiOut, "സ്തുതിപാഠകർ നല്ല")
-
-    // Adversarial gibberish check: random consonant swipes must reject cleanly.
-    for junk in ["vshkhrj", "vshxkzj", "zxcvbj", "bghjxz"] {
-      let (xs, ys) = makeSwipe(junk)
-      let cands = dec.decodeCandidates(
-        xs: xs, ys: ys, startChar: junk.first, endChar: junk.last,
-        preferJoin: false, maxResults: 16
+      XCTAssertTrue(
+        gotJoin.utf8.elementsEqual(cols[5].utf8),
+        "continuation list, \(what): expected [\(cols[5])], got [\(gotJoin)]"
       )
-      XCTAssertTrue(cands.isEmpty, "gibberish \(junk) produced \(cands.map { $0.word })")
     }
+    XCTAssertGreaterThan(goldenCases, 0, "glide_golden.tsv has no cases")
   }
 }

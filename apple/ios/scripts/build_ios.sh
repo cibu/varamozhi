@@ -19,6 +19,27 @@ emit_failure_summary() {
   if [[ ${rc} -ne 0 ]]; then
     echo "=== FAILED (rc=${rc}) — last 40 lines ==="
     tail -n 40 "${LOG_FILE}" || true
+    # Compiler errors and test mismatches as annotations, ten lines to an annotation, so a
+    # failed run can be diagnosed from the run page without downloading the log.
+    local errors
+    errors="$(grep -E "error:|^FAIL|MISMATCH|^  expected:|^  actual:" "${LOG_FILE}" \
+      | sed -E "s#^/[^ :]*/(App|KeyboardExtension|Shared|Tests|scripts)/#\1/#" \
+      | awk '!seen[$0]++' | head -n 60 | cut -c1-300 || true)"
+    if [[ -n "${errors}" ]]; then
+      local chunk="" count=0 line
+      while IFS= read -r line; do
+        line="${line//%/%25}"
+        chunk+="${line}%0A"
+        count=$((count + 1))
+        if (( count % 10 == 0 )); then
+          echo "::error::${chunk}"
+          chunk=""
+        fi
+      done <<< "${errors}"
+      if [[ -n "${chunk}" ]]; then
+        echo "::error::${chunk}"
+      fi
+    fi
     local summary
     summary="$(tail -n 15 "${LOG_FILE}" | tr '\n' ' ' | sed 's/  */ /g' | tail -c 900 || true)"
     echo "::error::rc=${rc}: ${summary}"
@@ -54,7 +75,7 @@ run_logged swiftc -O \
   -lc++ -framework Foundation \
   -o "${BUILD_DIR}/varamozhi_ios_logic_test"
 
-run_logged "${BUILD_DIR}/varamozhi_ios_logic_test" "${ROOT}/Tests/Resources/Tests.tsv" "${ROOT}/Shared/Resources/mozhi_glide_dict.txt"
+run_logged "${BUILD_DIR}/varamozhi_ios_logic_test" "${ROOT}/Tests/Resources/Tests.tsv" "${ROOT}/Shared/Resources/mozhi_glide_model.bin" "${ROOT}/Tests/Resources/glide_golden.tsv"
 
 echo "==> 2/5 Generating VaramozhiKeyboard.xcodeproj..." | tee -a "${LOG_FILE}"
 (cd "${ROOT}" && run_logged xcodegen generate)
