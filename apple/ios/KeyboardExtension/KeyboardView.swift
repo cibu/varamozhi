@@ -1009,25 +1009,27 @@ final class KeyboardView: UIView {
 
     let n = glidePxPts.count
     if n >= 3 {
-      let armDist: CGFloat = 18
-      let minArm: CGFloat = 10
-      let minCornerSpacing: CGFloat = 20
-      let minAngleRad: CGFloat = 36.0 * .pi / 180.0
+      let armDist = 18.0
+      let minArm = 10.0
+      let minCornerSpacing = 20.0
+      let minAngleRad = 36.0 * Double.pi / 180.0
 
-      var angles = Array(repeating: CGFloat(0), count: n)
+      var angles = Array(repeating: 0.0, count: n)
       for i in 1..<(n - 1) {
+        let ix = Double(glidePxPts[i].x)
+        let iy = Double(glidePxPts[i].y)
         var a = i - 1
-        while a > 0 && hypot(glidePxPts[i].x - glidePxPts[a].x, glidePxPts[i].y - glidePxPts[a].y) < armDist {
+        while a > 0 && hypot(ix - Double(glidePxPts[a].x), iy - Double(glidePxPts[a].y)) < armDist {
           a -= 1
         }
         var b = i + 1
-        while b < n - 1 && hypot(glidePxPts[b].x - glidePxPts[i].x, glidePxPts[b].y - glidePxPts[i].y) < armDist {
+        while b < n - 1 && hypot(Double(glidePxPts[b].x) - ix, Double(glidePxPts[b].y) - iy) < armDist {
           b += 1
         }
-        let v1x = glidePxPts[i].x - glidePxPts[a].x
-        let v1y = glidePxPts[i].y - glidePxPts[a].y
-        let v2x = glidePxPts[b].x - glidePxPts[i].x
-        let v2y = glidePxPts[b].y - glidePxPts[i].y
+        let v1x = ix - Double(glidePxPts[a].x)
+        let v1y = iy - Double(glidePxPts[a].y)
+        let v2x = Double(glidePxPts[b].x) - ix
+        let v2y = Double(glidePxPts[b].y) - iy
         let n1 = hypot(v1x, v1y)
         let n2 = hypot(v2x, v2y)
         if n1 < minArm || n2 < minArm { continue }
@@ -1036,12 +1038,16 @@ final class KeyboardView: UIView {
       }
 
       var mark = Array(repeating: false, count: n)
-      var lastMarkPt = glidePxPts[0]
+      var lastMarkX = Double(glidePxPts[0].x)
+      var lastMarkY = Double(glidePxPts[0].y)
       for i in 1..<(n - 1) {
+        let ix = Double(glidePxPts[i].x)
+        let iy = Double(glidePxPts[i].y)
         if angles[i] >= minAngleRad && angles[i] >= angles[i - 1] && angles[i] >= angles[i + 1]
-            && hypot(glidePxPts[i].x - lastMarkPt.x, glidePxPts[i].y - lastMarkPt.y) >= minCornerSpacing {
+            && hypot(ix - lastMarkX, iy - lastMarkY) >= minCornerSpacing {
           mark[i] = true
-          lastMarkPt = glidePxPts[i]
+          lastMarkX = ix
+          lastMarkY = iy
         }
       }
 

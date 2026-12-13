@@ -292,7 +292,9 @@ final class GlideDecoder {
     )
 
     guard !bestByWord.isEmpty else { return [] }
-    let ranked = bestByWord.values.sorted { $0.score < $1.score }
+    let ranked = bestByWord.values.sorted {
+      $0.score != $1.score ? $0.score < $1.score : $0.cand.word < $1.cand.word
+    }
     let bestScore = ranked[0].score
     if bestScore > Self.maxTop1Score { return [] }
 
