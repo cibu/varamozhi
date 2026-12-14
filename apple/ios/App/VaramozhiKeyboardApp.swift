@@ -253,7 +253,7 @@ struct ContentView: View {
   }
 
   private var appVersion: String {
-    (Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String) ?? "1.7.1"
+    (Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String) ?? "1.7.2"
   }
 
   private var manualUpdateUrl: URL {

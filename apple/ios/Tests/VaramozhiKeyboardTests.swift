@@ -72,6 +72,36 @@ final class VaramozhiKeyboardTests: XCTestCase {
       ("അ", "a", "ആ", true),
       ("സ", "k", "സക്", false),
       ("സ", "n", "സൻ", false),
+      // Long-press picker selection followed by short press (e.g. long-press k -> ഖ, then i -> ഖി).
+      ("ഖ", "i", "ഖി", true),
+      ("ഖ", "ii", "ഖീ", true),
+      ("ഖ", "u", "ഖു", true),
+      ("ഖ", "uu", "ഖൂ", true),
+      ("ഖ", "e", "ഖെ", true),
+      ("ഖ", "ea", "ഖേ", true),
+      ("ഖ", "ei", "ഖൈ", true),
+      ("ഖ", "o", "ഖൊ", true),
+      ("ഖ", "oa", "ഖോ", true),
+      ("ഖ", "ou", "ഖൗ", true),
+      ("ഖ", "a", "ഖാ", true),
+      ("ഖ", "R", "ഖൃ", true),
+      ("ഖ", "q", "ഖ്", true),
+      ("ഖ", "m", "ഖം", true),
+      ("ഖ", "ma", "ഖമ", true),
+      ("ഖ", "H", "ഖഃ", true),
+      ("ഖ", "ilam", "ഖിലം", true),
+      ("ക്ഷ", "i", "ക്ഷി", true),
+      ("ൻ്റ", "e", "ൻ്റെ", true),
+      ("സഖ", "i", "സഖി", true),
+      ("ർ", "i", "രി", true),
+      ("ർ", "a", "ര", true),
+      ("ൽ", "i", "ലി", true),
+      ("ൾ", "i", "ളി", true),
+      ("ൺ", "i", "ണി", true),
+      ("ൻ", "i", "നി", true),
+      ("കാർ", "i", "കാരി", true),
+      ("ഖ", "k", "ഖക്", false),
+      ("ഖ", "n", "ഖൻ", false),
     ]
     for tc in cases {
       let firstKey = String(tc.keys.prefix(1))
@@ -124,6 +154,8 @@ final class VaramozhiKeyboardTests: XCTestCase {
             XCTFail("Unexpected nil tile at (\(r),\(c)) in \(key)")
             continue
           }
+          XCTAssertTrue(t.alt.direct, "Picker tile \(t.alt.label) in \(key) must emit directly")
+          XCTAssertFalse(t.alt.text.isEmpty, "Picker tile \(t.alt.label) in \(key) has empty text")
           XCTAssertTrue(labels.insert(t.alt.label).inserted, "Duplicate label \(t.alt.label) in \(key)")
           XCTAssertFalse(t.alt.label.contains("\u{25CC}"), "Dotted circle in \(t.alt.label) on \(key)")
           XCTAssertNotEqual(t.alt.text, "\u{0D4D}", "Standalone virama should not appear in \(key) picker")
@@ -159,6 +191,15 @@ final class VaramozhiKeyboardTests: XCTestCase {
     XCTAssertEqual(oMat[0][1]?.alt.text, "ഓ")
     XCTAssertEqual(oMat[0][2]?.alt.text, "\u{0D4A}")
     XCTAssertEqual(oMat[0][3]?.alt.text, "\u{0D4B}")
+
+    // Long-press k -> ഖ must emit Malayalam directly so follow-up i yields ഖി (not khai -> ഖൈ).
+    let kTiles = MalayalamPickerCatalog.buildMatrix(for: "k").flatMap { $0 }.compactMap { $0 }
+    guard let khaTile = kTiles.first(where: { $0.alt.label == "ഖ" }) else {
+      XCTFail("k picker missing ഖ")
+      return
+    }
+    XCTAssertTrue(khaTile.alt.direct)
+    XCTAssertEqual(khaTile.alt.text, "ഖ")
 
     // Strict tier ordering for 's': must include ക്ഷ, ശ, ശ്ശ, സ്റ്റ, ശ്ച before phonetic neighbors.
     let sLabels = MalayalamPickerCatalog.buildMatrix(for: "s").flatMap { $0 }.compactMap { $0?.alt.label }

@@ -50,6 +50,15 @@ enum MalayalamPickerCatalog {
     let label: String
     let text: String
     let direct: Bool
+    /// Optional Mozhi key sequence used for letter-membership ranking in the picker.
+    let keys: String?
+
+    init(label: String, text: String, direct: Bool, keys: String? = nil) {
+      self.label = label
+      self.text = text
+      self.direct = direct
+      self.keys = keys
+    }
   }
 
   struct Tile: Equatable {
@@ -417,8 +426,8 @@ enum MalayalamPickerCatalog {
   private static func containsKeyLetter(_ cand: Candidate, base: String) -> Bool {
     guard base.count == 1, let lower = base.first, lower.isLetter else { return false }
     let upper = Character(String(lower).uppercased())
-    if !cand.alt.direct {
-      return cand.alt.text.contains(lower) || cand.alt.text.contains(upper)
+    if let keys = cand.alt.keys {
+      return keys.contains(lower) || keys.contains(upper)
     }
     let lbl = cand.alt.label
     switch lower {
@@ -612,7 +621,10 @@ enum MalayalamPickerCatalog {
   }
 
   private static func mozhi(_ label: String, _ keys: String) -> Alt {
-    Alt(label: label, text: keys, direct: false)
+    // Emit the picked Malayalam character directly so a follow-up short press attaches to it via
+    // context (e.g. long-press k -> ഖ, then i -> ഖി, not khai -> ഖൈ), while keeping keys for
+    // letter-membership ranking.
+    return Alt(label: label, text: label, direct: true, keys: keys)
   }
 
   private static func direct(_ text: String) -> Alt {
