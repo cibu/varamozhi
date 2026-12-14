@@ -3,19 +3,19 @@
   "updated": "2026-12-14",
   "platforms": {
     "android": {
-      "version": "1.13.2",
-      "versionCode": 22,
+      "version": "1.14.0",
+      "versionCode": 23,
       "url": "https://cibu.github.io/varamozhi/downloads/VaramozhiIME.apk",
       "updatePage": "https://cibu.github.io/varamozhi/update.html?p=android",
-      "summary": "Fixed long-press picker selections followed by short-press vowels (for example, picking ഖ then typing i now produces ഖി instead of ഖൈ)."
+      "summary": "Offline 4,096-piece subword language model, glide auto-accept with 1-tap Backspace recovery, richer typing learning (words, word pairs, subwords, clusters), System/Light/Dark appearance, direct glide-bar dragging without ellipses, preview candidate rows, and an always-animated walkthrough."
     },
     "ios": {
-      "version": "1.7.2",
-      "build": 13,
+      "version": "1.8.0",
+      "build": 14,
       "url": "https://github.com/cibu/varamozhi/releases/download/latest-apple/VaramozhiKeyboard-iOS.ipa",
       "xcodeUrl": "https://github.com/cibu/varamozhi/releases/download/latest-apple/VaramozhiKeyboard-iOS-Xcode.zip",
       "updatePage": "https://cibu.github.io/varamozhi/update.html?p=ios",
-      "summary": "Fixed long-press picker selections followed by short-press vowels (for example, picking ഖ then typing i now produces ഖി instead of ഖൈ)."
+      "summary": "Offline 4,096-piece subword language model, glide auto-accept with 1-tap Backspace recovery, richer typing learning (words, word pairs, subwords, clusters), System/Light/Dark appearance, direct glide-bar dragging without ellipses, preview candidate rows, and an animated walkthrough."
     },
     "windows": {
       "version": "1.3.2",
