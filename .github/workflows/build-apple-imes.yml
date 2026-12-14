@@ -18,8 +18,8 @@ concurrency:
 jobs:
   build-apple:
     name: Build & Test MacBook & iPhone Keyboards
-    runs-on: macos-15
-    timeout-minutes: 20
+    runs-on: macos-15-intel
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
       - name: Build and test macOS IME
