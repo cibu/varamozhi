@@ -29,17 +29,26 @@ jobs:
           chmod +x apple/macos/scripts/build_macos.sh
           ./apple/macos/scripts/build_macos.sh
       - name: Install XcodeGen
-        run: brew install xcodegen
+        run: |
+          curl -fsSL "https://github.com/yonaskolb/XcodeGen/releases/download/2.49.1/xcodegen.zip" -o /tmp/xcodegen.zip
+          unzip -q /tmp/xcodegen.zip -d /tmp/xg
+          echo "/tmp/xg/xcodegen/bin" >> "$GITHUB_PATH"
+          /tmp/xg/xcodegen/bin/xcodegen --version
       - name: Test and build iOS IME
         run: |
           chmod +x apple/ios/scripts/build_ios.sh
           ./apple/ios/scripts/build_ios.sh
       - uses: actions/upload-artifact@v4
         with:
-          name: apple-dist
+          name: macos-dist
           path: |
             apple/macos/dist/VaramozhiKeyboard-macOS.pkg
             apple/macos/dist/VaramozhiKeyboard-macOS.zip
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ios-dist
+          path: |
             apple/ios/dist/VaramozhiKeyboard-iOS.ipa
             apple/ios/dist/VaramozhiKeyboard-iOS-Xcode.zip
           if-no-files-found: error
