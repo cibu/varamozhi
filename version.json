@@ -3,19 +3,19 @@
   "updated": "2026-12-14",
   "platforms": {
     "android": {
-      "version": "1.13.1",
-      "versionCode": 21,
+      "version": "1.13.2",
+      "versionCode": 22,
       "url": "https://cibu.github.io/varamozhi/downloads/VaramozhiIME.apk",
       "updatePage": "https://cibu.github.io/varamozhi/update.html?p=android",
-      "summary": "Gboard-style tall rectangular keycaps and dynamically sized glide Latin preview display that fits single-letter flicks and full words cleanly."
+      "summary": "Fixed long-press picker selections followed by short-press vowels (for example, picking ഖ then typing i now produces ഖി instead of ഖൈ)."
     },
     "ios": {
-      "version": "1.7.1",
-      "build": 12,
+      "version": "1.7.2",
+      "build": 13,
       "url": "https://github.com/cibu/varamozhi/releases/download/latest-apple/VaramozhiKeyboard-iOS.ipa",
       "xcodeUrl": "https://github.com/cibu/varamozhi/releases/download/latest-apple/VaramozhiKeyboard-iOS-Xcode.zip",
       "updatePage": "https://cibu.github.io/varamozhi/update.html?p=ios",
-      "summary": "Gboard-style tall rectangular keycaps and dynamically sized glide Latin preview display that fits single-letter flicks and full words cleanly."
+      "summary": "Fixed long-press picker selections followed by short-press vowels (for example, picking ഖ then typing i now produces ഖി instead of ഖൈ)."
     },
     "windows": {
       "version": "1.3.2",

@@ -245,29 +245,27 @@
     const RELEASES = {
       android: {
         name: "Android",
-        version: "1.13.1",
+        version: "1.13.2",
         primaryUrl: "downloads/VaramozhiIME.apk",
-        primaryLabel: "Download APK (v1.13.1)",
+        primaryLabel: "Download APK (v1.13.2)",
         installHint: "Open the downloaded APK and tap Update. Your settings stay intact and the app requests zero permissions.",
         notes: [
-          "Rectangular keycaps now follow Gboard's tall, slim portrait proportions (wider spacing beside each key and taller caps) and keep their rectangular shape even if you lower the Key height slider.",
-          "The glide Latin preview now sizes its width dynamically to the entered letters: a compact square badge for a single flicked capital like T, growing smoothly with each glided letter up to the screen width.",
-          "Includes all v1.13.0 updates: offline word learning, more forgiving glide strokes, draggable and resizable fading glide letters, cap-sized tap areas, q with a virama corner hint, and the redesigned app page.",
+          "Fixed long-press picker selections followed by short-press vowels: picking a consonant or conjunct (such as ഖ, ക്ഷ, or ൻ്റ) and tapping a vowel now attaches the vowel cleanly (ഖ + i produces ഖി instead of ഖൈ), matching chillu follow-up behavior (ർ + i produces രി).",
+          "Includes all v1.13.1 updates: Gboard-style tall rectangular keycaps, dynamically sized glide Latin preview, offline word learning, forgiving glide strokes, cap-sized tap areas, and q with a virama corner hint.",
           "The download is 4.1 MB and still requests zero permissions."
         ]
       },
       ios: {
         name: "iPhone & iPad",
-        version: "1.7.1",
+        version: "1.7.2",
         primaryUrl: "https://github.com/cibu/varamozhi/releases/download/latest-apple/VaramozhiKeyboard-iOS.ipa",
-        primaryLabel: "Download .ipa (v1.7.1)",
+        primaryLabel: "Download .ipa (v1.7.2)",
         secondaryUrl: "https://github.com/cibu/varamozhi/releases/download/latest-apple/VaramozhiKeyboard-iOS-Xcode.zip",
         secondaryLabel: "Xcode project (.zip)",
         installHint: "Install the new .ipa with AltStore, SideStore, or Sideloadly, or rebuild from the Xcode project.",
         notes: [
-          "Rectangular keycaps now follow Gboard's tall, slim portrait proportions (wider spacing beside each key and taller caps) and keep their rectangular shape even if you lower the Key height slider.",
-          "The glide Latin preview now sizes its width dynamically to the entered letters: a compact badge for a single flicked capital like T, growing smoothly with each glided letter up to the keyboard width.",
-          "Includes all v1.7.0 updates: offline word learning, more forgiving glide strokes, placeable and resizable fading glide letters, cap-sized tap areas, q with a virama corner hint, and the redrawn app page. The keyboard extension stays 100% offline and asks for no full access."
+          "Fixed long-press picker selections followed by short-press vowels: picking a consonant or conjunct (such as ഖ, ക്ഷ, or ൻ്റ) and tapping a vowel now attaches the vowel cleanly (ഖ + i produces ഖി instead of ഖൈ), matching chillu follow-up behavior (ർ + i produces രി).",
+          "Includes all v1.7.1 updates: Gboard-style tall rectangular keycaps, dynamically sized glide Latin preview, offline word learning, forgiving glide strokes, cap-sized tap areas, and q with a virama corner hint. The keyboard extension stays 100% offline and asks for no full access."
         ]
       },
       windows: {
