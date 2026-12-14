@@ -100,10 +100,10 @@ final class VaramozhiKeyboardTests: XCTestCase {
   func testPickerMatricesAndStrictSTierOrdering() {
     let keys = MalayalamPickerCatalog.allKeys
     XCTAssertEqual(keys.count, 26)
-    XCTAssertTrue(keys.contains("`"))
-    XCTAssertFalse(keys.contains("q"))
+    XCTAssertTrue(keys.contains("q"))
+    XCTAssertFalse(keys.contains("`"))
 
-    let curatedKeys: Set<String> = ["a", "e", "i", "o", "u", "`"]
+    let curatedKeys: Set<String> = ["a", "e", "i", "o", "u", "q"]
     let forbiddenClusters: Set<String> = [
       "ംബ", "ഫ്ഫ", "ർമ", "ർവ", "ദ്ഗ", "ഷ്ക", "ബ്ജ", "ക്സ", "ക്ന", "ക്മ",
       "സ്ക", "ത്ക", "ൽക", "ബ്ദ", "സ്ന", "ഷ്ണ", "ദ്മ", "ശ്മ", "സ്ത്ര", "ഷ്ട",
@@ -217,45 +217,6 @@ final class VaramozhiKeyboardTests: XCTestCase {
     XCTAssertGreaterThanOrEqual(dec.unitCount, 500)
     XCTAssertGreaterThanOrEqual(dec.ngramCount, 100000)
 
-    let keyRows = ["qwertyuiop", "asdfghjkl", "zxcvbnm"]
-    let keyRowX: [Float] = [0.5, 1.0, 2.0]
-    func center(_ ch: Character) -> (Float, Float) {
-      for (r, row) in keyRows.enumerated() {
-        if let idx = row.firstIndex(of: ch) {
-          return (keyRowX[r] + Float(row.distance(from: row.startIndex, to: idx)), Float(r))
-        }
-      }
-      XCTFail("Not a letter key: \(ch)")
-      return (0, 0)
-    }
-    // Straight segments between key centers, sampled about every 0.15 key widths. This is
-    // stroke() of the Android GlideDecoderTest.java, point for point.
-    func stroke(_ strokeKeys: String) -> ([Float], [Float]) {
-      let chars = Array(strokeKeys)
-      var xs: [Float] = []
-      var ys: [Float] = []
-      if chars.isEmpty {
-        return (xs, ys)
-      }
-      for i in 0..<(chars.count - 1) {
-        let a = center(chars[i])
-        let b = center(chars[i + 1])
-        let dx = b.0 - a.0
-        let dy = b.1 - a.1
-        let d = (dx * dx + dy * dy).squareRoot()
-        let steps = max(2, Int(d / 0.15 + 0.5))
-        for k in 0..<steps {
-          let t = Float(k) / Float(steps)
-          xs.append(a.0 + t * dx)
-          ys.append(a.1 + t * dy)
-        }
-      }
-      let last = center(chars[chars.count - 1])
-      xs.append(last.0)
-      ys.append(last.1)
-      return (xs, ys)
-    }
-
     // Every stroke of the golden file, which the Android Java decoder wrote, must come out the
     // same here. Columns: keys, left, chunking, continue-by-default, new-word list,
     // continuation list.
@@ -270,7 +231,7 @@ final class VaramozhiKeyboardTests: XCTestCase {
       }
       let strokeKeys = cols[0]
       let left = cols[1]
-      let (xs, ys) = stroke(strokeKeys)
+      let (xs, ys) = VaramozhiKeyboardTests.glideStroke(strokeKeys)
       let got = dec.decode(
         xs: xs, ys: ys, startChar: strokeKeys.first, endChar: strokeKeys.last,
         left: left, chunking: cols[2] == "1", maxResults: 24
@@ -294,5 +255,234 @@ final class VaramozhiKeyboardTests: XCTestCase {
       )
     }
     XCTAssertGreaterThan(goldenCases, 0, "glide_golden.tsv has no cases")
+  }
+
+  /// The owner's own words (GlidePersonal): every line of personal_golden.tsv, which the Android
+  /// GlideDecoderTest.java wrote, must hold here too. The first field of a line is its kind:
+  /// P text keys weight day (one more use of a word, learned in file order), K typed keys,
+  /// L text 0|1 (learnable), C count cost, S size checksum (the words of the P lines as they
+  /// are saved), E size checksum (more words than the store holds), and D keys left chunking
+  /// continue new-words continuations (a stroke decoded with the P words in place).
+  func testOwnersWordsMatchAndroid() throws {
+    let modelUrl = try XCTUnwrap(
+      Bundle.main.url(forResource: "mozhi_glide_model", withExtension: "bin"),
+      "Bundled mozhi_glide_model.bin missing"
+    )
+    let goldenUrl = try XCTUnwrap(
+      Bundle(for: type(of: self)).url(forResource: "personal_golden", withExtension: "tsv"),
+      "Bundled personal_golden.tsv missing"
+    )
+    let dec = try GlideDecoder.load(fromFile: modelUrl.path)
+
+    // Byte for byte, for the reason given in testOfflineGlideDecoder.
+    func sameBytes(_ a: String, _ b: String) -> Bool {
+      return a.utf8.elementsEqual(b.utf8)
+    }
+    // FNV-1a over the UTF-16 units of the text, low byte then high byte of each unit: fnv() of
+    // the Android GlideDecoderTest.java. Written as Java's Long.toHexString writes it.
+    func fnv(_ text: String) -> String {
+      var h: UInt64 = 0xcbf29ce484222325
+      for c in text.utf16 {
+        h ^= UInt64(c & 0xFF)
+        h = h &* 0x100000001b3
+        h ^= UInt64((c >> 8) & 0xFF)
+        h = h &* 0x100000001b3
+      }
+      return String(h, radix: 16)
+    }
+    // numberedWord() of the Android test: ത followed by the decimal digits of the number
+    // written as the ten consonants from ക on. Example: 407 is തങകജ.
+    func numberedWord(_ i: Int) -> String {
+      var units: [UInt16] = [0x0D24]
+      for digit in String(i).utf8 {
+        units.append(0x0D15 + UInt16(digit - 48))
+      }
+      return String(decoding: units, as: UTF16.self)
+    }
+
+    // What two strokes give before any word is learned, for the check at the end that
+    // forgetting the words brings the plain suggestions back.
+    let plainStrokes = ["ente", "car"]
+    var plainBefore: [[String]] = []
+    for strokeKeys in plainStrokes {
+      plainBefore.append(VaramozhiKeyboardTests.glideLists(dec, strokeKeys, "", false))
+    }
+
+    let mine = GlidePersonal()
+    var lastDay = 0
+    // The version of the words the decoder last took, so that it has them as they are when a
+    // stroke is decoded.
+    var wordsVersion = -1
+    var strokes = 0
+    var lines = 0
+    let golden = try String(contentsOf: goldenUrl, encoding: .utf8)
+    for rawLine in golden.split(omittingEmptySubsequences: false, whereSeparator: \.isNewline) {
+      if rawLine.isEmpty || rawLine.hasPrefix("#") { continue }
+      let cols = rawLine.split(separator: "\t", omittingEmptySubsequences: false).map(String.init)
+      lines += 1
+      switch cols[0] {
+      case "P":
+        guard cols.count >= 5, let weight = Int(cols[3]), let day = Int(cols[4]) else {
+          XCTFail("Bad line about the owner's words: \(rawLine)")
+          continue
+        }
+        lastDay = day
+        let learned = mine.learn(cols[1], typed: cols[2], weight: weight, day: day)
+        XCTAssertTrue(learned, "learning '\(cols[1])' typed as '\(cols[2])'")
+      case "K":
+        guard cols.count >= 3 else {
+          XCTFail("Bad line about the owner's words: \(rawLine)")
+          continue
+        }
+        let gotKeys = GlidePersonal.glideKeys(cols[1])
+        XCTAssertTrue(
+          sameBytes(gotKeys, cols[2]),
+          "keys of '\(cols[1])': expected '\(cols[2])', got '\(gotKeys)'"
+        )
+      case "L":
+        guard cols.count >= 3 else {
+          XCTFail("Bad line about the owner's words: \(rawLine)")
+          continue
+        }
+        let gotLearnable = GlidePersonal.isLearnable(cols[1])
+        XCTAssertEqual(gotLearnable, cols[2] == "1", "whether '\(cols[1])' is learnable")
+      case "C":
+        guard cols.count >= 3, let count = Int(cols[1]), let cost = Int(cols[2]) else {
+          XCTFail("Bad line about the owner's words: \(rawLine)")
+          continue
+        }
+        XCTAssertEqual(GlidePersonal.costOfCount(count), cost, "cost of a word used \(count) times")
+      case "S":
+        guard cols.count >= 3 else {
+          XCTFail("Bad line about the owner's words: \(rawLine)")
+          continue
+        }
+        // Text a glide cannot write is not learned, so it leaves no trace in the checksum.
+        let unlearnable: [(String, String)] = [
+          ("a", "a"), ("ക", "k"), ("ക്\u{200C}ര", "k-ra"), ("൧൨", "12"),
+        ]
+        for (text, typed) in unlearnable {
+          let learned = mine.learn(text, typed: typed, weight: 1, day: lastDay)
+          XCTAssertFalse(learned, "'\(text)' is not text a glide can write")
+        }
+        let saved = mine.serialize()
+        XCTAssertEqual(String(mine.size), cols[1], "number of words learned")
+        XCTAssertEqual(fnv(saved), cols[2], "checksum of the words as they are saved")
+        // The file the words are kept in reads back to the same words.
+        let again = GlidePersonal.parse(saved)
+        XCTAssertTrue(sameBytes(again.serialize(), saved), "saved words read back the same")
+        XCTAssertEqual(again.size, mine.size, "saved words read back the same")
+        let otherKind = GlidePersonal.parse("not a word file")
+        XCTAssertEqual(otherKind.size, 0, "a file of another kind reads as no words")
+        let brokenText: String = saved + "broken line\nx\ty\t0\t1\n"
+        let withBroken = GlidePersonal.parse(brokenText)
+        XCTAssertEqual(withBroken.size, mine.size, "broken lines are skipped")
+      case "E":
+        guard cols.count >= 3 else {
+          XCTFail("Bad line about the owner's words: \(rawLine)")
+          continue
+        }
+        let many = GlidePersonal()
+        for i in 0..<(GlidePersonal.maxWords + 400) {
+          many.learn(numberedWord(i), typed: "", weight: 1 + (i % 3), day: 100 + (i % 7))
+        }
+        XCTAssertEqual(String(many.size), cols[1], "words kept when there are more than fit")
+        XCTAssertEqual(fnv(many.serialize()), cols[2], "checksum when there are more than fit")
+      case "D":
+        guard cols.count >= 7, !cols[1].isEmpty else {
+          XCTFail("Bad line about the owner's words: \(rawLine)")
+          continue
+        }
+        if mine.version != wordsVersion {
+          dec.setPersonal(mine.snapshot())
+          wordsVersion = mine.version
+        }
+        strokes += 1
+        let got = VaramozhiKeyboardTests.glideLists(dec, cols[1], cols[2], cols[3] == "1")
+        let what = "glide '\(cols[1])' after '\(cols[2])' with the owner's words"
+        XCTAssertEqual(got[0], cols[4], "continue by default, \(what)")
+        XCTAssertTrue(
+          sameBytes(got[1], cols[5]),
+          "new-word list, \(what): expected [\(cols[5])], got [\(got[1])]"
+        )
+        XCTAssertTrue(
+          sameBytes(got[2], cols[6]),
+          "continuation list, \(what): expected [\(cols[6])], got [\(got[2])]"
+        )
+      default:
+        XCTFail("Unknown kind of line about the owner's words: \(rawLine)")
+      }
+    }
+    XCTAssertGreaterThan(lines, 0, "personal_golden.tsv has no lines")
+    XCTAssertGreaterThan(strokes, 0, "personal_golden.tsv has no strokes")
+
+    // Forgotten again: suggestions are what they were.
+    dec.setPersonal(GlidePersonal.Snapshot.empty)
+    for i in 0..<plainStrokes.count {
+      let before = plainBefore[i]
+      let after = VaramozhiKeyboardTests.glideLists(dec, plainStrokes[i], "", false)
+      let what = "glide '\(plainStrokes[i])' once the words are forgotten"
+      XCTAssertEqual(after[0], before[0], "continue by default, \(what)")
+      XCTAssertTrue(sameBytes(after[1], before[1]), "new-word list, \(what)")
+      XCTAssertTrue(sameBytes(after[2], before[2]), "continuation list, \(what)")
+    }
+  }
+
+  // The letter keys as the Android GlideDecoderTest.java lays them out, in key-width units.
+  private static let glideKeyRows = ["qwertyuiop", "asdfghjkl", "zxcvbnm"]
+  private static let glideKeyRowX: [Float] = [0.5, 1.0, 2.0]
+
+  private static func glideKeyCenter(_ ch: Character) -> (Float, Float) {
+    for (r, row) in glideKeyRows.enumerated() {
+      if let idx = row.firstIndex(of: ch) {
+        return (glideKeyRowX[r] + Float(row.distance(from: row.startIndex, to: idx)), Float(r))
+      }
+    }
+    XCTFail("Not a letter key: \(ch)")
+    return (0, 0)
+  }
+
+  /// Straight segments between key centers, sampled about every 0.15 key widths. This is
+  /// stroke() of the Android GlideDecoderTest.java, point for point.
+  private static func glideStroke(_ strokeKeys: String) -> ([Float], [Float]) {
+    let chars = Array(strokeKeys)
+    var xs: [Float] = []
+    var ys: [Float] = []
+    if chars.isEmpty {
+      return (xs, ys)
+    }
+    for i in 0..<(chars.count - 1) {
+      let a = glideKeyCenter(chars[i])
+      let b = glideKeyCenter(chars[i + 1])
+      let dx = b.0 - a.0
+      let dy = b.1 - a.1
+      let d = (dx * dx + dy * dy).squareRoot()
+      let steps = max(2, Int(d / 0.15 + 0.5))
+      for k in 0..<steps {
+        let t = Float(k) / Float(steps)
+        xs.append(a.0 + t * dx)
+        ys.append(a.1 + t * dy)
+      }
+    }
+    let last = glideKeyCenter(chars[chars.count - 1])
+    xs.append(last.0)
+    ys.append(last.1)
+    return (xs, ys)
+  }
+
+  /// One stroke decoded and written out as a line of the golden files has it: whether it
+  /// continues by default (1 or 0), the new-word list and the continuation list.
+  private static func glideLists(
+    _ dec: GlideDecoder, _ strokeKeys: String, _ left: String, _ chunking: Bool
+  ) -> [String] {
+    let (xs, ys) = glideStroke(strokeKeys)
+    let got = dec.decode(
+      xs: xs, ys: ys, startChar: strokeKeys.first, endChar: strokeKeys.last,
+      left: left, chunking: chunking, maxResults: 24
+    )
+    let gotSpace = got.space.prefix(6).map { $0.text }.joined(separator: "|")
+    let gotJoin = got.join.prefix(6).map { "\($0.text):\($0.deleteLeft)" }
+      .joined(separator: "|")
+    return [got.preferJoin ? "1" : "0", gotSpace, gotJoin]
   }
 }

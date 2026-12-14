@@ -29,7 +29,6 @@ import Foundation
 final class GlideDecoder {
   static let resampleN = 28
   private static let maxKeyLen = 28
-  private static let qIdx = 16 // 'q' - 'a'
   /// Java's `Integer.MAX_VALUE`, which the searches use for "nothing yet".
   private static let intMax = Int(Int32.max)
 
@@ -72,12 +71,14 @@ final class GlideDecoder {
   private static let unknownInflect16 = 22 // an unlisted word taking an ending
 
   // Costs in sixteenths of a nat.
-  private static let geo16 = 640 // one unit of geometric mismatch = 40 nats
+  // One unit of geometric mismatch costs 30 nats. It was 40 until a hurried hand was measured:
+  // a lower price keeps the intended word in the list when the stroke strays.
+  private static let geo16 = 480
   private static let passBase16 = 11 // using a key the stroke only passed over
   private static let passDist16: Float = 64
   private static let anchorDist16: Float = 96 // a turn that missed the key center
   private static let skipCorner16 = 144 // a reading that ignores a turn
-  private static let missCorner16 = 96 // a known word that does not explain a turn
+  private static let missCorner16 = 48 // a known word that does not explain a turn
   private static let oov16 = 40 // a reading that is not a known word
   private static let fragment16 = 20 // a reading meant as part of a longer word
   private static let chunk16 = 48 // starting a word with a stroke that stops partway
@@ -102,11 +103,35 @@ final class GlideDecoder {
   private static let fineMax = 240
   private static let arm = 3
   private static let cosCorner: Float = 0.7431 // a turn of 42 degrees or more
-  private static let visitR2: Float = 0.62 * 0.62
+  private static let visitR2: Float = 0.75 * 0.75 // a key the stroke came this close to
   private static let anchorR2: Float = 1.05 * 1.05
   private static let nearR2: Float = 1.1 * 1.1 // a word's letter must come this close
   private static let mergeWindow = 5
   private static let maxEvents = 96
+
+  // How a known word's path is compared with the stroke (distances in key widths).
+  private static let locW: Float = 0.62 // weight of point-by-point distance
+  private static let shapeW: Float = 0.38 // weight of the difference in shape alone
+  private static let lenW: Float = 0.25 // weight of the difference in length
+  private static let vertexFree: Float = 0.65 // a letter may be this far from the stroke
+  private static let vertexW: Float = 0.85
+  private static let vertexReject: Float = 1.25
+  private static let cornerFree: Float = 0.75 // a turn may be this far from every letter
+  private static let cornerW: Float = 0.9
+  private static let missReject: Float = 1.45
+  private static let minLenRatio: Float = 0.45 // path length over stroke length
+  private static let maxLenRatio: Float = 2.15
+  // A finger turns a little before it reaches a letter. A word's path is compared as it stands
+  // and again with each inner letter pulled this far towards the middle of its neighbours, and
+  // the better fit counts: an exact stroke loses nothing, a rounded one is forgiven.
+  private static let cutAllow: Float = 0.25
+  // The second comparison is skipped for a word that already fits this well, or that misses
+  // the reject line by more than rounding its turns could make up.
+  private static let cutNoNeed16 = 12
+  private static let cutReach16 = 200
+  // A turn is explained by a word's letter this near to it; 0 asks for one of the three
+  // letters nearest the turn instead.
+  private static let explainR: Float = 1.0
 
   private static let evPass = 0
   private static let evCorner = 1
@@ -140,6 +165,10 @@ final class GlideDecoder {
   ]
   private static let afterMOther16 = 16 // any other consonant: a compound (വേഷവിധാനം)
   private static let lmJunkPerChar16 = 46 // unbacked text this improbable is noise
+  // A stroke that continues the start of one of the owner's own words: cheap, a little dearer
+  // for a word used less, and a little more when the word is not yet finished.
+  private static let personalJoin16 = 12
+  private static let personalMore16 = 8
   /// The empty text (Java's `""`).
   private static let noText: [UInt16] = []
 
@@ -152,6 +181,15 @@ final class GlideDecoder {
     let deleteLeft: Int
     /// True to attach to the previous text, false to start a new word after a space.
     let attach: Bool
+    /// The keys this reading of the stroke passes, as lowercase letters (yasarinte).
+    let keys: String
+
+    init(text: String, deleteLeft: Int, attach: Bool, keys: String = "") {
+      self.text = text
+      self.deleteLeft = deleteLeft
+      self.attach = attach
+      self.keys = keys
+    }
   }
 
   /// Both readings of one stroke.
@@ -231,13 +269,19 @@ final class GlideDecoder {
     let cost: Int
     /// True when a known word, stem or ending backs this text.
     let known: Bool
+    /// The keys this reading passes, as letter numbers.
+    let keys: [UInt8]
 
-    init(_ text: [UInt16], _ deleteLeft: Int, _ fit: Int, _ prior: Int, _ known: Bool) {
+    init(
+      _ text: [UInt16], _ deleteLeft: Int, _ fit: Int, _ prior: Int, _ known: Bool,
+      _ keys: [UInt8]
+    ) {
       self.text = text
       self.deleteLeft = deleteLeft
       self.fit = fit
       self.cost = fit + prior
       self.known = known
+      self.keys = keys
     }
   }
 
@@ -253,6 +297,8 @@ final class GlideDecoder {
     var tNormY = [Float](repeating: 0, count: GlideDecoder.resampleN)
     var rawKX = [Float](repeating: 0, count: GlideDecoder.maxKeyLen)
     var rawKY = [Float](repeating: 0, count: GlideDecoder.maxKeyLen)
+    var cutKX = [Float](repeating: 0, count: GlideDecoder.maxKeyLen)
+    var cutKY = [Float](repeating: 0, count: GlideDecoder.maxKeyLen)
     var keyBuf = [UInt8](repeating: 0, count: GlideDecoder.maxKeyLen + 4)
     var minKeyDist = [Float](repeating: 0, count: 26)
     /// For each key, the fine-path positions that pass within reach of it, in order.
@@ -277,6 +323,8 @@ final class GlideDecoder {
     var evAltN = [Int](repeating: 0, count: GlideDecoder.maxEvents)
     var evAltKey = [[Int]](repeating: [Int](repeating: 0, count: 3), count: GlideDecoder.maxEvents)
     var evAltCost = [[Int]](repeating: [Int](repeating: 0, count: 3), count: GlideDecoder.maxEvents)
+    /// For a turn, its place in `cornerPos`.
+    var evCorner = [Int](repeating: 0, count: GlideDecoder.maxEvents)
   }
 
   // Key centers in key-width units; the view overwrites the defaults with the real layout.
@@ -345,6 +393,11 @@ final class GlideDecoder {
   private(set) var suffixCount = 0
   private var pieceCount = 0
 
+  /// The owner's own words; see `GlidePersonal`.
+  private var personal = GlidePersonal.Snapshot.empty
+  /// Set by `personalPrefixCost`: the text is a whole word of the owner's, not a start.
+  private var personalExact = false
+
   private init() {
     let rows = ["qwertyuiop", "asdfghjkl", "zxcvbnm"]
     let xOffsets: [Float] = [0.5, 1.0, 2.0]
@@ -387,6 +440,11 @@ final class GlideDecoder {
         keyPairDist[j][idx] = d
       }
     }
+  }
+
+  /// Makes suggestions lean towards the owner's own words; pass the empty snapshot for none.
+  func setPersonal(_ snapshot: GlidePersonal.Snapshot?) {
+    personal = snapshot ?? GlidePersonal.Snapshot.empty
   }
 
   var unitCount: Int {
@@ -773,6 +831,7 @@ final class GlideDecoder {
 
     let leftText = cleanLeft(Array(left.utf16))
     let canJoin = !leftText.isEmpty
+    let hasPersonal = personal.words.count > 0
 
     var spaceMap: [[UInt16]: Scored] = [:]
     spaceMap.reserveCapacity(64)
@@ -786,6 +845,10 @@ final class GlideDecoder {
     scoreLexiconEndings(s, startIdx, endIdx, &known)
     scoreStemSuffix(s, startIdx, endIdx, &known)
     scoreNameParts(s, startIdx, endIdx, &known)
+    if hasPersonal {
+      scorePersonal(s, startIdx, endIdx, &known)
+      preferPersonal(&known)
+    }
     for i in 0..<known.count {
       Self.putBetter(&spaceMap, known[i])
     }
@@ -824,10 +887,18 @@ final class GlideDecoder {
           backed = true
         }
       }
+      if hasPersonal {
+        // One of the owner's own words, or the first piece of one.
+        let own = personalPrefixCost(r.text, Self.noText)
+        if own >= 0 {
+          prior = min(prior, own + (personalExact ? 0 : Self.chunk16))
+          backed = true
+        }
+      }
       if !backed && r.lm > Self.lmJunkPerChar16 * (r.text.count + 1) {
         continue
       }
-      Self.putBetter(&spaceMap, Scored(r.text, 0, geo + r.extra, prior, backed))
+      Self.putBetter(&spaceMap, Scored(r.text, 0, geo + r.extra, prior, backed, r.keys))
     }
 
     // 3. The same stroke as a continuation of the text before the cursor.
@@ -847,11 +918,15 @@ final class GlideDecoder {
         }
         let del = r.deleteLeft
         joinBacked = false
-        let prior = joinPrior(leftText, del, kept[del], keptMass[del], r.text, r.lm)
+        var prior = joinPrior(leftText, del, kept[del], keptMass[del], r.text, r.lm)
+        if hasPersonal {
+          prior = min(prior, personalJoinCost(kept[del], r.text))
+        }
         if !joinBacked && r.lm > Self.lmJunkPerChar16 * (r.text.count + 1) {
           continue
         }
-        Self.putBetter(&joinMap, Scored(r.text, del, geo + r.extra, prior, joinBacked))
+        Self.putBetter(
+          &joinMap, Scored(r.text, del, geo + r.extra, prior, joinBacked, r.keys))
       }
       // A whole known word can also be joined on, as the second half of a compound. Words that
       // start with a vowel letter cannot: inside a word that vowel is written as a sign.
@@ -872,9 +947,12 @@ final class GlideDecoder {
         let own = k.cost - k.fit
         let lm = lmCostOfText(histLeft, k.text)
         joinBacked = false
-        let prior = joinPrior(leftText, 0, kept[0], keptMass[0], k.text, lm)
-        Self.putBetter(
-          &joinMap, Scored(k.text, 0, k.fit, min(prior, own + Self.compound16), true))
+        var prior = joinPrior(leftText, 0, kept[0], keptMass[0], k.text, lm)
+        prior = min(prior, own + Self.compound16)
+        if hasPersonal {
+          prior = min(prior, personalJoinCost(kept[0], k.text))
+        }
+        Self.putBetter(&joinMap, Scored(k.text, 0, k.fit, prior, true, k.keys))
       }
     }
 
@@ -890,6 +968,10 @@ final class GlideDecoder {
         preferJoin = true
       } else {
         var pEnd = wordEndProbability(leftText)
+        if hasPersonal && personalPrefixCost(leftText, Self.noText) >= 0 {
+          // The owner's own word is finished; the start of one of them is not.
+          pEnd = personalExact ? max(pEnd, 0.5) : min(pEnd, 0.25)
+        }
         if chunking {
           pEnd *= Self.chunkingEndFactor
         }
@@ -902,21 +984,36 @@ final class GlideDecoder {
     var spaceOut: [Candidate] = []
     spaceOut.reserveCapacity(spaceList.count)
     for i in 0..<spaceList.count {
+      let sc = spaceList[i]
       spaceOut.append(
-        Candidate(text: Self.string(spaceList[i].text), deleteLeft: 0, attach: false))
+        Candidate(
+          text: Self.string(sc.text), deleteLeft: 0, attach: false,
+          keys: Self.keyLetters(sc.keys)))
     }
     var joinOut: [Candidate] = []
     joinOut.reserveCapacity(joinList.count)
     for i in 0..<joinList.count {
       let sc = joinList[i]
       joinOut.append(
-        Candidate(text: Self.string(sc.text), deleteLeft: sc.deleteLeft, attach: true))
+        Candidate(
+          text: Self.string(sc.text), deleteLeft: sc.deleteLeft, attach: true,
+          keys: Self.keyLetters(sc.keys)))
     }
     return Result(space: spaceOut, join: joinOut, preferJoin: preferJoin)
   }
 
-  /// Java's BY_COST comparator as a strict "comes before": a total order, so the sort does not
-  /// depend on being stable.
+  /// The keys of a reading as lowercase letters: letter number 0 is a, 25 is z.
+  private static func keyLetters(_ keys: [UInt8]) -> String {
+    var out = [UInt8](repeating: 0, count: keys.count)
+    for i in 0..<out.count {
+      out[i] = 97 &+ keys[i] // 97 is 'a'
+    }
+    return String(decoding: out, as: UTF8.self)
+  }
+
+  /// Java's BY_COST comparator as a strict "comes before". Two entries it does not tell apart
+  /// have the same text and cost and can differ only in their keys; Swift's sort is stable, as
+  /// Java's is, so such entries keep their order on both platforms.
   private static func byCost(_ a: Scored, _ b: Scored) -> Bool {
     if a.cost != b.cost {
       return a.cost < b.cost
@@ -1016,13 +1113,13 @@ final class GlideDecoder {
     if let ch = pinned, let unit = ch.lowercased().utf16.first {
       lo = unit
     }
-    if lo >= 97 && lo <= 122 && lo != 113 && keyValid[Int(lo) - 97] {
+    if lo >= 97 && lo <= 122 && keyValid[Int(lo) - 97] {
       return Int(lo) - 97
     }
     var best = -1
     var bestD: Float = 2.5 * 2.5
     for i in 0..<26 {
-      if !keyValid[i] || i == Self.qIdx {
+      if !keyValid[i] {
         continue
       }
       let dx = keyX[i] - x
@@ -1113,7 +1210,7 @@ final class GlideDecoder {
       var costs = [Int](repeating: 0, count: 3)
       var d2s = [Float](repeating: 0, count: 3)
       for k in 0..<26 {
-        if !keyValid[k] || k == Self.qIdx {
+        if !keyValid[k] {
           continue
         }
         let dx = keyX[k] - px
@@ -1152,6 +1249,7 @@ final class GlideDecoder {
       s.evPos[n] = pos
       s.evKind[n] = Self.evCorner
       s.evAltN[n] = altN
+      s.evCorner[n] = ci
       n += 1
     }
     let cornerEnd = n
@@ -1161,7 +1259,7 @@ final class GlideDecoder {
       if n >= Self.maxEvents - 1 {
         break
       }
-      if !keyValid[k] || k == Self.qIdx {
+      if !keyValid[k] {
         continue
       }
       var inside = false
@@ -1228,6 +1326,7 @@ final class GlideDecoder {
       let pos = s.evPos[i]
       let kind = s.evKind[i]
       let altN = s.evAltN[i]
+      let corner = s.evCorner[i]
       let keys = s.evAltKey[i]
       let costs = s.evAltCost[i]
       var j = i - 1
@@ -1235,6 +1334,7 @@ final class GlideDecoder {
         s.evPos[j + 1] = s.evPos[j]
         s.evKind[j + 1] = s.evKind[j]
         s.evAltN[j + 1] = s.evAltN[j]
+        s.evCorner[j + 1] = s.evCorner[j]
         s.evAltKey[j + 1] = s.evAltKey[j]
         s.evAltCost[j + 1] = s.evAltCost[j]
         j -= 1
@@ -1242,6 +1342,7 @@ final class GlideDecoder {
       s.evPos[j + 1] = pos
       s.evKind[j + 1] = kind
       s.evAltN[j + 1] = altN
+      s.evCorner[j + 1] = corner
       s.evAltKey[j + 1] = keys
       s.evAltCost[j + 1] = costs
     }
@@ -1254,7 +1355,7 @@ final class GlideDecoder {
     }
     for i in 0..<s.fineN {
       for k in 0..<26 {
-        if !keyValid[k] || k == Self.qIdx {
+        if !keyValid[k] {
           continue
         }
         let dx = s.fX[i] - keyX[k]
@@ -1365,7 +1466,9 @@ final class GlideDecoder {
         continue // too far behind the best word so far to ever be shown
       }
       best = min(best, fit + prior)
-      out.append(Scored(Array(wPool[Int(wOff[w])..<Int(wOff[w + 1])]), 0, fit, prior, true))
+      let word: [UInt16] = Array(wPool[Int(wOff[w])..<Int(wOff[w + 1])])
+      let used: [UInt8] = Array(tKeys[off..<(off + len)])
+      out.append(Scored(word, 0, fit, prior, true, used))
     }
   }
 
@@ -1503,6 +1606,7 @@ final class GlideDecoder {
             word = wordText
           }
           let n = wordText.count
+          let used: [UInt8] = Array(s.keyBuf[0..<len])
           if kind == Self.kChillu && wordText[n - 1] == 0x0D7C {
             let rra = (Int(wFlags[w]) & Self.wfOpensRra) != 0
             let stem = Array(wordText[0..<(n - 1)])
@@ -1514,10 +1618,11 @@ final class GlideDecoder {
             var unusualText = stem
             unusualText.append(unusual)
             unusualText.append(contentsOf: sf.ml)
-            out.append(Scored(usualText, 0, fit, prior, true))
-            out.append(Scored(unusualText, 0, fit, prior + Self.unusualOpening16, true))
+            out.append(Scored(usualText, 0, fit, prior, true, used))
+            out.append(Scored(unusualText, 0, fit, prior + Self.unusualOpening16, true, used))
           } else {
-            out.append(Scored(Self.attach(wordText, kind, cls, sf.ml), 0, fit, prior, true))
+            let text = Self.attach(wordText, kind, cls, sf.ml)
+            out.append(Scored(text, 0, fit, prior, true, used))
           }
           best = min(best, fit + prior)
         }
@@ -1659,7 +1764,8 @@ final class GlideDecoder {
         if fit < 0 {
           continue
         }
-        out.append(Scored(st.ml + sf.ml, 0, fit, st.cost + sf.cost + Self.l2_16, true))
+        let used: [UInt8] = Array(s.keyBuf[0..<len])
+        out.append(Scored(st.ml + sf.ml, 0, fit, st.cost + sf.cost + Self.l2_16, true, used))
       }
     }
   }
@@ -1688,9 +1794,113 @@ final class GlideDecoder {
         if fit < 0 {
           continue
         }
-        out.append(Scored(lp.ml + rp.ml, 0, fit, lp.cost + rp.cost + Self.nameParts16, true))
+        let used: [UInt8] = Array(s.keyBuf[0..<len])
+        out.append(
+          Scored(lp.ml + rp.ml, 0, fit, lp.cost + rp.cost + Self.nameParts16, true, used))
       }
     }
+  }
+
+  // ---------------------------------------------------------------------------------------------
+  // The owner's own words
+  // ---------------------------------------------------------------------------------------------
+
+  /// The owner's words whose keys start and end on the touched keys, compared like known words.
+  private func scorePersonal(_ s: Stroke, _ startIdx: Int, _ endIdx: Int, _ out: inout [Scored]) {
+    let p = personal
+    for i in 0..<p.words.count {
+      // nil stands for Java's null: the keys of this word are not known.
+      guard let keys = p.keys[i] else {
+        continue
+      }
+      // Java reads keys[0] without asking for a length; a key string shorter than two letters
+      // never comes out of GlidePersonal and never fits a stroke, so it is skipped here.
+      if keys.count < 2 || keys.count > Self.maxKeyLen || Int(keys[0]) != startIdx
+        || Int(keys[keys.count - 1]) != endIdx
+      {
+        continue
+      }
+      if !visitsInOrder(keys, 0, keys.count - 1, s) {
+        continue
+      }
+      let fit = fitCost(keys, keys.count, s)
+      if fit < 0 {
+        continue
+      }
+      out.append(Scored(p.words[i], 0, fit, p.cost[i], true, keys))
+    }
+  }
+
+  /// A known word the owner uses is at least as likely as their use of it says.
+  private func preferPersonal(_ known: inout [Scored]) {
+    for i in 0..<known.count {
+      let k = known[i]
+      let at = personalIndex(k.text)
+      if at >= 0 && personal.cost[at] < k.cost - k.fit {
+        known[i] = Scored(k.text, k.deleteLeft, k.fit, personal.cost[at], true, k.keys)
+      }
+    }
+  }
+
+  /// Index of `text` among the owner's words, or -1.
+  private func personalIndex(_ text: [UInt16]) -> Int {
+    let words = personal.words
+    var lo = 0
+    var hi = words.count - 1
+    while lo <= hi {
+      let mid = (lo + hi) >> 1
+      let c = Self.compareText(words[mid], text)
+      if c < 0 {
+        lo = mid + 1
+      } else if c > 0 {
+        hi = mid - 1
+      } else {
+        return mid
+      }
+    }
+    return -1
+  }
+
+  /// Cost of the cheapest of the owner's words that starts with `a + b`, or -1 when none
+  /// does. Sets `personalExact` when one of them is exactly `a + b`.
+  private func personalPrefixCost(_ a: [UInt16], _ b: [UInt16]) -> Int {
+    personalExact = false
+    let words = personal.words
+    let q: [UInt16] = b.isEmpty ? a : a + b
+    var lo = 0
+    var hi = words.count
+    while lo < hi {
+      let mid = (lo + hi) >> 1
+      if Self.compareText(words[mid], q) < 0 {
+        lo = mid + 1
+      } else {
+        hi = mid
+      }
+    }
+    var best = -1
+    var i = lo
+    while i < words.count && i < lo + 64 && Self.startsWith(words[i], q) {
+      if words[i].count == q.count {
+        personalExact = true
+      }
+      if best < 0 || personal.cost[i] < best {
+        best = personal.cost[i]
+      }
+      i += 1
+    }
+    return best
+  }
+
+  /// Cost of continuing `kept` with `text` when that spells one of the owner's words
+  /// or the start of one; a cost no continuation ever beats otherwise. Marks the continuation as
+  /// backed.
+  private func personalJoinCost(_ kept: [UInt16], _ text: [UInt16]) -> Int {
+    let own = personalPrefixCost(kept, text)
+    if own < 0 {
+      return Self.intMax
+    }
+    joinBacked = true
+    return Self.personalJoin16 + own / 8 + (personalExact ? 0 : Self.personalMore16)
   }
 
   /// Concatenates two key strings, merging a repeated letter at the seam; -1 if too long.
@@ -1729,16 +1939,28 @@ final class GlideDecoder {
         continue
       }
       var found = -1
-      var j = from
-      while j < len && found < 0 {
-        let key = Int(keys[j])
-        for a in 0..<s.evAltN[e] {
-          if s.evAltKey[e][a] == key {
+      if Self.explainR > 0 {
+        let dists = s.cornerKeyDist[s.evCorner[e]]
+        var j = from
+        while j < len {
+          if dists[Int(keys[j])] <= Self.explainR {
             found = j
             break
           }
+          j += 1
         }
-        j += 1
+      } else {
+        var j = from
+        while j < len && found < 0 {
+          let key = Int(keys[j])
+          for a in 0..<s.evAltN[e] {
+            if s.evAltKey[e][a] == key {
+              found = j
+              break
+            }
+          }
+          j += 1
+        }
       }
       if found >= 0 {
         from = found
@@ -1766,18 +1988,18 @@ final class GlideDecoder {
         tmplLen += keyPairDist[Int(keys[k - 1])][idx]
         if k < len - 1 {
           let d = min(s.minKeyDist[idx], 2.5) // beyond reach counts as 2.5 keys away
-          if d > 0.65 {
-            vertexMiss += d - 0.65
+          if d > Self.vertexFree {
+            vertexMiss += d - Self.vertexFree
           }
         }
       }
     }
-    if tmplLen < s.strokeLen * 0.45 || tmplLen > s.strokeLen * 2.15 {
+    if tmplLen < s.strokeLen * Self.minLenRatio || tmplLen > s.strokeLen * Self.maxLenRatio {
       return -1
     }
     if len > 2 {
-      vertexMiss = vertexMiss / Float(len - 2) * 0.85
-      if vertexMiss > 1.25 {
+      vertexMiss = vertexMiss / Float(len - 2) * Self.vertexW
+      if vertexMiss > Self.vertexReject {
         return -1
       }
     }
@@ -1791,18 +2013,58 @@ final class GlideDecoder {
           minD = d
         }
       }
-      if minD > 0.75 {
-        cornerMiss += minD - 0.75
+      if minD > Self.cornerFree {
+        cornerMiss += minD - Self.cornerFree
       }
     }
     if s.cornerCount > 0 {
-      cornerMiss = cornerMiss / Float(s.cornerCount) * 0.9
-      if vertexMiss + cornerMiss > 1.45 {
+      cornerMiss = cornerMiss / Float(s.cornerCount) * Self.cornerW
+      if vertexMiss + cornerMiss > Self.missReject {
         return -1
       }
     }
 
     _ = Self.resample(s.rawKX, s.rawKY, len, &s.tX, &s.tY, Self.resampleN)
+    var path = pathMismatch(s, tmplLen)
+    if Self.cutAllow > 0 && len > 2 {
+      let whole: Float = (path + vertexMiss + cornerMiss) * Float(Self.geo16)
+      if whole > Float(Self.cutNoNeed16) && whole <= Float(Self.rejectFit16 + Self.cutReach16) {
+        // The same letters with the turns rounded: each inner letter moves towards the middle
+        // of the letters before and after it (as they stand, not as already moved).
+        let last = len - 1
+        s.cutKX[0] = s.rawKX[0]
+        s.cutKY[0] = s.rawKY[0]
+        s.cutKX[last] = s.rawKX[last]
+        s.cutKY[last] = s.rawKY[last]
+        for k in stride(from: 1, to: last, by: 1) {
+          var curX = s.rawKX[k]
+          var curY = s.rawKY[k]
+          let mx: Float = (s.rawKX[k - 1] + s.rawKX[k + 1]) / 2 - curX
+          let my: Float = (s.rawKY[k - 1] + s.rawKY[k + 1]) / 2 - curY
+          let reach = Self.dist(mx, my)
+          if reach > 0.001 {
+            let move: Float = min(reach, Self.cutAllow) / reach
+            curX += move * mx
+            curY += move * my
+          }
+          s.cutKX[k] = curX
+          s.cutKY[k] = curY
+        }
+        let cutLen = Self.resample(s.cutKX, s.cutKY, len, &s.tX, &s.tY, Self.resampleN)
+        let rounded = pathMismatch(s, cutLen)
+        if rounded < path {
+          path = rounded
+        }
+      }
+    }
+    let geo: Float = path + vertexMiss + cornerMiss
+    let cost = Self.toInt(geo * Float(Self.geo16) + 0.5)
+    return cost > Self.rejectFit16 ? -1 : cost
+  }
+
+  /// How far the stroke is from the path now resampled into the stroke's template points: the
+  /// distance point by point, the difference in shape alone, and the difference in length.
+  private func pathMismatch(_ s: Stroke, _ pathLen: Float) -> Float {
     Self.normalizeShape(s.tX, s.tY, &s.tNormX, &s.tNormY)
     var locSum: Float = 0
     var shapeSum: Float = 0
@@ -1813,12 +2075,10 @@ final class GlideDecoder {
     }
     let locDist = locSum / Float(Self.resampleN + 1)
     let shapeDist = shapeSum / Float(Self.resampleN)
-    let lenGap: Float = abs(s.strokeLen - tmplLen)
+    let lenGap: Float = abs(s.strokeLen - pathLen)
     let lenBase: Float = max(1, s.strokeLen)
-    let lenPen: Float = 0.25 * lenGap / lenBase
-    let geo: Float = 0.62 * locDist + 0.38 * shapeDist + lenPen + vertexMiss + cornerMiss
-    let cost = Self.toInt(geo * Float(Self.geo16) + 0.5)
-    return cost > Self.rejectFit16 ? -1 : cost
+    let lenPen: Float = Self.lenW * lenGap / lenBase
+    return Self.locW * locDist + Self.shapeW * shapeDist + lenPen
   }
 
   // ---------------------------------------------------------------------------------------------
@@ -1878,7 +2138,7 @@ final class GlideDecoder {
       default:
         back = false
       }
-      sandhiGroup(&seeds, left, 0, [[0x0D2F], [0x0D35]], back ? 1 : 2)
+      sandhiGroup(&seeds, left, 0, [[0x0D2F], [0x0D35]], back ? 2 : 1)
     }
     return seeds
   }
@@ -2662,7 +2922,7 @@ final class GlideDecoder {
   ) -> Int {
     let w = findWord(word)
     if w < 0 {
-      return -1
+      return personalWithEnding(word, kindA, kindB, endingCost, opened)
     }
     let kind = Int(wKind[w])
     if kind != kindA && kind != kindB {
@@ -2671,6 +2931,30 @@ final class GlideDecoder {
     var c = Int(wCost[w]) + Int(wInfl[w]) + endingCost + Self.l2_16
     if opened == 0x0D30 || opened == 0x0D31 {
       let rra = (Int(wFlags[w]) & Self.wfOpensRra) != 0
+      if (opened == 0x0D31) != rra {
+        c += Self.unusualOpening16
+      }
+    }
+    return c
+  }
+
+  /// The same for one of the owner's own words, which takes endings as any unlisted word does.
+  private func personalWithEnding(
+    _ word: [UInt16], _ kindA: Int, _ kindB: Int, _ endingCost: Int, _ opened: UInt16
+  ) -> Int {
+    let n = word.count
+    let at = (n >= 2 && personal.words.count > 0) ? personalIndex(word) : -1
+    if at < 0 {
+      return -1
+    }
+    let before2: UInt16 = n >= 3 ? word[n - 3] : 0
+    let kind = Self.kindOf(word[n - 1], word[n - 2], before2)
+    if kind != kindA && kind != kindB {
+      return -1
+    }
+    var c = personal.cost[at] + Self.unknownInflect16 + endingCost + Self.l2_16
+    if opened == 0x0D30 || opened == 0x0D31 {
+      let rra = !Self.endsLikeNativePlural(word)
       if (opened == 0x0D31) != rra {
         c += Self.unusualOpening16
       }
@@ -2845,6 +3129,19 @@ final class GlideDecoder {
       }
     }
     return a.count - b.count
+  }
+
+  /// Java's `String.startsWith`.
+  private static func startsWith(_ text: [UInt16], _ start: [UInt16]) -> Bool {
+    if text.count < start.count {
+      return false
+    }
+    for i in 0..<start.count {
+      if text[i] != start[i] {
+        return false
+      }
+    }
+    return true
   }
 
   /// Java's `String.endsWith`.

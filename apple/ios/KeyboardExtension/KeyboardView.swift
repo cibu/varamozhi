@@ -20,12 +20,20 @@ protocol KeyboardViewDelegate: AnyObject {
   func keyboardDidChangeSettings(_ settings: KeyboardSettings)
   /// The keyboard toggled its inline settings page and needs its height updated.
   func keyboardDidChangeHeight()
+  /// How many of the owner's words the keyboard has learned.
+  func keyboardLearnedWordCount() -> Int
+  /// Forgets every learned word.
+  func keyboardDidForgetLearnedWords()
 }
 
 /// Compact QWERTY, 4-pane Malayalam symbols, sticky 4x9 diagonal-shaded Malayalam long-press
 /// picker, an upward Shift flick, and full-pane glide suggestions. Theme, keycap shape, sizes,
 /// colors and fonts come from `KeyboardSettings`, and row layout from `KeyGeometry`; touching and
 /// holding `1#൧` opens `SettingsPanel` above the keys as a live preview.
+///
+/// On the letter and symbol pages a tap counts on the keycap and a little beyond it, not on the
+/// whole of the key's share of the keyboard; a glide reads its path from those shares. The
+/// letters glided so far are shown by a `GlideSignView` laid over the keys.
 final class KeyboardView: UIView {
   weak var delegate: KeyboardViewDelegate?
 
@@ -48,10 +56,29 @@ final class KeyboardView: UIView {
 
   private static let maxGlideCandidates = 24
 
+  /// A tap counts on the keycap and a little beyond it: this share of the cap's height on every
+  /// side, and never past the middle of the gap to the next key. A smaller cap asks for a more
+  /// exact touch and a larger one forgives more. Example: a round cap 28 across takes taps up to
+  /// 4.2 outside its edge.
+  static let hitGrow: CGFloat = 0.15
+
+  /// The q key shows ് small at its corner on a cap at least this wide and tall, else ് alone.
+  private static let qHintMinSide: CGFloat = 24.5
+
+  /// What the glide letters show while they are being placed in the settings.
+  private static let glideSample = "varamozhi"
+
+  /// How solid the sample letters are while they lie over the settings page's own controls.
+  private static let ghostStrength: CGFloat = 0.38
+
+  /// Space the glide letters keep from the top and the bottom of the keyboard.
+  private static let glideTopMin: CGFloat = 2
+  private static let glideBottomMin: CGFloat = 3
+
   // The one flick: a short stroke straight up types the Shift form of the key (t↑ ട്, n↑ ൺ,
   // a↑ ആ, k↑ ക്ക്). Every other movement is a glide, so the two never compete.
   private static let flickUp: [String: MalayalamPickerCatalog.Alt] = [
-    "`": .init(label: "~", text: "~", direct: false),
+    "q": .init(label: "ഖ്", text: "Q", direct: false),
     "a": .init(label: "ആ", text: "A", direct: false),
     "e": .init(label: "ഏ", text: "E", direct: false),
     "i": .init(label: "ഈ", text: "I", direct: false),
@@ -89,8 +116,14 @@ final class KeyboardView: UIView {
     let glideCand: GlideDecoder.Candidate?
     let weight: CGFloat
     let special: Bool
+    /// A small sign drawn at the cap's upper right when there is room (് on q), or nil.
+    var corner: String?
+    /// The key itself: as tall as its row and as wide as its slot less the gap.
     var bounds: CGRect = .zero
+    /// Where a tap counts for this key: the keycap and a little beyond it.
     var hitBounds: CGRect = .zero
+    /// The key's whole share of the keyboard, out to the middle of the gaps around it.
+    var cellBounds: CGRect = .zero
 
     init(
       code: KeyCode,
@@ -160,6 +193,8 @@ final class KeyboardView: UIView {
 
   // Flick & Glide gesture state
   private var gestureStartKey: Key?
+  /// True when the touch began on a keycap; one that began between caps can only glide.
+  private var gestureFromCap = false
   private var gestureDownPt: CGPoint = .zero
   private var lastTouchPt: CGPoint = .zero
   private var gesturePathLen: CGFloat = 0
@@ -173,6 +208,8 @@ final class KeyboardView: UIView {
   private var glideVisitedKeys = Set<String>()
   private var glidePreviewText: String?
   private var lastUnitW: CGFloat = 36
+  // The glide letters are a view of their own, which outlives the touch so that it can fade away.
+  private var glideSign: GlideSignView?
 
   override init(frame: CGRect) {
     super.init(frame: frame)
@@ -244,6 +281,7 @@ final class KeyboardView: UIView {
     palette = settings.palette(dark: isDark)
     backgroundColor = palette.tray
     setNeedsDisplay()
+    refreshGlideSignLook()
   }
 
   /// Applies settings loaded at start or changed on the settings page.
@@ -254,6 +292,9 @@ final class KeyboardView: UIView {
     rebuildKeys()
     layoutKeys(width: bounds.width)
     setNeedsDisplay()
+    if let sign = glideSign, sign.isShowing {
+      placeGlideSign()
+    }
   }
 
   private func openSettings() {
@@ -274,12 +315,17 @@ final class KeyboardView: UIView {
     layoutKeys(width: bounds.width)
     delegate?.keyboardDidChangeHeight()
     setNeedsDisplay()
+    if settingsPanel?.showsGlideLetters == true {
+      // The Glide tab was left open: its sample letters come back with it.
+      showGlideSign(Self.glideSample)
+    }
   }
 
   private func closeSettings() {
     guard settingsOpen else { return }
     settingsOpen = false
     settingsPanel?.cancelTouch()
+    fadeGlideSign()
     rebuildKeys()
     layoutKeys(width: bounds.width)
     delegate?.keyboardDidChangeHeight()
@@ -351,6 +397,25 @@ final class KeyboardView: UIView {
       }
       layoutKeys(width: bounds.width)
       setNeedsDisplay()
+      if let sign = glideSign, sign.isShowing {
+        // The keyboard changed size under letters that are on show (the settings page opening
+        // or closing, the phone turning): they keep their place over the keys.
+        placeGlideSign()
+      }
+    }
+  }
+
+  override func willMove(toWindow newWindow: UIWindow?) {
+    super.willMove(toWindow: newWindow)
+    if newWindow == nil {
+      removeGlideSign()
+    }
+  }
+
+  override func didMoveToWindow() {
+    super.didMoveToWindow()
+    if window != nil {
+      restoreGlideLetters()
     }
   }
 
@@ -368,12 +433,16 @@ final class KeyboardView: UIView {
   // MARK: - Key Construction
 
   private func makeAlphaKey(_ base: String, upper: Bool) -> Key {
-    let ch = base == "`" ? (upper ? "~" : "`") : (upper ? base.uppercased() : base)
-    let label = (base == "`" && malayalamMode && !upper) ? "\u{00A0}\u{0D4D}" : ch
+    let ch = upper ? base.uppercased() : base
     if malayalamMode && MalayalamPickerCatalog.hasKey(base) {
-      return Key(code: .text, value: ch, label: label, pickerKey: base)
+      let key = Key(code: .text, value: ch, label: ch, pickerKey: base)
+      if base == "q" && !upper {
+        // q types the virama, as ` does, and the sign rides on the key as a reminder.
+        key.corner = "\u{00A0}\u{0D4D}"
+      }
+      return key
     }
-    return Key(code: .text, value: ch, label: label)
+    return Key(code: .text, value: ch, label: ch)
   }
 
   private func buildMalayalamPickerRows() {
@@ -624,7 +693,7 @@ final class KeyboardView: UIView {
         let hitRight = c == row.count - 1 ? width + 24 : x + kw + keyGapX / 2
         let hitTop = r == 0 ? -24 : y - keyGapY / 2
         let hitBottom = r == rows.count - 1 ? max(bounds.height, y + keyHeight + bottomPad) + 48 : y + keyHeight + keyGapY / 2
-        key.hitBounds = CGRect(
+        key.cellBounds = CGRect(
           x: hitLeft, y: hitTop, width: hitRight - hitLeft, height: hitBottom - hitTop)
         if page == .alpha, let pk = key.pickerKey, pk.count == 1, let ch = pk.first, ch >= "a", ch <= "z" {
           let nx = Float((key.bounds.midX - sidePad) / max(1, lastUnitW + keyGapX))
@@ -640,27 +709,56 @@ final class KeyboardView: UIView {
         let prevKey = row[row.count - 2]
         if closeKey.code == .pickerClose {
           let bias = keyGapX * 0.5
-          closeKey.hitBounds = CGRect(
-            x: closeKey.hitBounds.minX - bias,
-            y: closeKey.hitBounds.minY,
-            width: closeKey.hitBounds.width + bias,
-            height: closeKey.hitBounds.height
+          closeKey.cellBounds = CGRect(
+            x: closeKey.cellBounds.minX - bias,
+            y: closeKey.cellBounds.minY,
+            width: closeKey.cellBounds.width + bias,
+            height: closeKey.cellBounds.height
           )
-          prevKey.hitBounds = CGRect(
-            x: prevKey.hitBounds.minX,
-            y: prevKey.hitBounds.minY,
-            width: prevKey.hitBounds.width - bias,
-            height: prevKey.hitBounds.height
+          prevKey.cellBounds = CGRect(
+            x: prevKey.cellBounds.minX,
+            y: prevKey.cellBounds.minY,
+            width: prevKey.cellBounds.width - bias,
+            height: prevKey.cellBounds.height
           )
         }
+      }
+      // On the letter and symbol pages a tap must land on the keycap or just beside it. The
+      // pickers show words and letters on tiles that fill their cells, so there the cell counts.
+      let tiles = page == .mlPicker || page == .glidePicker
+      let shape: KeyboardSettings.Keycap = settings.keycap == .bare ? .rect : settings.keycap
+      for key in row {
+        if tiles {
+          key.hitBounds = key.cellBounds
+          continue
+        }
+        let cap = capRect(for: key, shape: shape)
+        let grow = Self.hitGrow * cap.height
+        let cell = key.cellBounds
+        let left = max(cell.minX, cap.minX - grow)
+        let top = max(cell.minY, cap.minY - grow)
+        let right = min(cell.maxX, cap.maxX + grow)
+        let bottom = min(cell.maxY, cap.maxY + grow)
+        key.hitBounds = CGRect(x: left, y: top, width: right - left, height: bottom - top)
       }
       y += keyHeight + keyGapY
     }
   }
 
+  /// The key a tap at this point types: the one whose keycap, grown a little, holds it.
   private func findKey(at pt: CGPoint) -> Key? {
     for row in rows {
       for key in row where key.code != .spacer && key.hitBounds.contains(pt) {
+        return key
+      }
+    }
+    return nil
+  }
+
+  /// The key whose share of the keyboard holds this point: how a glide reads its path.
+  private func findKeyLoose(at pt: CGPoint) -> Key? {
+    for row in rows {
+      for key in row where key.code != .spacer && key.cellBounds.contains(pt) {
         return key
       }
     }
@@ -689,7 +787,11 @@ final class KeyboardView: UIView {
     lastTouchPt = pt
     spaceAnchorX = pt.x
     let key = findKey(at: pt)
-    if let k = key, page == .alpha, malayalamMode, shiftState == .off,
+    // A glide may begin between two keycaps: the key whose cell it is starts the glide, though
+    // a tap there types nothing.
+    let start = key ?? findKeyLoose(at: pt)
+    gestureFromCap = key != nil
+    if let k = start, page == .alpha, malayalamMode, shiftState == .off,
        k.code == .text, k.pickerKey != nil {
       gestureStartKey = k
       gestureDownPt = pt
@@ -742,6 +844,10 @@ final class KeyboardView: UIView {
     if handleAlphaGestureMove(pt) {
       return
     }
+    // A finger that rolls off its keycap keeps the key while it stays in that key's cell.
+    if let key = activeKey, key.cellBounds.contains(pt) {
+      return
+    }
 
     let moved = pt.y >= -16 ? findKey(at: pt) : nil
     if moved !== activeKey {
@@ -771,7 +877,7 @@ final class KeyboardView: UIView {
     }
     if gestureState == .glide && glideNormX.count >= 2 {
       let upPt = touch.location(in: self)
-      let endKey = upPt.y >= -16 ? findKey(at: upPt) : nil
+      let endKey = upPt.y >= -16 ? findKeyLoose(at: upPt) : nil
       if let lastPt = glidePxPts.last, hypot(upPt.x - lastPt.x, upPt.y - lastPt.y) >= 1 {
         appendGlidePoint(upPt, under: endKey)
       }
@@ -824,7 +930,7 @@ final class KeyboardView: UIView {
     let seg = hypot(pt.x - prevPt.x, pt.y - prevPt.y)
     if seg >= 3 {
       gesturePathLen += seg
-      let under = pt.y >= -16 ? findKey(at: pt) : nil
+      let under = pt.y >= -16 ? findKeyLoose(at: pt) : nil
       appendGlidePoint(pt, under: under)
     }
     let dx = pt.x - gestureDownPt.x
@@ -844,11 +950,11 @@ final class KeyboardView: UIView {
       return true
     }
 
-    // A flick is a short, straight stroke upward. Anything else that travels is a glide.
-    let canGlide = (base != "`")
+    // A flick is a short, straight stroke upward. Anything else that travels is a glide. A touch
+    // that began between two keycaps can only glide.
     let upward = dy < 0 && absDy >= 1.5 * absDx
     let straight = gesturePathLen <= dist * 1.24 + 5
-    let candFlick: MalayalamPickerCatalog.Alt? = upward ? Self.flickUp[base] : nil
+    let candFlick: MalayalamPickerCatalog.Alt? = upward && gestureFromCap ? Self.flickUp[base] : nil
     let briskOffEdge = straight && candFlick != nil && pt.y < topPad
 
     let maxFlickDist = (keyHeight + keyGapY) * 1.3
@@ -856,7 +962,7 @@ final class KeyboardView: UIView {
 
     // Glide once the stroke goes further than one row, touches 3+ keys, bends, or heads in
     // any direction but up.
-    let enterGlide = canGlide && !briskOffEdge && (
+    let enterGlide = !briskOffEdge && (
       gesturePathLen > maxFlickDist * 1.08
         || glideVisitedKeys.count >= 3
         || (dist >= 24 && (!straight || candFlick == nil) && pt.y >= -8)
@@ -875,6 +981,8 @@ final class KeyboardView: UIView {
       if gestureState != .flickUp || activeFlickAlt != flick {
         gestureState = .flickUp
         activeFlickAlt = flick
+        // The glide letters show a flick too: the capital of the key.
+        showGlideSign(flick.text)
         setNeedsDisplay()
       }
       return true
@@ -883,14 +991,16 @@ final class KeyboardView: UIView {
     if dist < 18 && gestureState != .none {
       gestureState = .none
       activeFlickAlt = nil
+      fadeGlideSign()
       setNeedsDisplay()
       return true
     }
+    // While undecided between 12 and 24 points, avoid jumping onto a neighboring key.
     return dist >= 12
   }
 
   private func appendGlidePoint(_ pt: CGPoint, under: Key?) {
-    if let pk = under?.pickerKey, pk.count == 1, pk != "`" {
+    if let pk = under?.pickerKey, pk.count == 1, let ch = pk.first, ch >= "a", ch <= "z" {
       glideVisitedKeys.insert(pk)
     }
     if glidePxPts.count >= 160 {
@@ -924,7 +1034,7 @@ final class KeyboardView: UIView {
 
   private static func letterChar(of key: Key?) -> Character? {
     guard let key, key.code == .text, let pk = key.pickerKey, pk.count == 1,
-          let ch = pk.first, ch >= "a", ch <= "z", ch != "q" else {
+          let ch = pk.first, ch >= "a", ch <= "z" else {
       return nil
     }
     return ch
@@ -933,13 +1043,14 @@ final class KeyboardView: UIView {
   private func updateGlidePreview() {
     guard !glidePxPts.isEmpty else { return }
     let letters = buildGlidedLetterPreview()
-    if !letters.isEmpty {
+    if !letters.isEmpty && letters != glidePreviewText {
       glidePreviewText = letters
+      showGlideSign(letters)
     }
   }
 
   /// Builds the live Latin letter trace (start key + turning/dwell keys + current key under finger)
-  /// displayed in the floating badge while gliding.
+  /// shown by the glide letters while gliding.
   private func buildGlidedLetterPreview() -> String {
     var out = ""
     var lastEmitted: Character? = nil
@@ -1014,7 +1125,7 @@ final class KeyboardView: UIView {
       }
     }
 
-    let under = lastTouchPt.y >= -16 ? findKey(at: lastTouchPt) : nil
+    let under = lastTouchPt.y >= -16 ? findKeyLoose(at: lastTouchPt) : nil
     if let curChar = Self.letterChar(of: under), curChar != lastEmitted {
       out.append(curChar)
     }
@@ -1093,6 +1204,7 @@ final class KeyboardView: UIView {
 
   private func cancelTouchState() {
     cancelTimers()
+    fadeGlideSign()
     activeTouch = nil
     activeKey = nil
     pickerJustOpened = false
@@ -1210,6 +1322,92 @@ final class KeyboardView: UIView {
     setNeedsDisplay()
   }
 
+  // MARK: - Glide letters
+
+  /// The keyboard's own area as the place the glide letters can be put, measured from the top
+  /// of the keys. At 100 percent the letters are a bar as wide as the keys and as tall as one
+  /// row, and until they are placed the bar lies across the space-bar row.
+  private func makeGlideStage() -> KeyboardSettings.GlideStage {
+    var stage = KeyboardSettings.GlideStage()
+    let bottomRowTop = topPad + 3 * (keyHeight + keyGapY)
+    stage.width = bounds.width
+    stage.height = CGFloat(geo.height)
+    stage.baseW = max(1, bounds.width - 2 * sidePad)
+    stage.baseH = keyHeight
+    stage.autoX = bounds.width / 2
+    stage.autoY = bottomRowTop + keyHeight / 2
+    stage.edge = sidePad
+    stage.topMin = Self.glideTopMin
+    // Never more than the room there is under the space bar, so that a bar of the usual size
+    // in its usual place lies exactly on that row.
+    stage.bottomMin = min(
+      Self.glideBottomMin, max(0, stage.height - bottomRowTop - keyHeight))
+    return stage
+  }
+
+  /// Shows the glide letters at full strength where the owner put them: the letters passed so
+  /// far, the capital of a flicked key, or a sample while they are being placed.
+  private func showGlideSign(_ letters: String) {
+    guard window != nil, bounds.width > 0 else { return }
+    let sign: GlideSignView
+    if let existing = glideSign {
+      sign = existing
+    } else {
+      sign = GlideSignView(frame: .zero)
+      addSubview(sign)
+      glideSign = sign
+    }
+    sign.show(letters)
+    placeGlideSign()
+  }
+
+  /// Puts the glide letters where the settings say, in the keyboard's present colors and font.
+  private func placeGlideSign() {
+    guard let sign = glideSign else { return }
+    sign.setLook(
+      background: palette.actionBg, ink: palette.actionInk, settings: settings,
+      baseHeight: keyHeight)
+    let signFrame = settings.glideSignRect(in: makeGlideStage()).offsetBy(dx: 0, dy: keysTop)
+    sign.frame = signFrame
+    // While the settings page is open it covers the upper rows of the keys. Sample letters
+    // whose place is over the page's controls are shown see-through, so the controls stay
+    // readable.
+    let overPage = settingsOpen && signFrame.maxY > 0 && signFrame.minY < SettingsPanel.height
+    sign.setStrength(overPage ? Self.ghostStrength : 1)
+    sign.setNeedsDisplay()
+  }
+
+  /// Gives letters that are on show the keyboard's present colors.
+  private func refreshGlideSignLook() {
+    if let sign = glideSign, sign.isShowing {
+      placeGlideSign()
+    }
+  }
+
+  /// Lets the glide letters fade away, if they are on show and not already going. The sample on
+  /// the Glide tab of the settings stays for as long as that tab is open.
+  private func fadeGlideSign() {
+    if settingsOpen && settingsPanel?.showsGlideLetters == true { return }
+    glideSign?.fadeAway()
+  }
+
+  private func removeGlideSign() {
+    glideSign?.removeNow()
+  }
+
+  /// Takes the glide letters away at once: the keyboard is being hidden.
+  func dismissGlideLetters() {
+    removeGlideSign()
+  }
+
+  /// The keyboard is on show again: the sample letters of a Glide tab that was left open come
+  /// back with it.
+  func restoreGlideLetters() {
+    if settingsOpen && settingsPanel?.showsGlideLetters == true {
+      showGlideSign(Self.glideSample)
+    }
+  }
+
   // MARK: - Drawing
 
   override func draw(_ rect: CGRect) {
@@ -1220,6 +1418,7 @@ final class KeyboardView: UIView {
     palette.topBorder.setFill()
     ctx.fill(CGRect(x: 0, y: 0, width: bounds.width, height: 1))
 
+    // Under the settings page only whole rows are shown; a row the page would cut is left out.
     let firstVisibleTop: CGFloat = settingsOpen ? SettingsPanel.height + 2 : -.infinity
     for row in rows {
       guard let first = row.first, first.bounds.minY >= firstVisibleTop else { continue }
@@ -1228,15 +1427,13 @@ final class KeyboardView: UIView {
       }
     }
     if settingsOpen {
+      if settingsPanel?.showsTouchAreas == true {
+        drawTouchAreas(firstVisibleTop: firstVisibleTop)
+      }
       settingsPanel?.draw(in: ctx, width: bounds.width)
     }
     if gestureState == .glide && glidePxPts.count >= 2 {
       drawGlideTrail(in: ctx)
-      if let preview = glidePreviewText, !preview.isEmpty {
-        // iOS keyboard extensions cannot draw outside their own bounds, so show the live glide
-        // letters clearly across the space-bar row while the finger moves over the letters above.
-        drawGlideSign(text: preview, in: ctx)
-      }
     } else if gestureState == .flickUp,
               let flick = activeFlickAlt, let startKey = gestureStartKey {
       let badgeTop = max(topPad + 2, startKey.bounds.minY - 38)
@@ -1246,6 +1443,20 @@ final class KeyboardView: UIView {
         topY: badgeTop,
         in: ctx
       )
+    }
+  }
+
+  /// Outlines where a tap counts for each key, so that the size sliders show what they do.
+  private func drawTouchAreas(firstVisibleTop: CGFloat) {
+    palette.accentBg.withAlphaComponent(0.5).setStroke()
+    for row in rows {
+      guard let first = row.first, first.bounds.minY >= firstVisibleTop else { continue }
+      for key in row where key.code != .spacer {
+        let outline = UIBezierPath(
+          roundedRect: key.hitBounds.insetBy(dx: 0.5, dy: 0.5), cornerRadius: 5)
+        outline.lineWidth = 1
+        outline.stroke()
+      }
     }
   }
 
@@ -1265,43 +1476,6 @@ final class KeyboardView: UIView {
       ctx.strokePath()
     }
     ctx.restoreGState()
-  }
-
-  /// Prominent bar drawn over the bottom row during a glide; letters stay left-aligned so earlier
-  /// ones never shift as new letters appear, shrinking down to 0.58x before prefixing an ellipsis.
-  private func drawGlideSign(text: String, in ctx: CGContext) {
-    let rowTop = rows.last?.first?.bounds.minY ?? (keysTop + CGFloat(geo.rowTop(3)))
-    let rowH = rows.last?.first?.bounds.height ?? keyHeight
-    let box = CGRect(x: sidePad, y: rowTop, width: max(1, bounds.width - 2 * sidePad), height: rowH)
-    let radius = settings.keycap == .circle ? rowH / 2 : keyRadius
-    palette.actionBg.setFill()
-    UIBezierPath(roundedRect: box, cornerRadius: radius).fill()
-
-    let pad: CGFloat = 16
-    let maxW = max(1, box.width - 2 * pad)
-    let baseSize = min(26, rowH * 0.62)
-    func attrs(_ size: CGFloat) -> [NSAttributedString.Key: Any] {
-      [.font: settings.latinUIFont(size: size, strong: true), .foregroundColor: palette.actionInk]
-    }
-    var a = attrs(baseSize)
-    var shown = text
-    let initialW = (shown as NSString).size(withAttributes: a).width
-    if initialW > maxW && initialW > 0 {
-      a = attrs(baseSize * max(0.58, maxW / initialW))
-      if (shown as NSString).size(withAttributes: a).width > maxW {
-        while shown.count > 2 && (("\u{2026}" + shown) as NSString).size(withAttributes: a).width > maxW {
-          shown.removeFirst()
-        }
-        if shown.count < text.count {
-          shown = "\u{2026}" + shown
-        }
-      }
-    }
-    let sz = (shown as NSString).size(withAttributes: a)
-    (shown as NSString).draw(
-      in: CGRect(x: box.minX + pad, y: box.minY + (box.height - sz.height) / 2, width: sz.width, height: sz.height),
-      withAttributes: a
-    )
   }
 
   /// A small badge centered on `anchorX`, kept inside the keyboard's left and right edges.
@@ -1380,8 +1554,6 @@ final class KeyboardView: UIView {
       bg = palette.accentBg
     } else if key.code == .pickerClose {
       bg = palette.pickerCloseBg
-    } else if key.code == .glideJoinToggle {
-      bg = glideAttachMode ? palette.accentBg : palette.specialBg
     } else if (key.code == .pickerAlt || key.code == .glideWord) && key.pickerShade >= 0 {
       bg = pickerFill(shade: key.pickerShade)
     } else if key.special {
@@ -1419,18 +1591,16 @@ final class KeyboardView: UIView {
     case .pickerClose:
       drawCloseIcon(in: r, ctx: ctx, color: palette.pickerCloseInk)
     case .glideJoinToggle:
-      drawJoinToggleIcon(
-        in: r, ctx: ctx,
-        color: glideAttachMode ? palette.accentInk : palette.ink,
-        joinActive: glideAttachMode
-      )
+      // The key shows what a tap switches to, not what is listed now.
+      drawJoinToggleIcon(in: r, ctx: ctx, color: fg, toJoin: !glideAttachMode)
     default:
-      drawLabel(for: key, in: r, ctx: ctx, bare: bare, pressed: pressed, fg: fg)
+      drawLabel(for: key, in: r, ctx: ctx, bare: bare, pressed: pressed, fg: fg, bg: bg)
     }
   }
 
   private func drawLabel(
-    for key: Key, in rect: CGRect, ctx: CGContext, bare: Bool, pressed: Bool, fg: UIColor
+    for key: Key, in rect: CGRect, ctx: CGContext, bare: Bool, pressed: Bool, fg: UIColor,
+    bg: UIColor
   ) {
     let text = key.label
     guard !text.isEmpty else { return }
@@ -1466,7 +1636,32 @@ final class KeyboardView: UIView {
     } else if key.code == .direct {
       fontSize = 16.5 * textScale
     }
+    if let corner = key.corner {
+      drawLabelWithCorner(
+        text, corner: corner, in: rect, size: fontSize, color: color, capColor: bg, ctx: ctx)
+      return
+    }
     drawText(text, in: rect, size: fontSize, color: color, strong: strong, ctx: ctx)
+  }
+
+  /// The q key: q with the sign it types (്) small at its upper right, or the sign alone on a
+  /// cap too small for both.
+  private func drawLabelWithCorner(
+    _ text: String, corner: String, in rect: CGRect, size: CGFloat, color: UIColor,
+    capColor: UIColor, ctx: CGContext
+  ) {
+    if min(rect.width, rect.height) < Self.qHintMinSide {
+      drawText(corner, in: rect, size: size, color: color, strong: false, ctx: ctx)
+      return
+    }
+    // Both are placed from the size of the letter, so the pair looks the same on every shape
+    // of cap: the letter a little left of the middle, the sign up beside its shoulder.
+    drawText(
+      text, in: rect.offsetBy(dx: -size * 0.1, dy: size * 0.03), size: size, color: color,
+      strong: false, ctx: ctx)
+    drawText(
+      corner, in: rect.offsetBy(dx: size * 0.42, dy: -size * 0.36), size: size * 0.8,
+      color: blendColor(color, capColor, t: 0.2), strong: false, ctx: ctx)
   }
 
   /// Draws `text` centered in `rect` in the chosen fonts, shrinking it to fit the width.
@@ -1612,7 +1807,10 @@ final class KeyboardView: UIView {
     ctx.restoreGState()
   }
 
-  private func drawJoinToggleIcon(in r: CGRect, ctx: CGContext, color: UIColor, joinActive: Bool) {
+  /// The key beside × in the glide suggestions. `toJoin` draws a tie, for switching to words
+  /// that continue the text before the cursor; otherwise a space bar, for switching to words
+  /// that start afresh after a space.
+  private func drawJoinToggleIcon(in r: CGRect, ctx: CGContext, color: UIColor, toJoin: Bool) {
     let cx = r.midX
     let cy = r.midY
     let s = min(8.5, CGFloat(geo.glyphBasis) * 0.24)
@@ -1622,8 +1820,8 @@ final class KeyboardView: UIView {
     ctx.setLineCap(.round)
     ctx.setLineJoin(.round)
     ctx.beginPath()
-    if joinActive {
-      // Tie-arc (attach without space): two short segments bridged by a smooth bottom curve.
+    if toJoin {
+      // Tie-arc (join without space): two short segments bridged by a smooth bottom curve.
       ctx.move(to: CGPoint(x: cx - s * 1.05, y: cy - s * 0.15))
       ctx.addLine(to: CGPoint(x: cx - s * 0.42, y: cy - s * 0.15))
       ctx.addQuadCurve(
@@ -1648,6 +1846,8 @@ extension KeyboardView: SettingsPanelHost {
   var currentPalette: KeyboardSettings.Palette { palette }
   var isDarkMode: Bool { traitCollection.userInterfaceStyle == .dark }
   var currentGeometry: KeyGeometry { geo }
+  var glideStage: KeyboardSettings.GlideStage { makeGlideStage() }
+  var learnedWordCount: Int { delegate?.keyboardLearnedWordCount() ?? 0 }
 
   func settingsPanelDidChange(_ next: KeyboardSettings) {
     var clean = next
@@ -1666,5 +1866,17 @@ extension KeyboardView: SettingsPanelHost {
 
   func settingsPanelTapFeedback() {
     feedback.impactOccurred()
+  }
+
+  func settingsPanelShowGlideSample(_ show: Bool) {
+    if show {
+      showGlideSign(Self.glideSample)
+    } else {
+      fadeGlideSign()
+    }
+  }
+
+  func settingsPanelForgetLearnedWords() {
+    delegate?.keyboardDidForgetLearnedWords()
   }
 }

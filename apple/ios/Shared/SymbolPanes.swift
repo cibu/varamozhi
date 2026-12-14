@@ -1,10 +1,11 @@
 import Foundation
 
-/// Shared symbol-pane layout matching Android Varamozhi Keyboard v1.6.3.
+/// Shared symbol-pane layout matching the Android Varamozhi Keyboard.
 /// Covers all 118 Unicode 17.0 Malayalam block code points (U+0D00 to U+0D7F) across the 4 symbol
 /// panes and the long-press picker catalog.
 enum SymbolPanes {
-  static let row1Alpha = ["`", "w", "e", "r", "t", "y", "u", "i", "o", "p"]
+  // The top row starts with q, which Mozhi reads as the virama, as it does the backtick.
+  static let row1Alpha = ["q", "w", "e", "r", "t", "y", "u", "i", "o", "p"]
   static let row1Digits = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "0"]
   static let row2Alpha = ["a", "s", "d", "f", "g", "h", "j", "k", "l"]
   static let row3Alpha = ["z", "x", "c", "v", "b", "n", "m"]

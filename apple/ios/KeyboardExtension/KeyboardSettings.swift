@@ -1,7 +1,9 @@
 import CoreText
 import UIKit
 
-/// How the keyboard looks: theme, keycap shape, sizes, colors and fonts.
+/// How the keyboard looks: theme, keycap shape, sizes, colors and fonts, and where the glide
+/// letters appear. It also carries the switch for learning the owner's words, which is not part
+/// of the look.
 ///
 /// The choices are stored in the keyboard extension's own defaults. A sideloaded, unsigned build
 /// cannot share storage with its container app (that needs an App Group entitlement), so the
@@ -112,6 +114,22 @@ struct KeyboardSettings: Equatable {
   var bgColorLight: UInt32 = 0
   var bgColorDark: UInt32 = 0
 
+  /// The glide letters sit where they always did until they are dragged somewhere.
+  static let glideAuto = -1
+  static let glidePosMax = 1000
+  static let glideScaleMin = 60
+  static let glideScaleMax = 160
+  static let glideScaleDefault = 100
+
+  /// Centre of the glide letters in thousandths of the keyboard's width and height, or
+  /// `glideAuto` for both. Example: 500, 250 is the middle of the upper half of the keys.
+  var glideX: Int = KeyboardSettings.glideAuto
+  var glideY: Int = KeyboardSettings.glideAuto
+  /// Size of the glide letters in percent of their usual size.
+  var glideScale: Int = KeyboardSettings.glideScaleDefault
+  /// Whether glide suggestions lean towards the words the owner writes. Not part of the look.
+  var learnWords = true
+
   static func load(from defaults: UserDefaults = .standard) -> KeyboardSettings {
     var s = KeyboardSettings()
     s.theme = Theme(rawValue: defaults.integer(forKey: "theme")) ?? .varamozhi
@@ -127,6 +145,12 @@ struct KeyboardSettings: Equatable {
     s.keyColorDark = UInt32(truncatingIfNeeded: defaults.integer(forKey: "key_color_dark"))
     s.bgColorLight = UInt32(truncatingIfNeeded: defaults.integer(forKey: "bg_color_light"))
     s.bgColorDark = UInt32(truncatingIfNeeded: defaults.integer(forKey: "bg_color_dark"))
+    // -1 means automatic and a missing key means the default, so check presence here too.
+    s.glideX = defaults.object(forKey: "glide_x") as? Int ?? KeyboardSettings.glideAuto
+    s.glideY = defaults.object(forKey: "glide_y") as? Int ?? KeyboardSettings.glideAuto
+    s.glideScale =
+      defaults.object(forKey: "glide_scale") as? Int ?? KeyboardSettings.glideScaleDefault
+    s.learnWords = defaults.object(forKey: "learn_words") as? Bool ?? true
     s.sanitize()
     return s
   }
@@ -146,6 +170,10 @@ struct KeyboardSettings: Equatable {
     defaults.set(Int(bitPattern: UInt(clean.keyColorDark)), forKey: "key_color_dark")
     defaults.set(Int(bitPattern: UInt(clean.bgColorLight)), forKey: "bg_color_light")
     defaults.set(Int(bitPattern: UInt(clean.bgColorDark)), forKey: "bg_color_dark")
+    defaults.set(clean.glideX, forKey: "glide_x")
+    defaults.set(clean.glideY, forKey: "glide_y")
+    defaults.set(clean.glideScale, forKey: "glide_scale")
+    defaults.set(clean.learnWords, forKey: "learn_words")
   }
 
   /// Brings every number back into its allowed range.
@@ -159,14 +187,30 @@ struct KeyboardSettings: Equatable {
     keyColorDark = KeyboardColors.opaqueOrZero(keyColorDark)
     bgColorLight = KeyboardColors.opaqueOrZero(bgColorLight)
     bgColorDark = KeyboardColors.opaqueOrZero(bgColorDark)
+    if glideX < 0 || glideY < 0 {
+      glideX = KeyboardSettings.glideAuto
+      glideY = KeyboardSettings.glideAuto
+    } else {
+      glideX = min(KeyboardSettings.glidePosMax, glideX)
+      glideY = min(KeyboardSettings.glidePosMax, glideY)
+    }
+    glideScale = max(
+      KeyboardSettings.glideScaleMin, min(KeyboardSettings.glideScaleMax, glideScale))
   }
 
+  /// Back to the look the keyboard has when first installed. Learning stays as it is.
   mutating func reset() {
+    let keepLearning = learnWords
     self = KeyboardSettings()
+    learnWords = keepLearning
   }
 
+  /// True when the look is the one the keyboard has when first installed, whatever learning is
+  /// set to.
   var isDefault: Bool {
-    self == KeyboardSettings()
+    var plain = KeyboardSettings()
+    plain.learnWords = learnWords
+    return self == plain
   }
 
   func keyColor(dark: Bool) -> UInt32 {
@@ -191,6 +235,43 @@ struct KeyboardSettings: Equatable {
     } else {
       bgColorLight = color
     }
+  }
+
+  // MARK: - Glide letters
+
+  /// Where the glide letters can be put and how big they are at 100 percent. On Android the
+  /// stage is the whole screen; an iPhone keyboard may draw only on itself, so here the stage is
+  /// the keyboard's own area, measured from its top-left corner.
+  struct GlideStage {
+    /// Size of the stage in points.
+    var width: CGFloat = 0
+    var height: CGFloat = 0
+    /// Size of the bar at 100 percent: as wide as the keys and as tall as one row of them.
+    var baseW: CGFloat = 0
+    var baseH: CGFloat = 0
+    /// Centre of the bar until the owner places it: the middle of the space-bar row.
+    var autoX: CGFloat = 0
+    var autoY: CGFloat = 0
+    /// Space kept free at the sides, at the top and at the bottom.
+    var edge: CGFloat = 0
+    var topMin: CGFloat = 0
+    var bottomMin: CGFloat = 0
+  }
+
+  /// Places the glide letters on `stage`. The bar keeps wholly inside the stage wherever its
+  /// centre was dragged.
+  ///
+  /// Example: on a stage 390 by 216 whose bar is 384 by 42 at 100 percent, a bar at 50 percent
+  /// centred on (500, 250) thousandths is 192 by 21 and is placed at left 99, top 43.5.
+  func glideSignRect(in stage: GlideStage) -> CGRect {
+    let scale = CGFloat(glideScale) / 100
+    let w = max(1, min(stage.width - 2 * stage.edge, stage.baseW * scale))
+    let h = max(1, min(stage.height - stage.topMin - stage.bottomMin, stage.baseH * scale))
+    let cx = glideX < 0 ? stage.autoX : CGFloat(glideX) / 1000 * stage.width
+    let cy = glideY < 0 ? stage.autoY : CGFloat(glideY) / 1000 * stage.height
+    let left = max(stage.edge, min(stage.width - stage.edge - w, cx - w / 2))
+    let top = max(stage.topMin, min(stage.height - stage.bottomMin - h, cy - h / 2))
+    return CGRect(x: left, y: top, width: w, height: h)
   }
 
   // MARK: - Fonts

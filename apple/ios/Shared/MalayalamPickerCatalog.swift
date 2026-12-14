@@ -1,12 +1,13 @@
 import Foundation
 
 /// Builds the 4x9 sticky Malayalam long-press picker matrix for every alpha key.
-/// Exact Swift port of Android Varamozhi Keyboard v1.6.3 `MalayalamPickerCatalog.java`.
+/// Exact Swift port of the Android Varamozhi Keyboard's `MalayalamPickerCatalog.java`.
 ///
 /// Key invariants:
 /// - Combining signs use an invisible NBSP (U+00A0) shaping prefix so CoreText suppresses the
 ///   dotted circle (U+25CC) while preserving authentic Malayalam shaping.
-/// - Standalone virama (U+0D4D) is omitted because the top-left keycap already displays it.
+/// - Standalone virama (U+0D4D) is omitted because the top-left key (`q`) already types it and
+///   shows it at its corner.
 /// - Visually and functionally related keys stay adjacent (e.g. എ ഏ, െ േ, ഒ ഓ, ൊ ോ,
 ///   plain/geminate/aspirate/chillu families, and leading-consonant cluster families), filled
 ///   row-by-row without tearing pairs apart.
@@ -501,6 +502,8 @@ enum MalayalamPickerCatalog {
       mozhi("ൻ", "n"), mozhi("ൽ", "l"), mozhi("ർ", "r"), mozhi("ൾ", "L"), mozhi("ൺ", "N"),
     ]
 
+    // Virama key (q): chillus, subjoined and vocalic signs, all vowel signs paired, yogavahas,
+    // vowels.
     let viramaGrid: [Alt] = [
       // Row 0 (9): 5 chillus + 4 consonant/r signs
       mozhi("ൻ", "n"), mozhi("ൽ", "l"), mozhi("ർ", "r"), mozhi("ൾ", "L"), mozhi("ൺ", "N"),
@@ -521,7 +524,7 @@ enum MalayalamPickerCatalog {
       "i": gI + gAI + gA + gE + gU + gM + gO + gAU + gR + gH + rowGlides,
       "o": gO + gAU + gA + gU + gE + gM + gI + gAI + gR + gH + rowGlides,
       "u": gU + gAU + gA + gO + gI + gM + gE + gAI + gR + gH + rowGlidesRounded,
-      "`": viramaGrid,
+      "q": viramaGrid,
     ]
   }
 
@@ -671,7 +674,7 @@ enum MalayalamPickerCatalog {
       "k": "കഖ", "g": "ഗഘ", "c": "ചഛ", "j": "ജഝ", "t": "തടറ",
       "d": "ദഡധഢ", "n": "നണഞങൻൺ", "p": "പഫ", "f": "ഫഭപ", "b": "ബഭ",
       "m": "മ\u{0D02}", "r": "രറർ\u{0D43}", "l": "ലളൽൾ", "z": "ഴശ", "s": "സശഷ",
-      "h": "ഹ\u{0D03}", "y": "യ", "v": "വ", "w": "വ", "`": "\u{0D02}\u{0D03}", "x": "കസഷ",
+      "h": "ഹ\u{0D03}", "y": "യ", "v": "വ", "w": "വ", "q": "\u{0D02}\u{0D03}", "x": "കസഷ",
     ]
     return raw.mapValues { $0.unicodeScalars.map(\.value) }
   }

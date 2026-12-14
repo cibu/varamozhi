@@ -17,7 +17,7 @@ mkdir -p "${BUILD_DIR}/test_obj" "${DIST_DIR}"
 emit_failure_summary() {
   local rc=$?
   if [[ ${rc} -ne 0 ]]; then
-    echo "=== FAILED (rc=${rc}) — last 40 lines ==="
+    echo "=== FAILED (rc=${rc}): last 40 lines ==="
     tail -n 40 "${LOG_FILE}" || true
     # Compiler errors and test mismatches as annotations, ten lines to an annotation, so a
     # failed run can be diagnosed from the run page without downloading the log.
@@ -51,7 +51,7 @@ run_logged() {
   "$@" 2>&1 | tee -a "${LOG_FILE}"
 }
 
-echo "==> 1/5 Compiling and running Swift + C++17 shared logic suite (3,690 parity + cursor + 26x34 picker + 118/118 Unicode + full-pane glide)..." | tee -a "${LOG_FILE}"
+echo "==> 1/5 Compiling and running Swift + C++17 shared logic suite (3,690 parity + cursor + 26x34 picker + 118/118 Unicode + full-pane glide + owner's words)..." | tee -a "${LOG_FILE}"
 for src in utf_util.cpp rule_compiler.cpp embedded_rules.cpp mozhi_engine.cpp; do
   run_logged clang++ -std=c++17 -O2 -Wall -Wextra -Werror \
     -I"${ROOT}/Shared/Core" \
@@ -70,6 +70,7 @@ run_logged swiftc -O \
   "${ROOT}/Shared/SymbolPanes.swift" \
   "${ROOT}/Shared/MalayalamPickerCatalog.swift" \
   "${ROOT}/Shared/GlideDecoder.swift" \
+  "${ROOT}/Shared/GlidePersonal.swift" \
   "${ROOT}/Shared/KeyGeometry.swift" \
   "${ROOT}/Shared/KeyboardColors.swift" \
   "${ROOT}/scripts/run_swift_logic_tests.swift" \
@@ -77,8 +78,8 @@ run_logged swiftc -O \
   -lc++ -framework Foundation \
   -o "${BUILD_DIR}/varamozhi_ios_logic_test"
 
-run_logged "${BUILD_DIR}/varamozhi_ios_logic_test" "${ROOT}/Tests/Resources/Tests.tsv" "${ROOT}/Shared/Resources/mozhi_glide_model.bin" "${ROOT}/Tests/Resources/glide_golden.tsv" "${ROOT}/Tests/Resources/geometry_golden.tsv"
-# Surface the glide and geometry/color parity lines on the run page.
+run_logged "${BUILD_DIR}/varamozhi_ios_logic_test" "${ROOT}/Tests/Resources/Tests.tsv" "${ROOT}/Shared/Resources/mozhi_glide_model.bin" "${ROOT}/Tests/Resources/glide_golden.tsv" "${ROOT}/Tests/Resources/geometry_golden.tsv" "${ROOT}/Tests/Resources/personal_golden.tsv"
+# Surface the glide (with the owner's words) and geometry/color parity lines on the run page.
 grep -E "^\[PASS\] (Glide|Key geometry)" "${LOG_FILE}" | sed 's/^/::notice::/' || true
 
 echo "==> 2/5 Generating VaramozhiKeyboard.xcodeproj..." | tee -a "${LOG_FILE}"

@@ -5,15 +5,28 @@ protocol SettingsPanelHost: AnyObject {
   var currentPalette: KeyboardSettings.Palette { get }
   var isDarkMode: Bool { get }
   var currentGeometry: KeyGeometry { get }
+  /// The place the glide letters can be put: the keyboard's own area.
+  var glideStage: KeyboardSettings.GlideStage { get }
+  /// How many of the owner's words the keyboard has learned.
+  var learnedWordCount: Int { get }
   func settingsPanelDidChange(_ next: KeyboardSettings)
   func settingsPanelDidTapDone()
   func settingsPanelNeedsRedraw()
   func settingsPanelTapFeedback()
+  /// Shows sample glide letters where they are set to appear, and keeps them there while the
+  /// Glide tab is open (`show`); lets them fade away when it is left.
+  func settingsPanelShowGlideSample(_ show: Bool)
+  /// Forgets every learned word.
+  func settingsPanelForgetLearnedWords()
 }
 
-/// The keyboard's settings page: four tabs (Style, Size, Color, Font) of three rows each, drawn
-/// in the keyboard's own colors above a live preview of the keys. Mirrors Android's
+/// The keyboard's settings page: five tabs (Style, Size, Color, Font, Glide) of three rows each,
+/// drawn in the keyboard's own colors above a live preview of the keys. Mirrors Android's
 /// `SettingsPanel.java`.
+///
+/// The Glide tab has a small picture of the keyboard on which the glide letters are dragged to
+/// where they should appear, a slider for their size, and the switch for learning the owner's
+/// words.
 final class SettingsPanel {
   enum TouchPhase {
     case began, moved, ended, cancelled
@@ -21,22 +34,39 @@ final class SettingsPanel {
 
   static let height: CGFloat = 186
 
-  private static let tabNames = ["Style", "Size", "Color", "Font"]
-  private static let sliderNames = ["Key height", "Row gap", "Bottom space"]
+  private static let tabStyle = 0
+  private static let tabSize = 1
+  private static let tabColor = 2
+  private static let tabFont = 3
+  private static let tabGlide = 4
+  private static let tabNames = ["Style", "Size", "Color", "Font", "Glide"]
+
+  private static let sliderKeyHeight = 0
+  private static let sliderRowGap = 1
+  private static let sliderBottomGap = 2
+  private static let sliderGlideSize = 3
+  private static let sliderNames = ["Key height", "Row gap", "Bottom space", "Size"]
+  /// The size of the glide letters moves in steps of this many percent.
+  private static let glideSizeStep = 5
+  /// How long Forget waits for the second touch that confirms it.
+  private static let forgetConfirmSeconds: TimeInterval = 3
 
   private enum ControlKind {
     case tab, done, theme, cap, weight, resetAll
     case slider, sliderReset
     case target, themeColor, family, tone
     case mlFont, latinFont
+    case map, glideAuto, glideHint, learn, forget
   }
 
   private final class Control {
     let kind: ControlKind
     let index: Int
     let box: CGRect
+    /// For a slider: where its track starts and ends, and where its name starts.
     var trackLeft: CGFloat = 0
     var trackRight: CGFloat = 0
+    var labelLeft: CGFloat = 12
 
     init(kind: ControlKind, index: Int, box: CGRect) {
       self.kind = kind
@@ -47,16 +77,24 @@ final class SettingsPanel {
 
   private weak var host: SettingsPanelHost?
   private var controls: [Control] = []
-  private var tab = 0
+  private var tab = SettingsPanel.tabStyle
   private var colorTarget = 0  // 0 = keys, 1 = background
   private var shownFamily = 1
   private var laidOutWidth: CGFloat = -1
   private var laidOutTab = -1
+  private var laidOutStageHeight: CGFloat = -1
   private var pressed: Control?
   private var dragging = false
+  /// True between the first touch of Forget and the second that confirms it.
+  private var forgetArmed = false
+  private var forgetTimer: Timer?
 
   init(host: SettingsPanelHost) {
     self.host = host
+  }
+
+  deinit {
+    forgetTimer?.invalidate()
   }
 
   func cancelTouch() {
@@ -64,12 +102,37 @@ final class SettingsPanel {
     dragging = false
   }
 
+  /// True on the Glide tab, where the glide letters are on show to be placed and sized.
+  var showsGlideLetters: Bool {
+    tab == Self.tabGlide
+  }
+
+  /// True on the Size tab, where the keys below show where a tap counts for each of them.
+  var showsTouchAreas: Bool {
+    tab == Self.tabSize
+  }
+
+  /// Opens the tab with this number (0 Style to 4 Glide).
+  private func showTab(_ index: Int) {
+    let next = max(0, min(Self.tabNames.count - 1, index))
+    if next == tab { return }
+    let wasGlide = tab == Self.tabGlide
+    tab = next
+    if wasGlide != (tab == Self.tabGlide) {
+      host?.settingsPanelShowGlideSample(tab == Self.tabGlide)
+    }
+  }
+
   // MARK: - Layout
 
   private func layout(width: CGFloat) {
-    if width == laidOutWidth && tab == laidOutTab { return }
+    let stage = host?.glideStage ?? KeyboardSettings.GlideStage()
+    // Only the Glide tab is laid out from the shape of the keyboard.
+    let stageHeight = tab == Self.tabGlide ? stage.height : 0
+    if width == laidOutWidth && tab == laidOutTab && stageHeight == laidOutStageHeight { return }
     laidOutWidth = width
     laidOutTab = tab
+    laidOutStageHeight = stageHeight
     controls.removeAll(keepingCapacity: true)
 
     let pad: CGFloat = 8
@@ -80,8 +143,9 @@ final class SettingsPanel {
 
     let doneW: CGFloat = 62
     let tabsRight = width - pad - doneW - gap
-    let tabW = (tabsRight - pad - 3 * gap) / 4
-    for i in 0..<4 {
+    let tabs = Self.tabNames.count
+    let tabW = (tabsRight - pad - CGFloat(tabs - 1) * gap) / CGFloat(tabs)
+    for i in 0..<tabs {
       let l = pad + CGFloat(i) * (tabW + gap)
       controls.append(Control(kind: .tab, index: i, box: CGRect(x: l, y: top, width: tabW, height: tabH)))
     }
@@ -129,6 +193,46 @@ final class SettingsPanel {
       controls.append(Control(kind: .themeColor, index: 0, box: CGRect(x: pad + 2 * (w + gap), y: y0, width: w, height: rowH)))
       addRow(kind: .family, count: KeyboardColors.families, left: pad, top: y1, width: inner, h: rowH, gap: 2)
       addRow(kind: .tone, count: KeyboardColors.tones, left: pad, top: y2, width: inner, h: rowH, gap: 2)
+    case 4:  // Glide
+      // A small picture of the keyboard at the left; the letters are dragged about on it.
+      let blockH = 3 * rowH + 2 * gap
+      let aspect = stage.width > 0 && stage.height > 0 ? stage.width / stage.height : 1.8
+      var mapH = blockH
+      var mapW = mapH * aspect
+      let maxW = min(132, inner * 0.36)
+      if mapW > maxW {
+        mapW = maxW
+        mapH = mapW / aspect
+      }
+      let mapTop = y0 + (blockH - mapH) / 2
+      controls.append(
+        Control(kind: .map, index: 0, box: CGRect(x: pad, y: mapTop, width: mapW, height: mapH)))
+
+      let colL = pad + mapW + 10
+      let colW = pad + inner - colL
+      let labelW: CGFloat = 34
+      let valueW: CGFloat = 36
+      let resetW: CGFloat = 32
+      let slider = Control(
+        kind: .slider,
+        index: Self.sliderGlideSize,
+        box: CGRect(x: colL + labelW, y: y0, width: colW - labelW - resetW, height: rowH)
+      )
+      slider.labelLeft = colL + 2
+      slider.trackLeft = colL + labelW + 12
+      slider.trackRight = pad + inner - resetW - valueW - 12
+      controls.append(slider)
+      controls.append(
+        Control(
+          kind: .sliderReset,
+          index: Self.sliderGlideSize,
+          box: CGRect(x: pad + inner - resetW, y: y0, width: resetW, height: rowH)
+        ))
+      let w2 = (colW - gap) / 2
+      controls.append(Control(kind: .glideAuto, index: 0, box: CGRect(x: colL, y: y1, width: w2, height: rowH)))
+      controls.append(Control(kind: .glideHint, index: 0, box: CGRect(x: colL + w2 + gap, y: y1, width: w2, height: rowH)))
+      controls.append(Control(kind: .learn, index: 0, box: CGRect(x: colL, y: y2, width: w2, height: rowH)))
+      controls.append(Control(kind: .forget, index: 0, box: CGRect(x: colL + w2 + gap, y: y2, width: w2, height: rowH)))
     default:  // Font
       let w3 = (inner - 2 * gap) / 3
       for i in 0..<3 {
@@ -272,8 +376,96 @@ final class SettingsPanel {
             font: { KeyboardSettings.latinUIFont(font: f, size: $0, heavy: s.bold) }
           )
         }
+      case .map:
+        drawMap(c, palette: p, settings: s, stage: host.glideStage, down: down)
+      case .glideAuto:
+        drawChip(c.box, palette: p, chosen: s.glideX == KeyboardSettings.glideAuto, down: down)
+        drawFittedText(
+          "Auto place",
+          cx: c.box.midX, cy: c.box.midY,
+          size: 13.5, maxWidth: max(10, c.box.width - 10),
+          color: p.ink,
+          font: { s.latinUIFont(size: $0, strong: false) }
+        )
+      case .glideHint:
+        // Not a control: says what the picture at the left is for.
+        drawFittedText(
+          "Drag on the map",
+          cx: c.box.midX, cy: c.box.midY,
+          size: 12.5, maxWidth: max(10, c.box.width - 6),
+          color: KeyboardSettings.blend(p.trayInk, p.tray, t: 0.42),
+          font: { s.latinUIFont(size: $0, strong: false) }
+        )
+      case .learn:
+        drawChip(c.box, palette: p, chosen: s.learnWords, down: down)
+        drawFittedText(
+          "Learn words",
+          cx: c.box.midX, cy: c.box.midY,
+          size: 13.5, maxWidth: max(10, c.box.width - 10),
+          color: p.ink,
+          font: { s.latinUIFont(size: $0, strong: false) }
+        )
+      case .forget:
+        // Forget shows how many words there are to forget, and asks once more before it does.
+        let count = host.learnedWordCount
+        drawChip(c.box, palette: p, chosen: forgetArmed, down: down)
+        drawFittedText(
+          forgetArmed ? "Forget all?" : "Forget \(count)",
+          cx: c.box.midX, cy: c.box.midY,
+          size: 13.5, maxWidth: max(10, c.box.width - 10),
+          color: count == 0 ? KeyboardSettings.blend(p.mutedInk, p.keyBg, t: 0.45) : p.ink,
+          font: { s.latinUIFont(size: $0, strong: false) }
+        )
       }
     }
+  }
+
+  /// The keyboard in small, with faint rules between its rows and the glide letters where they
+  /// are set to appear. Dragging anywhere on it moves the letters there.
+  private func drawMap(
+    _ c: Control, palette p: KeyboardSettings.Palette, settings s: KeyboardSettings,
+    stage: KeyboardSettings.GlideStage, down: Bool
+  ) {
+    if stage.width <= 0 || stage.height <= 0 { return }
+    let sign = s.glideSignRect(in: stage)
+    let sx = c.box.width / stage.width
+    let sy = c.box.height / stage.height
+    let outline = UIBezierPath(roundedRect: c.box.insetBy(dx: 0.5, dy: 0.5), cornerRadius: 7)
+    KeyboardSettings.blend(p.tray, p.trayInk, t: 0.09).setFill()
+    outline.fill()
+
+    // The four rows of keys: three faint rules between them.
+    let rules = UIBezierPath()
+    for i in 1...3 {
+      let y = c.box.minY + c.box.height * CGFloat(i) / 4
+      rules.move(to: CGPoint(x: c.box.minX + 5, y: y))
+      rules.addLine(to: CGPoint(x: c.box.maxX - 5, y: y))
+    }
+    rules.lineWidth = 1
+    KeyboardSettings.blend(p.tray, p.trayInk, t: 0.2).setStroke()
+    rules.stroke()
+
+    outline.lineWidth = 1
+    KeyboardSettings.blend(p.tray, p.trayInk, t: 0.38).setStroke()
+    outline.stroke()
+
+    // The letters, never too small to see.
+    let w = min(c.box.width - 2, max(14, sign.width * sx))
+    let h = min(c.box.height - 2, max(5, sign.height * sy))
+    var cx = c.box.minX + sign.midX * sx
+    var cy = c.box.minY + sign.midY * sy
+    cx = max(c.box.minX + w / 2 + 1, min(c.box.maxX - w / 2 - 1, cx))
+    cy = max(c.box.minY + h / 2 + 1, min(c.box.maxY - h / 2 - 1, cy))
+    let marker = CGRect(x: cx - w / 2, y: cy - h / 2, width: w, height: h)
+    let rr = min(h / 2, 3)
+    if down {
+      let ring = UIBezierPath(roundedRect: marker.insetBy(dx: -2, dy: -2), cornerRadius: rr + 2)
+      ring.lineWidth = 2
+      p.accentBg.setStroke()
+      ring.stroke()
+    }
+    p.actionBg.setFill()
+    UIBezierPath(roundedRect: marker, cornerRadius: rr).fill()
   }
 
   private func drawPill(_ box: CGRect, color: UIColor, radius: CGFloat) {
@@ -354,10 +546,11 @@ final class SettingsPanel {
     latin: UIFont, ctx: CGContext
   ) {
     let cy = c.box.midY
+    // Name at the left of the row, value at the right of the track.
     let labelAttrs: [NSAttributedString.Key: Any] = [.font: latin, .foregroundColor: p.trayInk]
     let label = Self.sliderNames[c.index] as NSString
     let labelSize = label.size(withAttributes: labelAttrs)
-    label.draw(at: CGPoint(x: 12, y: cy - labelSize.height / 2), withAttributes: labelAttrs)
+    label.draw(at: CGPoint(x: c.labelLeft, y: cy - labelSize.height / 2), withAttributes: labelAttrs)
 
     let value = sliderValue(s, slider: c.index)
     let minV = sliderMin(c.index)
@@ -389,10 +582,12 @@ final class SettingsPanel {
     ctx.setLineWidth(2)
     ctx.strokeEllipse(in: CGRect(x: x - 9, y: cy - 9, width: 18, height: 18))
 
+    // The value sits in the room between the end of the track and the reset arrow.
+    let valueLeft = c.trackRight + 12
     drawFittedText(
-      "\(value)",
-      cx: c.trackRight + 27, cy: cy,
-      size: 13.5, maxWidth: 30,
+      c.index == Self.sliderGlideSize ? "\(value)%" : "\(value)",
+      cx: (valueLeft + c.box.maxX) / 2, cy: cy,
+      size: 13.5, maxWidth: max(10, c.box.maxX - valueLeft),
       color: isAuto(s, slider: c.index) ? p.mutedInk : p.trayInk,
       font: { s.latinUIFont(size: $0, strong: false) }
     )
@@ -508,29 +703,34 @@ final class SettingsPanel {
 
   private func isAuto(_ s: KeyboardSettings, slider: Int) -> Bool {
     switch slider {
-    case 0: return s.keyHeight == KeyGeometry.keyHeightAuto
-    case 1: return s.rowGap == KeyGeometry.gapAuto
+    case Self.sliderKeyHeight: return s.keyHeight == KeyGeometry.keyHeightAuto
+    case Self.sliderRowGap: return s.rowGap == KeyGeometry.gapAuto
+    case Self.sliderGlideSize: return s.glideScale == KeyboardSettings.glideScaleDefault
     default: return s.bottomGap == KeyGeometry.gapAuto
     }
   }
 
+  /// The value a slider shows: what the keyboard is using now, set or automatic.
   private func sliderValue(_ s: KeyboardSettings, slider: Int) -> Int {
+    if slider == Self.sliderGlideSize { return s.glideScale }
     guard let g = host?.currentGeometry else { return 0 }
     switch slider {
-    case 0: return Int(floorf(g.capH + 0.5))
-    case 1: return Int(floorf(g.rowGap + 0.5))
+    case Self.sliderKeyHeight: return Int(floorf(g.capH + 0.5))
+    case Self.sliderRowGap: return Int(floorf(g.rowGap + 0.5))
     default: return Int(floorf(g.bottomGap + 0.5))
     }
   }
 
   private func sliderMin(_ slider: Int) -> Int {
-    slider == 0 ? KeyGeometry.keyHeightMin : 0
+    if slider == Self.sliderGlideSize { return KeyboardSettings.glideScaleMin }
+    return slider == Self.sliderKeyHeight ? KeyGeometry.keyHeightMin : 0
   }
 
   private func sliderMax(_ s: KeyboardSettings, slider: Int) -> Int {
     switch slider {
-    case 0: return host?.currentGeometry.maxKeyHeightDp(keycap: s.keycap.rawValue, density: 1) ?? KeyGeometry.keyHeightMax
-    case 1: return KeyGeometry.rowGapMax
+    case Self.sliderKeyHeight: return host?.currentGeometry.maxKeyHeightDp(keycap: s.keycap.rawValue, density: 1) ?? KeyGeometry.keyHeightMax
+    case Self.sliderRowGap: return KeyGeometry.rowGapMax
+    case Self.sliderGlideSize: return KeyboardSettings.glideScaleMax
     default: return KeyGeometry.bottomGapMax
     }
   }
@@ -542,13 +742,47 @@ final class SettingsPanel {
     let maxV = sliderMax(s, slider: c.index)
     let t = Float((x - c.trackLeft) / max(1, c.trackRight - c.trackLeft))
     let value = minV + Int(floorf(max(0, min(1, t)) * Float(maxV - minV) + 0.5))
+    if c.index == Self.sliderGlideSize {
+      let step = Self.glideSizeStep
+      let stepped = Int(floorf(Float(value) / Float(step) + 0.5)) * step
+      if stepped != s.glideScale {
+        s.glideScale = stepped
+        host.settingsPanelDidChange(s)
+      }
+      return
+    }
     if value == sliderValue(s, slider: c.index) && !isAuto(s, slider: c.index) { return }
     switch c.index {
-    case 0: s.keyHeight = value
-    case 1: s.rowGap = value
+    case Self.sliderKeyHeight: s.keyHeight = value
+    case Self.sliderRowGap: s.rowGap = value
     default: s.bottomGap = value
     }
     host.settingsPanelDidChange(s)
+  }
+
+  /// Puts the glide letters where the map was touched: the touch is their centre, in thousandths
+  /// of the keyboard. Example: the middle of the map's upper edge gives 500, 0, and the letters
+  /// then sit as high as the keyboard allows.
+  private func setGlidePlace(_ c: Control, at pt: CGPoint) {
+    guard let host else { return }
+    var s = host.currentSettings
+    let tx = max(0, min(1, (pt.x - c.box.minX) / max(1, c.box.width)))
+    let ty = max(0, min(1, (pt.y - c.box.minY) / max(1, c.box.height)))
+    let gx = Int((tx * CGFloat(KeyboardSettings.glidePosMax)).rounded())
+    let gy = Int((ty * CGFloat(KeyboardSettings.glidePosMax)).rounded())
+    if gx != s.glideX || gy != s.glideY {
+      s.glideX = gx
+      s.glideY = gy
+      host.settingsPanelDidChange(s)
+    }
+  }
+
+  private func drag(_ c: Control, to pt: CGPoint) {
+    if c.kind == .map {
+      setGlidePlace(c, at: pt)
+    } else {
+      setSlider(c, x: pt.x)
+    }
   }
 
   private func targetColor(_ s: KeyboardSettings, dark: Bool) -> UInt32 {
@@ -586,14 +820,14 @@ final class SettingsPanel {
     switch phase {
     case .began:
       pressed = find(pt)
-      dragging = pressed?.kind == .slider
+      dragging = pressed?.kind == .slider || pressed?.kind == .map
       if dragging, let c = pressed {
-        setSlider(c, x: pt.x)
+        drag(c, to: pt)
       }
       host.settingsPanelNeedsRedraw()
     case .moved:
       if dragging, let c = pressed {
-        setSlider(c, x: pt.x)
+        drag(c, to: pt)
         host.settingsPanelNeedsRedraw()
       } else if let c = pressed, !c.box.contains(pt) {
         pressed = nil
@@ -615,7 +849,8 @@ final class SettingsPanel {
   }
 
   private func find(_ pt: CGPoint) -> Control? {
-    controls.first { $0.box.contains(pt) }
+    // The hint beside Auto place is words only, not something to press.
+    controls.first { $0.kind != .glideHint && $0.box.contains(pt) }
   }
 
   private func activate(_ c: Control) {
@@ -623,9 +858,12 @@ final class SettingsPanel {
     var s = host.currentSettings
     let dark = host.isDarkMode
     host.settingsPanelTapFeedback()
+    if c.kind != .forget && forgetArmed {
+      disarmForget()
+    }
     switch c.kind {
     case .tab:
-      tab = c.index
+      showTab(c.index)
       return
     case .done:
       host.settingsPanelDidTapDone()
@@ -639,13 +877,43 @@ final class SettingsPanel {
     case .resetAll:
       s.reset()
     case .sliderReset:
-      if c.index == 0 {
+      if c.index == Self.sliderKeyHeight {
         s.keyHeight = KeyGeometry.keyHeightAuto
-      } else if c.index == 1 {
+      } else if c.index == Self.sliderRowGap {
         s.rowGap = KeyGeometry.gapAuto
+      } else if c.index == Self.sliderGlideSize {
+        s.glideScale = KeyboardSettings.glideScaleDefault
       } else {
         s.bottomGap = KeyGeometry.gapAuto
       }
+    case .glideAuto:
+      s.glideX = KeyboardSettings.glideAuto
+      s.glideY = KeyboardSettings.glideAuto
+    case .glideHint, .map:
+      return
+    case .learn:
+      s.learnWords.toggle()
+    case .forget:
+      if host.learnedWordCount == 0 {
+        disarmForget()
+        return
+      }
+      if !forgetArmed {
+        // The first touch only asks; a second within a few seconds does it.
+        forgetArmed = true
+        forgetTimer?.invalidate()
+        forgetTimer = Timer.scheduledTimer(
+          withTimeInterval: Self.forgetConfirmSeconds, repeats: false
+        ) { [weak self] _ in
+          guard let self, self.forgetArmed else { return }
+          self.disarmForget()
+          self.host?.settingsPanelNeedsRedraw()
+        }
+        return
+      }
+      disarmForget()
+      host.settingsPanelForgetLearnedWords()
+      return
     case .target:
       colorTarget = c.index
       return
@@ -667,5 +935,11 @@ final class SettingsPanel {
       return
     }
     host.settingsPanelDidChange(s)
+  }
+
+  private func disarmForget() {
+    forgetArmed = false
+    forgetTimer?.invalidate()
+    forgetTimer = nil
   }
 }

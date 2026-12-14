@@ -14,8 +14,12 @@ struct SwiftLogicRunner {
   }
 
   static func main() throws {
+    // Line by line, so that what was already printed is in the log if a later check stops the run.
+    _ = setvbuf(stdout, nil, _IOLBF, 0)
     guard CommandLine.arguments.count >= 2 else {
-      fail("Usage: varamozhi_ios_logic_test <path/to/Tests.tsv>")
+      fail(
+        "Usage: varamozhi_ios_logic_test <Tests.tsv> [<mozhi_glide_model.bin> <glide_golden.tsv>"
+          + " [<geometry_golden.tsv> [<personal_golden.tsv>]]]")
     }
     let testsTsvPath = CommandLine.arguments[1]
 
@@ -108,8 +112,8 @@ struct SwiftLogicRunner {
     // 4. Picker 26x34 matrices, 2-col ×, unbroken gradient, zero dotted circles/virama/disconnected clusters
     let keys = MalayalamPickerCatalog.allKeys
     assertEq(keys.count, 26, "picker key count")
-    if !keys.contains("`") || keys.contains("q") { fail("picker must contain ` and not q") }
-    let curatedKeys: Set<String> = ["a", "e", "i", "o", "u", "`"]
+    if !keys.contains("q") || keys.contains("`") { fail("picker must contain q and not `") }
+    let curatedKeys: Set<String> = ["a", "e", "i", "o", "u", "q"]
     let forbiddenClusters: Set<String> = [
       "ംബ", "ഫ്ഫ", "ർമ", "ർവ", "ദ്ഗ", "ഷ്ക", "ബ്ജ", "ക്സ", "ക്ന", "ക്മ",
       "സ്ക", "ത്ക", "ൽക", "ബ്ദ", "സ്ന", "ഷ്ണ", "ദ്മ", "ശ്മ", "സ്ത്ര", "ഷ്ട",
@@ -245,6 +249,21 @@ struct SwiftLogicRunner {
         return (xs, ys)
       }
 
+      // A stroke or line that differs is reported in three lines. The first few of each golden
+      // file are printed at once and the rest at the very end, so that the two lines that say how
+      // many differ stay among the lines the build script shows on the run page.
+      var laterReport: [String] = []
+      func reportMismatch(_ atOnce: Bool, _ what: String, _ expected: String, _ actual: String) {
+        let report = ["MISMATCH \(what)", "  expected: \(expected)", "  actual:   \(actual)"]
+        if atOnce {
+          for line in report {
+            print(line)
+          }
+        } else {
+          laterReport.append(contentsOf: report)
+        }
+      }
+
       // Columns: keys, left, chunking, continue-by-default, new-word list, continuation list.
       let golden = try String(contentsOfFile: goldenPath, encoding: .utf8)
       var goldenCases = 0
@@ -276,14 +295,230 @@ struct SwiftLogicRunner {
         let sameJoin = gotJoin.utf8.elementsEqual(cols[5].utf8)
         if !(sameDefault && sameSpace && sameJoin) {
           goldenMismatches += 1
-          print("MISMATCH glide '\(strokeKeys)' after '\(left)' (chunking=\(cols[2]))")
-          print("  expected: continue=\(cols[3]) new=[\(cols[4])] join=[\(cols[5])]")
-          print("  actual:   continue=\(gotDefault) new=[\(gotSpace)] join=[\(gotJoin)]")
+          reportMismatch(
+            goldenMismatches <= 12,
+            "glide '\(strokeKeys)' after '\(left)' (chunking=\(cols[2]))",
+            "continue=\(cols[3]) new=[\(cols[4])] join=[\(cols[5])]",
+            "continue=\(gotDefault) new=[\(gotSpace)] join=[\(gotJoin)]")
         }
       }
       if goldenCases == 0 { fail("No glide cases in \(goldenPath)") }
       if goldenMismatches > 0 {
-        fail("Glide decoder differs from the Android golden file in \(goldenMismatches) strokes")
+        // Said at once, so that it is in the log whatever happens in the next section.
+        fputs(
+          "FAIL: Glide decoder differs from the Android golden file in \(goldenMismatches) of \(goldenCases) strokes\n",
+          stderr)
+      }
+
+      // 6b. The owner's own words: every line of personal_golden.tsv, which the Android
+      // GlideDecoderTest.java wrote, must hold here too. The first field of a line is its kind:
+      //   P text keys weight day    one more use of a word, learned in file order
+      //   K typed keys              the keys a glide passes for what was typed
+      //   L text 0|1                whether the text is a word worth remembering
+      //   C count cost              the cost of a word used that many times
+      //   S size checksum           the words learned from the P lines, as they are saved
+      //   E size checksum           more words than the store holds: the least used go
+      //   D keys left chunking continue new-words continuations
+      //                             a stroke decoded with the P words in place
+      var personalLines = 0
+      var personalStrokes = 0
+      var personalMismatches = 0
+      var personalChecked = false
+      if CommandLine.arguments.count >= 6 {
+        personalChecked = true
+        let personalPath = CommandLine.arguments[5]
+        guard let personalText = try? String(contentsOfFile: personalPath, encoding: .utf8) else {
+          fail("Cannot read the lines about the owner's words in \(personalPath)")
+        }
+
+        func personalMismatch(_ what: String, _ expected: String, _ actual: String) {
+          personalMismatches += 1
+          reportMismatch(personalMismatches <= 7, "owner's words: \(what)", expected, actual)
+        }
+        // Byte for byte, for the reason given at the golden check above.
+        func sameBytes(_ a: String, _ b: String) -> Bool {
+          return a.utf8.elementsEqual(b.utf8)
+        }
+        // FNV-1a over the UTF-16 units of the text, low byte then high byte of each unit: fnv()
+        // of the Android GlideDecoderTest.java. Written as Java's Long.toHexString writes it.
+        func fnv(_ text: String) -> String {
+          var h: UInt64 = 0xcbf29ce484222325
+          for c in text.utf16 {
+            h ^= UInt64(c & 0xFF)
+            h = h &* 0x100000001b3
+            h ^= UInt64((c >> 8) & 0xFF)
+            h = h &* 0x100000001b3
+          }
+          return String(h, radix: 16)
+        }
+        // numberedWord() of the Android test: ത followed by the decimal digits of the number
+        // written as the ten consonants from ക on. Example: 407 is തങകജ.
+        func numberedWord(_ i: Int) -> String {
+          var units: [UInt16] = [0x0D24]
+          for digit in String(i).utf8 {
+            units.append(0x0D15 + UInt16(digit - 48))
+          }
+          return String(decoding: units, as: UTF16.self)
+        }
+        // One stroke decoded and written out as the golden check above does it: whether it
+        // continues by default, the new-word list and the continuation list.
+        func decodeLists(_ strokeKeys: String, _ left: String, _ chunking: Bool) -> [String] {
+          let (xs, ys) = stroke(strokeKeys)
+          let got = dec.decode(
+            xs: xs, ys: ys, startChar: strokeKeys.first, endChar: strokeKeys.last,
+            left: left, chunking: chunking, maxResults: 24
+          )
+          let gotSpace = got.space.prefix(6).map { $0.text }.joined(separator: "|")
+          let gotJoin = got.join.prefix(6).map { "\($0.text):\($0.deleteLeft)" }
+            .joined(separator: "|")
+          return [got.preferJoin ? "1" : "0", gotSpace, gotJoin]
+        }
+
+        // What two strokes give before any word is learned, for the check at the end that
+        // forgetting the words brings the plain suggestions back.
+        let plainStrokes = ["ente", "car"]
+        var plainBefore: [[String]] = []
+        for strokeKeys in plainStrokes {
+          plainBefore.append(decodeLists(strokeKeys, "", false))
+        }
+
+        let mine = GlidePersonal()
+        var lastDay = 0
+        // The version of the words the decoder last took, so that it has them as they are when
+        // a stroke is decoded.
+        var wordsVersion = -1
+        var sawSaved = false
+        var sawMany = false
+        for rawLine in personalText.split(omittingEmptySubsequences: false, whereSeparator: \.isNewline) {
+          if rawLine.isEmpty || rawLine.hasPrefix("#") { continue }
+          let cols = rawLine.split(separator: "\t", omittingEmptySubsequences: false).map(String.init)
+          personalLines += 1
+          switch cols[0] {
+          case "P":
+            guard cols.count >= 5, let weight = Int(cols[3]), let day = Int(cols[4]) else {
+              fail("Bad line about the owner's words: \(rawLine)")
+            }
+            lastDay = day
+            if !mine.learn(cols[1], typed: cols[2], weight: weight, day: day) {
+              personalMismatch("learning '\(cols[1])' typed as '\(cols[2])'", "learned", "not learned")
+            }
+          case "K":
+            guard cols.count >= 3 else { fail("Bad line about the owner's words: \(rawLine)") }
+            let gotKeys = GlidePersonal.glideKeys(cols[1])
+            if !sameBytes(gotKeys, cols[2]) {
+              personalMismatch("keys of '\(cols[1])'", "'\(cols[2])'", "'\(gotKeys)'")
+            }
+          case "L":
+            guard cols.count >= 3 else { fail("Bad line about the owner's words: \(rawLine)") }
+            let gotLearnable = GlidePersonal.isLearnable(cols[1]) ? "1" : "0"
+            if gotLearnable != cols[2] {
+              personalMismatch("whether '\(cols[1])' is learnable", cols[2], gotLearnable)
+            }
+          case "C":
+            guard cols.count >= 3, let count = Int(cols[1]) else {
+              fail("Bad line about the owner's words: \(rawLine)")
+            }
+            let gotCost = String(GlidePersonal.costOfCount(count))
+            if gotCost != cols[2] {
+              personalMismatch("cost of a word used \(count) times", cols[2], gotCost)
+            }
+          case "S":
+            guard cols.count >= 3 else { fail("Bad line about the owner's words: \(rawLine)") }
+            sawSaved = true
+            // Text a glide cannot write is not learned, so it leaves no trace in the checksum.
+            let unlearnable: [(String, String)] = [
+              ("a", "a"), ("ക", "k"), ("ക്\u{200C}ര", "k-ra"), ("൧൨", "12"),
+            ]
+            for (text, typed) in unlearnable {
+              if mine.learn(text, typed: typed, weight: 1, day: lastDay) {
+                personalMismatch("learning '\(text)'", "not learned", "learned")
+              }
+            }
+            let saved = mine.serialize()
+            let wantSaved = "size=\(cols[1]) checksum=\(cols[2])"
+            let gotSaved = "size=\(mine.size) checksum=\(fnv(saved))"
+            if gotSaved != wantSaved {
+              personalMismatch("the words as they are saved", wantSaved, gotSaved)
+            }
+            // The file the words are kept in reads back to the same words.
+            let again = GlidePersonal.parse(saved)
+            if !(sameBytes(again.serialize(), saved) && again.size == mine.size) {
+              personalMismatch(
+                "saved words read back", "the same \(mine.size) words",
+                "\(again.size) words, or the same number written differently")
+            }
+            let otherKind = GlidePersonal.parse("not a word file")
+            if otherKind.size != 0 {
+              personalMismatch("a file of another kind", "0 words", "\(otherKind.size) words")
+            }
+            let brokenText: String = saved + "broken line\nx\ty\t0\t1\n"
+            let withBroken = GlidePersonal.parse(brokenText)
+            if withBroken.size != mine.size {
+              personalMismatch(
+                "saved words followed by broken lines", "\(mine.size) words",
+                "\(withBroken.size) words")
+            }
+          case "E":
+            guard cols.count >= 3 else { fail("Bad line about the owner's words: \(rawLine)") }
+            sawMany = true
+            let many = GlidePersonal()
+            for i in 0..<(GlidePersonal.maxWords + 400) {
+              many.learn(numberedWord(i), typed: "", weight: 1 + (i % 3), day: 100 + (i % 7))
+            }
+            let wantMany = "size=\(cols[1]) checksum=\(cols[2])"
+            let gotMany = "size=\(many.size) checksum=\(fnv(many.serialize()))"
+            if gotMany != wantMany {
+              personalMismatch("more words than the store holds", wantMany, gotMany)
+            }
+          case "D":
+            guard cols.count >= 7, !cols[1].isEmpty else {
+              fail("Bad line about the owner's words: \(rawLine)")
+            }
+            if mine.version != wordsVersion {
+              dec.setPersonal(mine.snapshot())
+              wordsVersion = mine.version
+            }
+            let got = decodeLists(cols[1], cols[2], cols[3] == "1")
+            personalStrokes += 1
+            if !(got[0] == cols[4] && sameBytes(got[1], cols[5]) && sameBytes(got[2], cols[6])) {
+              personalMismatch(
+                "glide '\(cols[1])' after '\(cols[2])' (chunking=\(cols[3]))",
+                "continue=\(cols[4]) new=[\(cols[5])] join=[\(cols[6])]",
+                "continue=\(got[0]) new=[\(got[1])] join=[\(got[2])]")
+            }
+          default:
+            fail("Unknown kind of line about the owner's words: \(rawLine)")
+          }
+        }
+        if personalLines == 0 { fail("No lines about the owner's words in \(personalPath)") }
+        if !sawSaved || !sawMany || personalStrokes == 0 {
+          fail("The lines about the owner's words in \(personalPath) lack an S, an E or a D line")
+        }
+
+        // Forgotten again: suggestions are what they were.
+        dec.setPersonal(GlidePersonal.Snapshot.empty)
+        for i in 0..<plainStrokes.count {
+          let before = plainBefore[i]
+          let after = decodeLists(plainStrokes[i], "", false)
+          if !(after[0] == before[0] && sameBytes(after[1], before[1]) && sameBytes(after[2], before[2])) {
+            personalMismatch(
+              "glide '\(plainStrokes[i])' once the words are forgotten",
+              "continue=\(before[0]) new=[\(before[1])] join=[\(before[2])]",
+              "continue=\(after[0]) new=[\(after[1])] join=[\(after[2])]")
+          }
+        }
+      }
+
+      if personalMismatches > 0 {
+        fputs(
+          "FAIL: The owner's words differ from the Android golden file in \(personalMismatches) checks (\(personalLines) lines)\n",
+          stderr)
+      }
+      if goldenMismatches > 0 || personalMismatches > 0 {
+        for line in laterReport {
+          print(line)
+        }
+        exit(1)
       }
       let modelSize = "words=\(dec.wordCount), spellings=\(dec.templateCount), units=\(dec.unitCount)"
       // How long the decoder takes on this machine, so a slow port shows up in the build log.
@@ -294,7 +529,14 @@ struct SwiftLogicRunner {
         sortedMs[sortedMs.count / 2],
         sortedMs[min(sortedMs.count - 1, sortedMs.count * 95 / 100)],
         sortedMs[sortedMs.count - 1])
-      print("[PASS] Glide decoder matches the Android golden file: \(goldenCases)/\(goldenCases) strokes (\(modelSize), n-grams=\(dec.ngramCount); \(timing))")
+      var ownersWords = ""
+      if personalChecked {
+        ownersWords = ", owner's words \(personalLines)/\(personalLines) lines (\(personalStrokes) strokes)"
+      }
+      print("[PASS] Glide decoder matches the Android golden file: \(goldenCases)/\(goldenCases) strokes\(ownersWords) (\(modelSize), n-grams=\(dec.ngramCount); \(timing))")
+      if !personalChecked {
+        print("[SKIP] Owner's words golden check: pass <personal_golden.tsv> as the fifth argument to run it")
+      }
     } else {
       print("[SKIP] Glide decoder golden check: pass <model.bin> <glide_golden.tsv> to run it")
     }
