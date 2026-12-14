@@ -258,15 +258,23 @@ struct KeyboardSettings: Equatable {
     var bottomMin: CGFloat = 0
   }
 
-  /// Places the glide letters on `stage`. The bar keeps wholly inside the stage wherever its
-  /// centre was dragged.
-  ///
-  /// Example: on a stage 390 by 216 whose bar is 384 by 42 at 100 percent, a bar at 50 percent
-  /// centred on (500, 250) thousandths is 192 by 21 and is placed at left 99, top 43.5.
-  func glideSignRect(in stage: GlideStage) -> CGRect {
+  /// Scaled height of the glide letters bar on `stage`.
+  func glideSignHeight(in stage: GlideStage) -> CGFloat {
     let scale = CGFloat(glideScale) / 100
-    let w = max(1, min(stage.width - 2 * stage.edge, stage.baseW * scale))
-    let h = max(1, min(stage.height - stage.topMin - stage.bottomMin, stage.baseH * scale))
+    return max(1, min(stage.height - stage.topMin - stage.bottomMin, stage.baseH * scale))
+  }
+
+  /// Places the glide letters on `stage` at `desiredWidth` (or `stage.baseW` scaled when nil).
+  /// The bar keeps wholly inside the stage wherever its centre was dragged.
+  ///
+  /// Example: on a stage 390 by 216 whose bar is 42 tall and needs 140 wide at 100 percent,
+  /// centred on (500, 250) thousandths, it is placed at left 125, top 33.
+  func glideSignRect(in stage: GlideStage, desiredWidth: CGFloat? = nil) -> CGRect {
+    let scale = CGFloat(glideScale) / 100
+    let maxW = max(1, stage.width - 2 * stage.edge)
+    let rawW = desiredWidth ?? (stage.baseW * scale)
+    let w = max(1, min(maxW, rawW))
+    let h = glideSignHeight(in: stage)
     let cx = glideX < 0 ? stage.autoX : CGFloat(glideX) / 1000 * stage.width
     let cy = glideY < 0 ? stage.autoY : CGFloat(glideY) / 1000 * stage.height
     let left = max(stage.edge, min(stage.width - stage.edge - w, cx - w / 2))

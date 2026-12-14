@@ -427,7 +427,11 @@ final class SettingsPanel {
     stage: KeyboardSettings.GlideStage, down: Bool
   ) {
     if stage.width <= 0 || stage.height <= 0 { return }
-    let sign = s.glideSignRect(in: stage)
+    let signH = s.glideSignHeight(in: stage)
+    let maxSignW = max(1, stage.width - 2 * stage.edge)
+    let sampleW = GlideSignView.preferredWidth(
+      for: "varamozhi", height: signH, baseHeight: stage.baseH, settings: s, maxWidth: maxSignW)
+    let sign = s.glideSignRect(in: stage, desiredWidth: sampleW)
     let sx = c.box.width / stage.width
     let sy = c.box.height / stage.height
     let outline = UIBezierPath(roundedRect: c.box.insetBy(dx: 0.5, dy: 0.5), cornerRadius: 7)
@@ -523,7 +527,7 @@ final class SettingsPanel {
     let cx = c.box.midX
     let cy = c.box.midY
     let d = min(c.box.height * 0.68, 28)
-    let w = cap == .rect ? d * 0.72 : d
+    let w = cap == .rect ? d * 0.60 : d
     let rad = cap == .circle ? d / 2 : 4
     let mini = CGRect(x: cx - w / 2, y: cy - d / 2, width: w, height: d)
     if cap != .bare {

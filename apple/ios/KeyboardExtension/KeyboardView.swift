@@ -726,7 +726,7 @@ final class KeyboardView: UIView {
       // On the letter and symbol pages a tap must land on the keycap or just beside it. The
       // pickers show words and letters on tiles that fill their cells, so there the cell counts.
       let tiles = page == .mlPicker || page == .glidePicker
-      let shape: KeyboardSettings.Keycap = settings.keycap == .bare ? .rect : settings.keycap
+      let shape = settings.keycap
       for key in row {
         if tiles {
           key.hitBounds = key.cellBounds
@@ -1367,7 +1367,12 @@ final class KeyboardView: UIView {
     sign.setLook(
       background: palette.actionBg, ink: palette.actionInk, settings: settings,
       baseHeight: keyHeight)
-    let signFrame = settings.glideSignRect(in: makeGlideStage()).offsetBy(dx: 0, dy: keysTop)
+    let stage = makeGlideStage()
+    let h = settings.glideSignHeight(in: stage)
+    let maxW = max(1, stage.width - 2 * stage.edge)
+    let wantW = sign.preferredWidth(forHeight: h, maxWidth: maxW)
+    let signFrame =
+      settings.glideSignRect(in: stage, desiredWidth: wantW).offsetBy(dx: 0, dy: keysTop)
     sign.frame = signFrame
     // While the settings page is open it covers the upper rows of the keys. Sample letters
     // whose place is over the page's controls are shown see-through, so the controls stay
@@ -1519,10 +1524,31 @@ final class KeyboardView: UIView {
       : blendColor(palette.pickerMid, palette.pickerFar, t: (s - 0.5) * 2)
   }
 
+  /// Minimum height-to-width ratio kept by portrait rectangular letter keys when shrunk.
+  private static let rectMinAspect: CGFloat = 1.45
+
   /// The drawn keycap of a key. Round and square caps stay as wide as they are tall and never
-  /// wider than a letter slot; wider keys keep that height and match the side margin.
+  /// wider than a letter slot; rectangular caps keep a tall Gboard-like portrait proportion even
+  /// when the user lowers the key height slider; wider keys match the side margin.
   private func capRect(for key: Key, shape: KeyboardSettings.Keycap) -> CGRect {
     let b = key.bounds
+    if shape == .rect {
+      let tile = key.pickerShade >= 0 || key.code == .pickerClose || key.code == .glideJoinToggle
+      let capMaxW = CGFloat(geo.capMaxW)
+      if !tile && capMaxW <= CGFloat(geo.square) * 1.15 {
+        let targetW = min(capMaxW, b.height / Self.rectMinAspect)
+        if targetW < capMaxW - 0.01 {
+          if key.weight <= 1.05 {
+            let w = min(targetW, b.width)
+            return CGRect(x: b.midX - w / 2, y: b.minY, width: w, height: b.height)
+          }
+          let margin = max(0, (capMaxW - targetW) / 2)
+          let halfW = max(targetW / 2, b.width / 2 - margin)
+          return CGRect(x: b.midX - halfW, y: b.minY, width: halfW * 2, height: b.height)
+        }
+      }
+      return b
+    }
     guard shape == .circle || shape == .square else { return b }
     let capMaxW = CGFloat(geo.capMaxW)
     let d = min(b.height, capMaxW)
@@ -1542,7 +1568,7 @@ final class KeyboardView: UIView {
     let shaded = key.pickerShade >= 0 || key.code == .pickerClose || key.code == .glideJoinToggle
     let shape = settings.keycap
     let bare = shape == .bare && !shaded
-    let r = capRect(for: key, shape: shape == .bare ? .rect : shape)
+    let r = capRect(for: key, shape: shape)
     let radius = shape == .circle ? r.height / 2 : keyRadius
 
     let bg: UIColor

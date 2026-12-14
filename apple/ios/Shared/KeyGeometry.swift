@@ -14,9 +14,9 @@ struct KeyGeometry {
     let whole: Bool
 
     static let android = Profile(
-      gapsAcross: 10, scale: 1, minSquareDp: 34, maxSquareDp: 46, rectFactor: 1.28, whole: false)
+      gapsAcross: 10, scale: 1, minSquareDp: 34, maxSquareDp: 46, rectFactor: 1.44, whole: false)
     static let iphone = Profile(
-      gapsAcross: 9, scale: 1.12, minSquareDp: 38, maxSquareDp: 54, rectFactor: 1.2, whole: true)
+      gapsAcross: 9, scale: 1.12, minSquareDp: 38, maxSquareDp: 54, rectFactor: 1.34, whole: true)
   }
 
   static let capCircle = 0
@@ -33,9 +33,14 @@ struct KeyGeometry {
 
   static let sidePadDp: Float = 3
   static let gapXDp: Float = 3
+  /// Rectangular keys leave more space beside each other, as Gboard's do, so they read slim.
+  static let rectGapXDp: Float = 6
   static let minTopPadDp: Float = 3
   static let autoRowGapDp: Float = 6
+  static let autoRectRowGapDp: Float = 8
   static let autoBottomGapDp: Float = 3
+  /// Maximum automatic height-to-width ratio for a rectangular key on very narrow screens.
+  static let rectAutoMaxAspect: Float = 1.72
   static let rows = 4
 
   var sidePad: Float = 0
@@ -60,10 +65,11 @@ struct KeyGeometry {
     density: Float
   ) {
     sidePad = Self.sidePadDp * density
-    gapX = Self.gapXDp * density
+    let baseGapX = Self.gapXDp * density
+    gapX = (keycap == Self.capRect ? Self.rectGapXDp : Self.gapXDp) * density
     slotW = (widthPx - 2 * sidePad) / 10
     capMaxW = max(1, slotW - gapX)
-    var column = (widthPx - 2 * sidePad - Float(profile.gapsAcross) * gapX) / 10 * profile.scale
+    var column = (widthPx - 2 * sidePad - Float(profile.gapsAcross) * baseGapX) / 10 * profile.scale
     if profile.whole {
       column = floorf(column / density) * density
     }
@@ -82,7 +88,9 @@ struct KeyGeometry {
       capH = autoCap
     }
     let slack: Float = keycap == Self.capCircle ? max(0, square - autoCap) : 0
-    rowGap = rowGapDp >= 0 ? Float(rowGapDp) * density : Self.autoRowGapDp * density + slack
+    let autoRowGap =
+      (keycap == Self.capRect ? Self.autoRectRowGapDp : Self.autoRowGapDp) * density
+    rowGap = rowGapDp >= 0 ? Float(rowGapDp) * density : autoRowGap + slack
     bottomGap =
       bottomGapDp >= 0 ? Float(bottomGapDp) * density : Self.autoBottomGapDp * density + slack / 2
     topPad = max(Self.minTopPadDp * density, rowGap / 2)
@@ -98,7 +106,8 @@ struct KeyGeometry {
     case capSquare:
       return min(capMaxW, square)
     case capRect:
-      let rect = profile.rectFactor * square
+      let maxCap = Float(Self.keyHeightMax) * density
+      let rect = min(maxCap, min(capMaxW * Self.rectAutoMaxAspect, profile.rectFactor * square))
       return profile.whole ? floorf(rect / density) * density : rect
     default:
       return square
