@@ -23,6 +23,18 @@ struct KeyboardSettings: Equatable {
     }
   }
 
+  enum Appearance: Int, CaseIterable {
+    case system, light, dark
+
+    var title: String {
+      switch self {
+      case .system: return "System"
+      case .light: return "Light"
+      case .dark: return "Dark"
+      }
+    }
+  }
+
   /// The shape drawn behind each key label; `bare` draws the letter alone.
   enum Keycap: Int, CaseIterable {
     case circle, square, rect, bare
@@ -98,6 +110,7 @@ struct KeyboardSettings: Equatable {
   }
 
   var theme: Theme = .varamozhi
+  var appearance: Appearance = .system
   var keycap: Keycap = .circle
   var mlFont: MlFont = .sulekha
   var latinFont: LatinFont = .inconsolata
@@ -127,12 +140,15 @@ struct KeyboardSettings: Equatable {
   var glideY: Int = KeyboardSettings.glideAuto
   /// Size of the glide letters in percent of their usual size.
   var glideScale: Int = KeyboardSettings.glideScaleDefault
-  /// Whether glide suggestions lean towards the words the owner writes. Not part of the look.
+  /// Whether glide suggestions lean towards the owner's writing. Not part of the look.
   var learnWords = true
+  /// Whether a confident glide commits straight away without opening suggestions.
+  var autoAcceptGlide = true
 
   static func load(from defaults: UserDefaults = .standard) -> KeyboardSettings {
     var s = KeyboardSettings()
     s.theme = Theme(rawValue: defaults.integer(forKey: "theme")) ?? .varamozhi
+    s.appearance = Appearance(rawValue: defaults.integer(forKey: "appearance")) ?? .system
     s.keycap = Keycap(rawValue: defaults.integer(forKey: "keycap")) ?? .circle
     s.mlFont = MlFont(rawValue: defaults.integer(forKey: "ml_font")) ?? .sulekha
     s.latinFont = LatinFont(rawValue: defaults.integer(forKey: "latin_font")) ?? .inconsolata
@@ -151,6 +167,7 @@ struct KeyboardSettings: Equatable {
     s.glideScale =
       defaults.object(forKey: "glide_scale") as? Int ?? KeyboardSettings.glideScaleDefault
     s.learnWords = defaults.object(forKey: "learn_words") as? Bool ?? true
+    s.autoAcceptGlide = defaults.object(forKey: "auto_accept_glide") as? Bool ?? true
     s.sanitize()
     return s
   }
@@ -159,6 +176,7 @@ struct KeyboardSettings: Equatable {
     var clean = self
     clean.sanitize()
     defaults.set(clean.theme.rawValue, forKey: "theme")
+    defaults.set(clean.appearance.rawValue, forKey: "appearance")
     defaults.set(clean.keycap.rawValue, forKey: "keycap")
     defaults.set(clean.mlFont.rawValue, forKey: "ml_font")
     defaults.set(clean.latinFont.rawValue, forKey: "latin_font")
@@ -174,6 +192,7 @@ struct KeyboardSettings: Equatable {
     defaults.set(clean.glideY, forKey: "glide_y")
     defaults.set(clean.glideScale, forKey: "glide_scale")
     defaults.set(clean.learnWords, forKey: "learn_words")
+    defaults.set(clean.autoAcceptGlide, forKey: "auto_accept_glide")
   }
 
   /// Brings every number back into its allowed range.
@@ -198,19 +217,29 @@ struct KeyboardSettings: Equatable {
       KeyboardSettings.glideScaleMin, min(KeyboardSettings.glideScaleMax, glideScale))
   }
 
-  /// Back to the look the keyboard has when first installed. Learning stays as it is.
+  /// Back to the look the keyboard has when first installed. Learning and auto-accept stay as set.
   mutating func reset() {
     let keepLearning = learnWords
+    let keepAutoAccept = autoAcceptGlide
     self = KeyboardSettings()
     learnWords = keepLearning
+    autoAcceptGlide = keepAutoAccept
   }
 
-  /// True when the look is the one the keyboard has when first installed, whatever learning is
-  /// set to.
+  /// True when the look is the one the keyboard has when first installed.
   var isDefault: Bool {
     var plain = KeyboardSettings()
     plain.learnWords = learnWords
+    plain.autoAcceptGlide = autoAcceptGlide
     return self == plain
+  }
+
+  func resolveDark(systemDark: Bool) -> Bool {
+    switch appearance {
+    case .light: return false
+    case .dark: return true
+    case .system: return systemDark
+    }
   }
 
   func keyColor(dark: Bool) -> UInt32 {

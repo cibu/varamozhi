@@ -75,6 +75,13 @@ final class KeyboardView: UIView {
   private static let glideTopMin: CGFloat = 2
   private static let glideBottomMin: CGFloat = 3
 
+  private static let previewBanner = "Preview only (not the active keyboard)"
+  private static let previewGlideRow = ["എൻ്റെ", "കേരളത്തിൽ", "മലയാളം", "സുഖം"]
+  private static let previewPickerRow = ["ക", "ക്ക", "ഖ", "ക്ഷ", "ക്ര", "ൻ്റ", "\u{00A0}\u{0D47}"]
+  private static let previewBannerHeight: CGFloat = 22
+  private static let previewSampleRowHeight: CGFloat = 31
+  private static let previewSamplesHeight: CGFloat = 2 * 31 + 5 + 8
+
   // The one flick: a short stroke straight up types the Shift form of the key (t↑ ട്, n↑ ൺ,
   // a↑ ആ, k↑ ക്ക്). Every other movement is a glide, so the two never compete.
   private static let flickUp: [String: MalayalamPickerCatalog.Alt] = [
@@ -176,6 +183,11 @@ final class KeyboardView: UIView {
   private var glideCandidates: [GlideDecoder.Candidate] = []
   private var glideCanAttach = false
   private var glideAttachMode = false
+  /// The last auto-accepted glide result so a single Backspace reopens its candidate pane.
+  private var lastAutoGlideResult: GlideDecoder.Result?
+  private var lastAutoGlideAttachMode = false
+  private var draggingGlideSign = false
+  private var glideDragOffset: CGPoint = .zero
   private var shiftState: ShiftState = .off
   private var lastShiftTapTime: TimeInterval = 0
   private var malayalamMode = true
@@ -266,7 +278,7 @@ final class KeyboardView: UIView {
 
   private func settingsPreviewHeight() -> CGFloat {
     let room = screenHeight() * 0.82 - SettingsPanel.height
-    return max(96, min(190, room))
+    return max(120, min(304, room))
   }
 
   func preferredHeight(forWidth width: CGFloat) -> CGFloat {
@@ -277,11 +289,26 @@ final class KeyboardView: UIView {
   }
 
   func refreshTheme() {
-    let isDark = traitCollection.userInterfaceStyle == .dark
-    palette = settings.palette(dark: isDark)
+    palette = settings.palette(dark: isDarkMode)
     backgroundColor = palette.tray
     setNeedsDisplay()
     refreshGlideSignLook()
+  }
+
+  func clearAutoGlideUndo() {
+    lastAutoGlideResult = nil
+  }
+
+  private func openGlidePicker(_ result: GlideDecoder.Result, attachMode: Bool) {
+    glideResult = result
+    // The toggle beside × switches between continuing the word and starting a new one.
+    glideCanAttach = !result.join.isEmpty && !result.space.isEmpty
+    glideAttachMode = attachMode
+    glideCandidates = glideAttachMode ? result.join : result.space
+    page = .glidePicker
+    rebuildKeys()
+    layoutKeys(width: bounds.width)
+    setNeedsDisplay()
   }
 
   /// Applies settings loaded at start or changed on the settings page.
@@ -299,6 +326,7 @@ final class KeyboardView: UIView {
 
   private func openSettings() {
     cancelTouchState()
+    lastAutoGlideResult = nil
     if settingsPanel == nil {
       settingsPanel = SettingsPanel(host: self)
     }
@@ -344,6 +372,7 @@ final class KeyboardView: UIView {
       page = .alpha
       pickerBaseKey = nil
       pickerJustOpened = false
+      lastAutoGlideResult = nil
       glideResult = .empty
       glideCandidates = []
       glideCanAttach = false
@@ -356,6 +385,7 @@ final class KeyboardView: UIView {
 
   func exitMalayalamPicker() {
     closeSettings()
+    lastAutoGlideResult = nil
     if page == .mlPicker || page == .glidePicker || pickerBaseKey != nil
       || !glideCandidates.isEmpty
     {
@@ -771,8 +801,24 @@ final class KeyboardView: UIView {
     guard let touch = touches.first else { return }
     if settingsOpen {
       pickerJustOpened = false
+      let pt = touch.location(in: self)
       activeTouch = touch
-      settingsPanel?.handleTouch(.began, at: touch.location(in: self))
+      if settingsPanel?.showsGlideLetters == true {
+        if let sign = glideSign, sign.isShowing, sign.frame.insetBy(dx: -8, dy: -8).contains(pt) {
+          draggingGlideSign = true
+          glideDragOffset = CGPoint(x: sign.frame.midX - pt.x, y: sign.frame.midY - pt.y)
+          feedback.impactOccurred()
+          return
+        }
+        if pt.y >= SettingsPanel.height {
+          draggingGlideSign = true
+          glideDragOffset = .zero
+          moveGlideSign(to: pt)
+          return
+        }
+      }
+      draggingGlideSign = false
+      settingsPanel?.handleTouch(.began, at: pt)
       return
     }
     if activeTouch != nil, let prev = activeKey,
@@ -807,7 +853,12 @@ final class KeyboardView: UIView {
     if settingsOpen {
       if pickerJustOpened { return }
       guard let touch = activeTouch, touches.contains(touch) else { return }
-      settingsPanel?.handleTouch(.moved, at: touch.location(in: self))
+      let pt = touch.location(in: self)
+      if draggingGlideSign {
+        moveGlideSign(to: CGPoint(x: pt.x + glideDragOffset.x, y: pt.y + glideDragOffset.y))
+        return
+      }
+      settingsPanel?.handleTouch(.moved, at: pt)
       return
     }
     guard let touch = activeTouch, touches.contains(touch) else { return }
@@ -860,10 +911,15 @@ final class KeyboardView: UIView {
       if pickerJustOpened {
         pickerJustOpened = false
         activeTouch = nil
+        draggingGlideSign = false
         return
       }
       guard let touch = activeTouch, touches.contains(touch) else { return }
       activeTouch = nil
+      if draggingGlideSign {
+        draggingGlideSign = false
+        return
+      }
       settingsPanel?.handleTouch(.ended, at: touch.location(in: self))
       return
     }
@@ -890,20 +946,24 @@ final class KeyboardView: UIView {
         xs: xs, ys: ys, startChar: startChar, endChar: endChar, maxResults: Self.maxGlideCandidates
       ) ?? .empty
       if !result.isEmpty {
-        glideResult = result
-        // The toggle beside × switches between continuing the word and starting a new one.
-        glideCanAttach = !result.join.isEmpty && !result.space.isEmpty
-        glideAttachMode = result.space.isEmpty || (result.preferJoin && !result.join.isEmpty)
-        glideCandidates = glideAttachMode ? result.join : result.space
-        page = .glidePicker
-        feedback.impactOccurred()
-        rebuildKeys()
-        layoutKeys(width: bounds.width)
-        setNeedsDisplay()
+        let attachMode = result.space.isEmpty || (result.preferJoin && !result.join.isEmpty)
+        let list = attachMode ? result.join : result.space
+        if settings.autoAcceptGlide && result.autoAccept, let first = list.first {
+          lastAutoGlideResult = result
+          lastAutoGlideAttachMode = attachMode
+          feedback.impactOccurred()
+          delegate?.keyboardDidCommitGlideCandidate(first)
+          releaseOneShotShift()
+        } else {
+          lastAutoGlideResult = nil
+          feedback.impactOccurred()
+          openGlidePicker(result, attachMode: attachMode)
+        }
       }
       return
     }
     if gestureState == .flickUp, let picked = activeFlickAlt {
+      lastAutoGlideResult = nil
       cancelTouchState()
       feedback.impactOccurred()
       if picked.direct {
@@ -1140,10 +1200,27 @@ final class KeyboardView: UIView {
     if settingsOpen {
       pickerJustOpened = false
       activeTouch = nil
+      draggingGlideSign = false
       settingsPanel?.handleTouch(.cancelled, at: .zero)
       return
     }
     cancelTouchState()
+  }
+
+  /// Repositions the sample glide letters directly on the keyboard to the dragged center point.
+  private func moveGlideSign(to center: CGPoint) {
+    let stage = makeGlideStage()
+    guard stage.width > 0, stage.height > 0 else { return }
+    let tx = max(0, min(1, center.x / stage.width))
+    let ty = max(0, min(1, (center.y - keysTop) / stage.height))
+    let gx = Int((tx * CGFloat(KeyboardSettings.glidePosMax)).rounded())
+    let gy = Int((ty * CGFloat(KeyboardSettings.glidePosMax)).rounded())
+    if gx != settings.glideX || gy != settings.glideY {
+      var next = settings
+      next.glideX = gx
+      next.glideY = gy
+      settingsPanelDidChange(next)
+    }
   }
 
   private func switchActiveKey(_ key: Key?, anchorX: CGFloat) {
@@ -1154,6 +1231,7 @@ final class KeyboardView: UIView {
       if key.code == .backspace {
         backspaceTimer = Timer.scheduledTimer(withTimeInterval: repeatInitialDelay, repeats: false) { [weak self] _ in
           guard let self, self.activeKey?.code == .backspace else { return }
+          self.lastAutoGlideResult = nil
           self.backspaceRepeated = true
           self.feedback.impactOccurred()
           self.delegate?.keyboardDidTapBackspace()
@@ -1225,6 +1303,9 @@ final class KeyboardView: UIView {
   }
 
   private func commitKey(_ key: Key) {
+    if key.code != .backspace {
+      lastAutoGlideResult = nil
+    }
     switch key.code {
     case .text:
       delegate?.keyboardDidTapText(key.value)
@@ -1234,7 +1315,14 @@ final class KeyboardView: UIView {
     case .shift:
       handleShiftTap()
     case .backspace:
-      delegate?.keyboardDidTapBackspace()
+      if let recover = lastAutoGlideResult {
+        let recoverAttach = lastAutoGlideAttachMode
+        lastAutoGlideResult = nil
+        delegate?.keyboardDidTapBackspace()
+        openGlidePicker(recover, attachMode: recoverAttach)
+      } else {
+        delegate?.keyboardDidTapBackspace()
+      }
     case .pageSym1:
       page = .sym1; rebuildKeys(); layoutKeys(width: bounds.width); setNeedsDisplay()
     case .pageSym2:
@@ -1423,8 +1511,8 @@ final class KeyboardView: UIView {
     palette.topBorder.setFill()
     ctx.fill(CGRect(x: 0, y: 0, width: bounds.width, height: 1))
 
-    // Under the settings page only whole rows are shown; a row the page would cut is left out.
-    let firstVisibleTop: CGFloat = settingsOpen ? SettingsPanel.height + 2 : -.infinity
+    // Under the settings page only whole rows are shown; a row the page or banner would cut is left out.
+    let firstVisibleTop: CGFloat = settingsOpen ? (SettingsPanel.height + Self.previewBannerHeight + 2) : -.infinity
     for row in rows {
       guard let first = row.first, first.bounds.minY >= firstVisibleTop else { continue }
       for key in row {
@@ -1435,6 +1523,9 @@ final class KeyboardView: UIView {
       if settingsPanel?.showsTouchAreas == true {
         drawTouchAreas(firstVisibleTop: firstVisibleTop)
       }
+      let sampleStartY = keysTop - Self.previewSamplesHeight
+      drawPreviewSampleRows(startY: sampleStartY, minTop: firstVisibleTop, in: ctx)
+      drawPreviewBanner(top: SettingsPanel.height, in: ctx)
       settingsPanel?.draw(in: ctx, width: bounds.width)
     }
     if gestureState == .glide && glidePxPts.count >= 2 {
@@ -1448,6 +1539,58 @@ final class KeyboardView: UIView {
         topY: badgeTop,
         in: ctx
       )
+    }
+  }
+
+  /// Clear non-interactive banner so users never mistake the look preview for the active keyboard.
+  private func drawPreviewBanner(top: CGFloat, in ctx: CGContext) {
+    let h = Self.previewBannerHeight
+    KeyboardSettings.blend(palette.tray, palette.trayInk, t: 0.06).setFill()
+    ctx.fill(CGRect(x: 0, y: top, width: bounds.width, height: h))
+    palette.topBorder.setFill()
+    ctx.fill(CGRect(x: 0, y: top, width: bounds.width, height: 1))
+    ctx.fill(CGRect(x: 0, y: top + h - 1, width: bounds.width, height: 1))
+    let color = KeyboardSettings.blend(palette.trayInk, palette.tray, t: 0.34)
+    drawText(
+      Self.previewBanner,
+      in: CGRect(x: 8, y: top, width: max(10, bounds.width - 16), height: h),
+      size: 11.5,
+      color: color,
+      strong: false,
+      ctx: ctx
+    )
+  }
+
+  /// Draws two sample shaded Malayalam candidate and long-press rows above the preview keys so
+  /// users can inspect their Malayalam font, bold weight, theme gradient, and appearance live.
+  private func drawPreviewSampleRows(startY: CGFloat, minTop: CGFloat, in ctx: CGContext) {
+    let padX = sidePad
+    let gapX: CGFloat = 4
+    let rowH = Self.previewSampleRowHeight
+    let rowGap: CGFloat = 5
+    let usableW = max(1, bounds.width - 2 * padX)
+    let radius = settings.keycap == .circle ? rowH / 2 : keyRadius
+    let sampleRows = [Self.previewGlideRow, Self.previewPickerRow]
+    let shadeStarts: [Float] = [0.0, 0.48]
+    let shadeEnds: [Float] = [0.44, 0.96]
+    for r in 0..<sampleRows.count {
+      let y = startY + 4 + CGFloat(r) * (rowH + rowGap)
+      if y < minTop { continue }
+      let items = sampleRows[r]
+      let tileW = (usableW - CGFloat(items.count - 1) * gapX) / CGFloat(items.count)
+      for i in 0..<items.count {
+        let frac: Float = items.count <= 1 ? 0 : Float(i) / Float(items.count - 1)
+        let shade = shadeStarts[r] + (shadeEnds[r] - shadeStarts[r]) * frac
+        let bg = pickerFill(shade: shade)
+        let fg = blendColor(palette.pickerInkNear, palette.pickerInkFar, t: CGFloat(shade))
+        let tile = CGRect(x: padX + CGFloat(i) * (tileW + gapX), y: y, width: tileW, height: rowH)
+        palette.keyShadow.setFill()
+        UIBezierPath(roundedRect: tile.offsetBy(dx: 0, dy: 1), cornerRadius: radius).fill()
+        bg.setFill()
+        UIBezierPath(roundedRect: tile, cornerRadius: radius).fill()
+        let baseSize: CGFloat = r == 0 ? 14.5 : 16.0
+        drawText(items[i], in: tile, size: baseSize, color: fg, strong: false, ctx: ctx)
+      }
     }
   }
 
@@ -1870,7 +2013,9 @@ final class KeyboardView: UIView {
 extension KeyboardView: SettingsPanelHost {
   var currentSettings: KeyboardSettings { settings }
   var currentPalette: KeyboardSettings.Palette { palette }
-  var isDarkMode: Bool { traitCollection.userInterfaceStyle == .dark }
+  var isDarkMode: Bool {
+    settings.resolveDark(systemDark: traitCollection.userInterfaceStyle == .dark)
+  }
   var currentGeometry: KeyGeometry { geo }
   var glideStage: KeyboardSettings.GlideStage { makeGlideStage() }
   var learnedWordCount: Int { delegate?.keyboardLearnedWordCount() ?? 0 }

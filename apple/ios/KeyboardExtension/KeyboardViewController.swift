@@ -18,6 +18,9 @@ final class KeyboardViewController: UIInputViewController, KeyboardViewDelegate 
   private var lastGlidedText = ""
   private var lastGlideRestore = ""
   private var lastGlideAttached = false
+  // Pending joined glide chunk to learn once the writer moves on (dropped if undone by Backspace).
+  private var pendingChunkLeft = ""
+  private var pendingChunkText = ""
   private var keyboardView: KeyboardView!
   private var heightConstraint: NSLayoutConstraint?
   private var userMalayalamMode = true
@@ -36,6 +39,8 @@ final class KeyboardViewController: UIInputViewController, KeyboardViewDelegate 
   private static let ownEditSeconds: TimeInterval = 0.6
   /// How much text before the cursor is read to find the word that has ended, in UTF-16 units.
   private static let wordReadUnits = 28
+  /// How much text before the cursor is read for preceding-word LM context, in UTF-16 units.
+  private static let contextReadUnits = 80
 
   private let store = PersonalStore.shared
   private var learnWords = true
@@ -142,6 +147,44 @@ final class KeyboardViewController: UIInputViewController, KeyboardViewDelegate 
     return String(decoding: units[start..<end], as: UTF16.self)
   }
 
+  /// The Malayalam word immediately before the trailing word in `before`, stopping at sentence
+  /// breaks (`. ? ! \n`). Returns empty string when none exists.
+  static func precedingWord(_ before: String?) -> String {
+    guard let before, !before.isEmpty else { return "" }
+    var units = Array(before.utf16)
+    if units.count > contextReadUnits {
+      units.removeFirst(units.count - contextReadUnits)
+    }
+    var i = units.count
+    while i > 0 && GlidePersonal.isGlideChar(units[i - 1]) {
+      i -= 1
+    }
+    if i == units.count { return "" }
+    while i > 0 && !GlidePersonal.isGlideChar(units[i - 1]) {
+      let sep = units[i - 1]
+      if sep == 0x002E || sep == 0x003F || sep == 0x0021 || sep == 0x000A {
+        return ""
+      }
+      if (sep >= 0x0D00 && sep <= 0x0D7F) || sep == 0x200C || sep == 0x200D {
+        return ""
+      }
+      i -= 1
+    }
+    let end = i
+    while i > 0 && GlidePersonal.isGlideChar(units[i - 1]) {
+      i -= 1
+    }
+    if i == end { return "" }
+    if i > 0 {
+      let prev = units[i - 1]
+      if (prev >= 0x0D00 && prev <= 0x0D7F) || prev == 0x200C || prev == 0x200D {
+        return ""
+      }
+    }
+    let w = String(decoding: units[i..<end], as: UTF16.self)
+    return GlidePersonal.isLearnable(w) ? w : ""
+  }
+
   /// True when the text after the cursor goes on with the word: the cursor stands inside a
   /// word, and what is before it is only a piece of that word. Example: in സു|നിൽ the piece സു
   /// is not a word of its own.
@@ -160,11 +203,25 @@ final class KeyboardViewController: UIInputViewController, KeyboardViewDelegate 
     }
   }
 
-  /// The word before the cursor has ended: counts it among the owner's words.
+  private func flushPendingChunk() {
+    if !pendingChunkText.isEmpty {
+      if learnWords && isTransliterating() {
+        store.learnChunk(pendingChunkLeft, chunk: pendingChunkText, weight: GlidePersonal.weightChosen)
+      }
+      pendingChunkLeft = ""
+      pendingChunkText = ""
+    }
+  }
+
+  /// The word before the cursor has ended: counts it among the owner's words, LM transitions,
+  /// subwords/morphemes, and consonant clusters.
   private func endWord() {
+    flushPendingChunk()
     if wordDirty && learnWords && isTransliterating() {
-      if let word = Self.trailingWord(textDocumentProxy.documentContextBeforeInput),
+      let before = textDocumentProxy.documentContextBeforeInput
+      if let word = Self.trailingWord(before),
          !Self.wordGoesOn(textDocumentProxy.documentContextAfterInput) {
+        let prevWord = Self.precedingWord(before)
         var keys = ""
         if wordKeysKnown {
           let tail: String? = session.isComposing ? Self.wordKeysOf(session.raw) : ""
@@ -173,7 +230,7 @@ final class KeyboardViewController: UIInputViewController, KeyboardViewDelegate 
           }
         }
         store.learn(
-          word, typed: keys,
+          word, prevWord: prevWord, typed: keys,
           weight: wordGlided ? GlidePersonal.weightChosen : GlidePersonal.weightTyped)
       }
     }
@@ -200,6 +257,7 @@ final class KeyboardViewController: UIInputViewController, KeyboardViewDelegate 
     }
     if wordDirty && before != ownContextBefore {
       resetWord()
+      keyboardView?.clearAutoGlideUndo()
     }
     ownContextBefore = before
   }
@@ -253,7 +311,10 @@ final class KeyboardViewController: UIInputViewController, KeyboardViewDelegate 
   override func viewWillAppear(_ animated: Bool) {
     super.viewWillAppear(animated)
     lastGlideAttached = false
+    pendingChunkLeft = ""
+    pendingChunkText = ""
     resetWord()
+    keyboardView.clearAutoGlideUndo()
     keyboardView.refreshTheme()
     keyboardView.restoreGlideLetters()
     syncKeyboardState()
@@ -319,6 +380,7 @@ final class KeyboardViewController: UIInputViewController, KeyboardViewDelegate 
   }
 
   private func forgetGlide() {
+    flushPendingChunk()
     lastGlidedText = ""
     lastGlideRestore = ""
     lastGlideAttached = false
@@ -383,6 +445,7 @@ final class KeyboardViewController: UIInputViewController, KeyboardViewDelegate 
   // MARK: - KeyboardViewDelegate
 
   func keyboardDidTapText(_ text: String) {
+    keyboardView?.clearAutoGlideUndo()
     forgetGlide()
     guard !text.isEmpty else { return }
     let hasWhitespace = text.unicodeScalars.contains { CharacterSet.whitespacesAndNewlines.contains($0) }
@@ -423,6 +486,7 @@ final class KeyboardViewController: UIInputViewController, KeyboardViewDelegate 
   }
 
   func keyboardDidInsertDirect(_ text: String) {
+    keyboardView?.clearAutoGlideUndo()
     forgetGlide()
     guard !text.isEmpty else { return }
     let attachSign = text.unicodeScalars.first.map(MozhiSession.isMalayalamCombiningSign) ?? false
@@ -463,6 +527,7 @@ final class KeyboardViewController: UIInputViewController, KeyboardViewDelegate 
   }
 
   func keyboardDidTapSpace() {
+    keyboardView?.clearAutoGlideUndo()
     forgetGlide()
     endWord()
     resetComposing()
@@ -474,6 +539,9 @@ final class KeyboardViewController: UIInputViewController, KeyboardViewDelegate 
   func keyboardDidTapBackspace() {
     if !lastGlidedText.isEmpty {
       // Undo the whole glide: remove what it wrote and put back what sandhi had replaced.
+      // Drop any pending chunk learning so rejected auto-accepts never pollute personal patterns.
+      pendingChunkLeft = ""
+      pendingChunkText = ""
       let toDelete = lastGlidedText
       let restore = lastGlideRestore
       forgetGlide()
@@ -515,6 +583,7 @@ final class KeyboardViewController: UIInputViewController, KeyboardViewDelegate 
   }
 
   func keyboardDidTapEnter() {
+    keyboardView?.clearAutoGlideUndo()
     forgetGlide()
     endWord()
     resetComposing()
@@ -524,6 +593,7 @@ final class KeyboardViewController: UIInputViewController, KeyboardViewDelegate 
   }
 
   func keyboardDidTapGlobe() {
+    keyboardView?.clearAutoGlideUndo()
     forgetGlide()
     endWord()
     resetComposing()
@@ -531,6 +601,7 @@ final class KeyboardViewController: UIInputViewController, KeyboardViewDelegate 
   }
 
   func keyboardDidToggleLanguage() {
+    keyboardView?.clearAutoGlideUndo()
     forgetGlide()
     // The word is finished in the mode it was written in.
     endWord()
@@ -540,6 +611,7 @@ final class KeyboardViewController: UIInputViewController, KeyboardViewDelegate 
   }
 
   func keyboardDidMoveCursor(_ direction: Int) {
+    keyboardView?.clearAutoGlideUndo()
     forgetGlide()
     // Moving the cursor away finishes the word it was after.
     endWord()
@@ -561,20 +633,23 @@ final class KeyboardViewController: UIInputViewController, KeyboardViewDelegate 
     }
     guard let dec = glideDecoder else { return .empty }
     syncDecoderWords(dec)
-    // The decoder reads the word before the cursor (typed or glided) to decide whether this
-    // stroke continues it and which sandhi applies.
+    // The decoder reads up to 3 preceding words before the cursor for the subword 3-gram LM and
+    // to decide whether this stroke continues the current word with sandhi.
     let before = textDocumentProxy.documentContextBeforeInput ?? ""
     return dec.decode(
       xs: xs, ys: ys, startChar: startChar, endChar: endChar,
-      left: String(before.suffix(32)), chunking: lastGlideAttached, maxResults: maxResults
+      left: String(before.suffix(Self.contextReadUnits)),
+      chunking: lastGlideAttached, maxResults: maxResults
     )
   }
 
   func keyboardDidCommitGlideCandidate(_ candidate: GlideDecoder.Candidate) {
     guard !candidate.text.isEmpty else { return }
+    flushPendingChunk()
     let before = textDocumentProxy.documentContextBeforeInput ?? ""
     let hasPrev = Self.hasWordCharEnding(before)
     let joins = candidate.attach && hasPrev
+    let joinLeftWord = joins ? Self.trailingWord(before) : nil
     if joins {
       keepComposingKeys()
     } else {
@@ -611,6 +686,8 @@ final class KeyboardViewController: UIInputViewController, KeyboardViewDelegate 
       lastGlidedText = candidate.text
       lastGlideRestore = removed
       lastGlideAttached = true
+      pendingChunkLeft = joinLeftWord ?? ""
+      pendingChunkText = candidate.text
     } else {
       let toCommit = hasPrev ? " " + candidate.text : candidate.text
       textDocumentProxy.insertText(toCommit)
@@ -635,10 +712,12 @@ final class KeyboardViewController: UIInputViewController, KeyboardViewDelegate 
   }
 
   func keyboardLearnedWordCount() -> Int {
-    store.size
+    store.totalCount
   }
 
   func keyboardDidForgetLearnedWords() {
+    pendingChunkLeft = ""
+    pendingChunkText = ""
     store.forgetAll()
     resetWord()
   }

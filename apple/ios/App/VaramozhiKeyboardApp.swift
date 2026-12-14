@@ -195,25 +195,27 @@ struct ContentView: View {
   private static let gestureRows: [GestureRow] = [
     GestureRow(
       title: "Glide across the letters",
-      detail: "e n t e gives എൻ്റെ. Everyday spellings work too: veedu, kandu, taxi."),
+      detail: "e n t e gives എൻ്റെ. Clear strokes commit automatically; tap Backspace to see "
+        + "all choices. Everyday spellings work too: veedu, kandu, taxi."),
     GestureRow(
       title: "Long words, piece by piece",
       detail: "thiru vana ntha pu ram gives തിരുവനന്തപുരം. A stroke after a word joins it: കേരളം "
-        + "then il gives കേരളത്തിൽ. The key beside × switches to a new word."),
+        + "then il gives കേരളത്തിൽ. The key beside × switches between joining and a new word."),
     GestureRow(
       title: "Flick a key up",
       detail: "for its Shift form: t gives ട്, n gives ൺ, a gives ആ."),
     GestureRow(
       title: "Touch and hold",
-      detail: "a letter for more Malayalam letters, 1#൧ for the keyboard's settings, the globe "
-        + "or En key to switch between Malayalam and English. To change keyboard, tap the globe."),
+      detail: "a letter for more Malayalam letters, 1#൧ for the keyboard's settings (appearance, "
+        + "style, size, color, font, and glide), the globe or En key to switch between Malayalam "
+        + "and English. To change keyboard, tap the globe."),
     GestureRow(
       title: "Slide along the space bar",
       detail: "to move the cursor."),
     GestureRow(
-      title: "It learns your words",
-      detail: "and leans towards them when you glide. They stay on this phone. Switch learning "
-        + "off, or forget the words, in the keyboard's settings under Glide."),
+      title: "It learns how you type",
+      detail: "remembering words, word pairs, subwords, and clusters on this phone so glide "
+        + "suggestions adapt to you. Switch learning off, or forget everything, under Glide."),
   ]
 
   var body: some View {
@@ -223,6 +225,8 @@ struct ContentView: View {
         updateCard
           .padding(.top, 16)
         Group {
+          heading("How it works")
+          WalkthroughCard(colors: c, dark: colorScheme == .dark)
           heading("Set up")
           stepsCard
           heading("Try it")
@@ -253,7 +257,7 @@ struct ContentView: View {
   }
 
   private var appVersion: String {
-    (Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String) ?? "1.7.2"
+    (Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String) ?? "1.8.0"
   }
 
   private var manualUpdateUrl: URL {
@@ -741,5 +745,428 @@ struct ContentView: View {
       parts.count > 1 ? parts[1] : 0,
       parts.count > 2 ? parts[2] : 0,
     ]
+  }
+}
+
+/// Looping walkthrough card showing how the keyboard writes `എൻ്റെ കേരളത്തിൽ സുഖം ആണ്` using
+/// glide auto-accept, glide space and sandhi picks, short press, long press, and upward flick.
+/// Driven directly by `TimelineView` so it animates reliably on every iPhone.
+private struct WalkthroughCard: View {
+  let colors: PageColors
+  let dark: Bool
+
+  @State private var startDate = Date()
+
+  private enum Kind {
+    case glideAuto, glidePick, tap, longPress, flickUp
+  }
+
+  private struct Step {
+    let kind: Kind
+    let badge: String
+    let keys: String
+    let offers: [String]
+    let pickIndex: Int
+    let textAfter: String
+    let sandhiIcon: Bool
+  }
+
+  private enum SubPhase {
+    case idle, act, lift, offer, pick, rest, end, fade
+  }
+
+  private static let steps: [Step] = [
+    Step(kind: .glideAuto, badge: "Glide · auto-accept", keys: "ente", offers: [], pickIndex: 0, textAfter: "എൻ്റെ", sandhiIcon: false),
+    Step(kind: .glidePick, badge: "Glide · space", keys: "keralam", offers: ["കേരളം", "കേരള", "കേരളാ"], pickIndex: 0, textAfter: "എൻ്റെ കേരളം", sandhiIcon: false),
+    Step(kind: .glidePick, badge: "Glide · sandhi", keys: "il", offers: ["\u{2026}ത്തിൽ", "\u{2026}ിൽ", "\u{2026}യിൽ"], pickIndex: 0, textAfter: "എൻ്റെ കേരളത്തിൽ", sandhiIcon: true),
+    Step(kind: .tap, badge: "Short press", keys: "s", offers: [], pickIndex: 0, textAfter: "എൻ്റെ കേരളത്തിൽ സ്", sandhiIcon: false),
+    Step(kind: .tap, badge: "Short press", keys: "u", offers: [], pickIndex: 0, textAfter: "എൻ്റെ കേരളത്തിൽ സു", sandhiIcon: false),
+    Step(kind: .longPress, badge: "Long press", keys: "k", offers: ["ക", "ക്ക", "ഖ", "ക്ഷ", "ക്ര", "ക്ല"], pickIndex: 2, textAfter: "എൻ്റെ കേരളത്തിൽ സുഖ", sandhiIcon: false),
+    Step(kind: .tap, badge: "Short press", keys: "m", offers: [], pickIndex: 0, textAfter: "എൻ്റെ കേരളത്തിൽ സുഖം", sandhiIcon: false),
+    Step(kind: .flickUp, badge: "Flick up", keys: "a", offers: ["A"], pickIndex: 0, textAfter: "എൻ്റെ കേരളത്തിൽ സുഖം ആ", sandhiIcon: false),
+    Step(kind: .flickUp, badge: "Flick up", keys: "n", offers: ["N"], pickIndex: 0, textAfter: "എൻ്റെ കേരളത്തിൽ സുഖം ആൺ", sandhiIcon: false),
+    Step(kind: .tap, badge: "Short press ്", keys: "q", offers: [], pickIndex: 0, textAfter: "എൻ്റെ കേരളത്തിൽ സുഖം ആണ്", sandhiIcon: false),
+  ]
+
+  private static let startSec = 0.65
+  private static let glideKeySec = 0.27
+  private static let liftSec = 0.22
+  private static let offerSec = 0.56
+  private static let tapPickSec = 0.28
+  private static let autoCommitSec = 0.46
+  private static let tapPressSec = 0.24
+  private static let holdSec = 0.42
+  private static let flickSec = 0.42
+  private static let restSec = 0.32
+  private static let endSec = 2.50
+  private static let fadeSec = 0.38
+
+  private static let qwertyRows: [[String]] = [
+    ["q", "w", "e", "r", "t", "y", "u", "i", "o", "p"],
+    ["a", "s", "d", "f", "g", "h", "j", "k", "l"],
+    ["z", "x", "c", "v", "b", "n", "m"],
+  ]
+
+  private static func spans(for step: Step) -> [Double] {
+    switch step.kind {
+    case .glideAuto:
+      return [Double(max(1, step.keys.count - 1)) * glideKeySec, autoCommitSec, 0, 0, restSec]
+    case .glidePick:
+      return [Double(max(1, step.keys.count - 1)) * glideKeySec, liftSec, offerSec, tapPickSec, restSec]
+    case .longPress:
+      return [holdSec, 0, offerSec, tapPickSec, restSec]
+    case .flickUp:
+      return [flickSec, 0, 0, 0, restSec]
+    case .tap:
+      return [tapPressSec, 0, 0, 0, restSec]
+    }
+  }
+
+  private static let totalSec: Double = {
+    var total = startSec + endSec + fadeSec
+    for step in steps {
+      for s in spans(for: step) { total += s }
+    }
+    return total
+  }()
+
+  private struct FrameState {
+    let phase: SubPhase
+    let stepIdx: Int
+    let progress: Double
+    let text: String
+  }
+
+  private static func locate(_ elapsed: Double) -> FrameState {
+    let mod = elapsed.truncatingRemainder(dividingBy: totalSec)
+    var t = mod < 0 ? mod + totalSec : mod
+    if t < startSec {
+      return FrameState(phase: .idle, stepIdx: 0, progress: t / startSec, text: "")
+    }
+    t -= startSec
+    let phases: [SubPhase] = [.act, .lift, .offer, .pick, .rest]
+    for (i, step) in steps.enumerated() {
+      let before = i == 0 ? "" : steps[i - 1].textAfter
+      let sp = spans(for: step)
+      for p in 0..<sp.count where sp[p] > 0 {
+        if t < sp[p] {
+          let ph = phases[p]
+          let prog = t / sp[p]
+          let committed =
+            ph == .rest
+            || (step.kind == .glideAuto && ph == .lift && prog >= 0.35)
+            || ((step.kind == .glidePick || step.kind == .longPress) && ph == .pick && prog >= 0.5)
+            || ((step.kind == .tap || step.kind == .flickUp) && ph == .act && prog >= 0.72)
+          return FrameState(phase: ph, stepIdx: i, progress: prog, text: committed ? step.textAfter : before)
+        }
+        t -= sp[p]
+      }
+    }
+    let lastText = steps[steps.count - 1].textAfter
+    if t < endSec {
+      return FrameState(phase: .end, stepIdx: steps.count - 1, progress: t / endSec, text: lastText)
+    }
+    return FrameState(phase: .fade, stepIdx: steps.count - 1, progress: min(1, (t - endSec) / fadeSec), text: lastText)
+  }
+
+  var body: some View {
+    TimelineView(.animation(minimumInterval: 1.0 / 30.0)) { timeline in
+      let elapsed = timeline.date.timeIntervalSince(startDate)
+      let frame = Self.locate(elapsed)
+      let step = Self.steps[frame.stepIdx]
+      let lineOpacity = frame.phase == .fade ? max(0, 1 - frame.progress) : 1
+      let badgeText =
+        (frame.phase == .idle || frame.phase == .end || frame.phase == .fade)
+        ? "Glide · Tap · Long press · Flick"
+        : step.badge
+      let caretOn = Int(elapsed / 0.53) % 2 == 0 || frame.phase == .pick
+
+      VStack(alignment: .leading, spacing: 0) {
+        VStack(alignment: .leading, spacing: 6) {
+          Text(badgeText)
+            .font(.caption.weight(.semibold))
+            .foregroundStyle(colors.ink)
+            .padding(.horizontal, 9)
+            .padding(.vertical, 3)
+            .background(colors.soft)
+            .clipShape(Capsule())
+            .opacity(lineOpacity)
+          HStack(spacing: 2) {
+            Text(frame.text.isEmpty ? " " : frame.text)
+              .font(.custom(AppFonts.sulekha, size: 21))
+              .foregroundStyle(colors.ink)
+              .lineLimit(1)
+              .minimumScaleFactor(0.65)
+            Rectangle()
+              .fill(colors.accent)
+              .frame(width: 2, height: 22)
+              .opacity(caretOn ? lineOpacity : 0)
+            Spacer(minLength: 0)
+          }
+          .opacity(lineOpacity)
+        }
+        .padding(.horizontal, 14)
+        .padding(.vertical, 10)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(colors.card)
+
+        Rectangle().fill(colors.line).frame(height: 1)
+
+        Canvas { ctx, size in
+          drawKeyboard(in: &ctx, size: size, frame: frame, step: step)
+        }
+        .frame(height: 164)
+        .background(trayColor)
+      }
+      .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
+      .overlay(
+        RoundedRectangle(cornerRadius: 14, style: .continuous)
+          .strokeBorder(colors.line, lineWidth: 1)
+      )
+    }
+    .onTapGesture {
+      startDate = Date()
+    }
+    .accessibilityElement(children: .ignore)
+    .accessibilityLabel("Animated keyboard walkthrough writing എൻ്റെ കേരളത്തിൽ സുഖം ആണ്")
+  }
+
+  private var trayColor: Color {
+    dark ? Color(red: 0.10, green: 0.13, blue: 0.19) : Color(red: 0.94, green: 0.91, blue: 0.86)
+  }
+
+  private var keyColor: Color {
+    dark ? Color(red: 0.17, green: 0.22, blue: 0.31) : Color.white
+  }
+
+  private var specialKeyColor: Color {
+    dark ? Color(red: 0.14, green: 0.18, blue: 0.26) : Color(red: 0.89, green: 0.85, blue: 0.79)
+  }
+
+  private var accentBg: Color {
+    colors.accent
+  }
+
+  private func keyCenter(_ ch: Character, in size: CGSize) -> CGPoint {
+    let padX: CGFloat = 6
+    let padY: CGFloat = 6
+    let gapX: CGFloat = 4
+    let gapY: CGFloat = 6
+    let rowH = (size.height - 2 * padY - 3 * gapY) / 4
+    let unitW = (size.width - 2 * padX - 9 * gapX) / 10
+    let target = String(ch).lowercased()
+    let rowOffsets: [CGFloat] = [0, 0.5, 1.5]
+    for (r, row) in Self.qwertyRows.enumerated() {
+      if let col = row.firstIndex(of: target) {
+        let x = padX + (rowOffsets[r] + CGFloat(col)) * (unitW + gapX) + unitW / 2
+        let y = padY + CGFloat(r) * (rowH + gapY) + rowH / 2
+        return CGPoint(x: x, y: y)
+      }
+    }
+    return CGPoint(x: size.width / 2, y: size.height / 2)
+  }
+
+  private func drawKeyboard(
+    in ctx: inout GraphicsContext, size: CGSize, frame: FrameState, step: Step
+  ) {
+    let padX: CGFloat = 6
+    let padY: CGFloat = 6
+    let gapX: CGFloat = 4
+    let gapY: CGFloat = 6
+    let rowH = (size.height - 2 * padY - 3 * gapY) / 4
+    let unitW = (size.width - 2 * padX - 9 * gapX) / 10
+    let rowOffsets: [CGFloat] = [0, 0.5, 1.5]
+
+    let pressedKey: String? = {
+      if (step.kind == .tap || step.kind == .longPress || step.kind == .flickUp) && frame.phase == .act {
+        return step.keys
+      }
+      return nil
+    }()
+
+    // Draw QWERTY rows
+    for (r, row) in Self.qwertyRows.enumerated() {
+      for (c, label) in row.enumerated() {
+        let x = padX + (rowOffsets[r] + CGFloat(c)) * (unitW + gapX)
+        let y = padY + CGFloat(r) * (rowH + gapY)
+        let rect = CGRect(x: x, y: y, width: unitW, height: rowH)
+        let capD = min(unitW, rowH)
+        let cap = CGRect(x: rect.midX - capD / 2, y: rect.midY - capD / 2, width: capD, height: capD)
+        let isHit = pressedKey == label
+        let bg = isHit ? accentBg : keyColor
+        ctx.fill(Path(ellipseIn: cap), with: .color(bg))
+        let ink = isHit ? colors.onAccent : colors.ink
+        let glyph = label == "q" ? "q" : label
+        ctx.draw(
+          Text(glyph).font(.custom(AppFonts.mono, size: 13)).foregroundColor(ink),
+          at: CGPoint(x: cap.midX, y: cap.midY))
+      }
+    }
+
+    // Bottom row: 1#൧, space (വരമൊഴി), enter
+    let y3 = padY + 3 * (rowH + gapY)
+    let leftW = unitW * 1.8
+    let rightW = unitW * 1.8
+    let spaceW = size.width - 2 * padX - leftW - rightW - 2 * gapX
+    let symRect = CGRect(x: padX, y: y3, width: leftW, height: rowH)
+    let spaceRect = CGRect(x: symRect.maxX + gapX, y: y3, width: spaceW, height: rowH)
+    let enterRect = CGRect(x: spaceRect.maxX + gapX, y: y3, width: rightW, height: rowH)
+    ctx.fill(Path(roundedRect: symRect, cornerRadius: rowH / 2), with: .color(specialKeyColor))
+    ctx.fill(Path(roundedRect: spaceRect, cornerRadius: rowH / 2), with: .color(keyColor))
+    ctx.fill(Path(roundedRect: enterRect, cornerRadius: rowH / 2), with: .color(accentBg))
+    ctx.draw(
+      Text("1#൧").font(.custom(AppFonts.sulekha, size: 11)).foregroundColor(colors.ink),
+      at: CGPoint(x: symRect.midX, y: symRect.midY))
+    ctx.draw(
+      Text("വരമൊഴി").font(.custom(AppFonts.sulekha, size: 12)).foregroundColor(colors.muted),
+      at: CGPoint(x: spaceRect.midX, y: spaceRect.midY))
+    ctx.draw(
+      Text("↵").font(.system(size: 13, weight: .bold)).foregroundColor(colors.onAccent),
+      at: CGPoint(x: enterRect.midX, y: enterRect.midY))
+
+    // Gesture overlays
+    if (step.kind == .glideAuto || step.kind == .glidePick) && (frame.phase == .act || frame.phase == .lift) {
+      drawGlideOverlay(in: &ctx, size: size, frame: frame, step: step, spaceRect: spaceRect)
+    } else if (step.kind == .glidePick || step.kind == .longPress) && (frame.phase == .offer || frame.phase == .pick) {
+      drawOffersOverlay(in: &ctx, size: size, frame: frame, step: step)
+    } else if step.kind == .tap && frame.phase == .act, let ch = step.keys.first {
+      let pt = keyCenter(ch, in: size)
+      drawFinger(in: &ctx, at: pt, scale: 1.0 - 0.15 * frame.progress)
+    } else if step.kind == .longPress && frame.phase == .act, let ch = step.keys.first {
+      let pt = keyCenter(ch, in: size)
+      let r: CGFloat = 14 + CGFloat(frame.progress) * 10
+      ctx.stroke(
+        Path(ellipseIn: CGRect(x: pt.x - r, y: pt.y - r, width: r * 2, height: r * 2)),
+        with: .color(accentBg.opacity(0.85 - 0.35 * frame.progress)),
+        lineWidth: 2.5)
+      drawFinger(in: &ctx, at: pt, scale: 1.0)
+    } else if step.kind == .flickUp && frame.phase == .act, let ch = step.keys.first {
+      let start = keyCenter(ch, in: size)
+      let lift = CGFloat(min(1, frame.progress / 0.72)) * 28
+      let cur = CGPoint(x: start.x, y: start.y - lift)
+      var arrow = Path()
+      arrow.move(to: start)
+      arrow.addLine(to: cur)
+      ctx.stroke(arrow, with: .color(accentBg), style: StrokeStyle(lineWidth: 3.2, lineCap: .round))
+      drawFinger(in: &ctx, at: cur, scale: 0.92)
+      if let capLetter = step.offers.first {
+        let badgeW: CGFloat = 34
+        let badgeH: CGFloat = 24
+        let bx = max(8, min(size.width - badgeW - 8, start.x - badgeW / 2))
+        let by = max(4, cur.y - badgeH - 12)
+        let box = CGRect(x: bx, y: by, width: badgeW, height: badgeH)
+        ctx.fill(Path(roundedRect: box, cornerRadius: 8), with: .color(accentBg))
+        ctx.draw(
+          Text(capLetter).font(.custom(AppFonts.mono, size: 14).weight(.bold)).foregroundColor(colors.onAccent),
+          at: CGPoint(x: box.midX, y: box.midY))
+      }
+    }
+  }
+
+  private func drawGlideOverlay(
+    in ctx: inout GraphicsContext, size: CGSize, frame: FrameState, step: Step, spaceRect: CGRect
+  ) {
+    let chars = Array(step.keys)
+    let pts = chars.map { keyCenter($0, in: size) }
+    guard pts.count >= 2 else { return }
+    let segCount = pts.count - 1
+    let rawT = frame.phase == .act ? frame.progress : 1.0
+    let scaled = rawT * Double(segCount)
+    let whole = min(segCount - 1, Int(scaled))
+    let frac = min(1.0, scaled - Double(whole))
+    let curX = pts[whole].x + (pts[whole + 1].x - pts[whole].x) * CGFloat(frac)
+    let curY = pts[whole].y + (pts[whole + 1].y - pts[whole].y) * CGFloat(frac)
+    let cur = CGPoint(x: curX, y: curY)
+
+    let trailAlpha = frame.phase == .lift ? max(0, 1 - frame.progress) : 0.9
+    var trail = Path()
+    trail.move(to: pts[0])
+    if whole >= 1 {
+      for i in 1...whole {
+        trail.addLine(to: pts[i])
+      }
+    }
+    trail.addLine(to: cur)
+    ctx.stroke(
+      trail,
+      with: .color(accentBg.opacity(trailAlpha)),
+      style: StrokeStyle(lineWidth: 4.5, lineCap: .round, lineJoin: .round))
+
+    if frame.phase == .act {
+      drawFinger(in: &ctx, at: cur, scale: 1.0)
+    }
+
+    // Floating Latin letters preview pill over space row
+    let shownCount = min(chars.count, whole + 2)
+    let letters = String(chars.prefix(shownCount))
+    let pillW = min(size.width - 24, max(42, CGFloat(letters.count) * 11 + 22))
+    let pillH: CGFloat = 26
+    let pill = CGRect(
+      x: (size.width - pillW) / 2,
+      y: spaceRect.midY - pillH / 2,
+      width: pillW,
+      height: pillH)
+    let pillAlpha = frame.phase == .lift ? max(0, 1 - frame.progress) : 1.0
+    ctx.fill(Path(roundedRect: pill, cornerRadius: pillH / 2), with: .color(accentBg.opacity(pillAlpha)))
+    ctx.draw(
+      Text(letters)
+        .font(.custom(AppFonts.mono, size: 14).weight(.bold))
+        .foregroundColor(colors.onAccent.opacity(pillAlpha)),
+      at: CGPoint(x: pill.midX, y: pill.midY))
+  }
+
+  private func drawOffersOverlay(
+    in ctx: inout GraphicsContext, size: CGSize, frame: FrameState, step: Step
+  ) {
+    let overlayRect = CGRect(x: 4, y: 4, width: size.width - 8, height: size.height - 8)
+    ctx.fill(Path(roundedRect: overlayRect, cornerRadius: 10), with: .color(trayColor.opacity(0.96)))
+
+    let offers = step.offers
+    guard !offers.isEmpty else { return }
+    let pad: CGFloat = 10
+    let gap: CGFloat = 6
+    let tileH: CGFloat = 44
+    let tileW = (size.width - 2 * pad - CGFloat(offers.count - 1) * gap) / CGFloat(offers.count)
+    let topY = (size.height - tileH) / 2 - 10
+    var pickCenter = CGPoint(x: size.width / 2, y: topY + tileH / 2)
+
+    for (i, item) in offers.enumerated() {
+      let tile = CGRect(x: pad + CGFloat(i) * (tileW + gap), y: topY, width: tileW, height: tileH)
+      let chosen = (i == step.pickIndex && frame.phase == .pick)
+      let shade = Double(i) / Double(max(1, offers.count))
+      let tileBg = chosen
+        ? accentBg
+        : (dark
+          ? Color(red: 0.22 - 0.05 * shade, green: 0.28 - 0.05 * shade, blue: 0.39 - 0.05 * shade)
+          : Color(red: 0.99 - 0.06 * shade, green: 0.96 - 0.06 * shade, blue: 0.91 - 0.06 * shade))
+      ctx.fill(Path(roundedRect: tile, cornerRadius: 10), with: .color(tileBg))
+      let ink = chosen ? colors.onAccent : colors.ink
+      ctx.draw(
+        Text(item).font(.custom(AppFonts.sulekha, size: offers.count > 4 ? 17 : 15)).foregroundColor(ink),
+        at: CGPoint(x: tile.midX, y: tile.midY))
+      if i == step.pickIndex {
+        pickCenter = CGPoint(x: tile.midX, y: tile.midY)
+      }
+    }
+
+    let hint = step.kind == .longPress
+      ? "Tap any letter or × to cancel"
+      : (step.sandhiIcon ? "Sandhi join · tap mode key for space" : "New word · tap mode key for sandhi")
+    ctx.draw(
+      Text(hint).font(.caption2).foregroundColor(colors.muted),
+      at: CGPoint(x: size.width / 2, y: size.height - 20))
+
+    if frame.phase == .pick {
+      drawFinger(in: &ctx, at: pickCenter, scale: 1.0 - 0.14 * frame.progress)
+    }
+  }
+
+  private func drawFinger(in ctx: inout GraphicsContext, at pt: CGPoint, scale: CGFloat) {
+    let r: CGFloat = 11 * scale
+    let outer = CGRect(x: pt.x - r, y: pt.y - r, width: r * 2, height: r * 2)
+    ctx.fill(Path(ellipseIn: outer), with: .color(accentBg.opacity(0.32)))
+    let innerR = r * 0.56
+    let inner = CGRect(x: pt.x - innerR, y: pt.y - innerR, width: innerR * 2, height: innerR * 2)
+    ctx.fill(Path(ellipseIn: inner), with: .color(accentBg))
   }
 }

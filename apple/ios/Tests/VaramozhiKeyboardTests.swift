@@ -257,6 +257,8 @@ final class VaramozhiKeyboardTests: XCTestCase {
     XCTAssertGreaterThanOrEqual(dec.templateCount, 100000)
     XCTAssertGreaterThanOrEqual(dec.unitCount, 500)
     XCTAssertGreaterThanOrEqual(dec.ngramCount, 100000)
+    XCTAssertEqual(dec.subwordVocabCount, 4096)
+    XCTAssertGreaterThanOrEqual(dec.subwordNgramCount, 100000)
 
     // Every stroke of the golden file, which the Android Java decoder wrote, must come out the
     // same here. Columns: keys, left, chunking, continue-by-default, new-word list,
@@ -283,6 +285,9 @@ final class VaramozhiKeyboardTests: XCTestCase {
       goldenCases += 1
       let what = "glide '\(strokeKeys)' after '\(left)' (chunking=\(cols[2]))"
       XCTAssertEqual(got.preferJoin, cols[3] == "1", "continue by default, \(what)")
+      if cols.count >= 7 {
+        XCTAssertEqual(got.autoAccept, cols[6] == "1", "auto-accept, \(what)")
+      }
       // The lists are compared byte for byte. Swift's String == would also accept a different
       // spelling of the same letters (ൊ written as െ + ാ), and the two decoders must agree
       // exactly.
@@ -370,6 +375,22 @@ final class VaramozhiKeyboardTests: XCTestCase {
         lastDay = day
         let learned = mine.learn(cols[1], typed: cols[2], weight: weight, day: day)
         XCTAssertTrue(learned, "learning '\(cols[1])' typed as '\(cols[2])'")
+      case "PB":
+        guard cols.count >= 6, let weight = Int(cols[4]), let day = Int(cols[5]) else {
+          XCTFail("Bad PB line about the owner's words: \(rawLine)")
+          continue
+        }
+        lastDay = day
+        let learned = mine.learn(cols[1], prevWord: cols[2], typed: cols[3], weight: weight, day: day)
+        XCTAssertTrue(learned, "learning '\(cols[1])' after '\(cols[2])'")
+      case "PC":
+        guard cols.count >= 5, let weight = Int(cols[3]), let day = Int(cols[4]) else {
+          XCTFail("Bad PC line about the owner's words: \(rawLine)")
+          continue
+        }
+        lastDay = day
+        let learned = mine.learnChunk(cols[1], chunk: cols[2], weight: weight, day: day)
+        XCTAssertTrue(learned, "learning chunk '\(cols[2])' after '\(cols[1])'")
       case "K":
         guard cols.count >= 3 else {
           XCTFail("Bad line about the owner's words: \(rawLine)")
@@ -418,6 +439,9 @@ final class VaramozhiKeyboardTests: XCTestCase {
         let brokenText: String = saved + "broken line\nx\ty\t0\t1\n"
         let withBroken = GlidePersonal.parse(brokenText)
         XCTAssertEqual(withBroken.size, mine.size, "broken lines are skipped")
+        let fromV1 = GlidePersonal.parse("VMP1\nഷിജുമോൻ\tshijumon\t2\t20000\n")
+        XCTAssertEqual(fromV1.size, 1, "legacy VMP1 parse keeps words")
+        XCTAssertGreaterThan(fromV1.clusterCount, 0, "legacy VMP1 parse backfills clusters")
       case "E":
         guard cols.count >= 3 else {
           XCTFail("Bad line about the owner's words: \(rawLine)")
@@ -450,6 +474,9 @@ final class VaramozhiKeyboardTests: XCTestCase {
           sameBytes(got[2], cols[6]),
           "continuation list, \(what): expected [\(cols[6])], got [\(got[2])]"
         )
+        if cols.count >= 8 {
+          XCTAssertEqual(got[3], cols[7], "auto-accept, \(what)")
+        }
       default:
         XCTFail("Unknown kind of line about the owner's words: \(rawLine)")
       }
@@ -524,6 +551,6 @@ final class VaramozhiKeyboardTests: XCTestCase {
     let gotSpace = got.space.prefix(6).map { $0.text }.joined(separator: "|")
     let gotJoin = got.join.prefix(6).map { "\($0.text):\($0.deleteLeft)" }
       .joined(separator: "|")
-    return [got.preferJoin ? "1" : "0", gotSpace, gotJoin]
+    return [got.preferJoin ? "1" : "0", gotSpace, gotJoin, got.autoAccept ? "1" : "0"]
   }
 }

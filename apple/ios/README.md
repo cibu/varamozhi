@@ -2,24 +2,24 @@
 
 A 100% offline iOS Custom Keyboard Extension implementing phonetic Malayalam typing (Mozhi 2) with zero network access (`RequestsOpenAccess = false`).
 
-Current version: 1.7.2 (build 13).
+Current version: 1.8.0 (build 14).
 
 ## Features
 
 - **Same layout & typing behavior as Android Varamozhi Keyboard**:
   - Compact QWERTY layout with `:`, `-`, `,`, `?`, `.` right on the alpha pane. The `q` key types the virama, as the backtick does, and shows `്` small at its corner; Shift or a flick up gives `ഖ്`.
   - A tap counts on the keycap and a little beyond it (15% of the cap's height on every side, never past the middle of the gap to the next key), so a touch between two keys types nothing. A glide can still start between two keys.
-  - Glide typing that builds Malayalam the way the language does: whole words, words with endings, pieces of a word with sandhi (`കേരളം` + `il` gives `കേരളത്തിൽ`), and everyday romanizations (such as `x` for ക്സ്/ക്ഷ്, `g` for ജ്, `c` for ക്/സ്, `z` for സ്, `dh` for ദ). A glide may start on any letter, `q` included.
-  - The letters glided so far appear in a bar that you can place anywhere over the keyboard and size from 60% to 160% (an iOS keyboard extension cannot draw outside its own bounds, so the bar stays inside the keyboard; until it is placed it lies across the space-bar row). The bar also shows the capital of a flicked key, and fades out when the finger lifts.
+  - Glide typing powered by a 4,096-piece subword 3-gram language model that builds Malayalam the way the language does: whole words, words with endings, pieces of a word with sandhi (`കേരളം` + `il` gives `കേരളത്തിൽ`), and everyday romanizations (such as `x` for ക്സ്/ക്ഷ്, `g` for ജ്, `c` for ക്/സ്, `z` for സ്, `dh` for ദ). Confident strokes auto-accept directly; tapping Backspace right after undoes the word and opens the full candidate pane. A glide may start on any letter, `q` included.
+  - The letters glided so far appear in a bar that you can drag directly on the keyboard and size from 60% to 160%, shrinking text smoothly to fit without ellipses. The bar also shows the capital of a flicked key, and fades out when the finger lifts.
   - The key beside `×` in the glide suggestions shows what a tap switches to: a tie for words that continue the text before the cursor, a space bar for new words.
-  - The keyboard learns the words you write, typed or chosen from glide suggestions, and glide suggestions lean towards them. The words stay in the keyboard's own storage on the phone (`learned_words.tsv` in the extension's container); learning can be switched off and the words forgotten on the Glide tab of the settings.
+  - The keyboard learns words, word pairs, subwords/morphemes, and consonant clusters on this phone so glide suggestions adapt to how you write. Learned data stays in the keyboard's own storage (`learned_words.tsv` in the extension's container); learning can be switched off (visibly grayed out) and cleared on the Glide tab of the settings.
   - Flick a key straight up for its Shift form (`t↑` gives `ട്`).
-  - Five-tab settings panel inside the keyboard (touch and hold `1#൧`) with a live preview of the keys underneath: Style (three themes, four keycap shapes, regular/bold, reset all), Size (key height, row gap, bottom space with per-slider reset, and an outline of where a tap counts for each key), Color (separate keycap and background colors for light and dark mode from a 10x9 grid with automatic high-contrast text), Font (five Malayalam fonts and three Latin fonts chosen independently), and Glide (a small map of the keyboard to drag the glide letters about on, their size, automatic placing, Learn words and Forget).
+  - Five-tab settings panel inside the keyboard (touch and hold `1#൧`) with a clearly labeled live preview (`Preview only (not the active keyboard)`) showing two shaded Malayalam candidate/long-press rows above the keys: Style (three themes, four keycap shapes, System/Light/Dark appearance, Bold toggle, Reset), Size (key height, row gap, bottom space with per-slider reset, and an outline of where a tap counts for each key), Color (separate keycap and background colors for light and dark mode from a 10x9 grid with automatic high-contrast text), Font (five Malayalam fonts and three Latin fonts chosen independently), and Glide (direct on-screen dragging of the floating glide bar, size slider, Auto place, Auto-accept toggle, Learn typing toggle, and Forget).
   - Sticky in-place 4x9 long-press picker shaded by phonetic distance from top-left to bottom-right, with pinned `◌േ`, `◌ോ` and bottom-right `×`.
   - Four symbol panes (`1#൧` -> `%₹൧` -> `൰൳൘` -> `൹ൠ◌഼`) covering all 118 Unicode 17.0 Malayalam block characters.
   - Repositioned-cursor vowel attachment (placing the cursor after `സ` in `സനിൽ` and typing `u` produces `സുനിൽ`).
   - Horizontal spacebar drag for cursor positioning.
-- **Container app**: one page with the name set in Sulekha, an update status that checks `version.json` when the app opens (the keyboard itself never goes online), the set-up steps, a field to try the keyboard in, a cheat sheet of what to type (`malayaaLam`, `kari` and `karri`, `avan` and `` avan` ``, the four forms of `kra`, `1#` and `na#`, `\English`, `:heart`), and the gestures of the keys.
+- **Container app**: one page with the name set in Sulekha, an update status that checks `version.json` when the app opens (the keyboard itself never goes online), an animated walkthrough card writing `എൻ്റെ കേരളത്തിൽ സുഖം ആണ്` across all major gestures, the set-up steps, a field to try the keyboard in, a cheat sheet of what to type (`malayaaLam`, `kari` and `karri`, `avan` and `` avan` ``, the four forms of `kra`, `1#` and `na#`, `\English`, `:heart`), and the gestures of the keys.
 
 ## Installing on iPhone
 

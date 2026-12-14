@@ -33,26 +33,44 @@ final class PersonalStore {
     words.size
   }
 
-  /// Changes whenever the words do.
+  var totalCount: Int {
+    words.totalCount
+  }
+
+  /// Changes whenever learned data changes.
   var version: Int {
     words.version
   }
 
-  /// Counts one more use of `text`, written with the keys `typed` (empty when they are not
-  /// known). Returns false for text that is not a word a glide could write.
+  /// Counts one more use of `text` following `prevWord`, written with the keys `typed`.
   @discardableResult
-  func learn(_ text: String, typed: String, weight: Int) -> Bool {
+  func learn(_ text: String, prevWord: String = "", typed: String, weight: Int) -> Bool {
     let day = Int(Date().timeIntervalSince1970 / PersonalStore.secondsPerDay)
-    if !words.learn(text, typed: typed, weight: weight, day: day) {
+    if !words.learn(text, prevWord: prevWord, typed: typed, weight: weight, day: day) {
       return false
     }
+    scheduleSave()
+    return true
+  }
+
+  /// Counts an attached subword/morpheme continuation and its cluster frequencies.
+  @discardableResult
+  func learnChunk(_ leftContext: String, chunk: String, weight: Int) -> Bool {
+    let day = Int(Date().timeIntervalSince1970 / PersonalStore.secondsPerDay)
+    if !words.learnChunk(leftContext, chunk: chunk, weight: weight, day: day) {
+      return false
+    }
+    scheduleSave()
+    return true
+  }
+
+  private func scheduleSave() {
     unsaved = true
     saveTimer?.invalidate()
     saveTimer = Timer.scheduledTimer(withTimeInterval: PersonalStore.saveDelay, repeats: false) {
       [weak self] _ in
       self?.saveNow()
     }
-    return true
   }
 
   /// Forgets every word, on the phone's storage too.
@@ -69,7 +87,7 @@ final class PersonalStore {
     guard unsaved, let url = fileURL else { return }
     unsaved = false
     let data = Data(words.serialize().utf8)
-    let empty = words.size == 0
+    let empty = words.isEmpty
     writer.async {
       PersonalStore.write(data, to: url, empty: empty)
     }

@@ -24,9 +24,8 @@ protocol SettingsPanelHost: AnyObject {
 /// drawn in the keyboard's own colors above a live preview of the keys. Mirrors Android's
 /// `SettingsPanel.java`.
 ///
-/// The Glide tab has a small picture of the keyboard on which the glide letters are dragged to
-/// where they should appear, a slider for their size, and the switch for learning the owner's
-/// words.
+/// On the Glide tab the sample glide letters sit directly on the keyboard and can be dragged
+/// into place; the panel holds their size slider, auto-accept, and typing-learning switches.
 final class SettingsPanel {
   enum TouchPhase {
     case began, moved, ended, cancelled
@@ -52,11 +51,11 @@ final class SettingsPanel {
   private static let forgetConfirmSeconds: TimeInterval = 3
 
   private enum ControlKind {
-    case tab, done, theme, cap, weight, resetAll
+    case tab, done, theme, cap, appearance, weight, resetAll
     case slider, sliderReset
     case target, themeColor, family, tone
     case mlFont, latinFont
-    case map, glideAuto, glideHint, learn, forget
+    case glideAuto, autoAccept, learn, forget
   }
 
   private final class Control {
@@ -82,7 +81,6 @@ final class SettingsPanel {
   private var shownFamily = 1
   private var laidOutWidth: CGFloat = -1
   private var laidOutTab = -1
-  private var laidOutStageHeight: CGFloat = -1
   private var pressed: Control?
   private var dragging = false
   /// True between the first touch of Forget and the second that confirms it.
@@ -126,13 +124,9 @@ final class SettingsPanel {
   // MARK: - Layout
 
   private func layout(width: CGFloat) {
-    let stage = host?.glideStage ?? KeyboardSettings.GlideStage()
-    // Only the Glide tab is laid out from the shape of the keyboard.
-    let stageHeight = tab == Self.tabGlide ? stage.height : 0
-    if width == laidOutWidth && tab == laidOutTab && stageHeight == laidOutStageHeight { return }
+    if width == laidOutWidth && tab == laidOutTab { return }
     laidOutWidth = width
     laidOutTab = tab
-    laidOutStageHeight = stageHeight
     controls.removeAll(keepingCapacity: true)
 
     let pad: CGFloat = 8
@@ -161,10 +155,16 @@ final class SettingsPanel {
     case 0:  // Style
       addRow(kind: .theme, count: KeyboardSettings.Theme.allCases.count, left: pad, top: y0, width: inner, h: rowH, gap: gap)
       addRow(kind: .cap, count: KeyboardSettings.Keycap.allCases.count, left: pad, top: y1, width: inner, h: rowH, gap: gap)
-      let w = (inner - 2 * gap) / 3
-      controls.append(Control(kind: .weight, index: 0, box: CGRect(x: pad, y: y2, width: w, height: rowH)))
-      controls.append(Control(kind: .weight, index: 1, box: CGRect(x: pad + w + gap, y: y2, width: w, height: rowH)))
-      controls.append(Control(kind: .resetAll, index: 0, box: CGRect(x: pad + 2 * (w + gap), y: y2, width: w, height: rowH)))
+      // Appearance (System / Light / Dark), Bold toggle, and Reset on one balanced row.
+      let w = (inner - 4 * gap) / 5
+      for i in 0..<KeyboardSettings.Appearance.allCases.count {
+        let l = pad + CGFloat(i) * (w + gap)
+        controls.append(Control(kind: .appearance, index: i, box: CGRect(x: l, y: y2, width: w, height: rowH)))
+      }
+      let lBold = pad + 3 * (w + gap)
+      controls.append(Control(kind: .weight, index: 0, box: CGRect(x: lBold, y: y2, width: w, height: rowH)))
+      let lReset = pad + 4 * (w + gap)
+      controls.append(Control(kind: .resetAll, index: 0, box: CGRect(x: lReset, y: y2, width: pad + inner - lReset, height: rowH)))
     case 1:  // Size
       let ys = [y0, y1, y2]
       let labelW = min(104, inner * 0.31)
@@ -194,32 +194,18 @@ final class SettingsPanel {
       addRow(kind: .family, count: KeyboardColors.families, left: pad, top: y1, width: inner, h: rowH, gap: 2)
       addRow(kind: .tone, count: KeyboardColors.tones, left: pad, top: y2, width: inner, h: rowH, gap: 2)
     case 4:  // Glide
-      // A small picture of the keyboard at the left; the letters are dragged about on it.
-      let blockH = 3 * rowH + 2 * gap
-      let aspect = stage.width > 0 && stage.height > 0 ? stage.width / stage.height : 1.8
-      var mapH = blockH
-      var mapW = mapH * aspect
-      let maxW = min(132, inner * 0.36)
-      if mapW > maxW {
-        mapW = maxW
-        mapH = mapW / aspect
-      }
-      let mapTop = y0 + (blockH - mapH) / 2
-      controls.append(
-        Control(kind: .map, index: 0, box: CGRect(x: pad, y: mapTop, width: mapW, height: mapH)))
-
-      let colL = pad + mapW + 10
-      let colW = pad + inner - colL
-      let labelW: CGFloat = 34
-      let valueW: CGFloat = 36
-      let resetW: CGFloat = 32
+      // Drag the floating glide letters directly on the keyboard to position them; the panel
+      // gives a full-width Size slider and clear switches for auto-accept and learning.
+      let labelW: CGFloat = 42
+      let valueW: CGFloat = 38
+      let resetW: CGFloat = 34
       let slider = Control(
         kind: .slider,
         index: Self.sliderGlideSize,
-        box: CGRect(x: colL + labelW, y: y0, width: colW - labelW - resetW, height: rowH)
+        box: CGRect(x: pad + labelW, y: y0, width: inner - labelW - resetW, height: rowH)
       )
-      slider.labelLeft = colL + 2
-      slider.trackLeft = colL + labelW + 12
+      slider.labelLeft = pad + 4
+      slider.trackLeft = pad + labelW + 12
       slider.trackRight = pad + inner - resetW - valueW - 12
       controls.append(slider)
       controls.append(
@@ -228,11 +214,11 @@ final class SettingsPanel {
           index: Self.sliderGlideSize,
           box: CGRect(x: pad + inner - resetW, y: y0, width: resetW, height: rowH)
         ))
-      let w2 = (colW - gap) / 2
-      controls.append(Control(kind: .glideAuto, index: 0, box: CGRect(x: colL, y: y1, width: w2, height: rowH)))
-      controls.append(Control(kind: .glideHint, index: 0, box: CGRect(x: colL + w2 + gap, y: y1, width: w2, height: rowH)))
-      controls.append(Control(kind: .learn, index: 0, box: CGRect(x: colL, y: y2, width: w2, height: rowH)))
-      controls.append(Control(kind: .forget, index: 0, box: CGRect(x: colL + w2 + gap, y: y2, width: w2, height: rowH)))
+      let w2 = (inner - gap) / 2
+      controls.append(Control(kind: .glideAuto, index: 0, box: CGRect(x: pad, y: y1, width: w2, height: rowH)))
+      controls.append(Control(kind: .autoAccept, index: 0, box: CGRect(x: pad + w2 + gap, y: y1, width: w2, height: rowH)))
+      controls.append(Control(kind: .learn, index: 0, box: CGRect(x: pad, y: y2, width: w2, height: rowH)))
+      controls.append(Control(kind: .forget, index: 0, box: CGRect(x: pad + w2 + gap, y: y2, width: w2, height: rowH)))
     default:  // Font
       let w3 = (inner - 2 * gap) / 3
       for i in 0..<3 {
@@ -296,22 +282,27 @@ final class SettingsPanel {
         drawThemeChip(c, palette: p, settings: s, dark: dark, down: down, ctx: ctx)
       case .cap:
         drawCapChip(c, palette: p, settings: s, down: down)
-      case .weight:
-        let isBoldChoice = (c.index == 1)
-        drawChip(c.box, palette: p, chosen: isBoldChoice == s.bold, down: down)
+      case .appearance:
+        let mode = KeyboardSettings.Appearance(rawValue: c.index) ?? .system
+        drawChip(c.box, palette: p, chosen: s.appearance == mode, down: down)
         drawFittedText(
-          isBoldChoice ? "Bold" : "Regular",
+          mode.title,
           cx: c.box.midX, cy: c.box.midY,
-          size: 13.5, maxWidth: c.box.width - 8,
+          size: 13, maxWidth: c.box.width - 8,
           color: p.ink,
-          font: { KeyboardSettings.latinUIFont(font: s.latinFont, size: $0, heavy: isBoldChoice) }
+          font: { s.latinUIFont(size: $0, strong: false) }
+        )
+      case .weight:
+        drawToggleChip(
+          c.box, palette: p, on: s.bold, down: down, label: "Bold", ctx: ctx,
+          font: { KeyboardSettings.latinUIFont(font: s.latinFont, size: $0, heavy: true) }
         )
       case .resetAll:
         drawChip(c.box, palette: p, chosen: false, down: down)
         drawFittedText(
-          "Reset all",
+          "Reset",
           cx: c.box.midX, cy: c.box.midY,
-          size: 13.5, maxWidth: c.box.width - 8,
+          size: 13, maxWidth: c.box.width - 8,
           color: s.isDefault ? KeyboardSettings.blend(p.mutedInk, p.keyBg, t: 0.45) : p.ink,
           font: { s.latinUIFont(size: $0, strong: false) }
         )
@@ -376,8 +367,6 @@ final class SettingsPanel {
             font: { KeyboardSettings.latinUIFont(font: f, size: $0, heavy: s.bold) }
           )
         }
-      case .map:
-        drawMap(c, palette: p, settings: s, stage: host.glideStage, down: down)
       case .glideAuto:
         drawChip(c.box, palette: p, chosen: s.glideX == KeyboardSettings.glideAuto, down: down)
         drawFittedText(
@@ -387,22 +376,14 @@ final class SettingsPanel {
           color: p.ink,
           font: { s.latinUIFont(size: $0, strong: false) }
         )
-      case .glideHint:
-        // Not a control: says what the picture at the left is for.
-        drawFittedText(
-          "Drag on the map",
-          cx: c.box.midX, cy: c.box.midY,
-          size: 12.5, maxWidth: max(10, c.box.width - 6),
-          color: KeyboardSettings.blend(p.trayInk, p.tray, t: 0.42),
+      case .autoAccept:
+        drawToggleChip(
+          c.box, palette: p, on: s.autoAcceptGlide, down: down, label: "Auto-accept", ctx: ctx,
           font: { s.latinUIFont(size: $0, strong: false) }
         )
       case .learn:
-        drawChip(c.box, palette: p, chosen: s.learnWords, down: down)
-        drawFittedText(
-          "Learn words",
-          cx: c.box.midX, cy: c.box.midY,
-          size: 13.5, maxWidth: max(10, c.box.width - 10),
-          color: p.ink,
+        drawToggleChip(
+          c.box, palette: p, on: s.learnWords, down: down, label: "Learn typing", ctx: ctx,
           font: { s.latinUIFont(size: $0, strong: false) }
         )
       case .forget:
@@ -420,56 +401,60 @@ final class SettingsPanel {
     }
   }
 
-  /// The keyboard in small, with faint rules between its rows and the glide letters where they
-  /// are set to appear. Dragging anywhere on it moves the letters there.
-  private func drawMap(
-    _ c: Control, palette p: KeyboardSettings.Palette, settings s: KeyboardSettings,
-    stage: KeyboardSettings.GlideStage, down: Bool
+  /// An on/off switch chip: full keycap with accent ring and dot when enabled, visibly grayed out
+  /// and flat when disabled so off-state is unmistakable in both light and dark modes.
+  private func drawToggleChip(
+    _ box: CGRect,
+    palette p: KeyboardSettings.Palette,
+    on: Bool,
+    down: Bool,
+    label: String,
+    ctx: CGContext,
+    font: (CGFloat) -> UIFont
   ) {
-    if stage.width <= 0 || stage.height <= 0 { return }
-    let signH = s.glideSignHeight(in: stage)
-    let maxSignW = max(1, stage.width - 2 * stage.edge)
-    let sampleW = GlideSignView.preferredWidth(
-      for: "varamozhi", height: signH, baseHeight: stage.baseH, settings: s, maxWidth: maxSignW)
-    let sign = s.glideSignRect(in: stage, desiredWidth: sampleW)
-    let sx = c.box.width / stage.width
-    let sy = c.box.height / stage.height
-    let outline = UIBezierPath(roundedRect: c.box.insetBy(dx: 0.5, dy: 0.5), cornerRadius: 7)
-    KeyboardSettings.blend(p.tray, p.trayInk, t: 0.09).setFill()
-    outline.fill()
-
-    // The four rows of keys: three faint rules between them.
-    let rules = UIBezierPath()
-    for i in 1...3 {
-      let y = c.box.minY + c.box.height * CGFloat(i) / 4
-      rules.move(to: CGPoint(x: c.box.minX + 5, y: y))
-      rules.addLine(to: CGPoint(x: c.box.maxX - 5, y: y))
+    let inkColor: UIColor
+    if on {
+      drawChipColors(box, bg: down ? p.keyPressed : p.keyBg, shadow: p.keyShadow, ring: p.accentBg)
+      inkColor = p.ink
+    } else {
+      let mutedBg = down ? p.keyPressed : KeyboardSettings.blend(p.tray, p.trayInk, t: 0.08)
+      let r: CGFloat = 8
+      mutedBg.setFill()
+      UIBezierPath(roundedRect: box, cornerRadius: r).fill()
+      let border = UIBezierPath(roundedRect: box.insetBy(dx: 0.5, dy: 0.5), cornerRadius: r)
+      border.lineWidth = 1
+      KeyboardSettings.blend(p.tray, p.trayInk, t: 0.24).setStroke()
+      border.stroke()
+      inkColor = KeyboardSettings.blend(p.trayInk, mutedBg, t: 0.46)
     }
-    rules.lineWidth = 1
-    KeyboardSettings.blend(p.tray, p.trayInk, t: 0.2).setStroke()
-    rules.stroke()
-
-    outline.lineWidth = 1
-    KeyboardSettings.blend(p.tray, p.trayInk, t: 0.38).setStroke()
-    outline.stroke()
-
-    // The letters, never too small to see.
-    let w = min(c.box.width - 2, max(14, sign.width * sx))
-    let h = min(c.box.height - 2, max(5, sign.height * sy))
-    var cx = c.box.minX + sign.midX * sx
-    var cy = c.box.minY + sign.midY * sy
-    cx = max(c.box.minX + w / 2 + 1, min(c.box.maxX - w / 2 - 1, cx))
-    cy = max(c.box.minY + h / 2 + 1, min(c.box.maxY - h / 2 - 1, cy))
-    let marker = CGRect(x: cx - w / 2, y: cy - h / 2, width: w, height: h)
-    let rr = min(h / 2, 3)
-    if down {
-      let ring = UIBezierPath(roundedRect: marker.insetBy(dx: -2, dy: -2), cornerRadius: rr + 2)
-      ring.lineWidth = 2
-      p.accentBg.setStroke()
-      ring.stroke()
+    if box.width >= 90 {
+      let dotR: CGFloat = 3.5
+      let dotX = box.minX + 13
+      let dotRect = CGRect(x: dotX - dotR, y: box.midY - dotR, width: dotR * 2, height: dotR * 2)
+      if on {
+        p.accentBg.setFill()
+        ctx.fillEllipse(in: dotRect)
+      } else {
+        inkColor.setStroke()
+        ctx.setLineWidth(1.2)
+        ctx.strokeEllipse(in: dotRect)
+      }
+      drawFittedText(
+        label,
+        cx: box.midX + 7, cy: box.midY,
+        size: 13.5, maxWidth: max(10, box.width - 28),
+        color: inkColor,
+        font: font
+      )
+    } else {
+      drawFittedText(
+        label,
+        cx: box.midX, cy: box.midY,
+        size: 13, maxWidth: max(10, box.width - 8),
+        color: inkColor,
+        font: font
+      )
     }
-    p.actionBg.setFill()
-    UIBezierPath(roundedRect: marker, cornerRadius: rr).fill()
   }
 
   private func drawPill(_ box: CGRect, color: UIColor, radius: CGFloat) {
@@ -764,29 +749,8 @@ final class SettingsPanel {
     host.settingsPanelDidChange(s)
   }
 
-  /// Puts the glide letters where the map was touched: the touch is their centre, in thousandths
-  /// of the keyboard. Example: the middle of the map's upper edge gives 500, 0, and the letters
-  /// then sit as high as the keyboard allows.
-  private func setGlidePlace(_ c: Control, at pt: CGPoint) {
-    guard let host else { return }
-    var s = host.currentSettings
-    let tx = max(0, min(1, (pt.x - c.box.minX) / max(1, c.box.width)))
-    let ty = max(0, min(1, (pt.y - c.box.minY) / max(1, c.box.height)))
-    let gx = Int((tx * CGFloat(KeyboardSettings.glidePosMax)).rounded())
-    let gy = Int((ty * CGFloat(KeyboardSettings.glidePosMax)).rounded())
-    if gx != s.glideX || gy != s.glideY {
-      s.glideX = gx
-      s.glideY = gy
-      host.settingsPanelDidChange(s)
-    }
-  }
-
   private func drag(_ c: Control, to pt: CGPoint) {
-    if c.kind == .map {
-      setGlidePlace(c, at: pt)
-    } else {
-      setSlider(c, x: pt.x)
-    }
+    setSlider(c, x: pt.x)
   }
 
   private func targetColor(_ s: KeyboardSettings, dark: Bool) -> UInt32 {
@@ -824,7 +788,7 @@ final class SettingsPanel {
     switch phase {
     case .began:
       pressed = find(pt)
-      dragging = pressed?.kind == .slider || pressed?.kind == .map
+      dragging = pressed?.kind == .slider
       if dragging, let c = pressed {
         drag(c, to: pt)
       }
@@ -853,8 +817,7 @@ final class SettingsPanel {
   }
 
   private func find(_ pt: CGPoint) -> Control? {
-    // The hint beside Auto place is words only, not something to press.
-    controls.first { $0.kind != .glideHint && $0.box.contains(pt) }
+    controls.first { $0.box.contains(pt) }
   }
 
   private func activate(_ c: Control) {
@@ -876,8 +839,10 @@ final class SettingsPanel {
       s.theme = KeyboardSettings.Theme(rawValue: c.index) ?? .varamozhi
     case .cap:
       s.keycap = KeyboardSettings.Keycap(rawValue: c.index) ?? .circle
+    case .appearance:
+      s.appearance = KeyboardSettings.Appearance(rawValue: c.index) ?? .system
     case .weight:
-      s.bold = (c.index == 1)
+      s.bold.toggle()
     case .resetAll:
       s.reset()
     case .sliderReset:
@@ -893,8 +858,8 @@ final class SettingsPanel {
     case .glideAuto:
       s.glideX = KeyboardSettings.glideAuto
       s.glideY = KeyboardSettings.glideAuto
-    case .glideHint, .map:
-      return
+    case .autoAccept:
+      s.autoAcceptGlide.toggle()
     case .learn:
       s.learnWords.toggle()
     case .forget:

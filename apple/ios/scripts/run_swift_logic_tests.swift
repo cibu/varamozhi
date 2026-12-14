@@ -251,6 +251,12 @@ struct SwiftLogicRunner {
       }
       if dec.unitCount < 500 { fail("Glide model has too few spelling units: \(dec.unitCount)") }
       if dec.ngramCount < 100000 { fail("Glide model has too few n-grams: \(dec.ngramCount)") }
+      if dec.subwordVocabCount != 4096 {
+        fail("Glide model unexpected subword vocab: \(dec.subwordVocabCount)")
+      }
+      if dec.subwordNgramCount < 100000 {
+        fail("Glide model has too few subword n-grams: \(dec.subwordNgramCount)")
+      }
 
       let keyRows = ["qwertyuiop", "asdfghjkl", "zxcvbnm"]
       let keyRowX: [Float] = [0.5, 1.0, 2.0]
@@ -322,6 +328,7 @@ struct SwiftLogicRunner {
         )
         decodeMs.append(Double(DispatchTime.now().uptimeNanoseconds - decodeStart) / 1e6)
         let gotDefault = got.preferJoin ? "1" : "0"
+        let gotAuto = got.autoAccept ? "1" : "0"
         let gotSpace = got.space.prefix(6).map { $0.text }.joined(separator: "|")
         let gotJoin = got.join.prefix(6).map { "\($0.text):\($0.deleteLeft)" }
           .joined(separator: "|")
@@ -332,13 +339,15 @@ struct SwiftLogicRunner {
         let sameDefault = gotDefault == cols[3]
         let sameSpace = gotSpace.utf8.elementsEqual(cols[4].utf8)
         let sameJoin = gotJoin.utf8.elementsEqual(cols[5].utf8)
-        if !(sameDefault && sameSpace && sameJoin) {
+        let sameAuto = cols.count < 7 || gotAuto == cols[6]
+        if !(sameDefault && sameSpace && sameJoin && sameAuto) {
           goldenMismatches += 1
+          let expAuto = cols.count >= 7 ? cols[6] : "-"
           reportMismatch(
             goldenMismatches <= 12,
             "glide '\(strokeKeys)' after '\(left)' (chunking=\(cols[2]))",
-            "continue=\(cols[3]) new=[\(cols[4])] join=[\(cols[5])]",
-            "continue=\(gotDefault) new=[\(gotSpace)] join=[\(gotJoin)]")
+            "continue=\(cols[3]) auto=\(expAuto) new=[\(cols[4])] join=[\(cols[5])]",
+            "continue=\(gotDefault) auto=\(gotAuto) new=[\(gotSpace)] join=[\(gotJoin)]")
         }
       }
       if goldenCases == 0 { fail("No glide cases in \(goldenPath)") }
@@ -410,7 +419,7 @@ struct SwiftLogicRunner {
           let gotSpace = got.space.prefix(6).map { $0.text }.joined(separator: "|")
           let gotJoin = got.join.prefix(6).map { "\($0.text):\($0.deleteLeft)" }
             .joined(separator: "|")
-          return [got.preferJoin ? "1" : "0", gotSpace, gotJoin]
+          return [got.preferJoin ? "1" : "0", gotSpace, gotJoin, got.autoAccept ? "1" : "0"]
         }
 
         // What two strokes give before any word is learned, for the check at the end that
@@ -440,6 +449,22 @@ struct SwiftLogicRunner {
             lastDay = day
             if !mine.learn(cols[1], typed: cols[2], weight: weight, day: day) {
               personalMismatch("learning '\(cols[1])' typed as '\(cols[2])'", "learned", "not learned")
+            }
+          case "PB":
+            guard cols.count >= 6, let weight = Int(cols[4]), let day = Int(cols[5]) else {
+              fail("Bad PB line about the owner's words: \(rawLine)")
+            }
+            lastDay = day
+            if !mine.learn(cols[1], prevWord: cols[2], typed: cols[3], weight: weight, day: day) {
+              personalMismatch("learning '\(cols[1])' after '\(cols[2])'", "learned", "not learned")
+            }
+          case "PC":
+            guard cols.count >= 5, let weight = Int(cols[3]), let day = Int(cols[4]) else {
+              fail("Bad PC line about the owner's words: \(rawLine)")
+            }
+            lastDay = day
+            if !mine.learnChunk(cols[1], chunk: cols[2], weight: weight, day: day) {
+              personalMismatch("learning chunk '\(cols[2])' after '\(cols[1])'", "learned", "not learned")
             }
           case "K":
             guard cols.count >= 3 else { fail("Bad line about the owner's words: \(rawLine)") }
@@ -497,6 +522,12 @@ struct SwiftLogicRunner {
                 "saved words followed by broken lines", "\(mine.size) words",
                 "\(withBroken.size) words")
             }
+            let fromV1 = GlidePersonal.parse("VMP1\nഷിജുമോൻ\tshijumon\t2\t20000\n")
+            if fromV1.size != 1 || fromV1.clusterCount == 0 {
+              personalMismatch(
+                "legacy VMP1 parse with cluster backfill", "1 word and >=1 cluster",
+                "\(fromV1.size) words, \(fromV1.clusterCount) clusters")
+            }
           case "E":
             guard cols.count >= 3 else { fail("Bad line about the owner's words: \(rawLine)") }
             sawMany = true
@@ -519,11 +550,13 @@ struct SwiftLogicRunner {
             }
             let got = decodeLists(cols[1], cols[2], cols[3] == "1")
             personalStrokes += 1
-            if !(got[0] == cols[4] && sameBytes(got[1], cols[5]) && sameBytes(got[2], cols[6])) {
+            let sameAuto = cols.count < 8 || got[3] == cols[7]
+            if !(got[0] == cols[4] && sameBytes(got[1], cols[5]) && sameBytes(got[2], cols[6]) && sameAuto) {
+              let expAuto = cols.count >= 8 ? cols[7] : "-"
               personalMismatch(
                 "glide '\(cols[1])' after '\(cols[2])' (chunking=\(cols[3]))",
-                "continue=\(cols[4]) new=[\(cols[5])] join=[\(cols[6])]",
-                "continue=\(got[0]) new=[\(got[1])] join=[\(got[2])]")
+                "continue=\(cols[4]) auto=\(expAuto) new=[\(cols[5])] join=[\(cols[6])]",
+                "continue=\(got[0]) auto=\(got[3]) new=[\(got[1])] join=[\(got[2])]")
             }
           default:
             fail("Unknown kind of line about the owner's words: \(rawLine)")
@@ -559,7 +592,7 @@ struct SwiftLogicRunner {
         }
         exit(1)
       }
-      let modelSize = "words=\(dec.wordCount), spellings=\(dec.templateCount), units=\(dec.unitCount)"
+      let modelSize = "words=\(dec.wordCount), spellings=\(dec.templateCount), units=\(dec.unitCount), subwords=\(dec.subwordVocabCount), sw-ngrams=\(dec.subwordNgramCount)"
       // How long the decoder takes on this machine, so a slow port shows up in the build log.
       let sortedMs = decodeMs.sorted()
       let timing = String(

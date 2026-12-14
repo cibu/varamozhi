@@ -84,7 +84,7 @@ final class GlideSignView: UIView {
       let font = settings.latinUIFont(size: textSize, strong: true)
       textW = (text as NSString).size(withAttributes: [.font: font]).width
     }
-    let want = ceil(max(h, textW + 2 * pad))
+    let want = ceil(max(h, textW + 2 * pad + 4))
     return max(1, min(maxWidth, want))
   }
 
@@ -156,31 +156,25 @@ final class GlideSignView: UIView {
     UIBezierPath(roundedRect: bounds, cornerRadius: radius).fill()
     if letters.isEmpty { return }
 
-    // Letters shrink when they no longer fit; past that the oldest give way to an ellipsis.
+    // Shrink the font smoothly whenever the glided letters are wider than the bar; never clip
+    // with an ellipsis.
     let pad = min(basePad * scale, w * 0.28)
     let maxW = max(1, w - 2 * pad)
-    let baseSize = baseTextSize * scale
-    func attrs(_ size: CGFloat) -> [NSAttributedString.Key: Any] {
-      [.font: look.latinUIFont(size: size, strong: true), .foregroundColor: inkColor]
+    var size = baseTextSize * scale
+    let minSize = max(6, h * 0.16)
+    func attrs(_ sz: CGFloat) -> [NSAttributedString.Key: Any] {
+      [.font: look.latinUIFont(size: sz, strong: true), .foregroundColor: inkColor]
     }
-    var a = attrs(baseSize)
-    var shown = letters
-    let initialW = (shown as NSString).size(withAttributes: a).width
-    if initialW > maxW && initialW > 0 {
-      a = attrs(baseSize * max(0.58, maxW / initialW))
-      if (shown as NSString).size(withAttributes: a).width > maxW {
-        while shown.count > 2
-          && (("\u{2026}" + shown) as NSString).size(withAttributes: a).width > maxW
-        {
-          shown.removeFirst()
-        }
-        if shown.count < letters.count {
-          shown = "\u{2026}" + shown
-        }
-      }
+    var a = attrs(size)
+    var sz = (letters as NSString).size(withAttributes: a)
+    var step = 0
+    while step < 4 && sz.width > maxW && sz.width > 0 && size > minSize {
+      size = max(minSize, size * (maxW / sz.width) * 0.98)
+      a = attrs(size)
+      sz = (letters as NSString).size(withAttributes: a)
+      step += 1
     }
-    let sz = (shown as NSString).size(withAttributes: a)
-    (shown as NSString).draw(
+    (letters as NSString).draw(
       in: CGRect(x: (w - sz.width) / 2, y: (h - sz.height) / 2, width: sz.width, height: sz.height),
       withAttributes: a
     )

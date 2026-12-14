@@ -169,6 +169,25 @@ final class GlideDecoder {
   // for a word used less, and a little more when the word is not yet finished.
   private static let personalJoin16 = 12
   private static let personalMore16 = 8
+  private static let personalClusterCap16 = 18
+
+  // Subword 3-gram LM rescoring weights (exact integer ratios for bit-identical Java/Swift parity).
+  private static let swSpiece: UInt16 = 0x2581
+  private static let swBos = 0
+  private static let swLmNum = 45
+  private static let swLmDen = 100
+  private static let swIntraNum = 30
+  private static let swIntraDen = 100
+  private static let swModeNum = 25
+  private static let swModeDen = 100
+
+  // Conservative (~98.3% precision) auto-accept gates calibrated on held-out Malayalam sentences.
+  private static let autoAcceptMinKeys = 3
+  private static let autoAcceptMaxFit16 = 128
+  private static let autoAcceptMinMargin16 = 80
+  private static let autoAcceptMinMode16 = 64
+  private static let autoAcceptJoinCompoundMode16 = 96
+
   /// The empty text (Java's `""`).
   private static let noText: [UInt16] = []
 
@@ -200,8 +219,18 @@ final class GlideDecoder {
     let join: [Candidate]
     /// True when continuing is the more probable reading.
     let preferJoin: Bool
+    /// True when the top candidate fits the stroke and context with conservative (~98%) certainty,
+    /// so the keyboard may commit it directly and reopen the candidate pane on Backspace.
+    let autoAccept: Bool
     var isEmpty: Bool { space.isEmpty && join.isEmpty }
-    static let empty = Result(space: [], join: [], preferJoin: false)
+    static let empty = Result(space: [], join: [], preferJoin: false, autoAccept: false)
+
+    init(space: [Candidate], join: [Candidate], preferJoin: Bool, autoAccept: Bool = false) {
+      self.space = space
+      self.join = join
+      self.preferJoin = preferJoin
+      self.autoAccept = autoAccept
+    }
   }
 
   enum LoadError: Error { case badModel(String) }
@@ -260,15 +289,15 @@ final class GlideDecoder {
     var seq = 0
   }
 
-  private struct Scored {
+  private final class Scored {
     let text: [UInt16]
     let deleteLeft: Int
     /// How well the keys fit the stroke (geometry, missed turns, loose spelling).
     let fit: Int
     /// fit plus how probable the text is.
-    let cost: Int
-    /// True when a known word, stem or ending backs this text.
-    let known: Bool
+    var cost: Int
+    /// True when a known word, stem, ending, or owner's pattern backs this text.
+    var known: Bool
     /// The keys this reading passes, as letter numbers.
     let keys: [UInt8]
 
@@ -340,6 +369,19 @@ final class GlideDecoder {
   private var lmKeys = [[UInt32]](repeating: [], count: 5)
   private var lmCost = [[UInt8]](repeating: [], count: 5)
   private var lmBow = [[UInt8]](repeating: [], count: 5)
+
+  // Subword 3-gram backoff LM (VMG4). Empty when loaded from legacy VMG3.
+  private var hasSubwordLm = false
+  private var swPieceCost: [Int] = []
+  private var swTrieNext: [[Int]] = []
+  private var swTriePiece: [Int] = []
+  private var swUCost: [UInt8] = []
+  private var swUBow: [UInt8] = []
+  private var swBgKeys: [UInt32] = []
+  private var swBgCost: [UInt8] = []
+  private var swBgBow: [UInt8] = []
+  private var swTgKeys: [Int64] = []
+  private var swTgCost: [UInt8] = []
 
   // Spelling units.
   private var uType: [Int] = []
@@ -459,11 +501,19 @@ final class GlideDecoder {
     return n
   }
 
+  var subwordVocabCount: Int {
+    return swPieceCost.count
+  }
+
+  var subwordNgramCount: Int {
+    return swBgKeys.count + swTgKeys.count
+  }
+
   // ---------------------------------------------------------------------------------------------
   // Loading
   // ---------------------------------------------------------------------------------------------
 
-  /// Reads the VMG3 binary model at `path`.
+  /// Reads the VMG3/VMG4 binary model at `path`.
   static func load(fromFile path: String) throws -> GlideDecoder {
     let data = try Data(contentsOf: URL(fileURLWithPath: path), options: .mappedIfSafe)
     return try GlideDecoder.load(data: data)
@@ -477,8 +527,10 @@ final class GlideDecoder {
 
   private static func load(bytes raw: UnsafeRawBufferPointer) throws -> GlideDecoder {
     var b = Reader(raw)
-    if raw.count < 12 || !b.hasTag("VMG3", at: 0) {
-      throw LoadError.badModel("Not a VMG3 glide model")
+    let isV3 = raw.count >= 12 && b.hasTag("VMG3", at: 0)
+    let isV4 = raw.count >= 12 && b.hasTag("VMG4", at: 0)
+    if !isV3 && !isV4 {
+      throw LoadError.badModel("Not a VMG3/VMG4 glide model")
     }
     b.pos = 4
     let version = try b.getShort()
@@ -677,10 +729,75 @@ final class GlideDecoder {
       }
     }
 
+    if isV4 {
+      try Self.loadSubwordLm(&b, d)
+    }
+
     if b.remaining < 4 || !b.hasTag("VEND", at: b.pos) {
       throw LoadError.badModel("Truncated glide model")
     }
     return d
+  }
+
+  private static func loadSubwordLm(_ b: inout Reader, _ d: GlideDecoder) throws {
+    if b.remaining < 16 || !b.hasTag("SWNG", at: b.pos) {
+      throw LoadError.badModel("Bad SWNG subword LM section")
+    }
+    b.pos += 4
+    let tv = try b.getShort()
+    let v = try b.getShort()
+    let n2 = try b.getInt()
+    let n3 = try b.getInt()
+    try Self.check(tv > 0 && v >= 0 && n2 >= 0 && n3 >= 0)
+    var swPieceCost = [Int](repeating: 0, count: v)
+    var nodes: [[Int]] = []
+    nodes.reserveCapacity(v * 2)
+    var pids: [Int] = []
+    pids.reserveCapacity(v * 2)
+    nodes.append([Int](repeating: -1, count: 129))
+    pids.append(-1)
+    for id in 0..<v {
+      let len = try b.getByte()
+      var cur = 0
+      for _ in 0..<len {
+        let ch = UInt16(truncatingIfNeeded: try b.getShort())
+        let a = Self.swCharIdx(ch)
+        if a < 0 {
+          continue
+        }
+        var nx = nodes[cur][a]
+        if nx < 0 {
+          nx = nodes.count
+          nodes[cur][a] = nx
+          nodes.append([Int](repeating: -1, count: 129))
+          pids.append(-1)
+        }
+        cur = nx
+      }
+      pids[cur] = id
+      swPieceCost[id] = try b.getByte()
+    }
+    d.swPieceCost = swPieceCost
+    d.swTrieNext = nodes
+    d.swTriePiece = pids
+    d.swUCost = try b.getArray(tv, of: UInt8.self)
+    d.swUBow = try b.getArray(tv, of: UInt8.self)
+    d.swBgKeys = try b.getArray(n2, of: UInt32.self)
+    d.swBgCost = try b.getArray(n2, of: UInt8.self)
+    d.swBgBow = try b.getArray(n2, of: UInt8.self)
+    d.swTgKeys = try b.getArray(n3, of: Int64.self)
+    d.swTgCost = try b.getArray(n3, of: UInt8.self)
+    d.hasSubwordLm = true
+  }
+
+  private static func swCharIdx(_ c: UInt16) -> Int {
+    if c == Self.swSpiece {
+      return 0
+    }
+    if c >= 0x0D00 && c < 0x0D80 {
+      return Int(c - 0x0D00) + 1
+    }
+    return -1
   }
 
   /// Where a malformed model would make Java fail with an unchecked exception (a bad index),
@@ -829,9 +946,11 @@ final class GlideDecoder {
     buildEvents(s, startIdx, endIdx)
     precomputeMinDists(s)
 
-    let leftText = cleanLeft(Array(left.utf16))
+    let leftUnits = Array(left.utf16)
+    let leftText = cleanLeft(leftUnits)
     let canJoin = !leftText.isEmpty
     let hasPersonal = personal.words.count > 0
+    let hasRichPersonal = !personal.isEmpty
 
     var spaceMap: [[UInt16]: Scored] = [:]
     spaceMap.reserveCapacity(64)
@@ -895,6 +1014,9 @@ final class GlideDecoder {
           backed = true
         }
       }
+      if !personal.clusters.isEmpty {
+        prior -= personalClusterBonus(r.text)
+      }
       if !backed && r.lm > Self.lmJunkPerChar16 * (r.text.count + 1) {
         continue
       }
@@ -921,6 +1043,9 @@ final class GlideDecoder {
         var prior = joinPrior(leftText, del, kept[del], keptMass[del], r.text, r.lm)
         if hasPersonal {
           prior = min(prior, personalJoinCost(kept[del], r.text))
+        }
+        if !personal.clusters.isEmpty {
+          prior -= personalClusterBonus(r.text)
         }
         if !joinBacked && r.lm > Self.lmJunkPerChar16 * (r.text.count + 1) {
           continue
@@ -956,6 +1081,123 @@ final class GlideDecoder {
       }
     }
 
+    // 4. Context rescoring: Subword 3-gram LM + owner's personal LM transitions and morphemes.
+    let spPrevWords = extractPrevWords(leftUnits, false)
+    let jnPrevWords = canJoin ? extractPrevWords(leftUnits, true) : []
+    let prevWordForSpace: [UInt16] = spPrevWords.last ?? Self.noText
+    let prevWordForJoin: [UInt16] = jnPrevWords.last ?? Self.noText
+
+    if hasSubwordLm {
+      var ctxBuf = [Int](repeating: 0, count: 64)
+      var candBuf = [Int](repeating: 0, count: 32)
+
+      // 4a. Rescore top space candidates using preceding words (including finished leftText).
+      var spCtxLen = 0
+      for i in 0..<spPrevWords.count {
+        spCtxLen = encodeSubword(spPrevWords[i], true, &ctxBuf, spCtxLen)
+      }
+      if spCtxLen > 0 && !spaceMap.isEmpty {
+        var spTop = Array(spaceMap.values)
+        spTop.sort { Self.byCost($0, $1) }
+        let lim = min(16, spTop.count)
+        for i in 0..<lim {
+          let sc = spTop[i]
+          let cLen = encodeSubword(sc.text, true, &candBuf, 0)
+          if cLen > 0 {
+            let ctxC = scoreSubwordSeq(ctxBuf, spCtxLen, candBuf, cLen)
+            let uncC = scoreSubwordMarginal(candBuf, cLen)
+            let scaled = ((ctxC - uncC) * Self.swLmNum) / Self.swLmDen
+            sc.cost += max(-96, min(80, scaled))
+          }
+        }
+      }
+
+      // 4b. Rescore top join candidates with zero-based intra-word morpheme ranking + cross-word.
+      if canJoin && !joinMap.isEmpty {
+        var preLen = 0
+        for i in 0..<jnPrevWords.count {
+          preLen = encodeSubword(jnPrevWords[i], true, &ctxBuf, preLen)
+        }
+        var leftToks = [Int](repeating: 0, count: 32)
+        let leftTokLen = encodeSubword(leftText, true, &leftToks, 0)
+        let leftCtxCost = preLen > 0 ? scoreSubwordSeq(ctxBuf, preLen, leftToks, leftTokLen) : 0
+        let leftUncCost = scoreSubwordMarginal(leftToks, leftTokLen)
+
+        var jnTop = Array(joinMap.values)
+        jnTop.sort { Self.byCost($0, $1) }
+        let lim = min(20, jnTop.count)
+        var intraArr = [Int](repeating: 0, count: lim)
+        var minIntra = Self.intMax
+        for i in 0..<lim {
+          let sc = jnTop[i]
+          var joined = Array(leftText[0..<max(0, leftText.count - sc.deleteLeft)])
+          joined.append(contentsOf: sc.text)
+          let jLen = encodeSubword(joined, true, &candBuf, 0)
+          if jLen > 0 {
+            let jUncCost = scoreSubwordMarginal(candBuf, jLen)
+            let intra = ((jUncCost - leftUncCost) * Self.swLmNum) / Self.swLmDen
+            intraArr[i] = intra
+            if intra < minIntra {
+              minIntra = intra
+            }
+            if preLen > 0 {
+              let jCtxCost = scoreSubwordSeq(ctxBuf, preLen, candBuf, jLen)
+              let crossDelta =
+                (((jCtxCost - leftCtxCost) - (jUncCost - leftUncCost)) * Self.swLmNum)
+                / Self.swLmDen
+              sc.cost += max(-48, min(48, crossDelta))
+            }
+          }
+        }
+        if minIntra < Self.intMax {
+          for i in 0..<lim {
+            let rel = min(64, max(0, intraArr[i] - minIntra))
+            jnTop[i].cost += (rel * Self.swIntraNum) / Self.swIntraDen
+          }
+        }
+      }
+    }
+
+    // 4c. Apply the owner's personal LM transitions (bigrams) and learned subwords/morphemes.
+    if hasRichPersonal {
+      if !spaceMap.isEmpty {
+        for sc in spaceMap.values {
+          let bg = personal.bigramBonusOf(prevWordForSpace, sc.text)
+          if bg > 0 {
+            sc.cost -= bg
+            sc.known = true
+          }
+          let mb = personal.morphemeBonusOf(sc.text)
+          if mb > 0 {
+            sc.cost -= mb / 2
+            if mb >= 16 {
+              sc.known = true
+            }
+          }
+        }
+      }
+      if canJoin && !joinMap.isEmpty {
+        for sc in joinMap.values {
+          var joined = Array(leftText[0..<max(0, leftText.count - sc.deleteLeft)])
+          joined.append(contentsOf: sc.text)
+          let bg = max(
+            personal.bigramBonusOf(leftText, sc.text),
+            personal.bigramBonusOf(prevWordForJoin, joined))
+          if bg > 0 {
+            sc.cost -= bg
+            sc.known = true
+          }
+          let mb = personal.morphemeBonusOf(sc.text)
+          if mb > 0 {
+            sc.cost -= mb
+            if mb >= 16 {
+              sc.known = true
+            }
+          }
+        }
+      }
+    }
+
     let spaceList = Self.rank(spaceMap, maxResults)
     let joinList = Self.rank(joinMap, maxResults)
     if spaceList.isEmpty && joinList.isEmpty {
@@ -963,6 +1205,7 @@ final class GlideDecoder {
     }
 
     var preferJoin = false
+    var modeMargin = 999
     if !joinList.isEmpty {
       if spaceList.isEmpty {
         preferJoin = true
@@ -975,11 +1218,59 @@ final class GlideDecoder {
         if chunking {
           pEnd *= Self.chunkingEndFactor
         }
-        let joinScore = joinList[0].cost + Self.cost16(max(1.0 - pEnd, 0.002))
+        var joinScore = joinList[0].cost + Self.cost16(max(1.0 - pEnd, 0.002))
         let spaceScore = spaceList[0].cost + Self.cost16(max(pEnd, 0.002))
+        // Add calibrated subword LM space-vs-join log-odds.
+        if hasSubwordLm && canJoin {
+          var ctxBuf = [Int](repeating: 0, count: 64)
+          var candBuf = [Int](repeating: 0, count: 32)
+          var preLen = 0
+          for i in 0..<jnPrevWords.count {
+            preLen = encodeSubword(jnPrevWords[i], true, &ctxBuf, preLen)
+          }
+          var leftToks = [Int](repeating: 0, count: 32)
+          let leftTokLen = encodeSubword(leftText, true, &leftToks, 0)
+          let leftCtxCost = scoreSubwordSeq(ctxBuf, preLen, leftToks, leftTokLen)
+
+          var spCtxLen = preLen
+          var li = 0
+          while li < leftTokLen && spCtxLen < ctxBuf.count {
+            ctxBuf[spCtxLen] = leftToks[li]
+            spCtxLen += 1
+            li += 1
+          }
+          let spLen = encodeSubword(spaceList[0].text, true, &candBuf, 0)
+          let spLm = (scoreSubwordSeq(ctxBuf, spCtxLen, candBuf, spLen) * Self.swLmNum) / Self.swLmDen
+
+          let j0 = joinList[0]
+          var joined = Array(leftText[0..<max(0, leftText.count - j0.deleteLeft)])
+          joined.append(contentsOf: j0.text)
+          let jLen = encodeSubword(joined, true, &candBuf, 0)
+          let jnLm =
+            ((scoreSubwordSeq(ctxBuf, preLen, candBuf, jLen) - leftCtxCost) * Self.swLmNum)
+            / Self.swLmDen
+
+          let lmDiff = max(-64, min(64, jnLm - spLm))
+          joinScore += (lmDiff * Self.swModeNum) / Self.swModeDen
+        }
         preferJoin = joinScore < spaceScore
+        modeMargin = abs(spaceScore - joinScore)
       }
     }
+
+    let winList = preferJoin ? joinList : spaceList
+    let best = winList[0]
+    let bestMargin = winList.count >= 2 ? (winList[1].cost - best.cost) : 999
+    let reqModeMargin =
+      (preferJoin && best.deleteLeft == 0)
+      ? Self.autoAcceptJoinCompoundMode16
+      : Self.autoAcceptMinMode16
+    let autoAccept =
+      best.known
+      && best.keys.count >= Self.autoAcceptMinKeys
+      && best.fit <= Self.autoAcceptMaxFit16
+      && bestMargin >= Self.autoAcceptMinMargin16
+      && modeMargin >= reqModeMargin
 
     var spaceOut: [Candidate] = []
     spaceOut.reserveCapacity(spaceList.count)
@@ -999,7 +1290,208 @@ final class GlideDecoder {
           text: Self.string(sc.text), deleteLeft: sc.deleteLeft, attach: true,
           keys: Self.keyLetters(sc.keys)))
     }
-    return Result(space: spaceOut, join: joinOut, preferJoin: preferJoin)
+    return Result(space: spaceOut, join: joinOut, preferJoin: preferJoin, autoAccept: autoAccept)
+  }
+
+  /// Sum of personal cluster bonuses in `text`, capped so geometry always stays in charge.
+  private func personalClusterBonus(_ text: [UInt16]) -> Int {
+    let cls = GlidePersonal.extractClustersUnits(text)
+    var total = 0
+    for i in 0..<cls.count {
+      total += personal.clusterBonusOf(cls[i])
+      if total >= Self.personalClusterCap16 {
+        return Self.personalClusterCap16
+      }
+    }
+    return total
+  }
+
+  /// Extracts up to 3 preceding Malayalam words from `left`, stopping at sentence breaks.
+  /// When `dropTrailingIncomplete` is true, the word right against the cursor is omitted.
+  private func extractPrevWords(_ left: [UInt16], _ dropTrailingIncomplete: Bool) -> [[UInt16]] {
+    var words: [[UInt16]] = []
+    words.reserveCapacity(4)
+    if left.isEmpty {
+      return words
+    }
+    var end = left.count
+    if dropTrailingIncomplete {
+      while end > 0 && symOfChar(left[end - 1]) >= 0 {
+        end -= 1
+      }
+    }
+    var i = end
+    while i > 0 && words.count < 3 {
+      while i > 0 && symOfChar(left[i - 1]) < 0 {
+        let sep = left[i - 1]
+        if sep == 0x002E || sep == 0x003F || sep == 0x0021 || sep == 0x000A {
+          words.reverse()
+          return words
+        }
+        i -= 1
+      }
+      let wEnd = i
+      while i > 0 && symOfChar(left[i - 1]) >= 0 {
+        i -= 1
+      }
+      if wEnd > i && wEnd - i <= 24 {
+        words.append(Array(left[i..<wEnd]))
+      }
+    }
+    words.reverse()
+    return words
+  }
+
+  /// Viterbi subword tokenization of a single Malayalam word into token IDs (shifted by +2).
+  private func encodeSubword(
+    _ word: [UInt16], _ addSpiece: Bool, _ out: inout [Int], _ off: Int
+  ) -> Int {
+    let rawLen = word.count
+    let n = addSpiece ? rawLen + 1 : rawLen
+    var best = [Int](repeating: 1 << 28, count: n + 1)
+    var prevPos = [Int](repeating: -1, count: n + 1)
+    var prevId = [Int](repeating: -1, count: n + 1)
+    best[0] = 0
+    for i in 0..<n {
+      if best[i] >= (1 << 27) {
+        continue
+      }
+      var cur = 0
+      for j in i..<n {
+        let ch: UInt16 = addSpiece ? (j == 0 ? Self.swSpiece : word[j - 1]) : word[j]
+        let a = Self.swCharIdx(ch)
+        if a < 0 {
+          break
+        }
+        cur = swTrieNext[cur][a]
+        if cur < 0 {
+          break
+        }
+        let pid = swTriePiece[cur]
+        if pid >= 0 {
+          let sc = best[i] + swPieceCost[pid]
+          if sc < best[j + 1] {
+            best[j + 1] = sc
+            prevPos[j + 1] = i
+            prevId[j + 1] = pid
+          }
+        }
+      }
+    }
+    var count = 0
+    var pos = n
+    var rev = [Int](repeating: 0, count: n)
+    while pos > 0 && prevId[pos] >= 0 {
+      rev[count] = prevId[pos] + 2
+      count += 1
+      pos = prevPos[pos]
+    }
+    var outOff = off
+    var i = count - 1
+    while i >= 0 {
+      if outOff < out.count {
+        out[outOff] = rev[i]
+        outOff += 1
+      }
+      i -= 1
+    }
+    return outOff
+  }
+
+  private func findSwBg(_ key: UInt32) -> Int {
+    var lo = 0
+    var hi = swBgKeys.count - 1
+    while lo <= hi {
+      let mid = (lo + hi) >> 1
+      let v = swBgKeys[mid]
+      if v == key {
+        return mid
+      }
+      if v < key {
+        lo = mid + 1
+      } else {
+        hi = mid - 1
+      }
+    }
+    return -1
+  }
+
+  private func findSwTg(_ key: Int64) -> Int {
+    var lo = 0
+    var hi = swTgKeys.count - 1
+    while lo <= hi {
+      let mid = (lo + hi) >> 1
+      let v = swTgKeys[mid]
+      if v == key {
+        return mid
+      }
+      if v < key {
+        lo = mid + 1
+      } else {
+        hi = mid - 1
+      }
+    }
+    return -1
+  }
+
+  private func scoreSubwordTok(_ h2: Int, _ h1: Int, _ t: Int) -> Int {
+    let k3: Int64 = (Int64(h2) << 32) | (Int64(h1) << 16) | Int64(t & 0xFFFF)
+    let i3 = findSwTg(k3)
+    if i3 >= 0 {
+      return Int(swTgCost[i3])
+    }
+    var bow3 = 0
+    let kCtx = UInt32(truncatingIfNeeded: (h2 << 16) | (h1 & 0xFFFF))
+    let iCtx = findSwBg(kCtx)
+    if iCtx >= 0 {
+      bow3 = Int(swBgBow[iCtx])
+    }
+    let k2 = UInt32(truncatingIfNeeded: (h1 << 16) | (t & 0xFFFF))
+    let i2 = findSwBg(k2)
+    if i2 >= 0 {
+      return bow3 + Int(swBgCost[i2])
+    }
+    return bow3 + Int(swUBow[h1]) + Int(swUCost[t])
+  }
+
+  private func scoreSubwordSeq(_ ctx: [Int], _ ctxLen: Int, _ cand: [Int], _ candLen: Int) -> Int {
+    var h2 = ctxLen >= 2 ? ctx[ctxLen - 2] : Self.swBos
+    var h1 = ctxLen >= 1 ? ctx[ctxLen - 1] : Self.swBos
+    var total = 0
+    for i in 0..<candLen {
+      let t = cand[i]
+      total += scoreSubwordTok(h2, h1, t)
+      h2 = h1
+      h1 = t
+    }
+    return total
+  }
+
+  private func scoreSubwordBg(_ h1: Int, _ t: Int) -> Int {
+    let k2 = UInt32(truncatingIfNeeded: (h1 << 16) | (t & 0xFFFF))
+    let i2 = findSwBg(k2)
+    if i2 >= 0 {
+      return Int(swBgCost[i2])
+    }
+    return Int(swUBow[h1]) + Int(swUCost[t])
+  }
+
+  /// Unconditional subword cost of a word (unigram for the first piece, bigram for the second,
+  /// trigram onward), without sentence-start bias so mid-sentence backoff never skews candidates.
+  private func scoreSubwordMarginal(_ cand: [Int], _ candLen: Int) -> Int {
+    if candLen <= 0 {
+      return 0
+    }
+    var total = Int(swUCost[cand[0]])
+    if candLen >= 2 {
+      total += scoreSubwordBg(cand[0], cand[1])
+    }
+    if candLen >= 3 {
+      for i in 2..<candLen {
+        total += scoreSubwordTok(cand[i - 2], cand[i - 1], cand[i])
+      }
+    }
+    return total
   }
 
   /// The keys of a reading as lowercase letters: letter number 0 is a, 25 is z.
