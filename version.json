@@ -3,19 +3,19 @@
   "updated": "2026-12-14",
   "platforms": {
     "android": {
-      "version": "1.13.0",
-      "versionCode": 20,
+      "version": "1.13.1",
+      "versionCode": 21,
       "url": "https://cibu.github.io/varamozhi/downloads/VaramozhiIME.apk",
       "updatePage": "https://cibu.github.io/varamozhi/update.html?p=android",
-      "summary": "Glide suggestions that learn your own words (kept on the phone), a more forgiving glide for hurried strokes, glide letters you can place and size that fade away, tap areas that follow the keycap, q back on the first key, and a new app page."
+      "summary": "Gboard-style tall rectangular keycaps and dynamically sized glide Latin preview display that fits single-letter flicks and full words cleanly."
     },
     "ios": {
-      "version": "1.7.0",
-      "build": 11,
+      "version": "1.7.1",
+      "build": 12,
       "url": "https://github.com/cibu/varamozhi/releases/download/latest-apple/VaramozhiKeyboard-iOS.ipa",
       "xcodeUrl": "https://github.com/cibu/varamozhi/releases/download/latest-apple/VaramozhiKeyboard-iOS-Xcode.zip",
       "updatePage": "https://cibu.github.io/varamozhi/update.html?p=ios",
-      "summary": "Glide suggestions that learn your own words (kept on the phone), a more forgiving glide for hurried strokes, glide letters you can place and size that fade away, tap areas that follow the keycap, q back on the first key, and a redrawn app page."
+      "summary": "Gboard-style tall rectangular keycaps and dynamically sized glide Latin preview display that fits single-letter flicks and full words cleanly."
     },
     "windows": {
       "version": "1.3.2",
