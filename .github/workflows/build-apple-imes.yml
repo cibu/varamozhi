@@ -16,10 +16,10 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  build-macos:
-    name: Build MacBook Keyboard (macOS universal)
+  build-apple:
+    name: Build & Test MacBook & iPhone Keyboards
     runs-on: macos-15
-    timeout-minutes: 15
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - name: Build and test macOS IME
@@ -28,20 +28,6 @@ jobs:
         run: |
           chmod +x apple/macos/scripts/build_macos.sh
           ./apple/macos/scripts/build_macos.sh
-      - uses: actions/upload-artifact@v4
-        with:
-          name: macos-dist
-          path: |
-            apple/macos/dist/VaramozhiKeyboard-macOS.pkg
-            apple/macos/dist/VaramozhiKeyboard-macOS.zip
-          if-no-files-found: error
-
-  build-ios:
-    name: Build & Test iPhone Keyboard (iOS)
-    runs-on: macos-15
-    timeout-minutes: 15
-    steps:
-      - uses: actions/checkout@v4
       - name: Install XcodeGen
         run: brew install xcodegen
       - name: Test and build iOS IME
@@ -50,15 +36,17 @@ jobs:
           ./apple/ios/scripts/build_ios.sh
       - uses: actions/upload-artifact@v4
         with:
-          name: ios-dist
+          name: apple-dist
           path: |
+            apple/macos/dist/VaramozhiKeyboard-macOS.pkg
+            apple/macos/dist/VaramozhiKeyboard-macOS.zip
             apple/ios/dist/VaramozhiKeyboard-iOS.ipa
             apple/ios/dist/VaramozhiKeyboard-iOS-Xcode.zip
           if-no-files-found: error
 
   publish-release:
     name: Publish Apple Release Assets
-    needs: [build-macos, build-ios]
+    needs: [build-apple]
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
