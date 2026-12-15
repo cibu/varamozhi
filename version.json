@@ -3,11 +3,11 @@
   "updated": "2026-12-15",
   "platforms": {
     "android": {
-      "version": "1.16.1",
-      "versionCode": 26,
+      "version": "1.16.2",
+      "versionCode": 27,
       "url": "https://cibu.github.io/varamozhi/downloads/VaramozhiIME.apk",
       "updatePage": "https://cibu.github.io/varamozhi/update.html?p=android",
-      "summary": "Wrapped 3x3 feature demo pills (all 9 lessons visible without scrolling), single clearly explained Copy/Paste look code strip in Customize, and standard Sulekha only (8 Malayalam fonts across 2 roomy rows)."
+      "summary": "Wrapped 3x3 feature demo pills, single Copy/Paste look code strip in Customize, standard Sulekha only (8 Malayalam fonts), calmer Symbols & Settings demo pacing, and neutral auto-accept demo example (മകൻ -> മാക്കാൻ)."
     },
     "ios": {
       "version": "1.9.0",
