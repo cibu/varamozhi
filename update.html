@@ -245,15 +245,14 @@
     const RELEASES = {
       android: {
         name: "Android",
-        version: "1.16.2",
+        version: "1.16.3",
         primaryUrl: "downloads/VaramozhiIME.apk",
-        primaryLabel: "Download APK (v1.16.2)",
+        primaryLabel: "Download APK (v1.16.3)",
         installHint: "Open the downloaded APK and tap Update. Your settings stay intact and the app requests zero permissions.",
         notes: [
-          "Wrapped all 9 interactive feature demo tabs into a 3×3 grid so every lesson is directly tappable without scrolling, with calmer pacing on the Symbols and Settings walkthroughs and a neutral auto-accept example (മകൻ -> മാക്കാൻ).",
-          "Consolidated Copy and Paste look config codes (VM1-...) to one place in Customize with a clear explanation of how to share or import a friend's keyboard look.",
-          "Kept only standard Sulekha (removed Sulekha 1971 and 2022) for a cleaner 8-font Malayalam selector across 2 roomy rows.",
-          "Includes calibrated glide auto-accept, custom candidate gradient colors (Cand 1 and Cand 2), and Anek Malayalam, Bailey, RIT Ezhuthu, and Nupuram fonts.",
+          "Adds a keyboard-switcher globe key right beside the space bar automatically on phones whose 3-button navigation omits the system switcher (such as Vivo Funtouch OS / OriginOS), plus a manual globe toggle in Customize -> Style (saved in shareable VM1 look codes).",
+          "Normalizes visual glyph height across all 8 Malayalam fonts (matching അ [U+0D05] height) and all 3 Latin fonts (matching A [U+0041] height) so switching fonts keeps letter sizes visually consistent.",
+          "Refreshes the 9 interactive feature demos with പഠനം (showing tth -> ഠ് and glide pathanam -> പഠനം) and 🔥 (:flame), calmer steady captions focused on the current goal, and fewer moving visual elements.",
           "The download is 5.8 MB and still requests zero permissions."
         ]
       },
@@ -273,12 +272,14 @@
       },
       windows: {
         name: "Windows 10 / 11",
-        version: "1.3.2",
+        version: "1.3.3",
         primaryUrl: "downloads/VaramozhiIME-Setup.exe",
-        primaryLabel: "Download installer (v1.3.2)",
+        primaryLabel: "Download installer (v1.3.3)",
         installHint: "Run VaramozhiIME-Setup.exe to upgrade in place over your existing installation.",
         notes: [
-          "Updated built-in Mozhi rules so ndt produces ൻഡ് (and ndth produces ൻഢ്) instead of ന്ഡ്.",
+          "Fixes TED Notepad (TedEditW / TedNPad.exe) composition overlay and word truncation by routing its custom edit canvas to keystroke injection while keeping standard dialogs on direct TSF.",
+          "Fixes mid-word insertion before Malayalam letters and chillus (such as typing y then i in ജോ|ൻ to get ജോയിൻ instead of losing ൻ) in WhatsApp Web, Google Chat, and other Chromium-based editors.",
+          "Fixes input lockups in browser chat apps (such as Google Chat) by self-healing stale compositions when the editor rebuilds or temporarily rejects TSF locks.",
           "Refreshed the bundled offline typing guide."
         ]
       },
