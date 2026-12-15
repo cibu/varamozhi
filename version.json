@@ -3,11 +3,11 @@
   "updated": "2026-12-15",
   "platforms": {
     "android": {
-      "version": "1.16.6",
-      "versionCode": 31,
+      "version": "1.16.7",
+      "versionCode": 32,
       "url": "https://cibu.github.io/varamozhi/downloads/VaramozhiIME.apk",
       "updatePage": "https://cibu.github.io/varamozhi/update.html?p=android",
-      "summary": "Reorganized 4 symbol panes (1#൧ -> ₹[൧ -> α൹ -> é൰): removes redundant ? . : - from pane 1 and brings % ~ ^ | forward, drops ഋ and ◌ൃ from pane 3, and adds Greek (α to Ω) and non-ASCII Latin / IAST (é to ū) rows with full long-press variants."
+      "summary": "Glide decoder improvements: auto-accepts single-candidate results directly, tolerates final-key lift-off slips while keeping the first key exact, and fixes unlisted exact-key chunk ranking (such as ചിറാ in chira for ചിറാപുഞ്ചി) via smoothed character-LM backoff, Malayalam inherent-a boundary pricing, and gentle-bend scoring."
     },
     "ios": {
       "version": "1.9.0",
