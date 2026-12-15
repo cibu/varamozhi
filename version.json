@@ -3,11 +3,11 @@
   "updated": "2026-12-15",
   "platforms": {
     "android": {
-      "version": "1.16.5",
-      "versionCode": 30,
+      "version": "1.16.6",
+      "versionCode": 31,
       "url": "https://cibu.github.io/varamozhi/downloads/VaramozhiIME.apk",
       "updatePage": "https://cibu.github.io/varamozhi/update.html?p=android",
-      "summary": "Obscure Malayalam characters at the end of relevant long-press letter panes (ഩ, ൹ on n; ഌ, ൡ, ◌ൢ, ◌ൣ on l), reorganized symbol panes (%₹൧ -> ©൹ഌ -> ൰൳൘), compact Keyboard look header that never covers the preview rows, and resilient cross-version VM1 look-code pasting with an Update prompt."
+      "summary": "Reorganized 4 symbol panes (1#൧ -> ₹[൧ -> α൹ -> é൰): removes redundant ? . : - from pane 1 and brings % ~ ^ | forward, drops ഋ and ◌ൃ from pane 3, and adds Greek (α to Ω) and non-ASCII Latin / IAST (é to ū) rows with full long-press variants."
     },
     "ios": {
       "version": "1.9.0",
@@ -18,10 +18,10 @@
       "summary": "Added Sulekha 2022 (detached u/uu handle signs) and Sulekha 1971 (detached u/uu, vocalic r, and rakar signs) to the Font tab in a balanced 3+4 Malayalam layout, and refreshed Sulekha with native dotted circle (U+25CC) support."
     },
     "windows": {
-      "version": "1.3.3",
+      "version": "1.3.4",
       "url": "https://cibu.github.io/varamozhi/downloads/VaramozhiIME-Setup.exe",
       "updatePage": "https://cibu.github.io/varamozhi/update.html?p=windows",
-      "summary": "Fixes TED Notepad composition overlay/truncation, mid-word editing in WhatsApp Web and Google Chat (preserves following characters like ൻ when inserting a virama), and browser chat input lockups, plus refreshed offline typing guide."
+      "summary": "Fixes freezing and English key leaks in browser web chat apps (such as Google Chat in Chrome and Edge) by routing desktop browsers and transitory TSF contexts to direct keystroke injection with mid-word virama guarding."
     },
     "macos": {
       "version": "1.0.2",

@@ -245,16 +245,16 @@
     const RELEASES = {
       android: {
         name: "Android",
-        version: "1.16.5",
+        version: "1.16.6",
         primaryUrl: "downloads/VaramozhiIME.apk",
-        primaryLabel: "Download APK (v1.16.5)",
+        primaryLabel: "Download APK (v1.16.6)",
         installHint: "Open the downloaded APK and tap Update. Your settings stay intact and the app requests zero permissions.",
         notes: [
-          "Adds obscure and archaic Malayalam characters at the lowest-priority end of their relevant Latin key long-press panes (ഩ and ൹ on n; ഌ, ൡ, ◌ൢ, and ◌ൣ on l; ൠ, ◌ൄ, and ൎ on r; ഺ on t; ൿ on k; ൔ and Vedic anusvaras on m; ൕ on y; ൖ on z; ൏ on p; ഽ on a; ൟ on i; ◌ൌ on o/u; and archaic viramas on q).",
-          "Reorganizes additional symbol panes (1#൧ -> %₹൧ -> ©൹ഌ -> ൰൳൘) by similarity and ascending obscurity: groups all currencies together (₹ $ € £, omitting ¥), removes redundant common chillus, keeps vocalic pairs adjacent (ഋ ൠ ◌ൃ ◌ൄ and ഌ ൡ ◌ൢ ◌ൣ), renders । and ॥ crisply in every font, and places archaic numbers, fractions, and Vedic/virama marks on the final pane.",
-          "Compacts the Keyboard look top header so the settings panel stays high and never covers the Malayalam candidate rows, top key row, or floating glide preview even on shorter screens with tall rectangular keys.",
-          "Makes Paste resilient across app versions: codes created on a newer version still apply every supported setting and offer a one-tap Update button instead of failing as Invalid.",
-          "The download is 5.8 MB and still requests zero permissions."
+          "Cleans up the 1#൧ symbol pane by removing redundant ?, ., :, and - keys (already on the shared bottom row and alpha edges) and moving %, ~, ^, and | forward into the first symbol pane.",
+          "Groups Malayalam digits, brackets, currencies (₹ $ € £, omitting ¥), and everyday punctuation/math (–, —, ×, ÷, ।, ॥, •, °) cleanly on the ₹[൧ pane.",
+          "Removes ഋ and ◌ൃ from the third symbol pane (α൹) since they are typed directly, and fills the extra room with a common Greek row (α, β, γ, δ, θ, λ, μ, π, σ, Ω with full uppercase and alphabet on long press).",
+          "Adds a common non-ASCII Latin and IAST transliteration row (é, è, á, ü, ö, ñ, ç, ā, ī, ū with European and IAST long-press variants) on the final pane (é൰) alongside traditional Malayalam numbers, fractions, Vedic marks, and archaic viramas.",
+          "Includes all v1.16.5 updates: obscure characters on letter long-press panes, compact Keyboard look header, and resilient cross-version VM1 look-code pasting."
         ]
       },
       ios: {
@@ -273,14 +273,14 @@
       },
       windows: {
         name: "Windows 10 / 11",
-        version: "1.3.3",
+        version: "1.3.4",
         primaryUrl: "downloads/VaramozhiIME-Setup.exe",
-        primaryLabel: "Download installer (v1.3.3)",
+        primaryLabel: "Download installer (v1.3.4)",
         installHint: "Run VaramozhiIME-Setup.exe to upgrade in place over your existing installation.",
         notes: [
-          "Fixes TED Notepad (TedEditW / TedNPad.exe) composition overlay and word truncation by routing its custom edit canvas to keystroke injection while keeping standard dialogs on direct TSF.",
-          "Fixes mid-word insertion before Malayalam letters and chillus (such as typing y then i in ജോ|ൻ to get ജോയിൻ instead of losing ൻ) in WhatsApp Web, Google Chat, and other Chromium-based editors.",
-          "Fixes input lockups in browser chat apps (such as Google Chat) by self-healing stale compositions when the editor rebuilds or temporarily rejects TSF locks.",
+          "Fixes persistent typing freezes and English key leaks in browser web chat apps (such as Google Chat in Chrome, Edge, and Firefox) by routing desktop browsers and transitory TSF contexts to direct keystroke injection instead of long-lived TSF compositions.",
+          "Preserves mid-word Malayalam editing in Chromium editors (such as inserting y then i in ജോ|ൻ to get ജോയിൻ without losing ൻ) with automatic temporary virama guarding.",
+          "Keeps Windows 11 Notepad and Microsoft Word on direct TSF editing, and hardens TSF composition mode for sandboxed Microsoft Store apps (such as WhatsApp Desktop).",
           "Refreshed the bundled offline typing guide."
         ]
       },
