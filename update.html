@@ -245,14 +245,14 @@
     const RELEASES = {
       android: {
         name: "Android",
-        version: "1.16.3",
+        version: "1.16.4",
         primaryUrl: "downloads/VaramozhiIME.apk",
-        primaryLabel: "Download APK (v1.16.3)",
+        primaryLabel: "Download APK (v1.16.4)",
         installHint: "Open the downloaded APK and tap Update. Your settings stay intact and the app requests zero permissions.",
         notes: [
-          "Adds a keyboard-switcher globe key right beside the space bar automatically on phones whose 3-button navigation omits the system switcher (such as Vivo Funtouch OS / OriginOS), plus a manual globe toggle in Customize -> Style (saved in shareable VM1 look codes).",
-          "Normalizes visual glyph height across all 8 Malayalam fonts (matching അ [U+0D05] height) and all 3 Latin fonts (matching A [U+0041] height) so switching fonts keeps letter sizes visually consistent.",
-          "Refreshes the 9 interactive feature demos with പഠനം (showing tth -> ഠ് and glide pathanam -> പഠനം) and 🔥 (:flame), calmer steady captions focused on the current goal, and fewer moving visual elements.",
+          "Refines font-size normalization using optical glyph area sqrt(H x W) across six simple body letters (ഠ, റ, ര, ട, പ, വ) for Malayalam and blended lowercase x-height + cap-height for Latin, so Nupuram stays full and crisp and Bailey fits cleanly inside keycaps.",
+          "Adds a Font size slider (70% to 140%, saved in shareable VM1 look codes) on Customize -> Size alongside Key height, Row gap, and Bottom space.",
+          "Includes automatic Vivo / OriginOS 3-button globe switcher detection, the manual Style globe toggle, and the refreshed പഠനം + 🔥 interactive feature demos.",
           "The download is 5.8 MB and still requests zero permissions."
         ]
       },

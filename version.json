@@ -3,11 +3,11 @@
   "updated": "2026-12-15",
   "platforms": {
     "android": {
-      "version": "1.16.3",
-      "versionCode": 28,
+      "version": "1.16.4",
+      "versionCode": 29,
       "url": "https://cibu.github.io/varamozhi/downloads/VaramozhiIME.apk",
       "updatePage": "https://cibu.github.io/varamozhi/update.html?p=android",
-      "summary": "Auto-detects Vivo/OriginOS 3-button navigation (and adds a Style globe toggle) to show a keyboard-switcher globe key beside the space bar, normalizes visual glyph height across all 8 Malayalam fonts (അ) and 3 Latin fonts (A), and refreshes the feature demos with പഠനം and 🔥."
+      "summary": "Optical font-size normalization across all 8 Malayalam fonts (based on simple body shapes ഠ, റ, ര, ട, പ, വ so Nupuram and Bailey stay balanced) and 3 Latin fonts, plus a new Font size slider (70% to 140%) in Customize -> Size."
     },
     "ios": {
       "version": "1.9.0",
