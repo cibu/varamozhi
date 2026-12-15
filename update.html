@@ -245,33 +245,28 @@
     const RELEASES = {
       android: {
         name: "Android",
-        version: "1.14.0",
+        version: "1.15.0",
         primaryUrl: "downloads/VaramozhiIME.apk",
-        primaryLabel: "Download APK (v1.14.0)",
+        primaryLabel: "Download APK (v1.15.0)",
         installHint: "Open the downloaded APK and tap Update. Your settings stay intact and the app requests zero permissions.",
         notes: [
-          "Added an offline 4,096-piece subword 3-gram language model to predict the next Malayalam word, morpheme, or akshara in context.",
-          "Confident glide strokes now auto-accept directly without opening the picker; tapping Backspace right after undoes the word and opens all candidates (toggleable under Glide).",
-          "Learn typing now remembers words, word pairs, subwords/morphemes, and consonant clusters locally on your phone, and visibly grays out toggles when turned off.",
-          "Keyboard look now adds System/Light/Dark appearance, displays two shaded Malayalam candidate and long-press rows with a clear 'Preview only (not the active keyboard)' label, shrinks glide preview text smoothly without ellipses, and lets you drag the floating glide bar directly on screen (no map needed).",
-          "The setup walkthrough animation now plays reliably on every phone (including Battery Saver or reduced animation modes) and writes എൻ്റെ കേരളത്തിൽ സുഖം ആണ് across glide auto-accept, space/sandhi picks, short press, long press, and upward flick.",
-          "The download is 5.3 MB and still requests zero permissions."
+          "Added Sulekha 2022 (detached ◌ു and ◌ൂ handle signs) and Sulekha 1971 (detached ◌ു, ◌ൂ, ◌ൃ, and ◌്ര signs) to the Font tab in a balanced 3+4 Malayalam font layout, keeping your previously chosen font intact.",
+          "Refreshed the bundled Sulekha font with a native dotted circle (◌ [U+25CC]) for dangling combining marks.",
+          "The download is 5.4 MB and still requests zero permissions."
         ]
       },
       ios: {
         name: "iPhone & iPad",
-        version: "1.8.0",
+        version: "1.9.0",
         primaryUrl: "https://github.com/cibu/varamozhi/releases/download/latest-apple/VaramozhiKeyboard-iOS.ipa",
-        primaryLabel: "Download .ipa (v1.8.0)",
+        primaryLabel: "Download .ipa (v1.9.0)",
         secondaryUrl: "https://github.com/cibu/varamozhi/releases/download/latest-apple/VaramozhiKeyboard-iOS-Xcode.zip",
         secondaryLabel: "Xcode project (.zip)",
         installHint: "Install the new .ipa with AltStore, SideStore, or Sideloadly, or rebuild from the Xcode project.",
         notes: [
-          "Added the same offline 4,096-piece subword 3-gram language model with bit-identical Android parity across all 571 golden glide strokes.",
-          "Confident glide strokes auto-accept directly; tapping Backspace right after undoes the word and opens all candidates (toggleable under Glide).",
-          "Learn typing now learns words, word pairs, subwords/morphemes, and consonant clusters locally in the extension's container, with visibly grayed-out disabled toggles.",
-          "Inline settings now add System/Light/Dark appearance, show two shaded Malayalam preview rows with a clear 'Preview only (not the active keyboard)' banner, shrink glide preview text smoothly without ellipses, and let you drag the glide bar directly on the keyboard.",
-          "Added an animated walkthrough card to the companion app writing എൻ്റെ കേരളത്തിൽ സുഖം ആണ് across all major gestures. The keyboard extension stays 100% offline and asks for no full access."
+          "Added Sulekha 2022 (detached ◌ു and ◌ൂ handle signs) and Sulekha 1971 (detached ◌ു, ◌ൂ, ◌ൃ, and ◌്ര signs) to the Font tab in a balanced 3+4 Malayalam font layout, keeping your previously chosen font intact.",
+          "Refreshed the bundled Sulekha font with a native dotted circle (◌ [U+25CC]) for dangling combining marks.",
+          "The keyboard extension stays 100% offline and asks for no full access."
         ]
       },
       windows: {
