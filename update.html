@@ -245,14 +245,15 @@
     const RELEASES = {
       android: {
         name: "Android",
-        version: "1.16.4",
+        version: "1.16.5",
         primaryUrl: "downloads/VaramozhiIME.apk",
-        primaryLabel: "Download APK (v1.16.4)",
+        primaryLabel: "Download APK (v1.16.5)",
         installHint: "Open the downloaded APK and tap Update. Your settings stay intact and the app requests zero permissions.",
         notes: [
-          "Refines font-size normalization using optical glyph area sqrt(H x W) across six simple body letters (ഠ, റ, ര, ട, പ, വ) for Malayalam and blended lowercase x-height + cap-height for Latin, so Nupuram stays full and crisp and Bailey fits cleanly inside keycaps.",
-          "Adds a Font size slider (70% to 140%, saved in shareable VM1 look codes) on Customize -> Size alongside Key height, Row gap, and Bottom space.",
-          "Includes automatic Vivo / OriginOS 3-button globe switcher detection, the manual Style globe toggle, and the refreshed പഠനം + 🔥 interactive feature demos.",
+          "Adds obscure and archaic Malayalam characters at the lowest-priority end of their relevant Latin key long-press panes (ഩ and ൹ on n; ഌ, ൡ, ◌ൢ, and ◌ൣ on l; ൠ, ◌ൄ, and ൎ on r; ഺ on t; ൿ on k; ൔ and Vedic anusvaras on m; ൕ on y; ൖ on z; ൏ on p; ഽ on a; ൟ on i; ◌ൌ on o/u; and archaic viramas on q).",
+          "Reorganizes additional symbol panes (1#൧ -> %₹൧ -> ©൹ഌ -> ൰൳൘) by similarity and ascending obscurity: groups all currencies together (₹ $ € £, omitting ¥), removes redundant common chillus, keeps vocalic pairs adjacent (ഋ ൠ ◌ൃ ◌ൄ and ഌ ൡ ◌ൢ ◌ൣ), renders । and ॥ crisply in every font, and places archaic numbers, fractions, and Vedic/virama marks on the final pane.",
+          "Compacts the Keyboard look top header so the settings panel stays high and never covers the Malayalam candidate rows, top key row, or floating glide preview even on shorter screens with tall rectangular keys.",
+          "Makes Paste resilient across app versions: codes created on a newer version still apply every supported setting and offer a one-tap Update button instead of failing as Invalid.",
           "The download is 5.8 MB and still requests zero permissions."
         ]
       },

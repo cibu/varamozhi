@@ -3,11 +3,11 @@
   "updated": "2026-12-15",
   "platforms": {
     "android": {
-      "version": "1.16.4",
-      "versionCode": 29,
+      "version": "1.16.5",
+      "versionCode": 30,
       "url": "https://cibu.github.io/varamozhi/downloads/VaramozhiIME.apk",
       "updatePage": "https://cibu.github.io/varamozhi/update.html?p=android",
-      "summary": "Optical font-size normalization across all 8 Malayalam fonts (based on simple body shapes ഠ, റ, ര, ട, പ, വ so Nupuram and Bailey stay balanced) and 3 Latin fonts, plus a new Font size slider (70% to 140%) in Customize -> Size."
+      "summary": "Obscure Malayalam characters at the end of relevant long-press letter panes (ഩ, ൹ on n; ഌ, ൡ, ◌ൢ, ◌ൣ on l), reorganized symbol panes (%₹൧ -> ©൹ഌ -> ൰൳൘), compact Keyboard look header that never covers the preview rows, and resilient cross-version VM1 look-code pasting with an Update prompt."
     },
     "ios": {
       "version": "1.9.0",
