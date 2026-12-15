@@ -3,11 +3,11 @@
   "updated": "2026-12-15",
   "platforms": {
     "android": {
-      "version": "1.15.0",
-      "versionCode": 24,
+      "version": "1.16.0",
+      "versionCode": 25,
       "url": "https://cibu.github.io/varamozhi/downloads/VaramozhiIME.apk",
       "updatePage": "https://cibu.github.io/varamozhi/update.html?p=android",
-      "summary": "Added Sulekha 2022 (detached u/uu handle signs) and Sulekha 1971 (detached u/uu, vocalic r, and rakar signs) to the Font tab in a balanced 3+4 Malayalam layout, and refreshed Sulekha with native dotted circle (U+25CC) support."
+      "summary": "Interactive 9-lesson slow-motion walkthrough, calibrated glide auto-accept, configurable candidate gradient colors (Cand 1 & Cand 2), 4 new Malayalam fonts (Anek Malayalam, Bailey, RIT Ezhuthu, Nupuram; Manjari removed), and short WhatsApp-safe Copy/Paste look config codes (VM1-...)."
     },
     "ios": {
       "version": "1.9.0",
