@@ -42,7 +42,7 @@ struct KeyboardSettings: Equatable {
 
   /// Malayalam keycap fonts, written in Malayalam so each label previews itself.
   enum MlFont: Int, CaseIterable {
-    case sulekha, gayathri, manjari, notoSans, notoSerif
+    case sulekha, gayathri, manjari, notoSans, notoSerif, sulekha2022, sulekha1971
 
     var title: String {
       switch self {
@@ -51,6 +51,8 @@ struct KeyboardSettings: Equatable {
       case .manjari: return "മഞ്ജരി"
       case .notoSans: return "നോട്ടോ സാൻസ്"
       case .notoSerif: return "നോട്ടോ സെരിഫ്"
+      case .sulekha2022: return "സുലേഖ 2022"
+      case .sulekha1971: return "സുലേഖ 1971"
       }
     }
 
@@ -61,13 +63,15 @@ struct KeyboardSettings: Equatable {
       case .manjari: return "Manjari-Regular"
       case .notoSans: return "NotoSansMalayalam-Regular"
       case .notoSerif: return "NotoSerifMalayalam-Regular"
+      case .sulekha2022: return "Sulekha2022"
+      case .sulekha1971: return "Sulekha1971"
       }
     }
 
-    /// Sulekha carries a single weight; bold thickens its strokes instead.
+    /// Sulekha editions carry a single weight; bold thickens their strokes instead.
     var boldPostScriptName: String? {
       switch self {
-      case .sulekha: return nil
+      case .sulekha, .sulekha2022, .sulekha1971: return nil
       case .gayathri: return "Gayathri-Bold"
       case .manjari: return "Manjari-Bold"
       case .notoSans: return "NotoSansMalayalam-Bold"
@@ -315,7 +319,7 @@ struct KeyboardSettings: Equatable {
 
   private static var bundledFontsRegistered = false
   private static let bundledFontFiles = [
-    "Sulekha-Regular",
+    "Sulekha-Regular", "Sulekha2022-Regular", "Sulekha1971-Regular",
     "Gayathri-Regular", "Gayathri-Bold",
     "Manjari-Regular", "Manjari-Bold",
     "NotoSansMalayalam-Regular", "NotoSansMalayalam-Bold",

@@ -2,7 +2,7 @@
 
 A 100% offline iOS Custom Keyboard Extension implementing phonetic Malayalam typing (Mozhi 2) with zero network access (`RequestsOpenAccess = false`).
 
-Current version: 1.8.0 (build 14).
+Current version: 1.9.0 (build 15).
 
 ## Features
 

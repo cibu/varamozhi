@@ -220,15 +220,31 @@ final class SettingsPanel {
       controls.append(Control(kind: .learn, index: 0, box: CGRect(x: pad, y: y2, width: w2, height: rowH)))
       controls.append(Control(kind: .forget, index: 0, box: CGRect(x: pad + w2 + gap, y: y2, width: w2, height: rowH)))
     default:  // Font
+      let row0 = [
+        KeyboardSettings.MlFont.sulekha.rawValue,
+        KeyboardSettings.MlFont.sulekha2022.rawValue,
+        KeyboardSettings.MlFont.sulekha1971.rawValue,
+      ]
       let w3 = (inner - 2 * gap) / 3
       for i in 0..<3 {
         let l = pad + CGFloat(i) * (w3 + gap)
-        controls.append(Control(kind: .mlFont, index: i, box: CGRect(x: l, y: y0, width: w3, height: rowH)))
+        controls.append(Control(kind: .mlFont, index: row0[i], box: CGRect(x: l, y: y0, width: w3, height: rowH)))
         controls.append(Control(kind: .latinFont, index: i, box: CGRect(x: l, y: y2, width: w3, height: rowH)))
       }
-      let w2 = (inner - gap) / 2
-      controls.append(Control(kind: .mlFont, index: 3, box: CGRect(x: pad, y: y1, width: w2, height: rowH)))
-      controls.append(Control(kind: .mlFont, index: 4, box: CGRect(x: pad + w2 + gap, y: y1, width: w2, height: rowH)))
+      let row1 = [
+        KeyboardSettings.MlFont.gayathri.rawValue,
+        KeyboardSettings.MlFont.manjari.rawValue,
+        KeyboardSettings.MlFont.notoSans.rawValue,
+        KeyboardSettings.MlFont.notoSerif.rawValue,
+      ]
+      let weights: [CGFloat] = [0.20, 0.20, 0.30, 0.30]
+      let avail = inner - 3 * gap
+      var x = pad
+      for i in 0..<row1.count {
+        let r = i == row1.count - 1 ? pad + inner : x + avail * weights[i]
+        controls.append(Control(kind: .mlFont, index: row1[i], box: CGRect(x: x, y: y1, width: r - x, height: rowH)))
+        x = r + gap
+      }
     }
   }
 
