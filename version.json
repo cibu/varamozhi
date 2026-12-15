@@ -3,11 +3,11 @@
   "updated": "2026-12-15",
   "platforms": {
     "android": {
-      "version": "1.16.0",
-      "versionCode": 25,
+      "version": "1.16.1",
+      "versionCode": 26,
       "url": "https://cibu.github.io/varamozhi/downloads/VaramozhiIME.apk",
       "updatePage": "https://cibu.github.io/varamozhi/update.html?p=android",
-      "summary": "Interactive 9-lesson slow-motion walkthrough, calibrated glide auto-accept, configurable candidate gradient colors (Cand 1 & Cand 2), 4 new Malayalam fonts (Anek Malayalam, Bailey, RIT Ezhuthu, Nupuram; Manjari removed), and short WhatsApp-safe Copy/Paste look config codes (VM1-...)."
+      "summary": "Wrapped 3x3 feature demo pills (all 9 lessons visible without scrolling), single clearly explained Copy/Paste look code strip in Customize, and standard Sulekha only (8 Malayalam fonts across 2 roomy rows)."
     },
     "ios": {
       "version": "1.9.0",
