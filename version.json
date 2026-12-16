@@ -3,11 +3,11 @@
   "updated": "2026-12-16",
   "platforms": {
     "android": {
-      "version": "1.18.0",
-      "versionCode": 38,
+      "version": "1.19.0",
+      "versionCode": 39,
       "url": "https://cibu.github.io/varamozhi/downloads/VaramozhiIME.apk",
       "updatePage": "https://cibu.github.io/varamozhi/update.html?p=android",
-      "summary": "Expands Space-flick predictions into a multi-option in-place chooser of ranked Malayalam inflections, stem completions, and next words; adds vertical scrolling (up to 48 candidates) to glide and Space-flick panes; adopts a larger Laterite Square default keyboard (VM1-39YCxPyJCm13Ah5ALw) on fresh installs; and increases automatic glide word acceptance."
+      "summary": "Adds offline letter-by-letter Mozhi typing suggestions (Shift-free Manglish alternates, 1-key spatial typo recovery, and prefix completions across chillu boundaries) surfaced both on Space-flick (zero extra height by default) and in an optional fixed-height 1-row Suggestion bar toggle in Customize > Glide."
     },
     "ios": {
       "version": "1.9.0",

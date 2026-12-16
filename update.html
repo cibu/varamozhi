@@ -331,36 +331,32 @@
     const RELEASES = {
       android: {
         name: "Android",
-        version: "1.18.0",
+        version: "1.19.0",
         primaryUrl: "downloads/VaramozhiIME.apk",
-        primaryLabel: "Download APK (v1.18.0)",
+        primaryLabel: "Download APK (v1.19.0)",
         installHint: "Open the downloaded APK and tap Update. Your settings stay intact and the app requests zero permissions.",
         notes: [
           {
-            title: "Multi-option Space-flick chooser",
-            text: "Flicking up on the Space bar now opens an in-place chooser of ranked Malayalam sandhi inflections, stem completions, or next words (instead of committing only one), while keeping the Space bar compact and calm.",
-            tryIt: "In the app's Try it box (or WhatsApp/Notes), type or glide കേരളം, വീട്, അമ്മ, or a name like യാസർ, then flick straight up from the Space bar pill (+ത്തിലെ ↑, +ട്ടിൽ ↑, +യുടെ ↑, +റിൽ ↑). An in-place shaded chooser opens with all relevant inflections (+ത്തിലെ, +ത്തിൽ, +ത്തിൻ്റെ, +ത്തിലേക്ക്, +വും, ...). Tap any choice to attach it, or tap × to dismiss. After a space (such as ചെയ്യാൻ followed by space), flick up to pick from multiple ranked next words (കഴിയും, കഴിയില്ല, സാധിക്കും, ...)."
+            title: "Letter-by-letter Mozhi typing suggestions (offline, non-destructive)",
+            text: "As you tap keys one by one, the keyboard now offers relaxed Shift-free Manglish alternates, 1-key typo and transposition fixes, prefix completions across chillu boundaries, and sandhi inflections without ever overwriting your deliberate Mozhi text on Space.",
+            tryIt: "Tap lowercase Manglish without Shift or flicking: type veedu (വീദു) to see വീട്, kandu (കന്ദു) for കണ്ടു, pathanam (പതനം) for പഠനം, kari (കരി) for കറി, or ama (അമ) for അമ്മ. Try a 1-key typo like kerslam or keralan (both offer കേരളം) or a short prefix like keral (offers കേരളം, കേരളത്തിൽ). Flick up on Space (or tap the optional Suggestion bar) to accept, and tap Backspace once if you ever want to undo back to your exact Mozhi letters."
           },
           {
-            title: "Vertically scrollable candidate panes (up to 48 glide suggestions)",
-            text: "Glide typing now surfaces up to 48 candidates (up from 24), and both glide and Space-flick panes scroll smoothly down when candidates exceed 4 rows without changing keyboard height.",
-            tryIt: "Glide an ambiguous stroke (such as kara or mana) or flick up on Space after വീട് or യാസർ. Drag upward anywhere on the candidate tiles to scroll through lower-ranked suggestions (guided by the right-edge scroll bar), or tap ↓ N more on the bottom bar to step down and ↑ Top to jump back while the join/space toggle and × stay pinned at bottom-right."
+            title: "Optional fixed-height 1-row Suggestion bar (zero layout jitter)",
+            text: "Zero-chrome Space-flick stays the default, and users who prefer visible 1-tap suggestions while typing can turn on the fixed-height 36dp Suggestion bar above the top row.",
+            tryIt: "Touch and hold 1#൧ (or open Customize in the app), switch to the Glide tab, and tap Suggest bar. As you type letter by letter, the top 3 suggestions appear directly above the top row without duplicating the Space pill, and tapping the right-edge down arrow expands all candidates into the scrollable chooser at the exact same keyboard height. Your choice also encodes cleanly into shareable VM1 look codes."
           },
           {
-            title: "More responsive automatic glide selection",
-            text: "Lowers the confidence cutoff for automatic glide word acceptance so everyday Malayalam words commit right away without interrupting your flow (tap Backspace once to undo and reopen the full scrollable candidate pane).",
-            tryIt: "Glide common words like amma (അമ്മ), veedu (വീട്), kandu (കണ്ടു), pothu (പൊതു), or achan (അച്ഛൻ). They now insert immediately on lift; if you wanted an alternate reading, tap Backspace once to reveal all candidates."
+            title: "Instant inflection chaining and on-device learning",
+            text: "Accepting a whole-word tap suggestion immediately updates suggestions to that word's sandhi inflections (such as വീട് -> +ട്ടിൽ, +ട്ടിലേക്ക്, +ട്ടിലെ) and teaches your personal on-device lexicon when you move on.",
+            tryIt: "Type veedu, accept വീട്, and notice +ട്ടിൽ, +ട്ടിലേക്ക്, and +ട്ടിലെ appear right away for 1-tap chaining into വീട്ടിൽ or വീട്ടിലേക്ക്."
           },
-          {
-            title: "Larger out-of-the-box default keyboard (VM1-39YCxPyJCm13Ah5ALw)",
-            text: "Fresh installs now start with a larger, easier-to-tap Laterite Square layout (46dp keys, 28dp row gap, 24dp bottom space, Sulekha 170%, Gelasio 155%, and left-placed glide preview) while preserving existing users' saved customization.",
-            tryIt: "If you are upgrading and want to switch to the new default look right away, open Customize and tap Reset (or paste VM1-39YCxPyJCm13Ah5ALw). You can always tap Undo to jump right back to your previous look."
-          },
-          "Includes all v1.17.0 features: adaptive thumb-arc calibration, lift-off velocity end-slip recovery, akshara-snapping Spacebar cursor scrubbing, and Backspace left-swipe word delete."
+          "Includes all v1.18.0 and v1.17.0 features: multi-option Space-flick chooser, vertically scrollable 48-candidate panes, responsive glide auto-accept, larger Laterite Square default look (VM1-39YCxPyJCm13Ah5ALw), adaptive thumb-arc calibration, akshara-snapping cursor scrubbing, and Backspace left-swipe word delete."
         ],
         rollbackHint: "Android blocks installing an older version over a newer one. To roll back, copy your look code (VM1-...) in Customize if you want to save your styling, uninstall Varamozhi Keyboard, then install the older APK.",
         historyUrl: "https://github.com/cibu/varamozhi/commits/main/downloads/VaramozhiIME.apk",
         previous: [
+          { version: "1.18.0", date: "2026-12-16", sha: "dfa5945", desc: "Multi-option Space-flick chooser, scrollable 48-candidate panes, larger default look (VM1-39YCxPyJCm13Ah5ALw), responsive glide auto-accept" },
           { version: "1.17.0", date: "2026-12-16", sha: "06e0251", desc: "Adaptive thumb calibration, velocity end-slip prior, Space-flick predictions, akshara cursor, Backspace swipe delete" },
           { version: "1.16.11", date: "2026-12-16", sha: "e8d342a", desc: "Size-drag tap-area outline boxes and bare-mode special-key highlights" },
           { version: "1.16.10", date: "2026-12-16", sha: "8af57ce", desc: "Separate Malayalam/English Font tabs with 250% sliders, real-ink fitting, infinite Undo/Redo" },
