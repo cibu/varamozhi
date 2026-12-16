@@ -3,11 +3,11 @@
   "updated": "2026-12-16",
   "platforms": {
     "android": {
-      "version": "1.16.8",
-      "versionCode": 33,
+      "version": "1.16.9",
+      "versionCode": 34,
       "url": "https://cibu.github.io/varamozhi/downloads/VaramozhiIME.apk",
       "updatePage": "https://cibu.github.io/varamozhi/update.html?p=android",
-      "summary": "Larger keyboard sizing up to ~70% of screen height (Key height up to 150dp, Row gap up to 48dp, Bottom space up to 120dp, dynamically capped per screen), circular keycaps smoothly morphing into vertical ellipses without horizontal overlap when taller than a column, opaque Look screen header for tall previews, and backward-compatible VM1 look codes."
+      "summary": "Calibrates max keyboard height to ~50% of screen area (Key height up to 120dp, Row gap up to 40dp, Bottom space up to 96dp), raises Font size slider from 140% to 195% with clean width and vertical line-height fitting and proportional key icons, and keeps vertical-ellipse circular keys and backward-compatible VM1 codes."
     },
     "ios": {
       "version": "1.9.0",
