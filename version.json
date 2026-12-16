@@ -3,11 +3,11 @@
   "updated": "2026-12-16",
   "platforms": {
     "android": {
-      "version": "1.16.9",
-      "versionCode": 34,
+      "version": "1.16.10",
+      "versionCode": 35,
       "url": "https://cibu.github.io/varamozhi/downloads/VaramozhiIME.apk",
       "updatePage": "https://cibu.github.io/varamozhi/update.html?p=android",
-      "summary": "Calibrates max keyboard height to ~50% of screen area (Key height up to 120dp, Row gap up to 40dp, Bottom space up to 96dp), raises Font size slider from 140% to 195% with clean width and vertical line-height fitting and proportional key icons, and keeps vertical-ellipse circular keys and backward-compatible VM1 codes."
+      "summary": "Separates Malayalam and English fonts on the Font tab with independent adjacent Size sliders up to 250%, fixes real-ink glyph fitting and centering so RIT-Ezhuthu, Bailey, and all other fonts scale cleanly to full keycap size, and adds infinite Undo and Redo buttons persisted across sessions."
     },
     "ios": {
       "version": "1.9.0",

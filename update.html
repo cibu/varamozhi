@@ -245,15 +245,15 @@
     const RELEASES = {
       android: {
         name: "Android",
-        version: "1.16.9",
+        version: "1.16.10",
         primaryUrl: "downloads/VaramozhiIME.apk",
-        primaryLabel: "Download APK (v1.16.9)",
+        primaryLabel: "Download APK (v1.16.10)",
         installHint: "Open the downloaded APK and tap Update. Your settings stay intact and the app requests zero permissions.",
         notes: [
-          "Tuned maximum keyboard sizing to ~50% of screen height (Key height, Row gap, and Bottom space dynamically capped for portrait and landscape screens).",
-          "Raised the Font size slider maximum from 140% to 195% with clean width/height fitting and proportional Shift, Backspace, Enter, and Globe icons.",
-          "Circular keycaps stretch cleanly into vertical ellipses when taller than a column (without horizontal overlap), and shareable VM1 look codes remain backward-compatible.",
-          "Includes all v1.16.7 updates: direct single-candidate glide auto-accept, final-key lift-off slip tolerance, and improved unlisted exact-key chunk ranking (such as ചിറാ in chira for ചിറാപുഞ്ചി)."
+          "Separated Malayalam and English fonts into dedicated sections on the Font tab, each with its own adjacent Size slider (70% to 250%).",
+          "Switched vertical label fitting and Malayalam centering to actual glyph ink bounds instead of raw font line-height padding, letting RIT-Ezhuthu, Bailey, Anek, Gayathri, and all other fonts grow much larger without clipping.",
+          "Added infinite Undo and Redo buttons right in the customization header bar, persisted across sessions (with slider/glide drag coalescing and full recovery even after Reset or Paste).",
+          "Includes all v1.16.9 updates: larger keyboard sizing up to ~50% of screen height, vertical-ellipse circular keycaps without overlap, and backward-compatible VM1 look codes."
         ]
       },
       ios: {
