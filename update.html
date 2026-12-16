@@ -245,15 +245,16 @@
     const RELEASES = {
       android: {
         name: "Android",
-        version: "1.16.11",
+        version: "1.17.0",
         primaryUrl: "downloads/VaramozhiIME.apk",
-        primaryLabel: "Download APK (v1.16.11)",
+        primaryLabel: "Download APK (v1.17.0)",
         installHint: "Open the downloaded APK and tap Update. Your settings stay intact and the app requests zero permissions.",
         notes: [
-          "On the Size tab of Keyboard look, the tap-area outline boxes around keys now appear only while you are actively holding or dragging a Size slider, and disappear the moment you lift your finger so the preview reflects the actual keyboard look.",
-          "In the bare (no key shape) style, special keys such as Shift, Backspace, symbol switchers, and punctuation keys now keep their subtle highlight shape like the other keycap styles (and automatically harmonize with custom background colors).",
-          "Includes all v1.16.10 updates: separated Malayalam and English fonts with independent Size sliders up to 250%, real-ink glyph fitting and centering (for RIT-Ezhuthu, Bailey, and all fonts), and infinite Undo and Redo persisted across sessions.",
-          "Includes all v1.16.9 updates: larger keyboard sizing up to ~50% of screen height, vertical-ellipse circular keycaps without overlap, and backward-compatible VM1 look codes."
+          "Adaptive thumb-arc calibration and lift-off velocity prior: learns your per-key thumb drift on-device in 208 bytes (cleared by Forget learned words) to improve tap accuracy and recovers hurried glide undershoot and overshoot end-slips.",
+          "Zero-chrome Space-flick predictions: surfaces one high-confidence sandhi suffix (such as +ത്തിലെ or +ട്ടിൽ), stem completion (+നന്തപുരം), or next word (കഴിയും) calmly inside the Space bar. Flick up on Space to commit, or tap Backspace once to undo.",
+          "Akshara-snapping cursor scrubbing: dragging horizontally on the Space bar now moves atomically across full Malayalam conjuncts (such as ക്ഷ, സ്ത്രീ, ൻ്റെ), vowel signs, and emoji without splitting clusters.",
+          "Backspace left-swipe word delete: swipe left from Backspace to live-select one or more words, slide right to adjust or cancel, and lift to delete.",
+          "Includes all v1.16.11 updates: Size-drag tap-area outline boxes and bare-mode special-key highlights."
         ]
       },
       ios: {
