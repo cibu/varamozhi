@@ -3,11 +3,11 @@
   "updated": "2026-12-16",
   "platforms": {
     "android": {
-      "version": "1.19.0",
-      "versionCode": 39,
+      "version": "1.19.1",
+      "versionCode": 40,
       "url": "https://cibu.github.io/varamozhi/downloads/VaramozhiIME.apk",
       "updatePage": "https://cibu.github.io/varamozhi/update.html?p=android",
-      "summary": "Adds offline letter-by-letter Mozhi typing suggestions (Shift-free Manglish alternates, 1-key spatial typo recovery, and prefix completions across chillu boundaries) surfaced both on Space-flick (zero extra height by default) and in an optional fixed-height 1-row Suggestion bar toggle in Customize > Glide."
+      "summary": "Makes the Suggest bar default-on, flush above the top row (zero row gap), and horizontally scrollable across all candidates; packs candidate and long-press grids as zero-gap mosaic tiles with self-evident scrolling (removing the +N more bar); and expands everyday English loanword recognition (such as suggest -> സജസ്റ്റ്) across both glide and tap typing."
     },
     "ios": {
       "version": "1.9.0",
