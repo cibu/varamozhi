@@ -1,13 +1,13 @@
 {
   "schema": 1,
-  "updated": "2026-12-15",
+  "updated": "2026-12-16",
   "platforms": {
     "android": {
-      "version": "1.16.7",
-      "versionCode": 32,
+      "version": "1.16.8",
+      "versionCode": 33,
       "url": "https://cibu.github.io/varamozhi/downloads/VaramozhiIME.apk",
       "updatePage": "https://cibu.github.io/varamozhi/update.html?p=android",
-      "summary": "Glide decoder improvements: auto-accepts single-candidate results directly, tolerates final-key lift-off slips while keeping the first key exact, and fixes unlisted exact-key chunk ranking (such as ചിറാ in chira for ചിറാപുഞ്ചി) via smoothed character-LM backoff, Malayalam inherent-a boundary pricing, and gentle-bend scoring."
+      "summary": "Larger keyboard sizing up to ~70% of screen height (Key height up to 150dp, Row gap up to 48dp, Bottom space up to 120dp, dynamically capped per screen), circular keycaps smoothly morphing into vertical ellipses without horizontal overlap when taller than a column, opaque Look screen header for tall previews, and backward-compatible VM1 look codes."
     },
     "ios": {
       "version": "1.9.0",
