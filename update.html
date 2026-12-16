@@ -174,7 +174,93 @@
       font-size: 14px;
       color: var(--ink);
     }
-    ul.notes li { margin: 5px 0; }
+    ul.notes li { margin: 8px 0; }
+    .note-try {
+      margin-top: 5px;
+      padding: 7px 10px;
+      border-radius: 8px;
+      background: var(--subtle);
+      border-left: 3px solid var(--warm);
+      font-size: 13px;
+      color: var(--ink);
+    }
+    .note-try strong { color: var(--ink); }
+    .note-try code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12.5px;
+      background: var(--surface);
+      padding: 1px 5px;
+      border-radius: 5px;
+      border: 1px solid var(--border);
+    }
+    .prev-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .prev-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--subtle);
+    }
+    .prev-info {
+      min-width: 0;
+      flex: 1 1 auto;
+    }
+    .prev-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 6px 10px;
+    }
+    .prev-ver {
+      font-weight: 600;
+      font-size: 13.5px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    .prev-date {
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .prev-desc {
+      margin: 2px 0 0;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+    .prev-dl {
+      flex-shrink: 0;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink);
+      text-decoration: none;
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      white-space: nowrap;
+    }
+    .prev-more {
+      margin-top: 10px;
+    }
+    .prev-more summary {
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+      padding: 4px 0;
+    }
+    .prev-foot {
+      margin: 12px 0 0;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+    .prev-foot a { color: inherit; }
     .grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -250,12 +336,46 @@
         primaryLabel: "Download APK (v1.17.0)",
         installHint: "Open the downloaded APK and tap Update. Your settings stay intact and the app requests zero permissions.",
         notes: [
-          "Adaptive thumb-arc calibration and lift-off velocity prior: learns your per-key thumb drift on-device in 208 bytes (cleared by Forget learned words) to improve tap accuracy and recovers hurried glide undershoot and overshoot end-slips.",
-          "Zero-chrome Space-flick predictions: surfaces one high-confidence sandhi suffix (such as +ത്തിലെ or +ട്ടിൽ), stem completion (+നന്തപുരം), or next word (കഴിയും) calmly inside the Space bar. Flick up on Space to commit, or tap Backspace once to undo.",
-          "Akshara-snapping cursor scrubbing: dragging horizontally on the Space bar now moves atomically across full Malayalam conjuncts (such as ക്ഷ, സ്ത്രീ, ൻ്റെ), vowel signs, and emoji without splitting clusters.",
-          "Backspace left-swipe word delete: swipe left from Backspace to live-select one or more words, slide right to adjust or cancel, and lift to delete.",
+          {
+            title: "Zero-chrome Space-flick predictions",
+            text: "Shows one high-confidence sandhi suffix, word completion, or next word calmly inside the Space bar without adding a top suggestion strip.",
+            tryIt: "In the app's Try it box (or WhatsApp/Notes), type or glide കേരളം (Space shows +ത്തിലെ ↑), വീട് (+ട്ടിൽ ↑), തിരുവ (+നന്തപുരം ↑), or ചെയ്യാൻ followed by a space (കഴിയും ↑). Flick straight up from Space to insert it, pull back down to cancel, or tap Backspace once to undo the whole insertion. Typing . or , right after a flicked next word trims the trailing space automatically."
+          },
+          {
+            title: "Akshara-snapping cursor scrubbing",
+            text: "Sliding left or right along the Space bar now moves atomically across full Malayalam conjuncts, vowel signs, and emoji without stopping inside a cluster.",
+            tryIt: "Type സ്ത്രീ എൻ്റെ 🔥 and drag left and right on the Space bar. Notice the cursor hops cleanly across സ്ത്രീ, ൻ്റെ, and 🔥 in single steps instead of splitting conjuncts."
+          },
+          {
+            title: "Backspace left-swipe word delete",
+            text: "Swipe left from the Backspace key to live-select whole words in the text box and delete them when you lift.",
+            tryIt: "Type 3 or 4 words (such as എൻ്റെ കേരളം സുന്ദരം), touch Backspace, and drag left. Backspace highlights and selects words one by one; drag back right to reduce or cancel, then lift to delete."
+          },
+          {
+            title: "Adaptive thumb-arc calibration and lift-off velocity prior",
+            text: "Recovers hurried glide strokes where your thumb lifts slightly early or overshoots the last key, and quietly learns your per-key thumb offset on-device (208 bytes, cleared by Forget learned words).",
+            tryIt: "Glide keralam quickly and lift slightly early near n (or glide ente and overshoot slightly past e) to see the intended word stay #1. With Learn words enabled in Customize > Glide, tap a few sentences normally and border taps gradually adjust to your natural thumb offset."
+          },
           "Includes all v1.16.11 updates: Size-drag tap-area outline boxes and bare-mode special-key highlights."
-        ]
+        ],
+        rollbackHint: "Android blocks installing an older version over a newer one. To roll back, copy your look code (VM1-...) in Customize if you want to save your styling, uninstall Varamozhi Keyboard, then install the older APK.",
+        historyUrl: "https://github.com/cibu/varamozhi/commits/main/downloads/VaramozhiIME.apk",
+        previous: [
+          { version: "1.16.11", date: "2026-12-16", sha: "e8d342a", desc: "Size-drag tap-area outline boxes and bare-mode special-key highlights" },
+          { version: "1.16.10", date: "2026-12-16", sha: "8af57ce", desc: "Separate Malayalam/English Font tabs with 250% sliders, real-ink fitting, infinite Undo/Redo" },
+          { version: "1.16.9", date: "2026-12-16", sha: "5ae80a5", desc: "50% max keyboard height cap and 195% max font size" },
+          { version: "1.16.8", date: "2026-12-16", sha: "01a10e8", desc: "Larger keyboard sizing and vertical-ellipse circular keycaps" },
+          { version: "1.16.7", date: "2026-12-15", sha: "fe4c6d7", desc: "Single-candidate glide auto-accept, final-key slip tolerance, and unlisted chunk fixes" },
+          { version: "1.16.6", date: "2026-12-15", sha: "14ab671", desc: "Reorganized 4 symbol panes with Greek and Latin/IAST letters" },
+          { version: "1.16.5", date: "2026-12-15", sha: "06980ec", desc: "Obscure Malayalam long-press characters, compact Customize header, resilient look codes" },
+          { version: "1.16.4", date: "2026-12-15", sha: "9d58e6c", desc: "Optical font-size normalization and Font size slider" },
+          { version: "1.16.3", date: "2026-12-15", sha: "510bb87", desc: "Automatic Globe switcher for Vivo/iQOO 3-button nav and explicit Globe toggle" },
+          { version: "1.16.0", date: "2026-12-15", sha: "1f3e766", desc: "9-lesson walkthrough, shareable look codes, candidate colors, Anek/Bailey/RIT-Ezhuthu/Nupuram" },
+          { version: "1.14.0", date: "2026-12-14", sha: "568e567", desc: "VMG4 subword 3-gram LM, glide auto-accept, and VMP2 personalization" },
+          { version: "1.13.0", date: "2026-12-14", sha: "1f30403", desc: "On-device word learning, placeable glide letters, cap-sized tap areas, and q key" }
+        ],
+        downloadPath: "downloads/VaramozhiIME.apk",
+        downloadLabel: "Download APK"
       },
       ios: {
         name: "iPhone & iPad",
@@ -282,7 +402,17 @@
           "Preserves mid-word Malayalam editing in Chromium editors (such as inserting y then i in ജോ|ൻ to get ജോയിൻ without losing ൻ) with automatic temporary virama guarding.",
           "Keeps Windows 11 Notepad and Microsoft Word on direct TSF editing, and hardens TSF composition mode for sandboxed Microsoft Store apps (such as WhatsApp Desktop).",
           "Refreshed the bundled offline typing guide."
-        ]
+        ],
+        rollbackHint: "Uninstall the newer version from Windows Settings > Apps before running an older installer.",
+        historyUrl: "https://github.com/cibu/varamozhi/commits/main/downloads/VaramozhiIME-Setup.exe",
+        previous: [
+          { version: "1.3.3", date: "2026-12-15", sha: "510bb87", desc: "TED Notepad and browser chat composition fixes" },
+          { version: "1.3.2", date: "2026-12-12", sha: "e730bc0", desc: "Mozhi ndt -> ൻഡ് and ndth -> ൻഢ് rule update" },
+          { version: "1.3.1", date: "2026-12-12", sha: "cac0eda", desc: "Offline update check and refreshed typing guide" },
+          { version: "1.2.6", date: "2026-12-06", sha: "133923e", desc: "HKLM COM registration and reboot-delete fix" }
+        ],
+        downloadPath: "downloads/VaramozhiIME-Setup.exe",
+        downloadLabel: "Download .exe"
       },
       macos: {
         name: "MacBook (macOS 12+)",
@@ -317,6 +447,55 @@
       return String(s).replace(/[&<>"']/g, c => ({
         "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;"
       })[c]);
+    }
+
+    function renderNote(n) {
+      if (typeof n === "string") {
+        return "<li>" + esc(n) + "</li>";
+      }
+      let h = "<li><strong>" + esc(n.title) + ":</strong> " + esc(n.text);
+      if (n.tryIt) {
+        h += '<div class="note-try"><strong>Try it:</strong> ' + esc(n.tryIt) + "</div>";
+      }
+      return h + "</li>";
+    }
+
+    function renderPrevRow(item, rel) {
+      const url = "https://raw.githubusercontent.com/cibu/varamozhi/" + item.sha + "/" + rel.downloadPath;
+      return (
+        '<div class="prev-row">' +
+          '<div class="prev-info">' +
+            '<div class="prev-head">' +
+              '<span class="prev-ver">v' + esc(item.version) + '</span>' +
+              '<span class="prev-date">' + esc(item.date) + '</span>' +
+            '</div>' +
+            '<p class="prev-desc">' + esc(item.desc) + '</p>' +
+          '</div>' +
+          '<a class="prev-dl" href="' + esc(url) + '">' + esc(rel.downloadLabel) + '</a>' +
+        '</div>'
+      );
+    }
+
+    function renderPreviousCard(rel, heading) {
+      if (!rel || !rel.previous || !rel.previous.length) return "";
+      const recent = rel.previous.slice(0, 5);
+      const older = rel.previous.slice(5);
+      let h = '<section class="card">';
+      h += '<h2>' + esc(heading) + '</h2>';
+      if (rel.rollbackHint) {
+        h += '<p class="hint">' + esc(rel.rollbackHint) + '</p>';
+      }
+      h += '<div class="prev-list">' + recent.map(it => renderPrevRow(it, rel)).join("") + '</div>';
+      if (older.length) {
+        h += '<details class="prev-more"><summary>Show ' + older.length + ' older versions (v' + esc(older[0].version) + ' to v' + esc(older[older.length - 1].version) + ')</summary>';
+        h += '<div class="prev-list">' + older.map(it => renderPrevRow(it, rel)).join("") + '</div>';
+        h += '</details>';
+      }
+      if (rel.historyUrl) {
+        h += '<p class="prev-foot">Need an even earlier build? Browse the complete <a href="' + esc(rel.historyUrl) + '" target="_blank" rel="noopener">GitHub commit history</a>.</p>';
+      }
+      h += '</section>';
+      return h;
     }
 
     function render() {
@@ -360,7 +539,7 @@
         html += '</div>';
         html += '<p class="hint">' + esc(rel.installHint) + '</p>';
         html += '<h2 style="margin-top:18px;">What is new in v' + esc(rel.version) + '</h2>';
-        html += '<ul class="notes">' + rel.notes.map(n => '<li>' + esc(n) + '</li>').join("") + '</ul>';
+        html += '<ul class="notes">' + rel.notes.map(renderNote).join("") + '</ul>';
         html += '</section>';
       }
 
@@ -379,6 +558,13 @@
         html += '</div></div>';
       }
       html += '</div></section>';
+
+      if (rel) {
+        html += renderPreviousCard(rel, "Previous " + rel.name + " versions");
+      } else {
+        html += renderPreviousCard(RELEASES.android, "Previous Android versions");
+        html += renderPreviousCard(RELEASES.windows, "Previous Windows versions");
+      }
       root.innerHTML = html;
     }
 
