@@ -3,11 +3,11 @@
   "updated": "2026-12-16",
   "platforms": {
     "android": {
-      "version": "1.17.0",
-      "versionCode": 37,
+      "version": "1.18.0",
+      "versionCode": 38,
       "url": "https://cibu.github.io/varamozhi/downloads/VaramozhiIME.apk",
       "updatePage": "https://cibu.github.io/varamozhi/update.html?p=android",
-      "summary": "Adds adaptive on-device thumb-arc calibration (208 bytes) and lift-off velocity glide end-slip recovery, zero-chrome Space-flick suffix and next-word predictions (flick up on Space to commit), akshara-snapping Spacebar cursor scrubbing, and Backspace left-swipe word delete."
+      "summary": "Expands Space-flick predictions into a multi-option in-place chooser of ranked Malayalam inflections, stem completions, and next words; adds vertical scrolling (up to 48 candidates) to glide and Space-flick panes; adopts a larger Laterite Square default keyboard (VM1-39YCxPyJCm13Ah5ALw) on fresh installs; and increases automatic glide word acceptance."
     },
     "ios": {
       "version": "1.9.0",
