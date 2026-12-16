@@ -3,11 +3,11 @@
   "updated": "2026-12-16",
   "platforms": {
     "android": {
-      "version": "1.19.1",
-      "versionCode": 40,
+      "version": "1.19.2",
+      "versionCode": 41,
       "url": "https://cibu.github.io/varamozhi/downloads/VaramozhiIME.apk",
       "updatePage": "https://cibu.github.io/varamozhi/update.html?p=android",
-      "summary": "Makes the Suggest bar default-on, flush above the top row (zero row gap), and horizontally scrollable across all candidates; packs candidate and long-press grids as zero-gap mosaic tiles with self-evident scrolling (removing the +N more bar); and expands everyday English loanword recognition (such as suggest -> സജസ്റ്റ്) across both glide and tap typing."
+      "summary": "Adds pull-down anywhere on the Suggest bar (alongside horizontal scrolling and the right-edge arrow) to open the full candidate grid, and unifies all sandhi suffix and continuation prefixes to two dots (..) rendered cleanly in your Malayalam font."
     },
     "ios": {
       "version": "1.9.0",

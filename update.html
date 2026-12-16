@@ -331,31 +331,27 @@
     const RELEASES = {
       android: {
         name: "Android",
-        version: "1.19.1",
+        version: "1.19.2",
         primaryUrl: "downloads/VaramozhiIME.apk",
-        primaryLabel: "Download APK (v1.19.1)",
+        primaryLabel: "Download APK (v1.19.2)",
         installHint: "Open the downloaded APK and tap Update. Your settings stay intact and the app requests zero permissions.",
         notes: [
           {
-            title: "Horizontally scrollable Suggest bar on by default, flush above Row 0",
-            text: "The 36dp Suggestion bar is now enabled out of the box (new default code VM1-39YCxPyJCm13Ah5Ats), sits directly above the top row with no row-gap dead space, and scrolls smoothly left and right across all candidates instead of capping at 3 slots.",
-            tryIt: "Tap veedu or കേരളം and swipe left and right along the Suggest bar above q..p to browse all suggestions and sandhi inflections, or tap the right-edge down arrow to open the full grid. You can still switch back to zero-chrome Space-flick anytime under Customize > Glide > Suggest bar."
+            title: "Pull down or scroll sideways on the Suggest bar",
+            text: "You can now pull straight down from anywhere on the Suggest bar to open the full scrollable candidate grid in place (with zero keyboard height jump), in addition to scrolling left and right along the strip or tapping the right-edge down arrow. Horizontal drags stay locked to horizontal scrolling, and pulling slightly down then sliding back up cancels cleanly.",
+            tryIt: "Tap veedu or കേരളം. Swipe left and right along the Suggest bar to browse candidates inline, or drag straight down from any suggestion chip to expand the full shaded grid immediately; lift your finger and tap a tile (or × to close)."
           },
           {
-            title: "Zero-gap mosaic candidate panes with self-evident scrolling",
-            text: "Glide candidate lists, Space-flick choosers, and Malayalam long-press grids now pack tiles seamlessly with zero inter-tile gaps (ignoring your QWERTY row-gap slider) and use the entire keyboard height for candidates instead of a +N more button bar. A peeking bottom row, soft fade, and right-edge scrollbar show when more rows scroll below, with compact join and close controls pinned at bottom-right.",
-            tryIt: "Glide kara or tap the down arrow on കേരളം inflections to see 5+ rows of zero-gap shaded tiles at once, then drag up and down to scroll smoothly through up to 48 candidates."
+            title: "Two-dot (..) notation for all sandhi suffixes and continuations",
+            text: "All sandhi inflections, partial-word completions, and glide join continuations now use a clean two-dot prefix (..ത്തിൽ, ..ട്ടിൽ, ..നന്തപുരം, ..ൻ്റെ) instead of + or an ellipsis, matched to your active Malayalam font so the dots sit tightly beside the letters even when your English font is monospace.",
+            tryIt: "Type വീട് or കേരളം and check the Suggest bar and its pull-down grid (..ട്ടിൽ, ..ട്ടിലേക്ക്, ..ത്തിൽ), or glide ente after a word and switch to Join mode (..ൻ്റെ)."
           },
-          {
-            title: "Everyday English loanwords in both glide and letter-by-letter typing",
-            text: "Expanded built-in English loanword coverage from 319 to 1,521 everyday words and added English-phonetic matching against the 100,000-word Malayalam lexicon during tap-by-tap typing, so common English words appear naturally in Malayalam without disturbing native Malayalam words.",
-            tryIt: "Glide or tap suggest (സജസ്റ്റ്), suggestion (സജഷൻ), confirm (കൺഫേം), settings (സെറ്റിംഗ്സ്), cancel (കാൻസൽ), paste (പേസ്റ്റ്), schedule (ഷെഡ്യൂൾ), or subscribe (സബ്സ്ക്രൈബ്). Even short prefixes like sugg or conf bring up സജസ്റ്റ് and കൺഫേം right in the Suggest bar, and longer words like helicopter (ഹെലികോപ്റ്റർ) or adventure (അഡ്വഞ്ചർ) work when tapped."
-          },
-          "Includes all v1.19.0 and v1.18.0 features: offline letter-by-letter Mozhi suggestions with 1-key typo recovery, instant inflection chaining, responsive glide auto-accept, adaptive thumb-arc calibration, akshara-snapping cursor scrubbing, and Backspace left-swipe word delete."
+          "Includes all v1.19.1, v1.19.0, and v1.18.0 features: zero-gap mosaic candidate panes with self-evident vertical scrolling, everyday English loanwords (suggest -> സജസ്റ്റ്) in both glide and tap typing, offline letter-by-letter Mozhi suggestions with 1-key typo recovery, adaptive thumb-arc calibration, akshara-snapping cursor scrubbing, and Backspace left-swipe word delete."
         ],
         rollbackHint: "Android blocks installing an older version over a newer one. To roll back, copy your look code (VM1-...) in Customize if you want to save your styling, uninstall Varamozhi Keyboard, then install the older APK.",
         historyUrl: "https://github.com/cibu/varamozhi/commits/main/downloads/VaramozhiIME.apk",
         previous: [
+          { version: "1.19.1", date: "2026-12-16", sha: "c0feb80", desc: "Zero-gap mosaic candidate panes, default-on horizontally scrollable flush Suggest bar, and 1,521 everyday English loanwords" },
           { version: "1.19.0", date: "2026-12-16", sha: "e6f4852", desc: "Offline letter-by-letter Mozhi suggestions, typo recovery, prefix completions, and opt-in Suggest bar" },
           { version: "1.18.0", date: "2026-12-16", sha: "dfa5945", desc: "Multi-option Space-flick chooser, scrollable 48-candidate panes, larger default look (VM1-39YCxPyJCm13Ah5ALw), responsive glide auto-accept" },
           { version: "1.17.0", date: "2026-12-16", sha: "06e0251", desc: "Adaptive thumb calibration, velocity end-slip prior, Space-flick predictions, akshara cursor, Backspace swipe delete" },
