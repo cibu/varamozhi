@@ -3,11 +3,11 @@
   "updated": "2026-12-17",
   "platforms": {
     "android": {
-      "version": "1.26.0",
-      "versionCode": 51,
+      "version": "1.27.0",
+      "versionCode": 52,
       "url": "https://cibu.github.io/varamozhi/downloads/VaramozhiIME.apk",
       "updatePage": "https://cibu.github.io/varamozhi/update.html?p=android",
-      "summary": "Upgrades voice dictation from single-word to continuous multi-word dictation (like Gboard): tap the mic to speak full phrases and sentences and keep listening automatically after each commit or candidate pick until you tap the mic to pause or tap × to close (auto-pauses after ~60s of silence). Adds a bottom-left Backspace/undo button in the voice overlay, 2-line wrapped live partials, 1-column phrase candidate rows, and keeps press-and-hold for a single burst. Also improves natural Manglish vocalic-r suggestions in the Suggest bar (hruswam -> ഹൃസ്വം, hru -> ഹൃ, hrudayam -> ഹൃദയം, krushnan -> കൃഷ്ണൻ, suhruth -> സുഹൃത്ത്, amrutha -> അമൃത, pruthvi -> പൃഥ്വി, mrugam -> മൃഗം) while leaving real ്രു words like നെഹ്രു and അശ്രു untouched."
+      "summary": "Adds a 1.69MB (gzipped) offline 6-gram quantized WFST transliterator (VMT1, pure Java 8, zero native libraries or internet permission) trained on 4.16M permissible Malayalam-Latin pairs from Aksharantar (incl. Dakshina), Malayalam Wikipedia, and Wikidata Kerala schools, places, films, and people. Powers natural Manglish, unseen proper nouns, Kerala place/school names, and vocalic-r suggestions in the Suggest bar (rescored with VMG4; +23.49% lit|Top-5 on held-out Aksharantar test vs. v1.26.0) while keeping strict Mozhi 2 direct typing unchanged. Also upgrades handwriting: automatically switches to Gboard's Malayalam handwriting subtype when enabled (Android 14+, with a 1-tap Gboard chip on the fallback pad), and otherwise runs an upgraded continuous multi-cluster offline pad (up to 24 strokes, incremental CNN caching, VMG4 lexicon/subword-LM reranking, horizontal auto-pan, undo-last-stroke Backspace, and wider 4-chip/3-column word layouts)."
     },
     "ios": {
       "version": "1.9.0",
