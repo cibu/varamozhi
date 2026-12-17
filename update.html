@@ -331,25 +331,31 @@
     const RELEASES = {
       android: {
         name: "Android",
-        version: "1.27.0",
+        version: "1.28.0",
         primaryUrl: "downloads/VaramozhiIME.apk",
-        primaryLabel: "Download APK (v1.27.0)",
+        primaryLabel: "Download APK (v1.28.0)",
         installHint: "Open the downloaded APK and tap Update. Your settings stay intact. Typing, glide, transliteration, and built-in handwriting remain 100% offline with zero internet permission; microphone permission is asked only if you tap the mic key.",
         notes: [
           {
-            title: "Offline statistical WFST transliterator for natural Manglish",
-            text: "Adds a compact quantized 6-gram Joint-Multigram Pair-LM transliterator (VMT1, 1.69 MB gzipped, 734,981 nodes, pure Java 8 with zero native libraries) trained on 4.16 million open Malayalam-Latin pairs from AI4Bharat Aksharantar (including Dakshina), Malayalam Wikipedia, and Wikidata CC0 exports of Kerala schools, places, films, and people. Suggest-bar tap suggestions now handle unseen proper nouns, Kerala town and school names, and everyday Manglish spellings (such as hruswam -> ഹൃസ്വം, drushyam -> ദൃശ്യം, cherpu -> ചേർപ്പ്, ottapalam -> ഒറ്റപ്പാലം, thrissur -> തൃശ്ശൂർ, sreenivasan -> ശ്രീനിവാസൻ, melkadakkavoor -> മേൽകടക്കാവൂർ), rescored with the offline lexicon and subword language model. Strict Mozhi direct output and English script mixing remain unchanged.",
-            tryIt: "Touch-type hruswam, drushyam, cherpu, ottapalam, thrissur, sreenivasan, or melkadakkavoor in lowercase and tap the Malayalam suggestion in the Suggest bar; also type nehru, jetski, or chinese to verify exact Mozhi and Latin script mixing stay intact."
+            title: "Updated bottom-row placement for ?, ., and voice",
+            text: "When the microphone key is shown, ? moves to the left of the space bar, . moves right beside the space bar, and the microphone moves beside Enter (1#൧, comma, optional globe, ?, space, ., mic, Enter). When voice dictation is unavailable or hidden (such as in password fields), the bottom row keeps its earlier layout unchanged.",
+            tryIt: "Open any chat or note box and check the bottom row: comma and ? sit to the left of വരമൊഴി, and . and the mic sit to the right beside Enter (with the globe kept between comma and ? when shown)."
           },
           {
-            title: "Gboard handwriting handoff + continuous offline handwriting",
-            text: "Gliding inward from Space, Shift, or any edge key now checks whether Gboard's Malayalam handwriting layout is enabled in Android settings (Android 14 and newer) and switches straight into it automatically. When it is not enabled (or on Android 13 and earlier, or when you sketch directly over a-z letters so your first stroke is never dropped), Varamozhi opens its upgraded continuous offline pad: write whole multi-cluster words left to right (up to 24 strokes) with incremental caching, lexicon/subword-LM reranking, automatic horizontal panning with a soft left-edge fade, a bottom-left Backspace button to undo just the last stroke, a slightly longer pause timer (1.25 s) while adding strokes, and wider 4-chip / 3-column layouts for full words. A 1-tap Gboard handoff chip appears beside × only when Gboard Malayalam handwriting is enabled.",
-            tryIt: "Glide upward from the space bar (or Shift) to handwrite. If you have enabled Malayalam -> Handwriting inside Gboard on Android 14+, it jumps straight into Gboard; otherwise write ഞാൻ or കേരളം left to right across the pad, keep writing past the right edge to watch it pan, and tap the bottom-left Backspace button to undo the last stroke."
+            title: "Universal Suggest-bar autofill across typing, glide, handwriting, and voice",
+            text: "With the Suggest bar enabled, autofill now appears after any input method, including partial continuations and next-word predictions even before you tap Space. It covers 1- and 2-character prefixes (such as ക, ക്, കേ, മല, തി, ഞാ, പ്ര), productive sandhi endings on uncommon names (such as യാസർ and മേൽകടക്കാവൂർ), high-confidence partial subword chunks (such as അന്താരാ -> +ഷ്ട) that you can chain together, and next-word predictions after finished words (such as എൻ്റെ, ആണ്, എന്ന്, ചെയ്തു, കേരളം). Editor-lag reconciliation ensures chips refresh immediately after committing a glide, handwritten, or dictated word, and the Suggest bar stays bright and tappable above active voice and handwriting overlays (tapping the expand arrow closes the overlay to show the full grid).",
+            tryIt: "1) Type just ka (ക), ke (കേ), or pra (പ്ര) to see + completions immediately. 2) Glide, handwrite, or speak എൻ്റെ or ചെയ്തു and check the Suggest bar without pressing Space to pick a next word (or tap കേരളം -> +ത്തിൽ / തമിഴ്). 3) During continuous voice dictation, tap any chip in the top strip to append it without leaving voice mode."
+          },
+          {
+            title: "Canonical ൻ്റ normalization for Google voice dictation",
+            text: "Voice recognition hypotheses containing legacy Malayalam nta encodings (ൻറെ, ന്റെ, visual-order ൻെറ, ൻേറ, and ൻൈറ, or ZWJ/ZWNJ-split forms) are automatically normalized to canonical ൻ്റ (ൻ [U+0D7B] + ◌് [U+0D4D] + റ [U+0D31]), along with legacy ZWJ chillus (ൺ ൻ ർ ൽ ൾ ൿ) and decomposed two-part vowel signs (◌ൊ ◌ോ ◌ൗ). Both live partial previews and committed text are normalized, duplicate hypotheses that differed only in encoding collapse into one entry keeping the highest confidence, and unrelated joiners (such as ക്‌ര) and emoji sequences stay untouched.",
+            tryIt: "Tap the mic key and say എൻ്റെ or കേരളത്തിൻ്റെ. The committed word uses canonical ൻ്റ (so it matches typed/glided Mozhi text, moves as one akshara when scrubbing the space bar, and immediately gets next-word autofill in the Suggest bar)."
           }
         ],
         rollbackHint: "Android blocks installing an older version over a newer one. To roll back, copy your look code (VM1-...) in Customize if you want to save your styling, uninstall Varamozhi Keyboard, then install the older APK.",
         historyUrl: "https://github.com/cibu/varamozhi/commits/main/downloads/VaramozhiIME.apk",
         previous: [
+          { version: "1.27.0", date: "2026-12-17", sha: "60d132c", desc: "Offline quantized 6-gram WFST transliterator (VMT1, 1.69 MB gzipped, trained on 4.16M open pairs; +23.49% lit|Top-5 on Aksharantar test) plus Gboard Malayalam handwriting handoff (Android 14+) and upgraded continuous offline handwriting pad (up to 24 strokes, auto-pan, undo-last-stroke)" },
           { version: "1.26.0", date: "2026-12-17", sha: "6e1fa11", desc: "Continuous multi-word voice dictation (like Gboard, tap to pause/resume, Backspace/undo, 2-line partials, 1-col phrase rows, hold for single burst) and natural Manglish vocalic-r (ru -> ൃ) Suggest-bar fixes (last pre-WFST 6.35 MB APK)" },
           { version: "1.25.0", date: "2026-12-17", sha: "6ddf35e", desc: "Five new WCAG-checked pastel themes (Sand, Aqua, Citrus, Cloud, Peach; 12 total in a 3x4 grid), Varamozhi theme renamed to Ivory, mic key moved left of the spacebar, and reliable Latin tap/glide suggestions (1,713 curated English entries)" },
           { version: "1.24.1", date: "2026-12-17", sha: "61ffd46", desc: "Universal verbatim Latin tap suggestion (preserving capitalization) in the Suggest bar for virtually all 2+ letter touch-typed words plus a, A, and I" },

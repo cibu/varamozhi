@@ -3,11 +3,11 @@
   "updated": "2026-12-17",
   "platforms": {
     "android": {
-      "version": "1.27.0",
-      "versionCode": 52,
+      "version": "1.28.0",
+      "versionCode": 53,
       "url": "https://cibu.github.io/varamozhi/downloads/VaramozhiIME.apk",
       "updatePage": "https://cibu.github.io/varamozhi/update.html?p=android",
-      "summary": "Adds a 1.69MB (gzipped) offline 6-gram quantized WFST transliterator (VMT1, pure Java 8, zero native libraries or internet permission) trained on 4.16M permissible Malayalam-Latin pairs from Aksharantar (incl. Dakshina), Malayalam Wikipedia, and Wikidata Kerala schools, places, films, and people. Powers natural Manglish, unseen proper nouns, Kerala place/school names, and vocalic-r suggestions in the Suggest bar (rescored with VMG4; +23.49% lit|Top-5 on held-out Aksharantar test vs. v1.26.0) while keeping strict Mozhi 2 direct typing unchanged. Also upgrades handwriting: automatically switches to Gboard's Malayalam handwriting subtype when enabled (Android 14+, with a 1-tap Gboard chip on the fallback pad), and otherwise runs an upgraded continuous multi-cluster offline pad (up to 24 strokes, incremental CNN caching, VMG4 lexicon/subword-LM reranking, horizontal auto-pan, undo-last-stroke Backspace, and wider 4-chip/3-column word layouts)."
+      "summary": "1) Cycles the bottom row when voice is shown: ? moves left of the space bar, . moves next to the space bar on the right, and the mic moves right next to Enter (1#൧ , [globe] ? [space] . [mic] [enter]; unchanged when voice is off). 2) Enables always-on Suggest-bar autofill after typing, gliding, handwriting, or voice dictation, including 1- to 2-letter prefixes (ക, കേ, മല, തി, ഞാ, പ്ര), partial subword-LM continuations (such as അന്താരാ -> +ഷ്ട), next-word predictions after finished words without typing a trailing space (such as എൻ്റെ, ആണ്, ചെയ്തു, കേരളം), lagging-editor reconciliation so suggestions appear immediately, and keeping the Suggest bar visible and tappable above the active voice and handwriting overlays. 3) Normalizes Google voice dictation output of legacy Malayalam nta variants (ൻറെ, ന്റെ, visual-order ൻെറ/ൻേറ/ൻൈറ, and joiner-split forms) to canonical ൻ്റ (along with legacy ZWJ chillus and decomposed vowel signs) in both live previews and committed text, deduplicating mixed-encoding hypotheses."
     },
     "ios": {
       "version": "1.9.0",
