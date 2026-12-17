@@ -331,25 +331,31 @@
     const RELEASES = {
       android: {
         name: "Android",
-        version: "1.22.1",
+        version: "1.23.0",
         primaryUrl: "downloads/VaramozhiIME.apk",
-        primaryLabel: "Download APK (v1.22.1)",
+        primaryLabel: "Download APK (v1.23.0)",
         installHint: "Open the downloaded APK and tap Update. Your settings stay intact and the app requests zero permissions.",
         notes: [
           {
-            title: "Restored letter-by-letter Mozhi suggestions in apps like WhatsApp",
-            text: "Fixes a v1.22.0 regression where an editor firing a mid-word input restart (for example WhatsApp switching its mic icon to Send after the first letter) or an out-of-order selection update could drop the active word's key history and stop showing suggestions like തുടങ്ങാൻ while keeping the WhatsApp Send-clear ghost-word fix intact. Switching chats or clearing the box after Send still resets composing text immediately.",
-            tryIt: "In WhatsApp, tap thudangan letter by letter and confirm തുടങ്ങാൻ appears as the first suggestion in the Suggest bar (and sending a message still leaves the next chat box blank)."
+            title: "Start handwriting anywhere on the keyboard (with both candidates shown)",
+            text: "You can now sketch a Malayalam letter starting directly over any a-z key (gliding from Space, Shift, or any edge key still opens the pure handwriting pad right away). A calibrated on-device classifier separates curved Malayalam drawings from QWERTY glide swipes, suppresses auto-accept on borderline strokes, and shows both candidate sets without changing keyboard height: when handwriting wins, the pad opens with your stroke kept ready for a second stroke and displays the top glide words plus a grid switcher along the bottom-left; when glide wins, a quiet 5-glyph handwriting strip and a pencil button appear across the top of the glide pane (and on Backspace recovery after auto-accept) so you can tap a drawn glyph or switch to the pad with your stroke intact.",
+            tryIt: "Draw a circle (ഠ) or ക directly over the middle letter keys: the handwriting pad opens with your stroke and matching letters at the top, plus competing glide words at bottom-left (adding a second stroke like ◌ാ clears the single-stroke glide strip). Now glide a normal word like ente (tap Backspace if Auto-accept commits it immediately): glide words fill the pane with 5 drawn-letter matches and a pencil toggle at the top."
           },
           {
-            title: "English and acronym script mixing while touch-typing",
-            text: "Touch-typing English words, acronyms, file extensions, or app names now displays both the Malayalam loanword and the original English spelling (preserving your typed capitalization) side by side in the Suggest bar. Expanded the bundled offline English list from 1,521 to 1,698 entries with common acronyms and tech terms (such as apk, pdf, usb, api, url, upi, wifi, gps, whatsapp, google, and android) while still keeping short Mozhi syllables like ai -> ഐ unaffected.",
-            tryIt: "Tap computer to see കമ്പ്യൂട്ടർ and computer, tap apk to see എപികെ and apk, tap APK to keep uppercase APK, and tap pdf or whatsapp to see both Malayalam and English options."
+            title: "Fix for traditional ദ്യു (and other C/CC + ◌ു/◌ൂ/◌ൃ ligatures) vs. anusvara",
+            text: "Expanded the offline handwriting vocabulary from 241 to 331 classes (+90), adding high-frequency traditional fused ligatures including ദ്യു, ദ്യൂ, ത്യു, ന്യൂ, മ്യൂ, ക്യു, ക്യൂ, ക്കു, ക്കൂ, ത്തു, ത്തൂ, ന്നു, ന്നൂ, ൻ്റു, ക്ഷു, and ദൃ, plus standalone fused post-base signs ◌്യു and ◌്യൂ so multi-stroke combinations like ദ + ◌്യു -> ദ്യു and മ്പ + ◌്യൂ -> മ്പ്യൂ assemble across any base consonant. Also updated trailing-circle geometry in akshara assembly so a small low-hanging loop after a base (such as the final loop of ദ്യു) ranks ◌ു ahead of anusvara ◌ം (ദ്യം) while full-height mid-line circles remain ◌ം (കം, ദ്യം).",
+            tryIt: "Draw traditional ദ്യു (either directly, as ദ followed by ◌്യു, or as ദ്യ followed by a small low loop on the bottom-right) and confirm ദ്യു ranks ahead of ദ്യം. Also try ക്കു, ത്തു, ന്നു, and ൻ്റു."
+          },
+          {
+            title: "Major offline handwriting accuracy upgrade (still 100% offline, ~210 KB)",
+            text: "Fixed a HarfBuzz shaping bug in the training generator whose explicit feature overrides had inverted post-base ◌്യ and ◌്വ conjuncts (such as rendering ദ്യ as ്യദ) on 43 of 57 fonts and subjoined ◌്ല ligatures on 29 of 57 fonts. Upgraded the pure-Java int8 CNN from 48x32 single-channel (124 KB, 96-dim) to 64x48 3-channel ink plus undirected Sobel orientation fields (210 KB, 128-dim), with serif-spur pruning, two-scale elastic warping, and monoline-balanced sampling, then trained the shipped weights across all 57 open-license fonts (including Chilanka, Meera, Manjari, and Fontspell-Atham). Note: because embeddings upgraded from 96-dim to 128-dim, previously saved handwritten character adaptations start fresh while typed/glided word learning stays intact.",
+            tryIt: "Sketch post-base conjuncts like ദ്യ, ത്യ, ന്യ, മ്യ, വ്യ, ക്ല, or പ്ല and compare ഠ + ◌ാ (rounded ɔ arc -> ഠാ) vs. ഠ + ◌ി (┐ hook -> ഠി)."
           }
         ],
         rollbackHint: "Android blocks installing an older version over a newer one. To roll back, copy your look code (VM1-...) in Customize if you want to save your styling, uninstall Varamozhi Keyboard, then install the older APK.",
         historyUrl: "https://github.com/cibu/varamozhi/commits/main/downloads/VaramozhiIME.apk",
         previous: [
+          { version: "1.22.1", date: "2026-12-17", sha: "955c06a", desc: "Restored touch-typing Mozhi suggestions (thudangan -> തുടങ്ങാൻ) across mid-word WhatsApp restarts, and added touch-type English/acronym script mixing (computer, apk, APK, pdf, whatsapp; 1,698 entries)" },
           { version: "1.22.0", date: "2026-12-17", sha: "1844b85", desc: "Reliable Spacebar handwriting trigger, akshara-by-akshara multi-stroke recognition without English hints, WhatsApp ghost-word fix, + vs. .. prefixes, and English glide script mixing" },
           { version: "1.21.0", date: "2026-12-17", sha: "221e997", desc: "Initial 100% offline Malayalam handwriting pad (241-class 124 KB pure-Java int8 CNN, reformed and traditional scripts, zero permissions)" },
           { version: "1.20.1", date: "2026-12-17", sha: "919be55", desc: "Relevance-only visibility for Customize controls with zero layout shift, header Reset chip across all tabs, and right-aligned Auto place" },
