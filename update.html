@@ -331,30 +331,31 @@
     const RELEASES = {
       android: {
         name: "Android",
-        version: "1.28.0",
+        version: "1.29.0",
         primaryUrl: "downloads/VaramozhiIME.apk",
-        primaryLabel: "Download APK (v1.28.0)",
+        primaryLabel: "Download APK (v1.29.0)",
         installHint: "Open the downloaded APK and tap Update. Your settings stay intact. Typing, glide, transliteration, and built-in handwriting remain 100% offline with zero internet permission; microphone permission is asked only if you tap the mic key.",
         notes: [
           {
-            title: "Updated bottom-row placement for ?, ., and voice",
-            text: "When the microphone key is shown, ? moves to the left of the space bar, . moves right beside the space bar, and the microphone moves beside Enter (1#൧, comma, optional globe, ?, space, ., mic, Enter). When voice dictation is unavailable or hidden (such as in password fields), the bottom row keeps its earlier layout unchanged.",
-            tryIt: "Open any chat or note box and check the bottom row: comma and ? sit to the left of വരമൊഴി, and . and the mic sit to the right beside Enter (with the globe kept between comma and ? when shown)."
+            title: "Automatic word spacing in built-in handwriting",
+            text: "Committing a second handwritten word (such as എൻ്റെ followed by തന്നെ) now inserts a separating space automatically (എൻ്റെ തന്നെ), while keeping akshara-by-akshara writing (ഞാ + ൻ -> ഞാൻ, കേരള + ത്തിൽ -> കേരളത്തിൽ), combining vowel signs (ക + ◌ാ -> കാ), lone consonant + virama conjunct starts (ക് + ഷ -> ക്ഷ), and closing punctuation attached without a space. Tapping Backspace once removes both the inserted word and its auto-inserted leading space.",
+            tryIt: "Handwrite എൻ്റെ, then handwrite തന്നെ. It now commits as എൻ്റെ തന്നെ with a space between them; also write ഞാ followed by ൻ to confirm single-akshara composition still joins into ഞാൻ."
           },
           {
-            title: "Universal Suggest-bar autofill across typing, glide, handwriting, and voice",
-            text: "With the Suggest bar enabled, autofill now appears after any input method, including partial continuations and next-word predictions even before you tap Space. It covers 1- and 2-character prefixes (such as ക, ക്, കേ, മല, തി, ഞാ, പ്ര), productive sandhi endings on uncommon names (such as യാസർ and മേൽകടക്കാവൂർ), high-confidence partial subword chunks (such as അന്താരാ -> +ഷ്ട) that you can chain together, and next-word predictions after finished words (such as എൻ്റെ, ആണ്, എന്ന്, ചെയ്തു, കേരളം). Editor-lag reconciliation ensures chips refresh immediately after committing a glide, handwritten, or dictated word, and the Suggest bar stays bright and tappable above active voice and handwriting overlays (tapping the expand arrow closes the overlay to show the full grid).",
-            tryIt: "1) Type just ka (ക), ke (കേ), or pra (പ്ര) to see + completions immediately. 2) Glide, handwrite, or speak എൻ്റെ or ചെയ്തു and check the Suggest bar without pressing Space to pick a next word (or tap കേരളം -> +ത്തിൽ / തമിഴ്). 3) During continuous voice dictation, tap any chip in the top strip to append it without leaving voice mode."
+            title: "Auto-accept for multi-cluster handwritten words",
+            text: "Multi-cluster continuous handwriting previously divided scores by stroke-group count and applied an 0.84 softmax cutoff across all 24 beam candidates, which prevented most full words from auto-accepting even when the top choice clearly won. It now checks the pairwise score margin against the runner-up together with the lexicon and personal-word bonus, and trims the multi-stroke settle timer slightly from 1250ms to 1050ms. Clear words (such as എൻ്റെ, തന്നെ, and ഞാൻ) auto-accept automatically once you pause, while close ties, noisy scribbles, and lone pre-base vowel signs stay open for manual selection.",
+            tryIt: "Handwrite എൻ്റെ on the offline pad and lift your finger for about 1 second: it commits automatically without needing to tap the chip, and writing തന്നെ next does the same. Tap Backspace immediately if you want to reopen the full handwriting grid."
           },
           {
-            title: "Canonical ൻ്റ normalization for Google voice dictation",
-            text: "Voice recognition hypotheses containing legacy Malayalam nta encodings (ൻറെ, ന്റെ, visual-order ൻെറ, ൻേറ, and ൻൈറ, or ZWJ/ZWNJ-split forms) are automatically normalized to canonical ൻ്റ (ൻ [U+0D7B] + ◌് [U+0D4D] + റ [U+0D31]), along with legacy ZWJ chillus (ൺ ൻ ർ ൽ ൾ ൿ) and decomposed two-part vowel signs (◌ൊ ◌ോ ◌ൗ). Both live partial previews and committed text are normalized, duplicate hypotheses that differed only in encoding collapse into one entry keeping the highest confidence, and unrelated joiners (such as ക്‌ര) and emoji sequences stay untouched.",
-            tryIt: "Tap the mic key and say എൻ്റെ or കേരളത്തിൻ്റെ. The committed word uses canonical ൻ്റ (so it matches typed/glided Mozhi text, moves as one akshara when scrubbing the space bar, and immediately gets next-word autofill in the Suggest bar)."
+            title: "Tap any word in the message to show its alternate candidates",
+            text: "In addition to Backspace recovery on the immediately preceding word, Varamozhi now keeps an in-memory, per-field history of up to 128 committed words and multi-word voice phrases (from handwriting, glide typing, voice dictation, and tap suggestions, whether auto-accepted or chosen). Tapping anywhere on an earlier word (start, middle, or end) displays its saved alternates in the Suggest bar (with the expand arrow or pull-down opening the full grid). Picking an alternate replaces that exact word span in place without breaking surrounding text, and keeps the previous word in the list so you can tap again to switch back. The history stays strictly in memory and clears when you send or leave the field.",
+            tryIt: "Write two or three words using handwriting, glide, or voice (for example എൻ്റെ തന്നെ വീട്), then tap directly in the middle of the first word എൻ്റെ. Its saved alternate candidates appear in the Suggest bar; tap one to swap it in place, then tap it again to switch back."
           }
         ],
         rollbackHint: "Android blocks installing an older version over a newer one. To roll back, copy your look code (VM1-...) in Customize if you want to save your styling, uninstall Varamozhi Keyboard, then install the older APK.",
         historyUrl: "https://github.com/cibu/varamozhi/commits/main/downloads/VaramozhiIME.apk",
         previous: [
+          { version: "1.28.0", date: "2026-12-17", sha: "b25ab2b", desc: "Bottom-row 3-way cycle (? left of space, . right of space, mic beside Enter), universal eager Suggest-bar autofill (1- to 2-char prefixes, partial subword chunks, next words without trailing space, undimmed above voice overlay), and canonical ൻ്റ normalization for Google voice dictation" },
           { version: "1.27.0", date: "2026-12-17", sha: "60d132c", desc: "Offline quantized 6-gram WFST transliterator (VMT1, 1.69 MB gzipped, trained on 4.16M open pairs; +23.49% lit|Top-5 on Aksharantar test) plus Gboard Malayalam handwriting handoff (Android 14+) and upgraded continuous offline handwriting pad (up to 24 strokes, auto-pan, undo-last-stroke)" },
           { version: "1.26.0", date: "2026-12-17", sha: "6e1fa11", desc: "Continuous multi-word voice dictation (like Gboard, tap to pause/resume, Backspace/undo, 2-line partials, 1-col phrase rows, hold for single burst) and natural Manglish vocalic-r (ru -> ൃ) Suggest-bar fixes (last pre-WFST 6.35 MB APK)" },
           { version: "1.25.0", date: "2026-12-17", sha: "6ddf35e", desc: "Five new WCAG-checked pastel themes (Sand, Aqua, Citrus, Cloud, Peach; 12 total in a 3x4 grid), Varamozhi theme renamed to Ivory, mic key moved left of the spacebar, and reliable Latin tap/glide suggestions (1,713 curated English entries)" },

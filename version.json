@@ -3,11 +3,11 @@
   "updated": "2026-12-17",
   "platforms": {
     "android": {
-      "version": "1.28.0",
-      "versionCode": 53,
+      "version": "1.29.0",
+      "versionCode": 54,
       "url": "https://cibu.github.io/varamozhi/downloads/VaramozhiIME.apk",
       "updatePage": "https://cibu.github.io/varamozhi/update.html?p=android",
-      "summary": "1) Cycles the bottom row when voice is shown: ? moves left of the space bar, . moves next to the space bar on the right, and the mic moves right next to Enter (1#൧ , [globe] ? [space] . [mic] [enter]; unchanged when voice is off). 2) Enables always-on Suggest-bar autofill after typing, gliding, handwriting, or voice dictation, including 1- to 2-letter prefixes (ക, കേ, മല, തി, ഞാ, പ്ര), partial subword-LM continuations (such as അന്താരാ -> +ഷ്ട), next-word predictions after finished words without typing a trailing space (such as എൻ്റെ, ആണ്, ചെയ്തു, കേരളം), lagging-editor reconciliation so suggestions appear immediately, and keeping the Suggest bar visible and tappable above the active voice and handwriting overlays. 3) Normalizes Google voice dictation output of legacy Malayalam nta variants (ൻറെ, ന്റെ, visual-order ൻെറ/ൻേറ/ൻൈറ, and joiner-split forms) to canonical ൻ്റ (along with legacy ZWJ chillus and decomposed vowel signs) in both live previews and committed text, deduplicating mixed-encoding hypotheses."
+      "summary": "1) Smart word spacing in built-in handwriting: automatically inserts a space between completed words (such as എൻ്റെ + തന്നെ -> എൻ്റെ തന്നെ, ഞാൻ + കേ -> ഞാൻ കേ) while keeping akshara-by-akshara writing (ഞാ + ൻ -> ഞാൻ, കേരള + ത്തിൽ -> കേരളത്തിൽ), combining vowel signs, lone consonant + virama, and closing punctuation attached; one Backspace removes both the inserted word and its leading space. 2) Reliable auto-accept for multi-cluster handwritten words: replaces the diluted 24-way softmax cutoff with pairwise score margin plus lexicon/personal word bonus so clear words like എൻ്റെ, തന്നെ, and ഞാൻ auto-accept after a 1050ms settle pause while ambiguous ties and lone pre-base vowel signs stay open. 3) Tap any word in the buffer to swap its alternates: keeps an in-memory per-field history of up to 128 committed words and multi-word voice phrases (from handwriting, glide, voice, or tap suggestions, whether auto-accepted or chosen); tapping anywhere inside an earlier word (or at its start/end) shows its saved alternates in the Suggest bar for 1-tap in-place replacement (with pull-down grid support), retaining the original word so you can swap back, while Backspace recovery for the latest word continues to work. Cleared automatically on Send or leaving the field."
     },
     "ios": {
       "version": "1.9.0",
