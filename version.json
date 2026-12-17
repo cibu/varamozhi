@@ -3,11 +3,11 @@
   "updated": "2026-12-17",
   "platforms": {
     "android": {
-      "version": "1.23.0",
-      "versionCode": 47,
+      "version": "1.24.0",
+      "versionCode": 48,
       "url": "https://cibu.github.io/varamozhi/downloads/VaramozhiIME.apk",
       "updatePage": "https://cibu.github.io/varamozhi/update.html?p=android",
-      "summary": "Lets you start handwriting anywhere on the keyboard (not only from edge or meta keys), automatically classifying glide vs. drawing while showing both sets of candidates with one-tap switching that keeps your drawn stroke. Fixes a HarfBuzz shaping bug that had flipped C+◌്യ and C+◌്വ templates, expands the offline handwriting model from 241 to 331 classes (adding ദ്യു, ദ്യൂ, ക്കു, ത്തു, ന്നു, ൻ്റു, ക്ഷു, and fused ◌്യു/◌്യൂ signs) at higher 64x48 resolution with orientation-field channels trained across all 57 open-license fonts, and fixes trailing low ◌ു loops so ദ്യു is no longer forced to anusvara ദ്യം."
+      "summary": "Adds inline word-by-word voice dictation using Android's built-in SpeechRecognizer (Malayalam ml-IN and English en-IN). Tap the mic key (or press and hold while speaking, then release) to speak one word inside a zero-height-jump overlay, pick from ranked single-word matches, or let a confident word auto-insert with one-tap Backspace reopening alternatives. Adds an Offline only / Auto toggle when on-device speech is supported (Android 12+). Typing, glide, and handwriting remain 100% offline with zero internet permission; the APK now requests only RECORD_AUDIO (asked once on first mic tap), and spoken audio is handled by your phone's configured speech service."
     },
     "ios": {
       "version": "1.9.0",
