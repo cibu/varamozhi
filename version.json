@@ -3,11 +3,11 @@
   "updated": "2026-12-17",
   "platforms": {
     "android": {
-      "version": "1.25.0",
-      "versionCode": 50,
+      "version": "1.26.0",
+      "versionCode": 51,
       "url": "https://cibu.github.io/varamozhi/downloads/VaramozhiIME.apk",
       "updatePage": "https://cibu.github.io/varamozhi/update.html?p=android",
-      "summary": "Adds five WCAG-checked pastel themes (Sand, Aqua, Citrus, Cloud, and Peach; 12 total in a 3x4 grid, light and dark) and renames the original Varamozhi theme to Ivory (same look-code slot 0). Moves the voice mic key directly to the left of the spacebar to balance the bottom row (3 keys on each side without the globe). Fixes missing Latin suggestions when touch-typing after quotes/punctuation (such as \"apk\", (useful), or \"new\"), after Backspace or replacing selected text, after mid-word editor composing clears, on cold start, or when editor reads lag; also adds 15 everyday English words (including new, word, words, and chinese) and surfaces exact-match English spellings when gliding them."
+      "summary": "Upgrades voice dictation from single-word to continuous multi-word dictation (like Gboard): tap the mic to speak full phrases and sentences and keep listening automatically after each commit or candidate pick until you tap the mic to pause or tap × to close (auto-pauses after ~60s of silence). Adds a bottom-left Backspace/undo button in the voice overlay, 2-line wrapped live partials, 1-column phrase candidate rows, and keeps press-and-hold for a single burst. Also improves natural Manglish vocalic-r suggestions in the Suggest bar (hruswam -> ഹൃസ്വം, hru -> ഹൃ, hrudayam -> ഹൃദയം, krushnan -> കൃഷ്ണൻ, suhruth -> സുഹൃത്ത്, amrutha -> അമൃത, pruthvi -> പൃഥ്വി, mrugam -> മൃഗം) while leaving real ്രു words like നെഹ്രു and അശ്രു untouched."
     },
     "ios": {
       "version": "1.9.0",
