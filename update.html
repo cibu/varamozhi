@@ -331,40 +331,26 @@
     const RELEASES = {
       android: {
         name: "Android",
-        version: "1.22.0",
+        version: "1.22.1",
         primaryUrl: "downloads/VaramozhiIME.apk",
-        primaryLabel: "Download APK (v1.22.0)",
+        primaryLabel: "Download APK (v1.22.1)",
         installHint: "Open the downloaded APK and tap Update. Your settings stay intact and the app requests zero permissions.",
         notes: [
           {
-            title: "Reliable Spacebar trigger for handwriting",
-            text: "Fixed the gesture handling so gliding upward from Spacebar (straight up, diagonally up-left or up-right, or starting in the small gap right above Spacebar) reliably opens the handwriting pad, matching :, Shift, 1#൧, ,, ?, ., Backspace, Enter, and Globe. Sliding horizontally along Spacebar still moves the cursor, and a slightly diagonal initial thumb sweep that has not moved the cursor yet hands off to handwriting once it rises above Spacebar.",
-            tryIt: "Glide straight up or diagonally up from the Spacebar to open the handwriting pad and draw a letter. Confirm that sliding left or right along Spacebar still moves the cursor, and swiping left on Backspace still deletes a word."
+            title: "Restored letter-by-letter Mozhi suggestions in apps like WhatsApp",
+            text: "Fixes a v1.22.0 regression where an editor firing a mid-word input restart (for example WhatsApp switching its mic icon to Send after the first letter) or an out-of-order selection update could drop the active word's key history and stop showing suggestions like തുടങ്ങാൻ while keeping the WhatsApp Send-clear ghost-word fix intact. Switching chats or clearing the box after Send still resets composing text immediately.",
+            tryIt: "In WhatsApp, tap thudangan letter by letter and confirm തുടങ്ങാൻ appears as the first suggestion in the Suggest bar (and sending a message still leaves the next chat box blank)."
           },
           {
-            title: "Akshara-by-akshara handwriting with cleaner tiles",
-            text: "Removed the English Mozhi labels under handwriting candidates so Malayalam glyphs appear larger and centered. Multi-stroke drawing now combines visual left-to-right strokes into full Malayalam aksharas (such as ഞ + ◌ാ -> ഞാ, ◌െ + ൻ്റ -> ൻ്റെ, ◌േ + ക + ◌ാ -> കോ, ◌െ + ◌െ + ക -> കൈ, and ക + ◌് -> ക്), keeps the pad open on lone pre-base vowel signs (◌െ, ◌േ, ◌ൈ, ◌്ര), and extends the multi-stroke pause to 900ms.",
-            tryIt: "Glide up from Spacebar, sketch ഞ, lift briefly, and add ◌ാ on the right to see ഞാ. Try ◌െ followed by ൻ്റ (or ൻ and റ) to get ൻ്റെ, and verify no English labels appear beneath the tiles."
-          },
-          {
-            title: "Fix for sent words reappearing in the next WhatsApp chat",
-            text: "When WhatsApp clears the message box after Send (calling restartInput or resetting the cursor to the start), the keyboard now clears stale composing text, touch state, and undo history immediately, finishes composing spans in place instead of re-inserting cached text, and checks that the editor still holds the expected text before modifying or restoring it.",
-            tryIt: "Type or glide a message in WhatsApp ending in a Malayalam word like ചെയ്തു, tap Send immediately without pressing Space, and confirm the next empty box or a newly opened chat stays blank when you start typing or tap Space."
-          },
-          {
-            title: "Clear distinction between + (autofill) and .. (already-glided sandhi)",
-            text: "Predicted continuations you have not typed yet (such as Suggest bar suffixes, stem completions, and Space-flick predictions) now display with a + prefix (+ത്തിൽ, +ട്ടിൽ, +നന്തപുരം). Candidates for input you already glided that attach via sandhi keep the .. prefix (..ൻ്റെ, ..ത്തിൽ).",
-            tryIt: "Type കേരളം and look at the Suggest bar (or flick up on Space when the bar is off): autofill endings show +ത്തിലെ, +ത്തിൽ. Now glide il after കേരളം and check the join pane: already-glided sandhi options show ..ത്തിൽ."
-          },
-          {
-            title: "Script mixing when gliding common English words",
-            text: "Gliding any of the 1,521 bundled everyday English spellings (such as computer, office, doctor, suggest, or cancel) now includes the original English word alongside its Malayalam loanword so you can mix scripts without switching keyboards.",
-            tryIt: "Glide computer: കമ്പ്യൂട്ടർ stays first and computer appears right beside it (if കമ്പ്യൂട്ടർ auto-accepts, tap Backspace once to open the candidates and pick computer)."
+            title: "English and acronym script mixing while touch-typing",
+            text: "Touch-typing English words, acronyms, file extensions, or app names now displays both the Malayalam loanword and the original English spelling (preserving your typed capitalization) side by side in the Suggest bar. Expanded the bundled offline English list from 1,521 to 1,698 entries with common acronyms and tech terms (such as apk, pdf, usb, api, url, upi, wifi, gps, whatsapp, google, and android) while still keeping short Mozhi syllables like ai -> ഐ unaffected.",
+            tryIt: "Tap computer to see കമ്പ്യൂട്ടർ and computer, tap apk to see എപികെ and apk, tap APK to keep uppercase APK, and tap pdf or whatsapp to see both Malayalam and English options."
           }
         ],
         rollbackHint: "Android blocks installing an older version over a newer one. To roll back, copy your look code (VM1-...) in Customize if you want to save your styling, uninstall Varamozhi Keyboard, then install the older APK.",
         historyUrl: "https://github.com/cibu/varamozhi/commits/main/downloads/VaramozhiIME.apk",
         previous: [
+          { version: "1.22.0", date: "2026-12-17", sha: "1844b85", desc: "Reliable Spacebar handwriting trigger, akshara-by-akshara multi-stroke recognition without English hints, WhatsApp ghost-word fix, + vs. .. prefixes, and English glide script mixing" },
           { version: "1.21.0", date: "2026-12-17", sha: "221e997", desc: "Initial 100% offline Malayalam handwriting pad (241-class 124 KB pure-Java int8 CNN, reformed and traditional scripts, zero permissions)" },
           { version: "1.20.1", date: "2026-12-17", sha: "919be55", desc: "Relevance-only visibility for Customize controls with zero layout shift, header Reset chip across all tabs, and right-aligned Auto place" },
           { version: "1.20.0", date: "2026-12-17", sha: "95c86b5", desc: "Auto-hiding Suggest bar, four pastel themes (Sky, Sage, Lavender, Rose), VM1-39YJC8sfYP1F0AEZKV default, WhatsApp emoji fix, and snapping keralam preview" },

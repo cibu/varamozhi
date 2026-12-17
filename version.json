@@ -3,11 +3,11 @@
   "updated": "2026-12-17",
   "platforms": {
     "android": {
-      "version": "1.22.0",
-      "versionCode": 45,
+      "version": "1.22.1",
+      "versionCode": 46,
       "url": "https://cibu.github.io/varamozhi/downloads/VaramozhiIME.apk",
       "updatePage": "https://cibu.github.io/varamozhi/update.html?p=android",
-      "summary": "Fixes Spacebar handwriting trigger (including diagonal upward glides and touches starting in the gap above Spacebar), removes English hints from handwriting candidates, and adds akshara-by-akshara multi-stroke recognition (such as ഞാ, ൻ്റെ, കോ, കൈ, and ക്). Fixes the WhatsApp bug where the last typed or sent word could reappear in the next message or chat window. Uses + for predicted autofill continuations (not yet inputted) while keeping .. for already-glided sandhi candidates, and shows original English spellings alongside Malayalam loanwords when gliding common English words (such as computer -> കമ്പ്യൂട്ടർ and computer)."
+      "summary": "Fixes a v1.22.0 regression where mid-word editor restarts (such as WhatsApp toggling the mic icon to Send) could clear composing state and hide letter-by-letter Mozhi suggestions like thudangan -> തുടങ്ങാൻ. Also shows both the Malayalam loanword and the original English spelling when touch-typing English words, acronyms, and tech names (such as computer -> കമ്പ്യൂട്ടർ and computer, or apk -> എപികെ and apk), expanding the bundled English list to 1,698 entries."
     },
     "ios": {
       "version": "1.9.0",
