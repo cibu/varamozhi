@@ -3,11 +3,11 @@
   "updated": "2026-12-17",
   "platforms": {
     "android": {
-      "version": "1.24.1",
-      "versionCode": 49,
+      "version": "1.25.0",
+      "versionCode": 50,
       "url": "https://cibu.github.io/varamozhi/downloads/VaramozhiIME.apk",
       "updatePage": "https://cibu.github.io/varamozhi/update.html?p=android",
-      "summary": "Offers your verbatim typed Latin letters (preserving capitalization) in the Suggest bar for virtually all touch-typed 2+ letter inputs plus a, A, and I (such as chinese, Chinese, world, jetski, kubernetes, tea, ok, and in) so you can mix English and Malayalam seamlessly without switching keyboards. Purely out-of-vocabulary words appear first without noisy Malayalam suffixes, while Malayalam matches stay ahead (verbatim Latin sits at slot 3 when 2+ Malayalam matches exist), curated English loanwords stay paired at slots 1 and 2, and Mozhi operator sequences like k-ra or :flame stay untouched."
+      "summary": "Adds five WCAG-checked pastel themes (Sand, Aqua, Citrus, Cloud, and Peach; 12 total in a 3x4 grid, light and dark) and renames the original Varamozhi theme to Ivory (same look-code slot 0). Moves the voice mic key directly to the left of the spacebar to balance the bottom row (3 keys on each side without the globe). Fixes missing Latin suggestions when touch-typing after quotes/punctuation (such as \"apk\", (useful), or \"new\"), after Backspace or replacing selected text, after mid-word editor composing clears, on cold start, or when editor reads lag; also adds 15 everyday English words (including new, word, words, and chinese) and surfaces exact-match English spellings when gliding them."
     },
     "ios": {
       "version": "1.9.0",

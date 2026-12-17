@@ -331,20 +331,31 @@
     const RELEASES = {
       android: {
         name: "Android",
-        version: "1.24.1",
+        version: "1.25.0",
         primaryUrl: "downloads/VaramozhiIME.apk",
-        primaryLabel: "Download APK (v1.24.1)",
+        primaryLabel: "Download APK (v1.25.0)",
         installHint: "Open the downloaded APK and tap Update. Your settings stay intact. Typing, glide, and handwriting remain offline with zero internet permission; microphone permission is asked only if you tap the mic key.",
         notes: [
           {
-            title: "Verbatim Latin suggestion for virtually all touch-typed words",
-            text: "Whenever you touch-type a clean 2+ letter word (or a, A, or I) in Malayalam mode, your exact typed Latin spelling (preserving capitalization) now appears in the Suggest bar for one-tap script mixing, instead of being limited to curated English words and narrow suffix patterns. Words with no Malayalam dictionary match or prefix (such as chinese, Chinese, world, jetski, or kubernetes) place the Latin chip first and drop noisy synthetic Malayalam inflections. Words with Malayalam matches keep Malayalam first and place the Latin chip in slot 3 (right after the top 2 Malayalam chips) so it stays visible without scrolling. Curated loanwords like computer -> കമ്പ്യൂട്ടർ and computer stay paired at slots 1 and 2, replacement deletes across internal ZWJ/ZWNJ joiners cleanly, and Mozhi operator sequences like k-ra or :flame are left untouched.",
-            tryIt: "Touch-type chinese, Chinese, world, or jetski to tap it right from slot 1; type tea or ok to tap it from slot 3 while Malayalam suggestions stay first; type thudangan and confirm തുടങ്ങാൻ remains #1."
+            title: "Five new pastel themes, plus Ivory rename",
+            text: "Added Sand, Aqua, Citrus, Cloud, and Peach pastel themes (both light and dark modes, inspired by kdesign.co pastel palettes and checked to WCAG AA contrast) for 12 themes total in a balanced 3x4 grid on the Style tab with no scrolling. Renamed the original cream-and-navy Varamozhi theme to Ivory so it no longer shares the app's name. Existing VM1 look codes stay fully compatible.",
+            tryIt: "Open Customize -> Style (or hold 1#൧) and try Sand, Aqua, Citrus, Cloud, Peach, and the renamed Ivory chip in Light and Dark mode."
+          },
+          {
+            title: "Mic key moved left of the spacebar",
+            text: "Moved the voice dictation microphone button directly to the left of the spacebar so the bottom row stays balanced with 3 keys on each side on standard phones (1#൧, comma, mic, spacebar, question mark, period, Enter), and stays immediately left of the spacebar when the globe switcher key is also shown.",
+            tryIt: "Open the keyboard on any text field and confirm the mic button now sits between the comma and the spacebar (or between the globe and the spacebar when the globe key is shown)."
+          },
+          {
+            title: "Reliable Latin suggestions in the Suggest bar and glide",
+            text: "Fixed several IME-level edge cases that hid English/Latin chips for words like apk, useful, words, and new: standalone punctuation and digits (quotes, parentheses, commas, periods) now commit immediately instead of staying stuck ahead of the next word, Backspace and typing over selected text cleanly reset fresh-word tracking, mid-word composing clears by the host app preserve typed keys while text stays intact, lagging editor reads reconcile within the edit window, and a cold-start fallback shows verbatim Latin before the glide model finishes loading. Also added 15 everyday English words (including new, old, word, words, chinese, good, bad, today, and tomorrow; 1,713 total) and surfaced exact-match curated English spellings when gliding words like new, apk, or words.",
+            tryIt: "Touch-type \"apk\", (useful), or \"new\" right after punctuation, or delete a previous word back to a space and type words or new; also try gliding new, apk, or words to see the English spelling in the candidate list."
           }
         ],
         rollbackHint: "Android blocks installing an older version over a newer one. To roll back, copy your look code (VM1-...) in Customize if you want to save your styling, uninstall Varamozhi Keyboard, then install the older APK.",
         historyUrl: "https://github.com/cibu/varamozhi/commits/main/downloads/VaramozhiIME.apk",
         previous: [
+          { version: "1.24.1", date: "2026-12-17", sha: "61ffd46", desc: "Universal verbatim Latin tap suggestion (preserving capitalization) in the Suggest bar for virtually all 2+ letter touch-typed words plus a, A, and I" },
           { version: "1.24.0", date: "2026-12-17", sha: "db59de3", desc: "Inline word-by-word voice dictation via Android SpeechRecognizer (tap or press-and-hold mic key, 9-word candidate picker, Backspace recovery, optional Offline only toggle; adds RECORD_AUDIO only, zero internet)" },
           { version: "1.23.0", date: "2026-12-17", sha: "2d0df4b", desc: "Start handwriting anywhere on the keyboard with dual glide/handwriting candidates, 331-class 64x48 3-channel offline CNN (~210 KB), HarfBuzz shaping fix, and traditional ദ്യു vs. ദ്യം fix (last zero-permission APK)" },
           { version: "1.22.1", date: "2026-12-17", sha: "955c06a", desc: "Restored touch-typing Mozhi suggestions (thudangan -> തുടങ്ങാൻ) across mid-word WhatsApp restarts, and added touch-type English/acronym script mixing (computer, apk, APK, pdf, whatsapp; 1,698 entries)" },
