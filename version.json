@@ -1,13 +1,13 @@
 {
   "schema": 1,
-  "updated": "2026-12-16",
+  "updated": "2026-12-17",
   "platforms": {
     "android": {
-      "version": "1.19.2",
-      "versionCode": 41,
+      "version": "1.20.0",
+      "versionCode": 42,
       "url": "https://cibu.github.io/varamozhi/downloads/VaramozhiIME.apk",
       "updatePage": "https://cibu.github.io/varamozhi/update.html?p=android",
-      "summary": "Adds pull-down anywhere on the Suggest bar (alongside horizontal scrolling and the right-edge arrow) to open the full candidate grid, and unifies all sandhi suffix and continuation prefixes to two dots (..) rendered cleanly in your Malayalam font."
+      "summary": "Hides the Suggest bar when no suggestions are available (and removes the Suggestions(N) header on the expanded grid), adds four pastel themes (Sky, Sage, Lavender, Rose) in light and dark modes, sets VM1-39YJC8sfYP1F0AEZKV as the fresh-install default, fixes invisible emoji shortcodes like :flame in WhatsApp, shows only the live suggestion bar in the keyboard preview (no extra Malayalam rows), and changes the glide preview sample to keralam with magnetic snapping to the top of the keys below the suggestion bar."
     },
     "ios": {
       "version": "1.9.0",

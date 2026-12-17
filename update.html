@@ -331,26 +331,41 @@
     const RELEASES = {
       android: {
         name: "Android",
-        version: "1.19.2",
+        version: "1.20.0",
         primaryUrl: "downloads/VaramozhiIME.apk",
-        primaryLabel: "Download APK (v1.19.2)",
+        primaryLabel: "Download APK (v1.20.0)",
         installHint: "Open the downloaded APK and tap Update. Your settings stay intact and the app requests zero permissions.",
         notes: [
           {
-            title: "Pull down or scroll sideways on the Suggest bar",
-            text: "You can now pull straight down from anywhere on the Suggest bar to open the full scrollable candidate grid in place (with zero keyboard height jump), in addition to scrolling left and right along the strip or tapping the right-edge down arrow. Horizontal drags stay locked to horizontal scrolling, and pulling slightly down then sliding back up cancels cleanly.",
-            tryIt: "Tap veedu or കേരളം. Swipe left and right along the Suggest bar to browse candidates inline, or drag straight down from any suggestion chip to expand the full shaded grid immediately; lift your finger and tap a tile (or × to close)."
+            title: "Auto-hiding Suggest bar and cleaner expanded grid",
+            text: "The Suggest bar now appears only when there are suggestions to show and hides completely when empty, keeping the key rows anchored at the exact same height from the bottom of the screen. The expanded suggestion grid no longer displays a Suggestions(N) title bar above the tiles.",
+            tryIt: "Open an empty chat box to see the clean keyboard with no blank bar above the top row. Type veedu or കേരളം to bring up the Suggest bar, pull down to expand all candidates with no title bar, then clear the word to watch the bar hide again."
           },
           {
-            title: "Two-dot (..) notation for all sandhi suffixes and continuations",
-            text: "All sandhi inflections, partial-word completions, and glide join continuations now use a clean two-dot prefix (..ത്തിൽ, ..ട്ടിൽ, ..നന്തപുരം, ..ൻ്റെ) instead of + or an ellipsis, matched to your active Malayalam font so the dots sit tightly beside the letters even when your English font is monospace.",
-            tryIt: "Type വീട് or കേരളം and check the Suggest bar and its pull-down grid (..ട്ടിൽ, ..ട്ടിലേക്ക്, ..ത്തിൽ), or glide ente after a word and switch to Join mode (..ൻ്റെ)."
+            title: "Four new pastel themes: Sky, Sage, Lavender, and Rose",
+            text: "Added pastel blue (Sky), pastel green (Sage), pastel lavender (Lavender), and pastel blush (Rose) themes alongside Varamozhi, Slate, and Laterite, each tuned for both Light and Dark modes with WCAG AA text contrast and backward-compatible VM1 look codes.",
+            tryIt: "Open Customize > Style (or touch and hold 1#൧) and pick Sky, Sage, Lavender, or Rose in the second row of themes."
           },
-          "Includes all v1.19.1, v1.19.0, and v1.18.0 features: zero-gap mosaic candidate panes with self-evident vertical scrolling, everyday English loanwords (suggest -> സജസ്റ്റ്) in both glide and tap typing, offline letter-by-letter Mozhi suggestions with 1-key typo recovery, adaptive thumb-arc calibration, akshara-snapping cursor scrubbing, and Backspace left-swipe word delete."
+          {
+            title: "Updated fresh-install default look (VM1-39YJC8sfYP1F0AEZKV)",
+            text: "New installs now start with Laterite, tall rectangle keycaps, 46dp keys, 15dp row gap, 24dp bottom space, Sulekha at 140%, Gelasio at 155%, glide preview at (165, 554), and the Suggest bar enabled. Existing users keep their saved settings, and all older VM1 codes still decode identically.",
+            tryIt: "If you already customized your keyboard and want to try the new default, tap Reset on the Style tab (or paste VM1-39YJC8sfYP1F0AEZKV in Customize)."
+          },
+          {
+            title: "Fixes invisible emoji shortcodes in WhatsApp",
+            text: "Typing emoji shortcodes such as :flame previously turned :f into ⏭️ and then rendered blank in WhatsApp once subsequent letters replaced the emoji inside a composing span (even though hitting Send still sent 🔥). Emoji shortcode outputs are now kept committed and updated atomically outside Android's composing span so every intermediate and final emoji stays visible.",
+            tryIt: "In WhatsApp, type :flame slowly and watch each matching emoji update visibly until 🔥 appears (and Backspace or Space behaves cleanly without duplicating the emoji)."
+          },
+          {
+            title: "True-to-life keyboard preview and snapping keralam glide sign",
+            text: "The Customize keyboard preview removes the two extra shaded Malayalam sample rows and shows the actual suggestion bar instead (whenever Suggest bar is enabled), so the preview matches the real keyboard. The floating glide preview sample now reads keralam and snaps cleanly to the top of the keyboard keys (directly below the suggestion bar, when shown) as you drag near it.",
+            tryIt: "Open Customize to see the cleaner preview with the live suggestion bar. Switch to the Glide tab and drag the floating keralam badge near the seam below the suggestion bar to feel it snap into place."
+          }
         ],
         rollbackHint: "Android blocks installing an older version over a newer one. To roll back, copy your look code (VM1-...) in Customize if you want to save your styling, uninstall Varamozhi Keyboard, then install the older APK.",
         historyUrl: "https://github.com/cibu/varamozhi/commits/main/downloads/VaramozhiIME.apk",
         previous: [
+          { version: "1.19.2", date: "2026-12-16", sha: "f0b7725", desc: "Pull-down expansion on the Suggest bar and unified two-dot (..) suffix notation in the active Malayalam font" },
           { version: "1.19.1", date: "2026-12-16", sha: "c0feb80", desc: "Zero-gap mosaic candidate panes, default-on horizontally scrollable flush Suggest bar, and 1,521 everyday English loanwords" },
           { version: "1.19.0", date: "2026-12-16", sha: "e6f4852", desc: "Offline letter-by-letter Mozhi suggestions, typo recovery, prefix completions, and opt-in Suggest bar" },
           { version: "1.18.0", date: "2026-12-16", sha: "dfa5945", desc: "Multi-option Space-flick chooser, scrollable 48-candidate panes, larger default look (VM1-39YCxPyJCm13Ah5ALw), responsive glide auto-accept" },
