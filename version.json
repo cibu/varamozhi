@@ -3,11 +3,11 @@
   "updated": "2026-12-17",
   "platforms": {
     "android": {
-      "version": "1.20.0",
-      "versionCode": 42,
+      "version": "1.20.1",
+      "versionCode": 43,
       "url": "https://cibu.github.io/varamozhi/downloads/VaramozhiIME.apk",
       "updatePage": "https://cibu.github.io/varamozhi/update.html?p=android",
-      "summary": "Hides the Suggest bar when no suggestions are available (and removes the Suggestions(N) header on the expanded grid), adds four pastel themes (Sky, Sage, Lavender, Rose) in light and dark modes, sets VM1-39YJC8sfYP1F0AEZKV as the fresh-install default, fixes invisible emoji shortcodes like :flame in WhatsApp, shows only the live suggestion bar in the keyboard preview (no extra Malayalam rows), and changes the glide preview sample to keralam with magnetic snapping to the top of the keys below the suggestion bar."
+      "summary": "Shows customization action buttons only when they are relevant: Reset, Undo, Redo, per-slider reset arrows, Theme color reset, Auto place, and Forget stay hidden when tapping them would do nothing, while keeping their layout slots reserved so nearby controls never jump. Moves Reset into the Keyboard look header so it is reachable from every tab without duplicating it on Style, and places Auto place on the right of the Glide tab to match other reset actions."
     },
     "ios": {
       "version": "1.9.0",

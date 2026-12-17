@@ -331,40 +331,26 @@
     const RELEASES = {
       android: {
         name: "Android",
-        version: "1.20.0",
+        version: "1.20.1",
         primaryUrl: "downloads/VaramozhiIME.apk",
-        primaryLabel: "Download APK (v1.20.0)",
+        primaryLabel: "Download APK (v1.20.1)",
         installHint: "Open the downloaded APK and tap Update. Your settings stay intact and the app requests zero permissions.",
         notes: [
           {
-            title: "Auto-hiding Suggest bar and cleaner expanded grid",
-            text: "The Suggest bar now appears only when there are suggestions to show and hides completely when empty, keeping the key rows anchored at the exact same height from the bottom of the screen. The expanded suggestion grid no longer displays a Suggestions(N) title bar above the tiles.",
-            tryIt: "Open an empty chat box to see the clean keyboard with no blank bar above the top row. Type veedu or കേരളം to bring up the Suggest bar, pull down to expand all candidates with no title bar, then clear the word to watch the bar hide again."
+            title: "Reset to defaults across every tab in Customize",
+            text: "The Reset button now sits in the top-right corner of the Keyboard look header (aligned above Paste), so you can return to the default look from any of the five tabs without switching back to Style. The duplicate Reset chip is removed from the Style tab inside Customize, while the inline keyboard settings (touch and hold 1#൧) keeps Reset on the Style tab.",
+            tryIt: "Open Customize and check that no Reset button shows when you are on the default look. Switch to Size, Color, or Font, change any slider or swatch, and notice Reset appear immediately in the top-right header. Tap Reset to return to defaults (and tap the curved Undo arrow if you want your custom look back)."
           },
           {
-            title: "Four new pastel themes: Sky, Sage, Lavender, and Rose",
-            text: "Added pastel blue (Sky), pastel green (Sage), pastel lavender (Lavender), and pastel blush (Rose) themes alongside Varamozhi, Slate, and Laterite, each tuned for both Light and Dark modes with WCAG AA text contrast and backward-compatible VM1 look codes.",
-            tryIt: "Open Customize > Style (or touch and hold 1#൧) and pick Sky, Sage, Lavender, or Rose in the second row of themes."
-          },
-          {
-            title: "Updated fresh-install default look (VM1-39YJC8sfYP1F0AEZKV)",
-            text: "New installs now start with Laterite, tall rectangle keycaps, 46dp keys, 15dp row gap, 24dp bottom space, Sulekha at 140%, Gelasio at 155%, glide preview at (165, 554), and the Suggest bar enabled. Existing users keep their saved settings, and all older VM1 codes still decode identically.",
-            tryIt: "If you already customized your keyboard and want to try the new default, tap Reset on the Style tab (or paste VM1-39YJC8sfYP1F0AEZKV in Customize)."
-          },
-          {
-            title: "Fixes invisible emoji shortcodes in WhatsApp",
-            text: "Typing emoji shortcodes such as :flame previously turned :f into ⏭️ and then rendered blank in WhatsApp once subsequent letters replaced the emoji inside a composing span (even though hitting Send still sent 🔥). Emoji shortcode outputs are now kept committed and updated atomically outside Android's composing span so every intermediate and final emoji stays visible.",
-            tryIt: "In WhatsApp, type :flame slowly and watch each matching emoji update visibly until 🔥 appears (and Backspace or Space behaves cleanly without duplicating the emoji)."
-          },
-          {
-            title: "True-to-life keyboard preview and snapping keralam glide sign",
-            text: "The Customize keyboard preview removes the two extra shaded Malayalam sample rows and shows the actual suggestion bar instead (whenever Suggest bar is enabled), so the preview matches the real keyboard. The floating glide preview sample now reads keralam and snaps cleanly to the top of the keyboard keys (directly below the suggestion bar, when shown) as you drag near it.",
-            tryIt: "Open Customize to see the cleaner preview with the live suggestion bar. Switch to the Glide tab and drag the floating keralam badge near the seam below the suggestion bar to feel it snap into place."
+            title: "Buttons appear only when relevant, with zero layout shift",
+            text: "Reset, Undo, Redo, per-slider automatic reset arrows, Theme color reset, Auto place, and Forget now stay completely hidden and untouchable whenever tapping them would do nothing, instead of sitting dimmed on screen. Each control keeps its layout slot reserved so tabs and neighboring buttons never jump when a button appears or disappears.",
+            tryIt: "On a default setup (or right after resetting), check the top bar and Style tab: Reset, Undo, and Redo stay hidden until you make a change. On the Color tab, Theme appears only after picking a custom swatch. On Size and Font, each curved arrow hides once its slider is set back to automatic. On Glide, Auto place now sits on the right edge above Forget and hides once the glide sign is auto-placed; Forget hides once no learned words remain."
           }
         ],
         rollbackHint: "Android blocks installing an older version over a newer one. To roll back, copy your look code (VM1-...) in Customize if you want to save your styling, uninstall Varamozhi Keyboard, then install the older APK.",
         historyUrl: "https://github.com/cibu/varamozhi/commits/main/downloads/VaramozhiIME.apk",
         previous: [
+          { version: "1.20.0", date: "2026-12-17", sha: "95c86b5", desc: "Auto-hiding Suggest bar, four pastel themes (Sky, Sage, Lavender, Rose), VM1-39YJC8sfYP1F0AEZKV default, WhatsApp emoji fix, and snapping keralam preview" },
           { version: "1.19.2", date: "2026-12-16", sha: "f0b7725", desc: "Pull-down expansion on the Suggest bar and unified two-dot (..) suffix notation in the active Malayalam font" },
           { version: "1.19.1", date: "2026-12-16", sha: "c0feb80", desc: "Zero-gap mosaic candidate panes, default-on horizontally scrollable flush Suggest bar, and 1,521 everyday English loanwords" },
           { version: "1.19.0", date: "2026-12-16", sha: "e6f4852", desc: "Offline letter-by-letter Mozhi suggestions, typo recovery, prefix completions, and opt-in Suggest bar" },
