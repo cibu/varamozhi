@@ -3,11 +3,11 @@
   "updated": "2026-12-17",
   "platforms": {
     "android": {
-      "version": "1.24.0",
-      "versionCode": 48,
+      "version": "1.24.1",
+      "versionCode": 49,
       "url": "https://cibu.github.io/varamozhi/downloads/VaramozhiIME.apk",
       "updatePage": "https://cibu.github.io/varamozhi/update.html?p=android",
-      "summary": "Adds inline word-by-word voice dictation using Android's built-in SpeechRecognizer (Malayalam ml-IN and English en-IN). Tap the mic key (or press and hold while speaking, then release) to speak one word inside a zero-height-jump overlay, pick from ranked single-word matches, or let a confident word auto-insert with one-tap Backspace reopening alternatives. Adds an Offline only / Auto toggle when on-device speech is supported (Android 12+). Typing, glide, and handwriting remain 100% offline with zero internet permission; the APK now requests only RECORD_AUDIO (asked once on first mic tap), and spoken audio is handled by your phone's configured speech service."
+      "summary": "Offers your verbatim typed Latin letters (preserving capitalization) in the Suggest bar for virtually all touch-typed 2+ letter inputs plus a, A, and I (such as chinese, Chinese, world, jetski, kubernetes, tea, ok, and in) so you can mix English and Malayalam seamlessly without switching keyboards. Purely out-of-vocabulary words appear first without noisy Malayalam suffixes, while Malayalam matches stay ahead (verbatim Latin sits at slot 3 when 2+ Malayalam matches exist), curated English loanwords stay paired at slots 1 and 2, and Mozhi operator sequences like k-ra or :flame stay untouched."
     },
     "ios": {
       "version": "1.9.0",

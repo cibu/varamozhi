@@ -331,30 +331,21 @@
     const RELEASES = {
       android: {
         name: "Android",
-        version: "1.24.0",
+        version: "1.24.1",
         primaryUrl: "downloads/VaramozhiIME.apk",
-        primaryLabel: "Download APK (v1.24.0)",
+        primaryLabel: "Download APK (v1.24.1)",
         installHint: "Open the downloaded APK and tap Update. Your settings stay intact. Typing, glide, and handwriting remain offline with zero internet permission; microphone permission is asked only if you tap the mic key.",
         notes: [
           {
-            title: "Inline word-by-word voice dictation",
-            text: "A microphone key now appears between the space bar and question mark whenever your phone has a speech recognition service (hidden automatically on password and numeric fields). Tap it to open an inline overlay at the exact same keyboard height and speak one word (tap the mic button to stop or wait for the pause), or press and hold the mic while speaking and release to stop immediately (slide onto × to cancel). Uses Malayalam (ml-IN) in Malayalam mode and English (en-IN) in English mode.",
-            tryIt: "Tap the mic key, allow microphone access when prompted, say കേരളം, and tap the center mic to stop. Or hold the mic key while saying മലയാളം, then release to finalize that single word."
-          },
-          {
-            title: "Single-word candidate picker, smart spacing, and Backspace recovery",
-            text: "Each spoken utterance extracts deduplicated single-word hypotheses (stripping outer punctuation while preserving internal Malayalam joiners and marks). A lone match or high-confidence word (when Auto-accept is on) inserts directly with a leading space after an existing word; otherwise up to 9 shaded word tiles appear with a Speak again button. Tapping Backspace once undoes the spoken word (and reopens the candidate list if it was auto-inserted with alternatives).",
-            tryIt: "Say a word with close inflections like കേരളത്തിൽ: tap the matching tile in the grid, or if it auto-inserts, tap Backspace once to undo it and pick another match."
-          },
-          {
-            title: "Optional Offline only toggle and clear permission boundary",
-            text: "On Android 12 and newer devices that expose an on-device speech recognizer, the top-right pill switches between Auto and Offline only (using createOnDeviceSpeechRecognizer). Note that most stock Android phones do not ship a full offline Malayalam pack, so Auto lets your phone's configured speech service (typically Google Speech Recognition) handle spoken audio. Typing, glide, and handwriting still run 100% offline, and the APK requests only RECORD_AUDIO (zero internet permission).",
-            tryIt: "While the voice overlay is open on Android 12+, tap Auto in the top-right corner to try Offline only mode; if your phone lacks an offline Malayalam pack, tap Allow online speech to switch back."
+            title: "Verbatim Latin suggestion for virtually all touch-typed words",
+            text: "Whenever you touch-type a clean 2+ letter word (or a, A, or I) in Malayalam mode, your exact typed Latin spelling (preserving capitalization) now appears in the Suggest bar for one-tap script mixing, instead of being limited to curated English words and narrow suffix patterns. Words with no Malayalam dictionary match or prefix (such as chinese, Chinese, world, jetski, or kubernetes) place the Latin chip first and drop noisy synthetic Malayalam inflections. Words with Malayalam matches keep Malayalam first and place the Latin chip in slot 3 (right after the top 2 Malayalam chips) so it stays visible without scrolling. Curated loanwords like computer -> കമ്പ്യൂട്ടർ and computer stay paired at slots 1 and 2, replacement deletes across internal ZWJ/ZWNJ joiners cleanly, and Mozhi operator sequences like k-ra or :flame are left untouched.",
+            tryIt: "Touch-type chinese, Chinese, world, or jetski to tap it right from slot 1; type tea or ok to tap it from slot 3 while Malayalam suggestions stay first; type thudangan and confirm തുടങ്ങാൻ remains #1."
           }
         ],
         rollbackHint: "Android blocks installing an older version over a newer one. To roll back, copy your look code (VM1-...) in Customize if you want to save your styling, uninstall Varamozhi Keyboard, then install the older APK.",
         historyUrl: "https://github.com/cibu/varamozhi/commits/main/downloads/VaramozhiIME.apk",
         previous: [
+          { version: "1.24.0", date: "2026-12-17", sha: "db59de3", desc: "Inline word-by-word voice dictation via Android SpeechRecognizer (tap or press-and-hold mic key, 9-word candidate picker, Backspace recovery, optional Offline only toggle; adds RECORD_AUDIO only, zero internet)" },
           { version: "1.23.0", date: "2026-12-17", sha: "2d0df4b", desc: "Start handwriting anywhere on the keyboard with dual glide/handwriting candidates, 331-class 64x48 3-channel offline CNN (~210 KB), HarfBuzz shaping fix, and traditional ദ്യു vs. ദ്യം fix (last zero-permission APK)" },
           { version: "1.22.1", date: "2026-12-17", sha: "955c06a", desc: "Restored touch-typing Mozhi suggestions (thudangan -> തുടങ്ങാൻ) across mid-word WhatsApp restarts, and added touch-type English/acronym script mixing (computer, apk, APK, pdf, whatsapp; 1,698 entries)" },
           { version: "1.22.0", date: "2026-12-17", sha: "1844b85", desc: "Reliable Spacebar handwriting trigger, akshara-by-akshara multi-stroke recognition without English hints, WhatsApp ghost-word fix, + vs. .. prefixes, and English glide script mixing" },
