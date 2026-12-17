@@ -331,30 +331,41 @@
     const RELEASES = {
       android: {
         name: "Android",
-        version: "1.21.0",
+        version: "1.22.0",
         primaryUrl: "downloads/VaramozhiIME.apk",
-        primaryLabel: "Download APK (v1.21.0)",
+        primaryLabel: "Download APK (v1.22.0)",
         installHint: "Open the downloaded APK and tap Update. Your settings stay intact and the app requests zero permissions.",
         notes: [
           {
-            title: "Offline Malayalam handwriting pad from any edge or meta key",
-            text: "Glide into the keyboard from Space, Shift, :, -, 1#൧, ,, ?, ., Backspace, Enter, or Globe (when shown) to fade the underlying keys into a sketching pad with zero extra keyboard height. Existing Space and Backspace gestures stay intact: sliding horizontally on Space still moves the cursor, swiping left on Backspace still deletes words (drag steeply upward from Backspace to draw), and when the Suggest bar is off a short upward Space flick stays a prediction flick while dragging further up opens the pad.",
-            tryIt: "Glide straight up from Space or inward from Shift and draw a circle to get ഠ. Check that sliding left or right on Space still moves the cursor, and swiping left on Backspace still deletes a word."
+            title: "Reliable Spacebar trigger for handwriting",
+            text: "Fixed the gesture handling so gliding upward from Spacebar (straight up, diagonally up-left or up-right, or starting in the small gap right above Spacebar) reliably opens the handwriting pad, matching :, Shift, 1#൧, ,, ?, ., Backspace, Enter, and Globe. Sliding horizontally along Spacebar still moves the cursor, and a slightly diagonal initial thumb sweep that has not moved the cursor yet hands off to handwriting once it rises above Spacebar.",
+            tryIt: "Glide straight up or diagonally up from the Spacebar to open the handwriting pad and draw a letter. Confirm that sliding left or right along Spacebar still moves the cursor, and swiping left on Backspace still deletes a word."
           },
           {
-            title: "241 reformed and traditional letters, ligatures, and signs",
-            text: "A 124 KB pure-Java offline model (trained across 49 open-license Malayalam fonts in both reformed and traditional styles) recognizes vowels (including ൠ, ഌ, and ൡ), consonants (including ഩ), chillus, signs (such as ◌്ര, ◌്യ, and ◌്വ), conjuncts, traditional CV ligatures (such as കു, കൂ, and വൃ), and Malayalam digits. Every match shows its Mozhi keystroke hint underneath so you can also pick up the typing shortcut as you write.",
-            tryIt: "Draw a circle at the start of a word (ranks ഠ with hint ttha), then type മലയാള and draw a circle again to see ◌ം rise with context. Sketch a traditional ligature like കു or lift briefly to add a second stroke, tap ▾ to open the full 4x6 shaded grid, and tap a match to insert it. When a clear draw auto-accepts after the brief pause, tap Backspace once to reopen the grid and pick another candidate."
+            title: "Akshara-by-akshara handwriting with cleaner tiles",
+            text: "Removed the English Mozhi labels under handwriting candidates so Malayalam glyphs appear larger and centered. Multi-stroke drawing now combines visual left-to-right strokes into full Malayalam aksharas (such as ഞ + ◌ാ -> ഞാ, ◌െ + ൻ്റ -> ൻ്റെ, ◌േ + ക + ◌ാ -> കോ, ◌െ + ◌െ + ക -> കൈ, and ക + ◌് -> ക്), keeps the pad open on lone pre-base vowel signs (◌െ, ◌േ, ◌ൈ, ◌്ര), and extends the multi-stroke pause to 900ms.",
+            tryIt: "Glide up from Spacebar, sketch ഞ, lift briefly, and add ◌ാ on the right to see ഞാ. Try ◌െ followed by ൻ്റ (or ൻ and റ) to get ൻ്റെ, and verify no English labels appear beneath the tiles."
           },
           {
-            title: "On-device adaptation with zero permissions",
-            text: "When you choose a lower-ranked or uncertain match while Learn words is enabled (Customize > Glide), the keyboard stores a compact sketch signature locally on your phone so your own handwriting gets boosted next time. Everything stays strictly offline with zero network permissions, and tapping Forget clears saved sketches alongside learned words.",
-            tryIt: "Open Customize > Glide to toggle Learn words on or off, or tap Forget to clear learned words and saved sketch signatures together. You can also see the new \"Draw a letter by hand\" tip on the Varamozhi Keyboard app page."
+            title: "Fix for sent words reappearing in the next WhatsApp chat",
+            text: "When WhatsApp clears the message box after Send (calling restartInput or resetting the cursor to the start), the keyboard now clears stale composing text, touch state, and undo history immediately, finishes composing spans in place instead of re-inserting cached text, and checks that the editor still holds the expected text before modifying or restoring it.",
+            tryIt: "Type or glide a message in WhatsApp ending in a Malayalam word like ചെയ്തു, tap Send immediately without pressing Space, and confirm the next empty box or a newly opened chat stays blank when you start typing or tap Space."
+          },
+          {
+            title: "Clear distinction between + (autofill) and .. (already-glided sandhi)",
+            text: "Predicted continuations you have not typed yet (such as Suggest bar suffixes, stem completions, and Space-flick predictions) now display with a + prefix (+ത്തിൽ, +ട്ടിൽ, +നന്തപുരം). Candidates for input you already glided that attach via sandhi keep the .. prefix (..ൻ്റെ, ..ത്തിൽ).",
+            tryIt: "Type കേരളം and look at the Suggest bar (or flick up on Space when the bar is off): autofill endings show +ത്തിലെ, +ത്തിൽ. Now glide il after കേരളം and check the join pane: already-glided sandhi options show ..ത്തിൽ."
+          },
+          {
+            title: "Script mixing when gliding common English words",
+            text: "Gliding any of the 1,521 bundled everyday English spellings (such as computer, office, doctor, suggest, or cancel) now includes the original English word alongside its Malayalam loanword so you can mix scripts without switching keyboards.",
+            tryIt: "Glide computer: കമ്പ്യൂട്ടർ stays first and computer appears right beside it (if കമ്പ്യൂട്ടർ auto-accepts, tap Backspace once to open the candidates and pick computer)."
           }
         ],
         rollbackHint: "Android blocks installing an older version over a newer one. To roll back, copy your look code (VM1-...) in Customize if you want to save your styling, uninstall Varamozhi Keyboard, then install the older APK.",
         historyUrl: "https://github.com/cibu/varamozhi/commits/main/downloads/VaramozhiIME.apk",
         previous: [
+          { version: "1.21.0", date: "2026-12-17", sha: "221e997", desc: "Initial 100% offline Malayalam handwriting pad (241-class 124 KB pure-Java int8 CNN, reformed and traditional scripts, zero permissions)" },
           { version: "1.20.1", date: "2026-12-17", sha: "919be55", desc: "Relevance-only visibility for Customize controls with zero layout shift, header Reset chip across all tabs, and right-aligned Auto place" },
           { version: "1.20.0", date: "2026-12-17", sha: "95c86b5", desc: "Auto-hiding Suggest bar, four pastel themes (Sky, Sage, Lavender, Rose), VM1-39YJC8sfYP1F0AEZKV default, WhatsApp emoji fix, and snapping keralam preview" },
           { version: "1.19.2", date: "2026-12-16", sha: "f0b7725", desc: "Pull-down expansion on the Suggest bar and unified two-dot (..) suffix notation in the active Malayalam font" },

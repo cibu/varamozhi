@@ -3,11 +3,11 @@
   "updated": "2026-12-17",
   "platforms": {
     "android": {
-      "version": "1.21.0",
-      "versionCode": 44,
+      "version": "1.22.0",
+      "versionCode": 45,
       "url": "https://cibu.github.io/varamozhi/downloads/VaramozhiIME.apk",
       "updatePage": "https://cibu.github.io/varamozhi/update.html?p=android",
-      "summary": "Adds 100% offline, zero-permission Malayalam handwriting recognition covering 241 reformed and traditional characters, conjuncts, signs, and ligatures in a 124 KB on-device model. Glide inward from Space, Shift, or any non-letter key (:, -, 1#൧, ,, ?, ., Backspace, Enter, or Globe) to fade the keys into a handwriting pad without growing the keyboard, while keeping Space horizontal cursor scrubbing, short Space-flick predictions, and Backspace left-swipe word delete intact. Includes multi-stroke input, verified Mozhi keystroke hints on every match, an expandable 4x6 shaded candidate grid, context reranking (such as ഠ vs. ◌ം vs. ൦), Backspace reopening after auto-accept, and on-device learning tied to Learn words."
+      "summary": "Fixes Spacebar handwriting trigger (including diagonal upward glides and touches starting in the gap above Spacebar), removes English hints from handwriting candidates, and adds akshara-by-akshara multi-stroke recognition (such as ഞാ, ൻ്റെ, കോ, കൈ, and ക്). Fixes the WhatsApp bug where the last typed or sent word could reappear in the next message or chat window. Uses + for predicted autofill continuations (not yet inputted) while keeping .. for already-glided sandhi candidates, and shows original English spellings alongside Malayalam loanwords when gliding common English words (such as computer -> കമ്പ്യൂട്ടർ and computer)."
     },
     "ios": {
       "version": "1.9.0",
