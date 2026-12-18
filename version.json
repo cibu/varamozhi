@@ -3,11 +3,11 @@
   "updated": "2026-12-18",
   "platforms": {
     "android": {
-      "version": "1.35.0",
-      "versionCode": 61,
+      "version": "1.36.0",
+      "versionCode": 62,
       "url": "https://cibu.github.io/varamozhi/downloads/VaramozhiIME.apk",
       "updatePage": "https://cibu.github.io/varamozhi/update.html?p=android",
-      "summary": "Optional dedicated 123 number row (1 to 0) above the letters in Customize > Style (off by default), compacted 3 five-row symbol panes (#₹൧, ×α൹, é൰) with Malayalam digits promoted to pane 1, and smart deferred auto-spacing after selecting a completed word from the Suggest bar (or via glide, voice, or handwriting) when you start typing the next word."
+      "summary": "Uniform symbol-pane row counts with Malayalam Unicode block characters consolidated together, consistent Customize > Layout tab (grouping Suggest bar, Number row, and the globe switcher alongside the size sliders), phonetic Malayalam voice candidate recovery (such as ഭാഗമായി <-> പാകമായി) with context LM ranking, and per-word voice candidates anchored on the final word with tap-any-word editing in the text box."
     },
     "ios": {
       "version": "1.9.0",

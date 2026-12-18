@@ -331,30 +331,31 @@
     const RELEASES = {
       android: {
         name: "Android",
-        version: "1.35.0",
+        version: "1.36.0",
         primaryUrl: "downloads/VaramozhiIME.apk",
-        primaryLabel: "Download APK (v1.35.0)",
+        primaryLabel: "Download APK (v1.36.0)",
         installHint: "Open the downloaded APK and tap Update. Your settings stay intact. Typing, glide, and transliteration stay offline. Enhanced Malayalam handwriting uses Google ML Kit Digital Ink Recognition (subject to the ML Kit Terms of Service at https://developers.google.com/ml-kit/terms) and downloads a one-time ~10 MB Malayalam model pack on first use (using internet, network state, and WorkManager background-download permissions), then runs on-device. Microphone permission is asked only if you tap the mic key.",
         notes: [
           {
-            title: "Optional 123 number row above the letters",
-            text: "A new 123 toggle in Customize > Style adds a dedicated row of English digits (1 to 0) right above the QWERTY keys. It stays off by default so existing keyboards and look codes remain unchanged, respects the 50% screen-height ceiling across all 5 rows, saves inside shareable VM1 look codes, and works with Undo and Redo. Dragging off a digit key never starts handwriting, and glide coordinates stay aligned to the letter rows.",
-            tryIt: "Hold 1#൧ (or open Customize in the app), go to Style, and tap 123 to add the 1 to 0 row above q to p. Tap 123 again to turn it off."
+            title: "Per-word voice candidates and phonetic pair recovery",
+            text: "When you dictate a multi-word sentence, the full sentence is committed directly into the text box while the Suggest bar shows only single-word candidates for the last word at full, readable size instead of shrinking the whole sentence. Every earlier word keeps its own aligned single-word alternates, so tapping any word in the text box swaps only that word. Voice expansion now also probes Malayalam phonetic equivalence groups (voicing/aspiration stops, sibilants, liquids, nasals, and vowel length) up to 2 edits against the 200,000-word lexicon and your learned words with context-LM ranking, recovering cross-initial pairs like ഭാഗമായി and പാകമായി (and promoting a candidate automatically only when context strongly favors it).",
+            tryIt: "Dictate a short sentence ending in പാകമായി (or ഭാഗമായി): see full-size single-word alternatives in the Suggest bar (with both ഭാഗമായി and പാകമായി available), then tap an earlier word in the message to view and swap its own candidates."
           },
           {
-            title: "Updated 3-pane symbol layout with Malayalam digits first",
-            text: "When the number row is enabled, redundant English digits are removed from the first symbol pane, Malayalam digits (൧ to ൦) move directly into pane 1, and every remaining symbol compacts from 4 four-row panes into 3 five-row panes (#₹൧, ×α൹, é൰) that match the 5-row letter keyboard height with no characters dropped.",
-            tryIt: "With 123 enabled, tap #₹൧ (bottom left) to reach Malayalam digits right away, then cycle through ×α൹ and é൰."
+            title: "Uniform symbol panes with Malayalam grouped together",
+            text: "Every symbol pane now keeps constant row key counts across all panes: 10/10/10/9 when the number row is on (3 panes) and 10/10/9 when it is off (4 panes). Malayalam Unicode block characters are consolidated instead of scattered: with the number row on, #₹൧ puts Malayalam digits on top, ×αé holds all non-Malayalam symbols (Greek, Latin/IAST, and math/typography), and ൹൰ gathers all 39 remaining Malayalam block characters in one pane. With the number row off, ൧൹ is a dedicated pure Malayalam pane (29 keys) followed by é൰ (10 Latin/IAST plus the remaining 19 Malayalam keys, with circular virama ◌഼ on long press of ◌഻).",
+            tryIt: "Turn on Number row in Customize > Layout and cycle #₹൧ -> ×αé -> ൹൰, or cycle 1#൧ -> ₹×α -> ൧൹ -> é൰ with Number row off."
           },
           {
-            title: "Smart auto-spacing after selecting a word",
-            text: "After picking a completed word from the Suggest bar (or committing one via glide, handwriting, or voice), starting to type the next letter or digit now automatically inserts a leading space and starts a fresh tracked word so suggestions (such as റെക്കോർഡിംഗ് and recording) keep appearing instead of gluing onto the previous word. Because the space is added only when you type the next word, .. inflections, alternate swaps, single-character Backspace edits, closing punctuation, and manual Space taps (with no double spaces) all continue to work cleanly. Lone syllables and partial stems stay unspaced.",
-            tryIt: "Type ithaanu, tap ഇതാണ് in the Suggest bar, then type recording directly without pressing Space: a space inserts automatically and the Suggest bar offers റെക്കോർഡിംഗ് and recording."
+            title: "Consistent Customize > Layout tab",
+            text: "Moved the Suggest bar (previously in Glide), Number row, and globe switcher toggles (previously in Style) together onto a single row inside the renamed Layout tab alongside Key height, Row gap, and Bottom space. Style now stays focused on themes, keycaps, Light/Dark, and Bold, and Glide stays focused on glide preview sizing, Auto-accept, Learn typing, and Offline voice.",
+            tryIt: "Open Customize and tap Layout to see Key height, Row gap, Bottom space, Suggest bar, Number row, and the globe switcher in one place."
           }
         ],
         rollbackHint: "Android blocks installing an older version over a newer one. To roll back, copy your look code (VM1-...) in Customize if you want to save your styling, uninstall Varamozhi Keyboard, then install the older APK.",
         historyUrl: "https://github.com/cibu/varamozhi/commits/main/downloads/VaramozhiIME.apk",
         previous: [
+          { version: "1.35.0", date: "2026-12-18", sha: "a446831", desc: "Optional dedicated 123 number row (1 to 0, off by default), compacted 3-pane symbol layout with Malayalam digits promoted to pane 1, and smart deferred auto-spacing after picking a completed word" },
           { version: "1.34.0", date: "2026-12-18", sha: "66b801a", desc: "Quieter voice dictation (Android 13+ segmented sessions, longer silence timeouts, brief zero-permission stream muting), throbbing red record button on the active mic key and Suggest-bar dot, and refreshed 12-lesson in-app and web walkthroughs" },
           { version: "1.33.1", date: "2026-12-18", sha: "8716a06", desc: "Smooth 1.1s record-button blink pulse on the active voice mic key and Suggest-bar status dot during live dictation" },
           { version: "1.33.0", date: "2026-12-18", sha: "1c2dba3", desc: "Richer voice candidates (colloquial Malayalam contractions like തുടങ്ങീട്ടാ, learned-word boosts, fuzzy neighbors, Android 13+ speech biasing) with always-commit into the Suggest bar and ▾ pane, overlay-free glowing mic key with live editing, Offline voice moved to Customize > Glide, single-character Backspace (swipe left to erase a word), and per-field ↶ Undo" },
@@ -424,6 +425,7 @@
         rollbackHint: "Uninstall the newer version from Windows Settings > Apps before running an older installer.",
         historyUrl: "https://github.com/cibu/varamozhi/commits/main/downloads/VaramozhiIME-Setup.exe",
         previous: [
+          { version: "1.35.0", date: "2026-12-18", sha: "a446831", desc: "Optional dedicated 123 number row (1 to 0, off by default), compacted 3-pane symbol layout with Malayalam digits promoted to pane 1, and smart deferred auto-spacing after picking a completed word" },
           { version: "1.34.0", date: "2026-12-18", sha: "66b801a", desc: "Quieter voice dictation (Android 13+ segmented sessions, longer silence timeouts, brief zero-permission stream muting), throbbing red record button on the active mic key and Suggest-bar dot, and refreshed 12-lesson in-app and web walkthroughs" },
           { version: "1.33.1", date: "2026-12-18", sha: "8716a06", desc: "Smooth 1.1s record-button blink pulse on the active voice mic key and Suggest-bar status dot during live dictation" },
           { version: "1.3.3", date: "2026-12-15", sha: "510bb87", desc: "TED Notepad and browser chat composition fixes" },
