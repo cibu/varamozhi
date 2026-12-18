@@ -331,30 +331,21 @@
     const RELEASES = {
       android: {
         name: "Android",
-        version: "1.36.0",
+        version: "1.36.1",
         primaryUrl: "downloads/VaramozhiIME.apk",
-        primaryLabel: "Download APK (v1.36.0)",
+        primaryLabel: "Download APK (v1.36.1)",
         installHint: "Open the downloaded APK and tap Update. Your settings stay intact. Typing, glide, and transliteration stay offline. Enhanced Malayalam handwriting uses Google ML Kit Digital Ink Recognition (subject to the ML Kit Terms of Service at https://developers.google.com/ml-kit/terms) and downloads a one-time ~10 MB Malayalam model pack on first use (using internet, network state, and WorkManager background-download permissions), then runs on-device. Microphone permission is asked only if you tap the mic key.",
         notes: [
           {
-            title: "Per-word voice candidates and phonetic pair recovery",
-            text: "When you dictate a multi-word sentence, the full sentence is committed directly into the text box while the Suggest bar shows only single-word candidates for the last word at full, readable size instead of shrinking the whole sentence. Every earlier word keeps its own aligned single-word alternates, so tapping any word in the text box swaps only that word. Voice expansion now also probes Malayalam phonetic equivalence groups (voicing/aspiration stops, sibilants, liquids, nasals, and vowel length) up to 2 edits against the 200,000-word lexicon and your learned words with context-LM ranking, recovering cross-initial pairs like ഭാഗമായി and പാകമായി (and promoting a candidate automatically only when context strongly favors it).",
-            tryIt: "Dictate a short sentence ending in പാകമായി (or ഭാഗമായി): see full-size single-word alternatives in the Suggest bar (with both ഭാഗമായി and പാകമായി available), then tap an earlier word in the message to view and swap its own candidates."
-          },
-          {
-            title: "Uniform symbol panes with Malayalam grouped together",
-            text: "Every symbol pane now keeps constant row key counts across all panes: 10/10/10/9 when the number row is on (3 panes) and 10/10/9 when it is off (4 panes). Malayalam Unicode block characters are consolidated instead of scattered: with the number row on, #₹൧ puts Malayalam digits on top, ×αé holds all non-Malayalam symbols (Greek, Latin/IAST, and math/typography), and ൹൰ gathers all 39 remaining Malayalam block characters in one pane. With the number row off, ൧൹ is a dedicated pure Malayalam pane (29 keys) followed by é൰ (10 Latin/IAST plus the remaining 19 Malayalam keys, with circular virama ◌഼ on long press of ◌഻).",
-            tryIt: "Turn on Number row in Customize > Layout and cycle #₹൧ -> ×αé -> ൹൰, or cycle 1#൧ -> ₹×α -> ൧൹ -> é൰ with Number row off."
-          },
-          {
-            title: "Consistent Customize > Layout tab",
-            text: "Moved the Suggest bar (previously in Glide), Number row, and globe switcher toggles (previously in Style) together onto a single row inside the renamed Layout tab alongside Key height, Row gap, and Bottom space. Style now stays focused on themes, keycaps, Light/Dark, and Bold, and Glide stays focused on glide preview sizing, Auto-accept, Learn typing, and Offline voice.",
-            tryIt: "Open Customize and tap Layout to see Key height, Row gap, Bottom space, Suggest bar, Number row, and the globe switcher in one place."
+            title: "Restored pulsing accent mic button for voice",
+            text: "Replaced the red record button during active voice dictation with the previous glowing, gently pulsing microphone key and matching Suggest-bar status dot from v1.33.1 (warm gold/amber on the default Laterite and Ivory themes, and your chosen theme accent on other themes) on a smooth 1.1s cycle. Quieter dictation sessions, phonetic pair recovery, and per-word candidates stay unchanged.",
+            tryIt: "Tap the mic key and watch the glowing pulsing microphone button and Suggest-bar dot while speaking; tap the mic key again to stop."
           }
         ],
         rollbackHint: "Android blocks installing an older version over a newer one. To roll back, copy your look code (VM1-...) in Customize if you want to save your styling, uninstall Varamozhi Keyboard, then install the older APK.",
         historyUrl: "https://github.com/cibu/varamozhi/commits/main/downloads/VaramozhiIME.apk",
         previous: [
+          { version: "1.36.0", date: "2026-12-18", sha: "6eb8865", desc: "Uniform symbol-pane row counts with Malayalam Unicode block characters grouped together, renamed Customize > Layout tab grouping Suggest bar, Number row, and the globe switcher with the size sliders, phonetic Malayalam voice candidate recovery (such as ഭാഗമായി and പാകമായി) with context-LM ranking, and per-word voice candidates anchored on the final word" },
           { version: "1.35.0", date: "2026-12-18", sha: "a446831", desc: "Optional dedicated 123 number row (1 to 0, off by default), compacted 3-pane symbol layout with Malayalam digits promoted to pane 1, and smart deferred auto-spacing after picking a completed word" },
           { version: "1.34.0", date: "2026-12-18", sha: "66b801a", desc: "Quieter voice dictation (Android 13+ segmented sessions, longer silence timeouts, brief zero-permission stream muting), throbbing red record button on the active mic key and Suggest-bar dot, and refreshed 12-lesson in-app and web walkthroughs" },
           { version: "1.33.1", date: "2026-12-18", sha: "8716a06", desc: "Smooth 1.1s record-button blink pulse on the active voice mic key and Suggest-bar status dot during live dictation" },

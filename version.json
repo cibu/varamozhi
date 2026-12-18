@@ -3,11 +3,11 @@
   "updated": "2026-12-18",
   "platforms": {
     "android": {
-      "version": "1.36.0",
-      "versionCode": 62,
+      "version": "1.36.1",
+      "versionCode": 63,
       "url": "https://cibu.github.io/varamozhi/downloads/VaramozhiIME.apk",
       "updatePage": "https://cibu.github.io/varamozhi/update.html?p=android",
-      "summary": "Uniform symbol-pane row counts with Malayalam Unicode block characters consolidated together, consistent Customize > Layout tab (grouping Suggest bar, Number row, and the globe switcher alongside the size sliders), phonetic Malayalam voice candidate recovery (such as ഭാഗമായി <-> പാകമായി) with context LM ranking, and per-word voice candidates anchored on the final word with tap-any-word editing in the text box."
+      "summary": "Restores the glowing theme-accent pulsing mic button (warm gold/amber on the default Laterite and Ivory themes) and matching Suggest-bar status dot from v1.33.1 instead of the red record button during active voice dictation, while keeping the quieter voice dictation and v1.36.0 voice improvements."
     },
     "ios": {
       "version": "1.9.0",
