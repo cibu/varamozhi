@@ -331,30 +331,36 @@
     const RELEASES = {
       android: {
         name: "Android",
-        version: "1.29.0",
+        version: "1.30.0",
         primaryUrl: "downloads/VaramozhiIME.apk",
-        primaryLabel: "Download APK (v1.29.0)",
+        primaryLabel: "Download APK (v1.30.0)",
         installHint: "Open the downloaded APK and tap Update. Your settings stay intact. Typing, glide, transliteration, and built-in handwriting remain 100% offline with zero internet permission; microphone permission is asked only if you tap the mic key.",
         notes: [
           {
-            title: "Automatic word spacing in built-in handwriting",
-            text: "Committing a second handwritten word (such as എൻ്റെ followed by തന്നെ) now inserts a separating space automatically (എൻ്റെ തന്നെ), while keeping akshara-by-akshara writing (ഞാ + ൻ -> ഞാൻ, കേരള + ത്തിൽ -> കേരളത്തിൽ), combining vowel signs (ക + ◌ാ -> കാ), lone consonant + virama conjunct starts (ക് + ഷ -> ക്ഷ), and closing punctuation attached without a space. Tapping Backspace once removes both the inserted word and its auto-inserted leading space.",
-            tryIt: "Handwrite എൻ്റെ, then handwrite തന്നെ. It now commits as എൻ്റെ തന്നെ with a space between them; also write ഞാ followed by ൻ to confirm single-akshara composition still joins into ഞാൻ."
+            title: "Shared character language model for built-in handwriting",
+            text: "Built-in handwriting previously ranked individual stroke pieces with raw uniform CNN logits and dropped everything past the top 5, allowing obscure characters to crowd out common signs. It now shares the keyboard's 433,642-entry Malayalam 5-gram character language model across single-glyph, composed-akshara, and continuous decoding: archaic and rare glyphs (such as \u0D60, \u0D0C, \u0D61, \u0D29, \u0D79, \u0D3D, and uncommon ligatures) are pushed down, while split-vowel pieces (\u25CC\u0D46, \u25CC\u0D47, \u25CC\u0D3E, \u25CC\u0D57) are folded with compound vowel mass and preserved in a wider top-8 candidate set so two-part vowel signs like \u0D15\u0D4A, \u0D15\u0D4B, \u0D15\u0D48, and \u0D15\u0D57 survive into akshara assembly.",
+            tryIt: "Open the offline handwriting pad and draw \u25CC\u0D46, \u0D15, and \u25CC\u0D3E to write \u0D15\u0D4A (or \u25CC\u0D47, \u0D15, and \u25CC\u0D3E for \u0D15\u0D4B). Check that common glyphs stay at the front of the strip instead of archaic symbols or Malayalam digits."
           },
           {
-            title: "Auto-accept for multi-cluster handwritten words",
-            text: "Multi-cluster continuous handwriting previously divided scores by stroke-group count and applied an 0.84 softmax cutoff across all 24 beam candidates, which prevented most full words from auto-accepting even when the top choice clearly won. It now checks the pairwise score margin against the runner-up together with the lexicon and personal-word bonus, and trims the multi-stroke settle timer slightly from 1250ms to 1050ms. Clear words (such as എൻ്റെ, തന്നെ, and ഞാൻ) auto-accept automatically once you pause, while close ties, noisy scribbles, and lone pre-base vowel signs stay open for manual selection.",
-            tryIt: "Handwrite എൻ്റെ on the offline pad and lift your finger for about 1 second: it commits automatically without needing to tap the chip, and writing തന്നെ next does the same. Tap Backspace immediately if you want to reopen the full handwriting grid."
+            title: "Write longer words by overwriting or wrapping onto a second line",
+            text: "When writing a multi-grapheme word like \u0D2A\u0D31\u0D1E\u0D4D\u0D1E\u0D24\u0D4D without enough horizontal room, strokes written back over earlier ink or on a line below previously merged into one unreadable raster. Strokes are now grouped into sequential writing layers in arrival order: jumping back left onto earlier ink starts an overwrite layer (fading the earlier layer softly to about 18% opacity) and dropping down below the first line starts a new line layer (fading the line above to about 35%), while keeping stacked conjuncts (\u0D31\u0D4D\u0D31, \u0D7B\u0D4D\u0D31), upper-right chandrakkala (\u25CC\u0D4D), low trailing \u25CC\u0D41 loops, and quick left-side \u25CC\u0D46 additions together. Each layer is decoded cleanly and joined with the shared character LM and word scorer, and horizontal auto-pan now triggers earlier.",
+            tryIt: "Write \u0D2A\u0D31 across the pad, then write \u0D1E\u0D4D\u0D1E directly on top of \u0D2A (or on a fresh line below it) and continue with \u0D24\u0D4D. Earlier ink fades softly out of your way while remaining part of the recognized word."
           },
           {
-            title: "Tap any word in the message to show its alternate candidates",
-            text: "In addition to Backspace recovery on the immediately preceding word, Varamozhi now keeps an in-memory, per-field history of up to 128 committed words and multi-word voice phrases (from handwriting, glide typing, voice dictation, and tap suggestions, whether auto-accepted or chosen). Tapping anywhere on an earlier word (start, middle, or end) displays its saved alternates in the Suggest bar (with the expand arrow or pull-down opening the full grid). Picking an alternate replaces that exact word span in place without breaking surrounding text, and keeps the previous word in the list so you can tap again to switch back. The history stays strictly in memory and clears when you send or leave the field.",
-            tryIt: "Write two or three words using handwriting, glide, or voice (for example എൻ്റെ തന്നെ വീട്), then tap directly in the middle of the first word എൻ്റെ. Its saved alternate candidates appear in the Suggest bar; tap one to swap it in place, then tap it again to switch back."
+            title: "Inverted '+' and '..' prefixes, plus '+' sandhi toggle button",
+            text: "Sandhi and continuation markers are now swapped: already-glided sandhi attachments show a leading '+' (such as +\u0D24\u0D4D\u0D24\u0D3F\u0D7D and +\u0D7B\u0D4D\u0D31\u0D46), and the sandhi toggle button beside \u00D7 now displays '+' (toggling with the spacebar icon). Predicted continuations and autofill suffixes now show '..' (such as ..\u0D24\u0D4D\u0D24\u0D3F\u0D7D, ..\u0D1F\u0D4D\u0D1F\u0D3F\u0D7D, and ..\u0D28\u0D28\u0D4D\u0D24\u0D2A\u0D41\u0D30\u0D02), and only on longer prefixes; short 1- to 2-character or single-akshara prefixes (such as \u0D15, \u0D15\u0D47, \u0D2E\u0D32, and \u0D2A\u0D4D\u0D30) display the complete resulting word (for example \u0D15\u0D47\u0D30\u0D33\u0D02 or \u0D2E\u0D32\u0D2F\u0D3E\u0D33\u0D02) with no leading dots.",
+            tryIt: "Type \u0D15 or \u0D15\u0D47 and see full words without '..' in the Suggest bar. Then type \u0D15\u0D47\u0D30\u0D33\u0D02 or \u0D24\u0D3F\u0D30\u0D41\u0D35 to see ..\u0D24\u0D4D\u0D24\u0D3F\u0D7D and ..\u0D28\u0D28\u0D4D\u0D24\u0D2A\u0D41\u0D30\u0D02, and glide a suffix after a word to see '+' prefixes and the '+' toggle button beside \u00D7."
+          },
+          {
+            title: "Unified candidate list density and scrolling",
+            text: "The glide picker, space-prediction picker, and handwriting candidate views now share the same 36dp row height and 13.5dp text size as the Suggest bar. In handwriting, the top strip is now horizontally scrollable with edge fades, a bottom scroll indicator, an expand chevron (\u25BE), and pull-down expansion; expanding opens a vertically scrollable, zero-gap flow mosaic holding up to 32 candidates with a solid tray backdrop matching the glide picker.",
+            tryIt: "Write a multi-stroke word on the handwriting pad, swipe left and right across the top candidate strip, then pull the strip down (or tap \u25BE) and compare the row spacing with a glide suggestion pane and the Suggest bar."
           }
         ],
         rollbackHint: "Android blocks installing an older version over a newer one. To roll back, copy your look code (VM1-...) in Customize if you want to save your styling, uninstall Varamozhi Keyboard, then install the older APK.",
         historyUrl: "https://github.com/cibu/varamozhi/commits/main/downloads/VaramozhiIME.apk",
         previous: [
+          { version: "1.29.0", date: "2026-12-17", sha: "cf2ecce", desc: "Smart leading word spacing in built-in handwriting, pairwise-margin auto-accept for multi-cluster handwritten words (1050ms settle), and tap-any-word in-memory alternate lookup (up to 128 words/phrases per field)" },
           { version: "1.28.0", date: "2026-12-17", sha: "b25ab2b", desc: "Bottom-row 3-way cycle (? left of space, . right of space, mic beside Enter), universal eager Suggest-bar autofill (1- to 2-char prefixes, partial subword chunks, next words without trailing space, undimmed above voice overlay), and canonical ൻ്റ normalization for Google voice dictation" },
           { version: "1.27.0", date: "2026-12-17", sha: "60d132c", desc: "Offline quantized 6-gram WFST transliterator (VMT1, 1.69 MB gzipped, trained on 4.16M open pairs; +23.49% lit|Top-5 on Aksharantar test) plus Gboard Malayalam handwriting handoff (Android 14+) and upgraded continuous offline handwriting pad (up to 24 strokes, auto-pan, undo-last-stroke)" },
           { version: "1.26.0", date: "2026-12-17", sha: "6e1fa11", desc: "Continuous multi-word voice dictation (like Gboard, tap to pause/resume, Backspace/undo, 2-line partials, 1-col phrase rows, hold for single burst) and natural Manglish vocalic-r (ru -> ൃ) Suggest-bar fixes (last pre-WFST 6.35 MB APK)" },

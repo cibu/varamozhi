@@ -1,13 +1,13 @@
 {
   "schema": 1,
-  "updated": "2026-12-17",
+  "updated": "2026-12-18",
   "platforms": {
     "android": {
-      "version": "1.29.0",
-      "versionCode": 54,
+      "version": "1.30.0",
+      "versionCode": 55,
       "url": "https://cibu.github.io/varamozhi/downloads/VaramozhiIME.apk",
       "updatePage": "https://cibu.github.io/varamozhi/update.html?p=android",
-      "summary": "1) Smart word spacing in built-in handwriting: automatically inserts a space between completed words (such as എൻ്റെ + തന്നെ -> എൻ്റെ തന്നെ, ഞാൻ + കേ -> ഞാൻ കേ) while keeping akshara-by-akshara writing (ഞാ + ൻ -> ഞാൻ, കേരള + ത്തിൽ -> കേരളത്തിൽ), combining vowel signs, lone consonant + virama, and closing punctuation attached; one Backspace removes both the inserted word and its leading space. 2) Reliable auto-accept for multi-cluster handwritten words: replaces the diluted 24-way softmax cutoff with pairwise score margin plus lexicon/personal word bonus so clear words like എൻ്റെ, തന്നെ, and ഞാൻ auto-accept after a 1050ms settle pause while ambiguous ties and lone pre-base vowel signs stay open. 3) Tap any word in the buffer to swap its alternates: keeps an in-memory per-field history of up to 128 committed words and multi-word voice phrases (from handwriting, glide, voice, or tap suggestions, whether auto-accepted or chosen); tapping anywhere inside an earlier word (or at its start/end) shows its saved alternates in the Suggest bar for 1-tap in-place replacement (with pull-down grid support), retaining the original word so you can swap back, while Backspace recovery for the latest word continues to work. Cleared automatically on Send or leaving the field."
+      "summary": "1) Shared 5-gram character language model for built-in handwriting: wires the keyboard's 433,642-entry Malayalam character LM priors and transitions into single-glyph, akshara, and continuous decoding, suppressing archaic/rare glyphs (such as ൠ, ഌ, ൡ, ഩ, ൹, ഽ, and rare ligatures) while retaining split-vowel pieces (◌െ, ◌േ, ◌ാ, ◌ൗ) and widening top-K selection so two-part vowel signs like കൊ, കോ, കൈ, and കൗ compose reliably. 2) Multi-grapheme handwriting with overwrite and multi-line support: partitions strokes in arrival order into sequential writing layers so longer words like പറഞ്ഞത് can be continued by writing over earlier ink (which fades to ~18%) or on a second line below (which fades to ~35%), while preserving stacked conjuncts (റ്റ, ൻ്റ), upper-right chandrakkala (◌്), and low trailing ◌ു loops; also pans horizontally earlier. 3) Inverted sandhi and continuation signs: already-glided sandhi attachments now use '+' (e.g. +ത്തിൽ, +ൻ്റെ) and the sandhi toggle button beside × now displays '+', while predicted continuations and autofill use '..' (e.g. ..ത്തിൽ, ..ട്ടിൽ, ..നന്തപുരം) only for longer prefixes; short 1- to 2-character or single-akshara prefixes (such as ക, കേ, മല, പ്ര) display the full resulting word with no leading dots. 4) Unified candidate list density and scrolling: matches the 36dp row height and 13.5dp text density of the Suggest bar across glide, space-prediction, and handwriting candidate views, making the inline handwriting strip horizontally scrollable with pull-down expansion and the expanded handwriting pane (up to 32 candidates) a vertically scrollable zero-gap flow mosaic."
     },
     "ios": {
       "version": "1.9.0",
