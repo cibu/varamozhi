@@ -331,35 +331,41 @@
     const RELEASES = {
       android: {
         name: "Android",
-        version: "1.30.0",
+        version: "1.31.0",
         primaryUrl: "downloads/VaramozhiIME.apk",
-        primaryLabel: "Download APK (v1.30.0)",
-        installHint: "Open the downloaded APK and tap Update. Your settings stay intact. Typing, glide, transliteration, and built-in handwriting remain 100% offline with zero internet permission; microphone permission is asked only if you tap the mic key.",
+        primaryLabel: "Download APK (v1.31.0)",
+        installHint: "Open the downloaded APK and tap Update. Your settings stay intact. Typing, glide, and transliteration stay offline. New in v1.31.0: enhanced Malayalam handwriting uses Google ML Kit Digital Ink Recognition (subject to the ML Kit Terms of Service at https://developers.google.com/ml-kit/terms) and downloads a one-time ~10 MB Malayalam model pack on first use (adding internet, network state, and WorkManager background-download permissions), then runs on-device. Microphone permission is asked only if you tap the mic key.",
         notes: [
           {
-            title: "Shared character language model for built-in handwriting",
-            text: "Built-in handwriting previously ranked individual stroke pieces with raw uniform CNN logits and dropped everything past the top 5, allowing obscure characters to crowd out common signs. It now shares the keyboard's 433,642-entry Malayalam 5-gram character language model across single-glyph, composed-akshara, and continuous decoding: archaic and rare glyphs (such as \u0D60, \u0D0C, \u0D61, \u0D29, \u0D79, \u0D3D, and uncommon ligatures) are pushed down, while split-vowel pieces (\u25CC\u0D46, \u25CC\u0D47, \u25CC\u0D3E, \u25CC\u0D57) are folded with compound vowel mass and preserved in a wider top-8 candidate set so two-part vowel signs like \u0D15\u0D4A, \u0D15\u0D4B, \u0D15\u0D48, and \u0D15\u0D57 survive into akshara assembly.",
-            tryIt: "Open the offline handwriting pad and draw \u25CC\u0D46, \u0D15, and \u25CC\u0D3E to write \u0D15\u0D4A (or \u25CC\u0D47, \u0D15, and \u25CC\u0D3E for \u0D15\u0D4B). Check that common glyphs stay at the front of the strip instead of archaic symbols or Malayalam digits."
+            title: "ML Kit Malayalam handwriting with instant offline fallback",
+            text: "Integrates Google ML Kit Digital Ink Recognition (19.0.0) as the primary built-in handwriting recognizer, passing per-point stroke timestamps, preceding text context, and the writing pad dimensions. After a one-time ~10 MB download (with a status and tap-to-retry line in the Varamozhi app), recognition runs completely on-device. While downloading or offline, the built-in offline CNN (trained across 57 fonts including Bailey for traditional orthography) stays active immediately.",
+            tryIt: "Open the Varamozhi Keyboard app to check that 'Enhanced handwriting ready' appears (or wait a moment for the one-time ~10 MB download). Then glide from Space or any edge key and write a full word like പറഞ്ഞത് or എൻ്റെ."
           },
           {
-            title: "Write longer words by overwriting or wrapping onto a second line",
-            text: "When writing a multi-grapheme word like \u0D2A\u0D31\u0D1E\u0D4D\u0D1E\u0D24\u0D4D without enough horizontal room, strokes written back over earlier ink or on a line below previously merged into one unreadable raster. Strokes are now grouped into sequential writing layers in arrival order: jumping back left onto earlier ink starts an overwrite layer (fading the earlier layer softly to about 18% opacity) and dropping down below the first line starts a new line layer (fading the line above to about 35%), while keeping stacked conjuncts (\u0D31\u0D4D\u0D31, \u0D7B\u0D4D\u0D31), upper-right chandrakkala (\u25CC\u0D4D), low trailing \u25CC\u0D41 loops, and quick left-side \u25CC\u0D46 additions together. Each layer is decoded cleanly and joined with the shared character LM and word scorer, and horizontal auto-pan now triggers earlier.",
-            tryIt: "Write \u0D2A\u0D31 across the pad, then write \u0D1E\u0D4D\u0D1E directly on top of \u0D2A (or on a fresh line below it) and continue with \u0D24\u0D4D. Earlier ink fades softly out of your way while remaining part of the recognized word."
+            title: "Stationary handwriting pad with smooth time-based ink fade",
+            text: "Horizontal auto-panning has been removed because lifting your finger mid-cluster (such as between ൻ and subscript റ in ൻ്റ, or between the two strokes of പ്പ) shifted the paper left and misaligned the second stroke. The pad now stays completely still. Each completed stroke remains crisp for 350ms, then smoothly fades down to a soft ghost (about 15% opacity) by 1800ms, so older strokes move visually out of your way without moving under your pen.",
+            tryIt: "Draw ൻ and pause briefly before placing the subscript റ beneath it (or draw പ്പ). The paper stays put so the second stroke lands in the exact spot relative to the first, while earlier ink fades gently as you keep writing."
           },
           {
-            title: "Inverted '+' and '..' prefixes, plus '+' sandhi toggle button",
-            text: "Sandhi and continuation markers are now swapped: already-glided sandhi attachments show a leading '+' (such as +\u0D24\u0D4D\u0D24\u0D3F\u0D7D and +\u0D7B\u0D4D\u0D31\u0D46), and the sandhi toggle button beside \u00D7 now displays '+' (toggling with the spacebar icon). Predicted continuations and autofill suffixes now show '..' (such as ..\u0D24\u0D4D\u0D24\u0D3F\u0D7D, ..\u0D1F\u0D4D\u0D1F\u0D3F\u0D7D, and ..\u0D28\u0D28\u0D4D\u0D24\u0D2A\u0D41\u0D30\u0D02), and only on longer prefixes; short 1- to 2-character or single-akshara prefixes (such as \u0D15, \u0D15\u0D47, \u0D2E\u0D32, and \u0D2A\u0D4D\u0D30) display the complete resulting word (for example \u0D15\u0D47\u0D30\u0D33\u0D02 or \u0D2E\u0D32\u0D2F\u0D3E\u0D33\u0D02) with no leading dots.",
-            tryIt: "Type \u0D15 or \u0D15\u0D47 and see full words without '..' in the Suggest bar. Then type \u0D15\u0D47\u0D30\u0D33\u0D02 or \u0D24\u0D3F\u0D30\u0D41\u0D35 to see ..\u0D24\u0D4D\u0D24\u0D3F\u0D7D and ..\u0D28\u0D28\u0D4D\u0D24\u0D2A\u0D41\u0D30\u0D02, and glide a suffix after a word to see '+' prefixes and the '+' toggle button beside \u00D7."
+            title: "Modern-only Malayalam handwriting candidates",
+            text: "Both ML Kit and the built-in offline fallback now share a strict modern-Malayalam filter plus canonical ൻ്റ normalization. Archaic letters (ൠ, ഌ, ൡ, ഩ, ൿ, ൹, ഽ), Malayalam and ASCII digits (൦ to ൯, 0 to 9), Latin characters, punctuation, symbols, and ultra-rare offline ligatures are excluded so only everyday clusters used today (reformed, traditional, and in between) appear.",
+            tryIt: "Draw a circle on the handwriting pad and check that the candidate strip shows modern letters such as ഠ, ◌ം, റ, and ല instead of Malayalam digit ൦ or archaic symbols."
           },
           {
-            title: "Unified candidate list density and scrolling",
-            text: "The glide picker, space-prediction picker, and handwriting candidate views now share the same 36dp row height and 13.5dp text size as the Suggest bar. In handwriting, the top strip is now horizontally scrollable with edge fades, a bottom scroll indicator, an expand chevron (\u25BE), and pull-down expansion; expanding opens a vertically scrollable, zero-gap flow mosaic holding up to 32 candidates with a solid tray backdrop matching the glide picker.",
-            tryIt: "Write a multi-stroke word on the handwriting pad, swipe left and right across the top candidate strip, then pull the strip down (or tap \u25BE) and compare the row spacing with a glide suggestion pane and the Suggest bar."
+            title: "Quick '..L' Latin switch right after digits",
+            text: "Typing letters directly after an ASCII digit (such as 5L -> 5ൾ, 5l -> 5ൽ, 500ml -> 500മൾ, or 10kg -> 10ക്ഗ്) now tracks the trailing Latin keys and surfaces '..L' (or '..l', '..ml', '..kg') at #1 in the Suggest bar. Tapping it replaces only the trailing Malayalam letters with Latin while leaving the digit untouched and without polluting personal word learning.",
+            tryIt: "Type 5 then L (giving 5ൾ) and tap ..L in the Suggest bar to get 5L without switching keyboards. Try 500ml or 10kg as well."
+          },
+          {
+            title: "200,000-word vernacular Malayalam lexicon and subword LM",
+            text: "Doubles the glide and tap lexicon from 100,000 to 200,000 words (385,035 glide spellings and 607,087 character n-grams) and retrains the 4,096-piece / 400,000-entry subword 3-gram language model on a rebalanced open corpus (25% Wikipedia plus Leipzig News, AI4Bharat IndicCorpV2 CC0, OCR-filtered OPUS OpenSubtitles v2024, TED2020, Tatoeba, mlwikisource, and corpus-attested mlwiktionary + smc/mlmorph MIT lemmas), with stripped-chillu repair across 1.35M training tokens and relaxed completion cutoffs for 4+ and 5+ character prefixes. Held-out news glide accuracy rises from 81.0% to 82.0% top-1 and 91.9% to 94.6% top-12 (previously unseen news words jump from 57.9% to 71.9% top-12).",
+            tryIt: "Type appaap (അപ്പാപ്) or appaappa (അപ്പാപ്പ) and see ..പ്പൻ / ..ൻ (അപ്പാപ്പൻ) suggested at #1. Try other everyday words such as അമ്മാമ്മ, വല്യച്ഛൻ, ഉമ്മച്ചി, and ഇച്ചായൻ."
           }
         ],
         rollbackHint: "Android blocks installing an older version over a newer one. To roll back, copy your look code (VM1-...) in Customize if you want to save your styling, uninstall Varamozhi Keyboard, then install the older APK.",
         historyUrl: "https://github.com/cibu/varamozhi/commits/main/downloads/VaramozhiIME.apk",
         previous: [
+          { version: "1.30.0", date: "2026-12-18", sha: "34be028", desc: "Shared 5-gram character LM for offline handwriting, overwrite/multi-line writing layers, inverted '+' sandhi vs. '..' continuation prefixes, and unified 36dp candidate density (last zero-internet APK, 7.76 MiB)" },
           { version: "1.29.0", date: "2026-12-17", sha: "cf2ecce", desc: "Smart leading word spacing in built-in handwriting, pairwise-margin auto-accept for multi-cluster handwritten words (1050ms settle), and tap-any-word in-memory alternate lookup (up to 128 words/phrases per field)" },
           { version: "1.28.0", date: "2026-12-17", sha: "b25ab2b", desc: "Bottom-row 3-way cycle (? left of space, . right of space, mic beside Enter), universal eager Suggest-bar autofill (1- to 2-char prefixes, partial subword chunks, next words without trailing space, undimmed above voice overlay), and canonical ൻ്റ normalization for Google voice dictation" },
           { version: "1.27.0", date: "2026-12-17", sha: "60d132c", desc: "Offline quantized 6-gram WFST transliterator (VMT1, 1.69 MB gzipped, trained on 4.16M open pairs; +23.49% lit|Top-5 on Aksharantar test) plus Gboard Malayalam handwriting handoff (Android 14+) and upgraded continuous offline handwriting pad (up to 24 strokes, auto-pan, undo-last-stroke)" },
