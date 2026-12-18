@@ -331,40 +331,31 @@
     const RELEASES = {
       android: {
         name: "Android",
-        version: "1.31.0",
+        version: "1.32.0",
         primaryUrl: "downloads/VaramozhiIME.apk",
-        primaryLabel: "Download APK (v1.31.0)",
-        installHint: "Open the downloaded APK and tap Update. Your settings stay intact. Typing, glide, and transliteration stay offline. New in v1.31.0: enhanced Malayalam handwriting uses Google ML Kit Digital Ink Recognition (subject to the ML Kit Terms of Service at https://developers.google.com/ml-kit/terms) and downloads a one-time ~10 MB Malayalam model pack on first use (adding internet, network state, and WorkManager background-download permissions), then runs on-device. Microphone permission is asked only if you tap the mic key.",
+        primaryLabel: "Download APK (v1.32.0)",
+        installHint: "Open the downloaded APK and tap Update. Your settings stay intact. Typing, glide, and transliteration stay offline. Enhanced Malayalam handwriting uses Google ML Kit Digital Ink Recognition (subject to the ML Kit Terms of Service at https://developers.google.com/ml-kit/terms) and downloads a one-time ~10 MB Malayalam model pack on first use (using internet, network state, and WorkManager background-download permissions), then runs on-device. Microphone permission is asked only if you tap the mic key.",
         notes: [
           {
-            title: "ML Kit Malayalam handwriting with instant offline fallback",
-            text: "Integrates Google ML Kit Digital Ink Recognition (19.0.0) as the primary built-in handwriting recognizer, passing per-point stroke timestamps, preceding text context, and the writing pad dimensions. After a one-time ~10 MB download (with a status and tap-to-retry line in the Varamozhi app), recognition runs completely on-device. While downloading or offline, the built-in offline CNN (trained across 57 fonts including Bailey for traditional orthography) stays active immediately.",
-            tryIt: "Open the Varamozhi Keyboard app to check that 'Enhanced handwriting ready' appears (or wait a moment for the one-time ~10 MB download). Then glide from Space or any edge key and write a full word like പറഞ്ഞത് or എൻ്റെ."
+            title: "Two-zone Suggest bar for 1-tap word swaps",
+            text: "Right after an auto-accepted glide, handwriting, or voice commit, the Suggest bar now puts up to 2 subtly tinted Replace pills (with a small ⇄ cue on the first pill) to the left of a vertical divider, keeping your usual '..' continuations and next words immediately visible on the right. Whenever a Malayalam winner has an English spelling alternate (such as പ്രിൻ്റ് and print, or കമ്പ്യൂട്ടർ and computer), the Latin spelling is promoted to slot 0 so switching scripts takes 1 tap with no scrolling. Tapping a swap pill replaces the word in place with no trailing space and keeps the previous word ready to swap back; typing Space or gliding onward clears the Replace zone.",
+            tryIt: "Glide 'print' so it auto-accepts പ്രിൻ്റ്. Notice the ⇄ print pill on the left of the divider beside ..ൻ്റുകൾ and ..ൻ്റിൽ. Tap ⇄ print to switch to print in one tap, or tap ⇄ പ്രിൻ്റ് right after to switch back."
           },
           {
-            title: "Stationary handwriting pad with smooth time-based ink fade",
-            text: "Horizontal auto-panning has been removed because lifting your finger mid-cluster (such as between ൻ and subscript റ in ൻ്റ, or between the two strokes of പ്പ) shifted the paper left and misaligned the second stroke. The pad now stays completely still. Each completed stroke remains crisp for 350ms, then smoothly fades down to a soft ghost (about 15% opacity) by 1800ms, so older strokes move visually out of your way without moving under your pen.",
-            tryIt: "Draw ൻ and pause briefly before placing the subscript റ beneath it (or draw പ്പ). The paper stays put so the second stroke lands in the exact spot relative to the first, while earlier ink fades gently as you keep writing."
+            title: "Grouped ▾ pull-down pane and non-destructive peek",
+            text: "Tapping ▾ (or pulling down anywhere on the Suggest bar) splits the 36dp zero-gap candidate grid into two quiet labeled sections whenever alternates exist for the word at the cursor: 'Replace <word>' at the top (all runners-up, the opposite sandhi '+' or standalone mode, and any plausible handwriting choices from a start-anywhere stroke) and 'Continue' (or 'Next' for standalone next words) below. Opening ▾ and closing it with × without choosing an item is now a true no-op that never discards undo state.",
+            tryIt: "Glide 'print' to പ്രിൻ്റ്, tap ▾ to inspect both 'Replace പ്രിൻ്റ്' and 'Continue' (including deeper alternates and '+' sandhi forms), then tap ×. Your undo state stays intact."
           },
           {
-            title: "Modern-only Malayalam handwriting candidates",
-            text: "Both ML Kit and the built-in offline fallback now share a strict modern-Malayalam filter plus canonical ൻ്റ normalization. Archaic letters (ൠ, ഌ, ൡ, ഩ, ൿ, ൹, ഽ), Malayalam and ASCII digits (൦ to ൯, 0 to 9), Latin characters, punctuation, symbols, and ultra-rare offline ligatures are excluded so only everyday clusters used today (reformed, traditional, and in between) appear.",
-            tryIt: "Draw a circle on the handwriting pad and check that the candidate strip shows modern letters such as ഠ, ◌ം, റ, and ല instead of Malayalam digit ൦ or archaic symbols."
-          },
-          {
-            title: "Quick '..L' Latin switch right after digits",
-            text: "Typing letters directly after an ASCII digit (such as 5L -> 5ൾ, 5l -> 5ൽ, 500ml -> 500മൾ, or 10kg -> 10ക്ഗ്) now tracks the trailing Latin keys and surfaces '..L' (or '..l', '..ml', '..kg') at #1 in the Suggest bar. Tapping it replaces only the trailing Malayalam letters with Latin while leaving the digit untouched and without polluting personal word learning.",
-            tryIt: "Type 5 then L (giving 5ൾ) and tap ..L in the Suggest bar to get 5L without switching keyboards. Try 500ml or 10kg as well."
-          },
-          {
-            title: "200,000-word vernacular Malayalam lexicon and subword LM",
-            text: "Doubles the glide and tap lexicon from 100,000 to 200,000 words (385,035 glide spellings and 607,087 character n-grams) and retrains the 4,096-piece / 400,000-entry subword 3-gram language model on a rebalanced open corpus (25% Wikipedia plus Leipzig News, AI4Bharat IndicCorpV2 CC0, OCR-filtered OPUS OpenSubtitles v2024, TED2020, Tatoeba, mlwikisource, and corpus-attested mlwiktionary + smc/mlmorph MIT lemmas), with stripped-chillu repair across 1.35M training tokens and relaxed completion cutoffs for 4+ and 5+ character prefixes. Held-out news glide accuracy rises from 81.0% to 82.0% top-1 and 91.9% to 94.6% top-12 (previously unseen news words jump from 57.9% to 71.9% top-12).",
-            tryIt: "Type appaap (അപ്പാപ്) or appaappa (അപ്പാപ്പ) and see ..പ്പൻ / ..ൻ (അപ്പാപ്പൻ) suggested at #1. Try other everyday words such as അമ്മാമ്മ, വല്യച്ഛൻ, ഉമ്മച്ചി, and ഇച്ചായൻ."
+            title: "Predictable Backspace with brief Suggest-bar recovery",
+            text: "When the Suggest bar is enabled, tapping Backspace after an auto-accepted glide, handwriting, or voice word deletes the word cleanly and stays on the letter keys without popping open a full-keyboard picker. The deleted word and its alternatives remain briefly in the Suggest bar as tap-to-insert chips (expandable via ▾) until you tap one, type a key, glide again, move the cursor, or press Backspace a second time. When the Suggest bar is switched off in Customize, Backspace keeps reopening the full candidate picker so alternates stay reachable.",
+            tryIt: "Glide 'print' to പ്രിൻ്റ് and press Backspace once: പ്രിൻ്റ് disappears, the letter keys stay put, and പ്രിൻ്റ് / print sit in the Suggest bar ready to insert with one tap (even if you peeked at ▾ and tapped × first). Keep typing to dismiss them, or turn off the Suggest bar under Customize > Glide to verify Backspace still opens the full picker."
           }
         ],
         rollbackHint: "Android blocks installing an older version over a newer one. To roll back, copy your look code (VM1-...) in Customize if you want to save your styling, uninstall Varamozhi Keyboard, then install the older APK.",
         historyUrl: "https://github.com/cibu/varamozhi/commits/main/downloads/VaramozhiIME.apk",
         previous: [
+          { version: "1.31.0", date: "2026-12-18", sha: "7e99212", desc: "Google ML Kit Digital Ink Recognition Malayalam handwriting with instant offline fallback, stationary pad with 350ms to 1800ms ink fade, modern-only filter, '..L' Latin switch after digits, and 200,000-word vernacular lexicon + subword LM" },
           { version: "1.30.0", date: "2026-12-18", sha: "34be028", desc: "Shared 5-gram character LM for offline handwriting, overwrite/multi-line writing layers, inverted '+' sandhi vs. '..' continuation prefixes, and unified 36dp candidate density (last zero-internet APK, 7.76 MiB)" },
           { version: "1.29.0", date: "2026-12-17", sha: "cf2ecce", desc: "Smart leading word spacing in built-in handwriting, pairwise-margin auto-accept for multi-cluster handwritten words (1050ms settle), and tap-any-word in-memory alternate lookup (up to 128 words/phrases per field)" },
           { version: "1.28.0", date: "2026-12-17", sha: "b25ab2b", desc: "Bottom-row 3-way cycle (? left of space, . right of space, mic beside Enter), universal eager Suggest-bar autofill (1- to 2-char prefixes, partial subword chunks, next words without trailing space, undimmed above voice overlay), and canonical ൻ്റ normalization for Google voice dictation" },
