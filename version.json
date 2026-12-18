@@ -3,11 +3,11 @@
   "updated": "2026-12-18",
   "platforms": {
     "android": {
-      "version": "1.34.0",
-      "versionCode": 60,
+      "version": "1.35.0",
+      "versionCode": 61,
       "url": "https://cibu.github.io/varamozhi/downloads/VaramozhiIME.apk",
       "updatePage": "https://cibu.github.io/varamozhi/update.html?p=android",
-      "summary": "Quieter voice dictation (Android 13+ continuous segmented sessions, longer pause timeouts, and brief zero-permission stream muting around recognizer transitions), a clearer throbbing red record button on the active mic key and Suggest-bar dot, and refreshed 12-lesson interactive walkthroughs in both the app and web guide covering Suggest bar swaps, handwriting, voice typing, and edit/undo."
+      "summary": "Optional dedicated 123 number row (1 to 0) above the letters in Customize > Style (off by default), compacted 3 five-row symbol panes (#₹൧, ×α൹, é൰) with Malayalam digits promoted to pane 1, and smart deferred auto-spacing after selecting a completed word from the Suggest bar (or via glide, voice, or handwriting) when you start typing the next word."
     },
     "ios": {
       "version": "1.9.0",
