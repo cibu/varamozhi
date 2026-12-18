@@ -3,11 +3,11 @@
   "updated": "2026-12-18",
   "platforms": {
     "android": {
-      "version": "1.33.1",
-      "versionCode": 59,
+      "version": "1.34.0",
+      "versionCode": 60,
       "url": "https://cibu.github.io/varamozhi/downloads/VaramozhiIME.apk",
       "updatePage": "https://cibu.github.io/varamozhi/update.html?p=android",
-      "summary": "Cosmetic polish for voice typing: while voice is active, the glowing mic key (and the small status dot in the Suggest bar) now gently blink on a smooth 1.1s record-button pulse so it is immediately clear at a glance that the microphone is still listening, even during silence."
+      "summary": "Quieter voice dictation (Android 13+ continuous segmented sessions, longer pause timeouts, and brief zero-permission stream muting around recognizer transitions), a clearer throbbing red record button on the active mic key and Suggest-bar dot, and refreshed 12-lesson interactive walkthroughs in both the app and web guide covering Suggest bar swaps, handwriting, voice typing, and edit/undo."
     },
     "ios": {
       "version": "1.9.0",

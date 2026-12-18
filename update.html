@@ -331,20 +331,31 @@
     const RELEASES = {
       android: {
         name: "Android",
-        version: "1.33.1",
+        version: "1.34.0",
         primaryUrl: "downloads/VaramozhiIME.apk",
-        primaryLabel: "Download APK (v1.33.1)",
+        primaryLabel: "Download APK (v1.34.0)",
         installHint: "Open the downloaded APK and tap Update. Your settings stay intact. Typing, glide, and transliteration stay offline. Enhanced Malayalam handwriting uses Google ML Kit Digital Ink Recognition (subject to the ML Kit Terms of Service at https://developers.google.com/ml-kit/terms) and downloads a one-time ~10 MB Malayalam model pack on first use (using internet, network state, and WorkManager background-download permissions), then runs on-device. Microphone permission is asked only if you tap the mic key.",
         notes: [
           {
-            title: "Subtle record-button blink on the active mic key",
-            text: "While voice typing is active, the glowing mic key (its icon, tint, and outer halo) and the matching dot beside live partial text in the Suggest bar now gently pulse on a smooth 1.1s cycle, making it easy to notice at a glance that the microphone is listening even when the room is quiet. The animation stays steady during speech-level updates and stops immediately when voice finishes, encounters an error, or the keyboard closes.",
-            tryIt: "Tap the mic key and stay quiet for a second: watch the mic key and the small dot in the top strip blink gently like a record button, then tap the mic key again to stop."
+            title: "Throbbing red record button for active voice",
+            text: "While voice typing is active, the mic key now switches into a classic red record button (outer halo, crisp ring, and solid pulsing center dot on a faster 0.96s cycle) paired with a matching pulsing red dot in the Suggest bar, making active recording unmistakable against every theme and even during silence. Holding and dragging away to cancel switches to a muted look so cancel is distinct from recording.",
+            tryIt: "Tap the mic key in any chat: watch the mic turn into a throbbing red record button (and the top strip show a matching pulsing red dot), then tap the red button again to stop."
+          },
+          {
+            title: "Quieter voice dictation (fewer recognizer beeps)",
+            text: "Continuous dictation now uses Android 13+ segmented sessions to keep one open stream across pauses without restarting between phrases, raises continuous silence timeouts (5s complete, 2.5s possibly complete, 6s minimum), and applies brief, best-effort, zero-permission stream muting around start/stop/error transitions (guarded against fixed-volume, non-normal ringer, and Do Not Disturb policies with a 2.5s safety restore timer and synchronous restore on destroy). Because Android exposes no official SpeechRecognizer mute flag, some phones or Do Not Disturb states may still emit a faint system chime.",
+            tryIt: "Tap the mic key and dictate two short Malayalam phrases with a brief pause in between; both commit in sequence with fewer restart chimes while the red record button keeps throbbing."
+          },
+          {
+            title: "Updated 12-lesson in-app and web walkthroughs",
+            text: "The slow-motion interactive feature walkthrough in the Varamozhi Keyboard app and on the website guide expanded from 9 to 12 lessons in a wrapped 4x3 grid (zero scrolling). It adds Suggest bar swaps (including English script-mixing), continuous fading-ink handwriting, overlay-free voice dictation with the red record button, and single-character Backspace plus swipe-left word erase and Undo, shows the mic key on the setup preview, updates Settings to show all 5 tabs (12 themes, 50% height ceiling, 250% font size, Offline voice), and refreshes the web guide feature cards.",
+            tryIt: "Open the Varamozhi Keyboard app and tap the new Suggest bar, Handwrite, Voice, and Edit & undo pills directly above the live keyboard preview (or tap Typing guide at the bottom for the matching web guide)."
           }
         ],
         rollbackHint: "Android blocks installing an older version over a newer one. To roll back, copy your look code (VM1-...) in Customize if you want to save your styling, uninstall Varamozhi Keyboard, then install the older APK.",
         historyUrl: "https://github.com/cibu/varamozhi/commits/main/downloads/VaramozhiIME.apk",
         previous: [
+          { version: "1.33.1", date: "2026-12-18", sha: "8716a06", desc: "Smooth 1.1s record-button blink pulse on the active voice mic key and Suggest-bar status dot during live dictation" },
           { version: "1.33.0", date: "2026-12-18", sha: "1c2dba3", desc: "Richer voice candidates (colloquial Malayalam contractions like തുടങ്ങീട്ടാ, learned-word boosts, fuzzy neighbors, Android 13+ speech biasing) with always-commit into the Suggest bar and ▾ pane, overlay-free glowing mic key with live editing, Offline voice moved to Customize > Glide, single-character Backspace (swipe left to erase a word), and per-field ↶ Undo" },
           { version: "1.32.0", date: "2026-12-18", sha: "19292dd", desc: "Two-zone Suggest bar (up to 2 inline Replace pills with ⇄ cue, Latin swap promoted to slot 0), grouped ▾ pull-down pane (Replace / Continue / Next) with non-destructive × peek, and brief Suggest-bar recovery after whole-word Backspace" },
           { version: "1.31.0", date: "2026-12-18", sha: "7e99212", desc: "Google ML Kit Digital Ink Recognition Malayalam handwriting with instant offline fallback, stationary pad with 350ms to 1800ms ink fade, modern-only filter, '..L' Latin switch after digits, and 200,000-word vernacular lexicon + subword LM" },
@@ -412,6 +423,7 @@
         rollbackHint: "Uninstall the newer version from Windows Settings > Apps before running an older installer.",
         historyUrl: "https://github.com/cibu/varamozhi/commits/main/downloads/VaramozhiIME-Setup.exe",
         previous: [
+          { version: "1.33.1", date: "2026-12-18", sha: "8716a06", desc: "Smooth 1.1s record-button blink pulse on the active voice mic key and Suggest-bar status dot during live dictation" },
           { version: "1.3.3", date: "2026-12-15", sha: "510bb87", desc: "TED Notepad and browser chat composition fixes" },
           { version: "1.3.2", date: "2026-12-12", sha: "e730bc0", desc: "Mozhi ndt -> ൻഡ് and ndth -> ൻഢ് rule update" },
           { version: "1.3.1", date: "2026-12-12", sha: "cac0eda", desc: "Offline update check and refreshed typing guide" },
