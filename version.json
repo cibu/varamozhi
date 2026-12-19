@@ -3,11 +3,11 @@
   "updated": "2026-12-19",
   "platforms": {
     "android": {
-      "version": "1.39.0",
-      "versionCode": 68,
+      "version": "1.40.0",
+      "versionCode": 70,
       "url": "https://cibu.github.io/varamozhi/downloads/VaramozhiIME.apk",
       "updatePage": "https://cibu.github.io/varamozhi/update.html?p=android",
-      "summary": "Tapped English words are now entered as English (the, how are you) or in their usual Malayalam form (school becomes സ്കൂൾ), decided word by word from how common each reading is, the word before it and your own earlier choices; the other readings stay one tap away on the Suggest bar. Glided English words come first when they are by far the likeliest. The separate English mode is gone: the globe key only switches keyboards, and search boxes type Malayalam."
+      "summary": "Choose Auto, Mozhi or Natural Malayalam in Customize → Typing → Priority. Taps and glides keep alternative spellings available. More English glide choices and common Manglish spellings on Space."
     },
     "ios": {
       "version": "1.9.0",

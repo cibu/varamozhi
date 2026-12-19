@@ -322,7 +322,7 @@
     <main id="content"></main>
 
     <footer>
-      <span>100% offline keyboards with zero network permissions.</span>
+      <span>Typing and transliteration work offline.</span>
       <a href="./#guide">Open Varamozhi Guide</a>
     </footer>
   </div>
@@ -331,35 +331,36 @@
     const RELEASES = {
       android: {
         name: "Android",
-        version: "1.39.0",
+        version: "1.40.0",
         primaryUrl: "downloads/VaramozhiIME.apk",
-        primaryLabel: "Download APK (v1.39.0)",
+        primaryLabel: "Download APK (v1.40.0)",
         installHint: "Open the downloaded APK and tap Update. Your settings stay intact. Typing, glide, and transliteration stay offline. Enhanced Malayalam handwriting uses Google ML Kit Digital Ink Recognition (subject to the ML Kit Terms of Service at https://developers.google.com/ml-kit/terms) and downloads a one-time ~10 MB Malayalam model pack on first use (using internet, network state, and WorkManager background-download permissions), then runs on-device. Microphone permission is asked only if you tap the mic key.",
         notes: [
           {
-            title: "English or Malayalam, decided word by word",
-            text: "The letters you tap can be read three ways: as Mozhi (s-c-h-o-o-l is സ്ചൂൽ), as the English word (school), or as that English word in Malayalam letters (സ്കൂൾ). Until now Space always entered the Mozhi reading. Now, when the letters are an English word, the keyboard enters the likeliest of the three when the word ends with Space, a comma or full stop, or Enter. It weighs how common the word is in English and in Malayalam text, whether the same letters are a Malayalam word typed without Shift (pole is പോലെ, than is താൻ), the word before, capitals (PDF stays PDF), and what you chose before. After an English word the next one stays English. After a Malayalam word a loanword goes into Malayalam letters (ഒരു കോൾ); at the start of a sentence only when that is clearly the likelier (call me). While you type, the Suggest bar shows first the reading Space will enter, marked with a small space-bar sign, and then the other readings. After Space the other readings stay on the bar as ⇄ chips, one tap away. Words that are not English are not touched. A lone small i becomes I; a capital I alone stays ഈ, with ⇄ I beside it. A unit typed onto a number stays as typed (5km, 2pm). Needs the Suggest bar and Auto-accept, both on by default.",
-            tryIt: "Tap the, Space: the. Tap school, Space: സ്കൂൾ, with ⇄ സ്ചൂൽ and ⇄ school on the bar. Tap ente time: എൻ്റെ ടൈം. Tap how are you, or i will call you later: they stay English (I will call you later). Tap dont: don't."
+            title: "Choose how the keyboard reads a word",
+            text: "Open Customize → Typing → Priority, or hold 1#൧ and tap Typing. Auto adapts to the previous word and your choices. Mozhi follows the keys you tap. Natural Malayalam prefers the sound of the word, even for English. Other readings stay on the Suggest bar. A glide can still ask you to choose if the path is ambiguous.",
+            tryIt: "With Suggest bar and Auto-accept on, start a new sentence, tap replacing and press Space. Try it with each priority: Auto → replacing, Mozhi → രെപ്ലചിങ്, Natural Malayalam → റീപ്ലേസിംഗ്. Try njan too: Mozhi gives ഞൻ and Natural Malayalam gives ഞാൻ."
           },
           {
-            title: "It remembers what you choose",
-            text: "Tap another reading once, on the bar while typing or as a ⇄ chip after Space, and the same letters give that reading from then on. Each such choice also moves the keyboard a small step towards English letters or towards Malayalam letters in general, within fixed limits. Undo (↶) right after the keyboard changed a word keeps those letters as typed from then on. A sentence that starts with a word that is very common in Malayalam text starts in Malayalam letters (please call me back begins with പ്ലീസ്); tap ⇄ please and the rest of the sentence follows in English. All of this stays on the phone with your learned words and is cleared by Forget learned words. Nothing is remembered in private (incognito) boxes.",
-            tryIt: "Tap ok, Space: ഓക്കേ. Tap ⇄ ok. Tap ok again later: it stays ok. A word the keyboard does not know as English works the same way: tap jio, pick jio on the bar once, and from then on jio stays jio."
+            title: "More English choices on a glide",
+            text: "The keyboard now uses pauses in the letters you see while gliding. When words follow the same path and the gesture is unclear, the list keeps the close alternatives. The dictionary also includes more forms of common words.",
+            tryIt: "Glide typed, pausing briefly on y. If typed appears in the preview, look for it first. Without that pause, look for typed alongside topped and tipped. Glide to and look for too, or glide boring and switch between ബോറിംഗ് and boring."
           },
           {
-            title: "Glide English words too",
-            text: "A glided English word now comes first, and is entered by itself, when it is by far the likeliest reading (the, with, what, you) or when the text before is English already. Loanwords still come out in Malayalam letters first (സ്കൂൾ, then school), more firmly so after a Malayalam word. The English word list now rates the words of everyday chat (you, your, how, am, hi) as common as they are in messages; about 220 of them were ranked by hand.",
-            tryIt: "Glide w-i-t-h: with. Glide s-c-h-o-o-l: സ്കൂൾ, with school next to it. Tap my, Space, then glide s-c-h-o-o-l: school."
+            title: "Switch scripts after the word goes in",
+            text: "The Suggest bar keeps the natural Malayalam spelling, the English spelling and what the same keys give in Mozhi. Tap a replacement to change just that word.",
+            tryIt: "Glide replacing and look for റീപ്ലേസിംഗ് or റീപ്ലേസിങ്. Glide confusing and look for കൺഫ്യൂസിംഗ് and ചൊൻഫുസിങ്. Swipe the bar sideways to see more."
           },
           {
-            title: "No English mode any more",
-            text: "The keyboard no longer has an English mode. The globe key always goes to the next keyboard, or opens the list of keyboards, and search boxes (YouTube, Play Store) type Malayalam like any other box. English is chosen word by word instead. Passwords, numbers, web addresses and e-mail boxes still take letters as typed.",
-            tryIt: "Open the YouTube search box: the space bar says വരമൊഴി and Malayalam is typed."
+            title: "Common Manglish spellings on Space",
+            text: "With Suggest bar and Auto-accept on, Space can now take a common Malayalam word when the spelling and pronunciation agree. The keyboard leaves earlier words alone.",
+            tryIt: "Tap n-j-a-n, then Space. You should get ഞാൻ, with ഞൻ and njan available. Try veedu for വീട് and kandu for കണ്ടു."
           }
         ],
         rollbackHint: "Android blocks installing an older version over a newer one. To roll back, copy your look code (VM1-...) in Customize if you want to save your styling, uninstall Varamozhi Keyboard, then install the older APK.",
         historyUrl: "https://github.com/cibu/varamozhi/commits/main/downloads/VaramozhiIME.apk",
         previous: [
+          { version: "1.39.0", date: "2026-12-19", sha: "c583fa3", desc: "Choose between Mozhi, English, and English in Malayalam letters word by word. Remember personal spelling choices and keep Malayalam in search fields." },
           { version: "1.38.0", date: "2026-12-19", sha: "84aa214", desc: "Gliding the letters of a common English word offers that word in English letters as the third choice, after the two best Malayalam readings, for about 12,000 everyday words (a-s-k gives അക്ക്, ആക്, ask); the expanded ▾ suggestion list keeps the height of the keyboard with its Suggest bar" },
           { version: "1.37.0", date: "2026-12-19", sha: "ddc8e38", desc: "Explicit Mozhi 'a' prefix filtering for tap completions (ezhutha omits എഴുതി/എഴുത്ത്), productive modal/passive/past Malayalam verb morphology (..ണം, ..ണോ, ..ണമെന്ന്, ..ണമല്ലോ, ..ണില്ല) without bogus noun sandhi on verb stems, chillu-seam opening (ezhuthaN), 48-item suggestion pool, grouped '..ണ..' Suggest-bar chips ranked by combined probability mass with lossless drill-down, and prefix-locality clustering in the expanded ▾ list" },
           { version: "1.36.2", date: "2026-12-18", sha: "c5ffb17", desc: "Rearranged the 4 default symbol panes (number row off) to match the updated layout sheet: brackets, currencies, math, and rare Malayalam letters/vowels on ₹×ഌ; Malayalam digits, place numbers, fractions, ൹, and ൏ on ൧൹; Greek above accented Latin/IAST with archaic marks and dandas on αé" },
