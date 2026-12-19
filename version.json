@@ -3,11 +3,11 @@
   "updated": "2026-12-19",
   "platforms": {
     "android": {
-      "version": "1.37.0",
-      "versionCode": 65,
+      "version": "1.38.0",
+      "versionCode": 67,
       "url": "https://cibu.github.io/varamozhi/downloads/VaramozhiIME.apk",
       "updatePage": "https://cibu.github.io/varamozhi/update.html?p=android",
-      "summary": "Better Malayalam tap completions and easier-to-scan suggestions: typing an explicit trailing 'a' (such as ezhutha) now filters out conflicting vowel/virama continuations (like എഴുതി/എഴുത്ത്), adds productive modal/passive/past verb endings (such as ..ണം, ..ണോ, ..ണമെന്ന്, ..ണമല്ലോ, ..ണില്ല) without bogus noun case endings on verb stems, opens trailing chillus (ezhuthaN -> എഴുതൺ), expands the suggestion pool to 48, collapses dense prefix families in the 1-line Suggest bar into a single prominent '..ണ..' chip ranked by combined probability mass with lossless drill-down, and clusters shared-prefix siblings together inside the expanded ▾ list."
+      "summary": "Gliding the letters of a common English word (ask, the, with, don't, Monday) now offers that word in English letters as the third choice, after the two best Malayalam readings, for about 12,000 everyday words; Malayalam suggestions and auto-accept stay as they were. The expanded suggestion list (▾) now also keeps the same height as the keyboard with its Suggest bar."
     },
     "ios": {
       "version": "1.9.0",

@@ -331,35 +331,26 @@
     const RELEASES = {
       android: {
         name: "Android",
-        version: "1.37.0",
+        version: "1.38.0",
         primaryUrl: "downloads/VaramozhiIME.apk",
-        primaryLabel: "Download APK (v1.37.0)",
+        primaryLabel: "Download APK (v1.38.0)",
         installHint: "Open the downloaded APK and tap Update. Your settings stay intact. Typing, glide, and transliteration stay offline. Enhanced Malayalam handwriting uses Google ML Kit Digital Ink Recognition (subject to the ML Kit Terms of Service at https://developers.google.com/ml-kit/terms) and downloads a one-time ~10 MB Malayalam model pack on first use (using internet, network state, and WorkManager background-download permissions), then runs on-device. Microphone permission is asked only if you tap the mic key.",
         notes: [
           {
-            title: "Explicit Mozhi 'a' prefix matching for tap completions",
-            text: "When you type a trailing lowercase 'a' on a bare consonant (such as ezhutha -> എഴുത, kala -> കല, para -> പര), tap suggestions no longer fill the bar with conflicting vowel-sign or virama words (such as എഴുതി, എഴുത്ത്, കല്യാണം, or പരിശീലനം), keeping only continuations reachable from that 'a' (consonants, anusvara, and a+a/e/i/u signs ◌ാ, ◌േ, ◌ൈ, ◌ൗ). Typing the consonant without 'a' (ezhuth -> എഴുത്) continues to offer all vowel and conjunct forms.",
-            tryIt: "Type ezhutha and check that the bar stays on എഴുത- forms (..താൻ, ..പ്പെട്ട.., ..ണ.., ..താം) instead of ..തി and ..ത്ത്."
+            title: "Glide English words in English letters",
+            text: "Gliding the letters of a common English word now offers that word in English letters as the third choice, after the two best Malayalam readings. About 12,000 everyday English words are covered (ask, the, with, have, don't, Monday), not only the loanwords the keyboard already paired with Malayalam. When a Malayalam word enters by itself, the English word is the first swap chip (⇄) on the Suggest bar. The word is offered only when the glide follows its letters closely and it is at least as likely as the best Malayalam reading, so a very common Malayalam word on the same keys (പോലെ on p-o-l-e) brings no English with it. The Malayalam suggestions, their order and what enters by itself are unchanged, and endings glided onto a word (കേരളം, then i-l) keep attaching. The word list comes from the Android Open Source Project keyboard (Apache License 2.0).",
+            tryIt: "Glide a-s-k: the list shows അക്ക്, ആക്, ask. Glide w-i-t-h: വിത്ത് is entered and ⇄ with appears on the Suggest bar; tap it to switch. Glide i-t-s to get both it's and its."
           },
           {
-            title: "Productive verb endings, chillu-seam opening, and 48-item pool",
-            text: "Attested Malayalam verb stems (present/modal, past-tense, and transitive passives) now use productive verbal morphology instead of bogus noun case endings (such as എഴുതയിൽ or എഴുതകൾ), surfacing ..ണം, ..ണോ, ..ണമെന്ന്, ..ണമെന്ന, ..ണമെങ്കിൽ, ..ണമല്ലോ, ..ണേ, and ..ണില്ല even when rare modal forms sit outside the 200,000-word lexicon. Trailing chillus on unfinished stems also open automatically (ezhuthaN -> എഴുതൺ surfaces ..ണം/..ണോ/..ണമല്ലോ/..ണില്ല), subword 2-gram continuations keep attested forms like ണം, and the suggestion pool grows from 24 to 48.",
-            tryIt: "Type ezhutha, ezhuthaN, or ezhuthaNa and tap ▾ to see ..ണം, ..ണോ, ..ണമെന്ന്, ..ണമല്ലോ, and ..ണില്ല."
-          },
-          {
-            title: "Grouped '..ണ..' chips on the 1-line Suggest bar",
-            text: "When 6 or more continuations are available and 3 or more share a leading Malayalam cluster, the collapsed Suggest bar merges them into one slightly more prominent tinted chip with trailing continuation dots (such as ..ണ.., ..പ്പെട്ട.., ..ത്തി.., or ..നന്തപുര..), ranked by their combined probability mass. Tapping it inserts the shared prefix without adding a space and losslessly narrows the bar to its members; single-tap leaves stay unchanged.",
-            tryIt: "Type ezhutha, tap ..ണ.., and pick ..ണം, ..ണോ, ..ണില്ല, or ..മ.. -> ..മല്ലോ."
-          },
-          {
-            title: "Prefix-locality clustering in the expanded ▾ list",
-            text: "Opening the full chooser via ▾ or pull-down keeps all individual candidates visible and gently trades strict rank order to place siblings sharing a prefix in the same visual neighborhood (for example, keeping ..ണം, ..ണോ, ..ണമെന്ന, ..ണമെങ്കിൽ, ..ണമല്ലോ, ..ണമെന്ന്, ..ണേ, and ..ണില്ല side by side instead of scattered across rows). Replace and Continue/Next sections remain separate.",
-            tryIt: "Type ezhutha or paraya, then tap ▾ and scan the grouped ണ and പ്പെട്ട/പ്പെട blocks."
+            title: "Expanded ▾ suggestion list matches keyboard plus Suggest bar height",
+            text: "Opening the full candidate list with ▾ or by pulling down from a visible Suggest bar now keeps the exact same total window height as the keyboard with the Suggest bar (no downward height drop or layout jump), handing that extra strip height directly to the candidate rows so more suggestions fit before scrolling. Opening via Space-flick while the Suggest bar is hidden keeps the plain keyboard height.",
+            tryIt: "Type ezhutha, then tap ▾ and × back and forth; the top edge stays fixed and the expanded grid uses the full height."
           }
         ],
         rollbackHint: "Android blocks installing an older version over a newer one. To roll back, copy your look code (VM1-...) in Customize if you want to save your styling, uninstall Varamozhi Keyboard, then install the older APK.",
         historyUrl: "https://github.com/cibu/varamozhi/commits/main/downloads/VaramozhiIME.apk",
         previous: [
+          { version: "1.37.0", date: "2026-12-19", sha: "ddc8e38", desc: "Explicit Mozhi 'a' prefix filtering for tap completions (ezhutha omits എഴുതി/എഴുത്ത്), productive modal/passive/past Malayalam verb morphology (..ണം, ..ണോ, ..ണമെന്ന്, ..ണമല്ലോ, ..ണില്ല) without bogus noun sandhi on verb stems, chillu-seam opening (ezhuthaN), 48-item suggestion pool, grouped '..ണ..' Suggest-bar chips ranked by combined probability mass with lossless drill-down, and prefix-locality clustering in the expanded ▾ list" },
           { version: "1.36.2", date: "2026-12-18", sha: "c5ffb17", desc: "Rearranged the 4 default symbol panes (number row off) to match the updated layout sheet: brackets, currencies, math, and rare Malayalam letters/vowels on ₹×ഌ; Malayalam digits, place numbers, fractions, ൹, and ൏ on ൧൹; Greek above accented Latin/IAST with archaic marks and dandas on αé" },
           { version: "1.36.1", date: "2026-12-18", sha: "e322be3", desc: "Restored the glowing pulsing theme-accent microphone button and Suggest-bar status dot from v1.33.1 instead of the red record button during active voice dictation" },
           { version: "1.36.0", date: "2026-12-18", sha: "6eb8865", desc: "Uniform symbol-pane row counts with Malayalam Unicode block characters grouped together, renamed Customize > Layout tab grouping Suggest bar, Number row, and the globe switcher with the size sliders, phonetic Malayalam voice candidate recovery (such as ഭാഗമായി and പാകമായി) with context-LM ranking, and per-word voice candidates anchored on the final word" },
