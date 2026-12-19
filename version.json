@@ -1,13 +1,13 @@
 {
   "schema": 1,
-  "updated": "2026-12-18",
+  "updated": "2026-12-19",
   "platforms": {
     "android": {
-      "version": "1.36.2",
-      "versionCode": 64,
+      "version": "1.37.0",
+      "versionCode": 65,
       "url": "https://cibu.github.io/varamozhi/downloads/VaramozhiIME.apk",
       "updatePage": "https://cibu.github.io/varamozhi/update.html?p=android",
-      "summary": "Rearranged the 4 default symbol panes (number row off) to match the updated layout: brackets, currencies, math, and rare Malayalam letters/vowels paired on ₹×ഌ; Malayalam digits, place numbers, fractions, ൹, and ൏ together on ൧൹; Greek above accented Latin/IAST with archaic marks and dandas on αé (5-row number-row symbol panes are unchanged)."
+      "summary": "Better Malayalam tap completions and easier-to-scan suggestions: typing an explicit trailing 'a' (such as ezhutha) now filters out conflicting vowel/virama continuations (like എഴുതി/എഴുത്ത്), adds productive modal/passive/past verb endings (such as ..ണം, ..ണോ, ..ണമെന്ന്, ..ണമല്ലോ, ..ണില്ല) without bogus noun case endings on verb stems, opens trailing chillus (ezhuthaN -> എഴുതൺ), expands the suggestion pool to 48, collapses dense prefix families in the 1-line Suggest bar into a single prominent '..ണ..' chip ranked by combined probability mass with lossless drill-down, and clusters shared-prefix siblings together inside the expanded ▾ list."
     },
     "ios": {
       "version": "1.9.0",

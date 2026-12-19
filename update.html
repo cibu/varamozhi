@@ -331,20 +331,36 @@
     const RELEASES = {
       android: {
         name: "Android",
-        version: "1.36.2",
+        version: "1.37.0",
         primaryUrl: "downloads/VaramozhiIME.apk",
-        primaryLabel: "Download APK (v1.36.2)",
+        primaryLabel: "Download APK (v1.37.0)",
         installHint: "Open the downloaded APK and tap Update. Your settings stay intact. Typing, glide, and transliteration stay offline. Enhanced Malayalam handwriting uses Google ML Kit Digital Ink Recognition (subject to the ML Kit Terms of Service at https://developers.google.com/ml-kit/terms) and downloads a one-time ~10 MB Malayalam model pack on first use (using internet, network state, and WorkManager background-download permissions), then runs on-device. Microphone permission is asked only if you tap the mic key.",
         notes: [
           {
-            title: "Rearranged default 4-row symbol panes",
-            text: "Updated the 4 symbol panes used when the number row is off (115 primary keys total; the 3-pane number-row layout is unchanged). Pane 2 (₹×ഌ, 10/10/10) pairs brackets, currencies (₹ $ above € £), math/punctuation, and rare Malayalam letters/vowels (ൠ ◌ൄ ഌ ◌ൢ ൡ ◌ൣ). Pane 3 (൧൹, 10/10/8) gathers all Malayalam digits, place numbers (൰ to ൸), fractions (൘ to ൞), ൹, and ൏ together. Pane 4 (αé, 10/10/8) places Greek above accented Latin/IAST, followed by archaic marks (◌഼ on long press of ◌഻) and dandas (। ॥).",
-            tryIt: "Tap 1#൧ with the number row off and cycle ₹×ഌ -> ൧൹ -> αé."
+            title: "Explicit Mozhi 'a' prefix matching for tap completions",
+            text: "When you type a trailing lowercase 'a' on a bare consonant (such as ezhutha -> എഴുത, kala -> കല, para -> പര), tap suggestions no longer fill the bar with conflicting vowel-sign or virama words (such as എഴുതി, എഴുത്ത്, കല്യാണം, or പരിശീലനം), keeping only continuations reachable from that 'a' (consonants, anusvara, and a+a/e/i/u signs ◌ാ, ◌േ, ◌ൈ, ◌ൗ). Typing the consonant without 'a' (ezhuth -> എഴുത്) continues to offer all vowel and conjunct forms.",
+            tryIt: "Type ezhutha and check that the bar stays on എഴുത- forms (..താൻ, ..പ്പെട്ട.., ..ണ.., ..താം) instead of ..തി and ..ത്ത്."
+          },
+          {
+            title: "Productive verb endings, chillu-seam opening, and 48-item pool",
+            text: "Attested Malayalam verb stems (present/modal, past-tense, and transitive passives) now use productive verbal morphology instead of bogus noun case endings (such as എഴുതയിൽ or എഴുതകൾ), surfacing ..ണം, ..ണോ, ..ണമെന്ന്, ..ണമെന്ന, ..ണമെങ്കിൽ, ..ണമല്ലോ, ..ണേ, and ..ണില്ല even when rare modal forms sit outside the 200,000-word lexicon. Trailing chillus on unfinished stems also open automatically (ezhuthaN -> എഴുതൺ surfaces ..ണം/..ണോ/..ണമല്ലോ/..ണില്ല), subword 2-gram continuations keep attested forms like ണം, and the suggestion pool grows from 24 to 48.",
+            tryIt: "Type ezhutha, ezhuthaN, or ezhuthaNa and tap ▾ to see ..ണം, ..ണോ, ..ണമെന്ന്, ..ണമല്ലോ, and ..ണില്ല."
+          },
+          {
+            title: "Grouped '..ണ..' chips on the 1-line Suggest bar",
+            text: "When 6 or more continuations are available and 3 or more share a leading Malayalam cluster, the collapsed Suggest bar merges them into one slightly more prominent tinted chip with trailing continuation dots (such as ..ണ.., ..പ്പെട്ട.., ..ത്തി.., or ..നന്തപുര..), ranked by their combined probability mass. Tapping it inserts the shared prefix without adding a space and losslessly narrows the bar to its members; single-tap leaves stay unchanged.",
+            tryIt: "Type ezhutha, tap ..ണ.., and pick ..ണം, ..ണോ, ..ണില്ല, or ..മ.. -> ..മല്ലോ."
+          },
+          {
+            title: "Prefix-locality clustering in the expanded ▾ list",
+            text: "Opening the full chooser via ▾ or pull-down keeps all individual candidates visible and gently trades strict rank order to place siblings sharing a prefix in the same visual neighborhood (for example, keeping ..ണം, ..ണോ, ..ണമെന്ന, ..ണമെങ്കിൽ, ..ണമല്ലോ, ..ണമെന്ന്, ..ണേ, and ..ണില്ല side by side instead of scattered across rows). Replace and Continue/Next sections remain separate.",
+            tryIt: "Type ezhutha or paraya, then tap ▾ and scan the grouped ണ and പ്പെട്ട/പ്പെട blocks."
           }
         ],
         rollbackHint: "Android blocks installing an older version over a newer one. To roll back, copy your look code (VM1-...) in Customize if you want to save your styling, uninstall Varamozhi Keyboard, then install the older APK.",
         historyUrl: "https://github.com/cibu/varamozhi/commits/main/downloads/VaramozhiIME.apk",
         previous: [
+          { version: "1.36.2", date: "2026-12-18", sha: "c5ffb17", desc: "Rearranged the 4 default symbol panes (number row off) to match the updated layout sheet: brackets, currencies, math, and rare Malayalam letters/vowels on ₹×ഌ; Malayalam digits, place numbers, fractions, ൹, and ൏ on ൧൹; Greek above accented Latin/IAST with archaic marks and dandas on αé" },
           { version: "1.36.1", date: "2026-12-18", sha: "e322be3", desc: "Restored the glowing pulsing theme-accent microphone button and Suggest-bar status dot from v1.33.1 instead of the red record button during active voice dictation" },
           { version: "1.36.0", date: "2026-12-18", sha: "6eb8865", desc: "Uniform symbol-pane row counts with Malayalam Unicode block characters grouped together, renamed Customize > Layout tab grouping Suggest bar, Number row, and the globe switcher with the size sliders, phonetic Malayalam voice candidate recovery (such as ഭാഗമായി and പാകമായി) with context-LM ranking, and per-word voice candidates anchored on the final word" },
           { version: "1.35.0", date: "2026-12-18", sha: "a446831", desc: "Optional dedicated 123 number row (1 to 0, off by default), compacted 3-pane symbol layout with Malayalam digits promoted to pane 1, and smart deferred auto-spacing after picking a completed word" },
