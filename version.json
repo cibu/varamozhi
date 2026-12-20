@@ -1,13 +1,13 @@
 {
   "schema": 1,
-  "updated": "2026-12-19",
+  "updated": "2026-12-20",
   "platforms": {
     "android": {
-      "version": "1.40.0",
-      "versionCode": 70,
+      "version": "1.41.0",
+      "versionCode": 71,
       "url": "https://cibu.github.io/varamozhi/downloads/VaramozhiIME.apk",
       "updatePage": "https://cibu.github.io/varamozhi/update.html?p=android",
-      "summary": "Choose Auto, Mozhi or Natural Malayalam in Customize → Typing → Priority. Taps and glides keep alternative spellings available. More English glide choices and common Manglish spellings on Space."
+      "summary": "Glide and tap 9,538 more derived and compound English words (downloadable, readable, editable, reinstall), derive natural Malayalam spellings across common suffixes including able (ഏബിൾ, ഡൗൺലോഡബിൾ / ഡൗൺലോഡേബിൾ), and join two-part words automatically or via a one-tap + chip without deleting a space."
     },
     "ios": {
       "version": "1.9.0",
