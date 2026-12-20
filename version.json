@@ -3,11 +3,11 @@
   "updated": "2026-12-20",
   "platforms": {
     "android": {
-      "version": "1.45.0",
-      "versionCode": 75,
+      "version": "1.45.1",
+      "versionCode": 76,
       "url": "https://cibu.github.io/varamozhi/downloads/VaramozhiIME.apk",
       "updatePage": "https://cibu.github.io/varamozhi/update.html?p=android",
-      "summary": "Context-aware Latin-first touch typing in English runs and English-leaning apps/fields (app drawers, Maps, Play Store, Settings, Contacts, and filter/search boxes) while keeping the spacebar as വരമൊഴി and instant Malayalam in chats and after Malayalam; zero-permission EditorInfo app/field prior plus gentle private per-app learning (split by search vs. text); and in-place mid-word Latin editing (so editing this house -> th + at gives that house directly instead of thഅറ്റ്, with whole-word English suggestions and a one-tap Malayalam suffix chip)."
+      "summary": "Fixes Pixel app picker / wrapping search bars still starting in Malayalam (TYPE_TEXT_FLAG_MULTI_LINE and IME_FLAG_NO_ENTER_ACTION no longer disqualify launchers, Google App search, Settings search, or other wrapping search bars from starting in Latin-first mode), adds app/phone search hint and Settings/intent-resolver coverage, and refreshes the active field prior in onStartInputView and on first tap."
     },
     "ios": {
       "version": "1.9.0",
