@@ -3,11 +3,11 @@
   "updated": "2026-12-20",
   "platforms": {
     "android": {
-      "version": "1.43.0",
-      "versionCode": 73,
+      "version": "1.44.0",
+      "versionCode": 74,
       "url": "https://cibu.github.io/varamozhi/downloads/VaramozhiIME.apk",
       "updatePage": "https://cibu.github.io/varamozhi/update.html?p=android",
-      "summary": "Seamless bilingual Malayalam and English with no mode switch: English prefix auto-complete, spell correction, 35,000-bigram next-word predictions, cross-sentence English context, safe Latin sentence-start capitalization, personal English learning in My words, bilingual ML Kit handwriting (Malayalam and English), and automatic bilingual voice dictation (Android 14+ language switch plus context-aware locale on older Android)."
+      "summary": "English voice dictation no longer comes back spelled in Malayalam: automatically enables Android on-device recognition when installed so system language switching and auto-punctuation actually run (with seamless online fallback), adds an offline phonetic English recovery fallback when online Malayalam transcribes English phrases (such as വേർ ആർ യു ഗോയിങ് -> Where are you going?) with one-tap swap back to Malayalam, adds text-based punctuation and sentence-start capitalization when the OS omits punctuation (plus spoken punctuation commands), and adds a subtle on-device speech pack status line in the Varamozhi app."
     },
     "ios": {
       "version": "1.9.0",
