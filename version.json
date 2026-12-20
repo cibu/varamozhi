@@ -3,11 +3,11 @@
   "updated": "2026-12-20",
   "platforms": {
     "android": {
-      "version": "1.44.0",
-      "versionCode": 74,
+      "version": "1.45.0",
+      "versionCode": 75,
       "url": "https://cibu.github.io/varamozhi/downloads/VaramozhiIME.apk",
       "updatePage": "https://cibu.github.io/varamozhi/update.html?p=android",
-      "summary": "English voice dictation no longer comes back spelled in Malayalam: automatically enables Android on-device recognition when installed so system language switching and auto-punctuation actually run (with seamless online fallback), adds an offline phonetic English recovery fallback when online Malayalam transcribes English phrases (such as വേർ ആർ യു ഗോയിങ് -> Where are you going?) with one-tap swap back to Malayalam, adds text-based punctuation and sentence-start capitalization when the OS omits punctuation (plus spoken punctuation commands), and adds a subtle on-device speech pack status line in the Varamozhi app."
+      "summary": "Context-aware Latin-first touch typing in English runs and English-leaning apps/fields (app drawers, Maps, Play Store, Settings, Contacts, and filter/search boxes) while keeping the spacebar as വരമൊഴി and instant Malayalam in chats and after Malayalam; zero-permission EditorInfo app/field prior plus gentle private per-app learning (split by search vs. text); and in-place mid-word Latin editing (so editing this house -> th + at gives that house directly instead of thഅറ്റ്, with whole-word English suggestions and a one-tap Malayalam suffix chip)."
     },
     "ios": {
       "version": "1.9.0",
