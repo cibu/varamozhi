@@ -3,11 +3,11 @@
   "updated": "2026-12-20",
   "platforms": {
     "android": {
-      "version": "1.46.0",
-      "versionCode": 77,
+      "version": "1.46.1",
+      "versionCode": 78,
       "url": "https://cibu.github.io/varamozhi/downloads/VaramozhiIME.apk",
       "updatePage": "https://cibu.github.io/varamozhi/update.html?p=android",
-      "summary": "Expands the built-in English wordlist from 24,478 to 27,039 words (adding 2,173 standalone 7+ letter words down to f = 90 and 388 strict backward inflection stems down to f = 80, such as nutrient, symptom, sibling, and antibiotic), normalizes the offline WFST transliteration gate for fixed boundary overhead so stems like nutrient, recipient, and quotient surface their Malayalam readings (while upgrading weak vocalic-r duplicates like hruswam -> ഹൃസ്വം), upgrades the akshara equalizer with long-press-to-tune (Tune | Forget | × on learned chips), a distinct-anchor switcher row, and live composing-text preview with a docked checkmark (keeping local preview when sandhi deletes prior characters), and refreshes the animated in-app feature reel from 12 to 15 lessons."
+      "summary": "Makes long-press equalizer predictable across every Malayalam word candidate (glide list, Suggest bar, and expanded Suggest list, plus 1-akshara words, long words up to 16 aksharas, and syllables with anusvara, virama, vocalic-r, diphthongs, or close consonants such as ഹൃസ്വം, ദൃശ്യം, സൗഹൃദം, and ടൈപ്പ്; only Latin words and .. prefix folders stay untouched), and hides the competing handwriting candidate strip and pencil edit button while inside equalizer mode."
     },
     "ios": {
       "version": "1.9.0",
