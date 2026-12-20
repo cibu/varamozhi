@@ -331,35 +331,36 @@
     const RELEASES = {
       android: {
         name: "Android",
-        version: "1.42.0",
+        version: "1.43.0",
         primaryUrl: "downloads/VaramozhiIME.apk",
-        primaryLabel: "Download APK (v1.42.0)",
-        installHint: "Open the downloaded APK and tap Update. Your settings stay intact. Typing, glide, and transliteration stay offline. Enhanced Malayalam handwriting uses Google ML Kit Digital Ink Recognition (subject to the ML Kit Terms of Service at https://developers.google.com/ml-kit/terms) and downloads a one-time ~10 MB Malayalam model pack on first use (using internet, network state, and WorkManager background-download permissions), then runs on-device. Microphone permission is asked only if you tap the mic key.",
+        primaryLabel: "Download APK (v1.43.0)",
+        installHint: "Open the downloaded APK and tap Update. Your settings stay intact. Typing, glide, English auto-complete, spell correction, and transliteration stay offline. Enhanced bilingual handwriting uses Google ML Kit Digital Ink Recognition (subject to the ML Kit Terms of Service at https://developers.google.com/ml-kit/terms) and downloads one-time Malayalam (~10 MB) and English (~13 MB) model packs on first use (using internet, network state, and WorkManager background-download permissions), then runs on-device. Microphone permission is asked only if you tap the mic key.",
         notes: [
           {
-            title: "Prefix-tree folding and tail re-decoding for long glides",
-            text: "When a glide produces a long list of similar Malayalam candidates (12 or more), the top 4 whole words stay directly tappable on row 1 while the rest fold into akshara-aligned .. groups at real branching points (never stranding vowel signs or virama). Tapping a group drills down inside the picker without committing partial text until you tap a finished word, and re-decodes the remaining tail of your stroke with that prefix locked so pruned words come back.",
-            tryIt: "Glide parayane to see പറയണേ, പറയാനേ, പറയണ്ടേ and പറയനെ on top, with പറയ.., പറയാ.., പര.. and പാ.. underneath. Tap പറയ.. to see ..ണേ, ..നെ, ..നേ and ..ൻ്റെ, or tap ← to go back."
+            title: "English auto-complete, spell correction, and next-word predictions",
+            text: "Type and glide English alongside Malayalam with no mode switch. The Suggest bar now offers English prefix completions (such as tomor -> tomorrow), typo fixes (such as recieve -> receive, definately -> definitely, tommorow -> tomorrow, and teh -> the after an English word) using keyboard-aware spelling distance while leaving shiftless Malayalam words untouched, and next-word predictions powered by 35,000 offline English bigrams (such as thank -> you, how -> are, good -> morning) plus your own learned pairs. Tapping a misspelled English word in the text box brings up replacements, and 15 more everyday contractions (we've, we'll, you've, you'll, they've, where's, etc.) plus explicit apostrophe typing (don' + t) and contraction peers (its / it's) are included.",
+            tryIt: "Type see you tomor to see tomorrow on the bar, try recieve or tommorow, or pause after thank, how, or good to see next-word suggestions."
           },
           {
-            title: "Akshara-level slot switcher for tricky spellings",
-            text: "When a glide has multiple ambiguous aksharas, a compact three-column slot icon appears beside × in the candidate picker. Tapping it splits the word into side-by-side akshara columns with observed options plus direct vowel-length and close-consonant partners (ര / റ, ന / ണ, ല / ള, ൻ / ൺ, ൽ / ൾ), so you can flip just one syllable instead of scanning dozens of combinations. Tap the accented top bar with ✓ to insert the assembled word.",
-            tryIt: "Glide parayane or chirapunji, tap the three-column button beside ×, tap individual aksharas to build പറയണേ or ചിറാപുഞ്ചി, then tap the top preview bar to insert."
+            title: "Smoother multi-sentence English, glide, and auto-capitalization",
+            text: "A gentle cross-sentence lean carries across full stops and line breaks after an English sentence of two or more words (so I, See, Please, and Good stay in English in the next sentence) and drops back to zero the moment you write a Malayalam word. Sentence-start auto-capitalization capitalizes the first letter of committed English words without toggling Shift, so Mozhi letters like ത, ന, and ട are never altered. After an English word, gliding also uses English bigrams to favor likely next words and accepts clear English winners faster without opening the picker.",
+            tryIt: "Write I will be there soon. followed by see you tomorrow (or I am waiting) to stay smoothly in English, then write ഞാൻ വരാം to switch straight back to Malayalam."
           },
           {
-            title: "Better Malayalam modal verbs, infinitives, and canonical chillu ൽ",
-            text: "Colloquial modal verb forms built from known ണം verb stems (such as പറയണല്ലോ, പറയണില്ല, എഴുതണേ, ചെയ്യണേ and പറയണമെങ്കിൽ) now score during glide, bogus noun case endings on ാൻ verb infinitives (such as പറയാനെ and പറയാൻ്റെ) are skipped, and canonical atomic chillu ൽ beats broken legacy trailing ല് entries in the lexicon while keeping genuine words like നാല്, പാല് and കല്ല് intact. Long out-of-lexicon glides (such as chirapunji -> ചിറാപുഞ്ചി) also run a wider prefix-anchored pass.",
-            tryIt: "Glide parayanallo (പറയണല്ലോ), parayanila (പറയണില്ല), ezhuthane (എഴുതണേ), parayanamenkil (പറയണമെങ്കിൽ) and chirapunji (ചിറാപുഞ്ചി)."
+            title: "Bilingual handwriting and automatic voice dictation",
+            text: "Enhanced ML Kit handwriting now runs Malayalam and English (en-IN) recognizers in parallel on the same pad and combines stroke geometry (loops and smooth curves vs. straight stems, dots, and crossbars), within-model confidence gaps, dictionary matches, and surrounding text context without comparing raw cross-model scores. Ambiguous single strokes (such as o vs. ഠ) show both scripts side by side without auto-accepting. On Android 14 and newer, voice dictation enables Android's automatic Malayalam / English language switching (falling back safely if a secondary speech pack is missing); on older Android versions, dictation automatically picks its starting language from the surrounding text and adapts between utterances. Latin voice words now skip Malayalam suffix and phonetic expansions.",
+            tryIt: "Drag inward from Space or Shift to open the handwriting pad and write hello or അമ്മ without switching modes, or tap the mic key and speak after an English or Malayalam sentence."
           },
           {
-            title: "Edit, forget, export and import your learned words",
-            text: "Three ways to manage what the keyboard remembers: (1) long-press any learned word chip on the Suggest bar or candidate picker and tap Forget to erase it on the spot (also removing word pairs referencing it); (2) open My words from the app home screen or Customize → Typing → Words to search, sort (Recent, Most used, A to Z), add, edit or delete learned words and saved spelling choices with undo, plus separate resets for words vs. touch and handwriting calibration; (3) export and import a clean UTF-8 TSV file via Android's file picker with no extra storage permission, choosing Merge or Replace.",
-            tryIt: "Open Varamozhi Keyboard → My words (or long-press 1#൧ → Typing → Words) to browse, edit, export or import a TSV file, or long-press a learned suggestion in the Suggest bar to forget it."
+            title: "Learned English words in My words and TSV export",
+            text: "English words you type, glide, handwrite, or dictate (such as names and app terms like Jetski or Kochi) are now learned locally in a separate file (keeping Malayalam VMP2 data untouched), keeping their capitalization, boosting autocomplete and glide, protecting them from auto-correction, and appearing inside My words alongside Malayalam words for search, add, edit, delete, long-press Forget, and UTF-8 TSV export/import.",
+            tryIt: "Open Varamozhi Keyboard → My words to view, add, or export both Malayalam and English words, or long-press a learned English suggestion to forget it."
           }
         ],
         rollbackHint: "Android blocks installing an older version over a newer one. To roll back, copy your look code (VM1-...) in Customize if you want to save your styling, uninstall Varamozhi Keyboard, then install the older APK.",
         historyUrl: "https://github.com/cibu/varamozhi/commits/main/downloads/VaramozhiIME.apk",
         previous: [
+          { version: "1.42.0", date: "2026-12-20", sha: "e2fba6e", desc: "Adaptive branching-point prefix-tree folding (top 4 whole words pinned plus .. groups and two-stage tail re-decoding), akshara-level slot switcher beside ×, colloquial modal verb and canonical chillu ൽ glide scoring (പറയണല്ലോ, പറയണില്ല, എഴുതണേ, പറയണമെങ്കിൽ, chirapunji -> ചിറാപുഞ്ചി), and three-layer learned vocabulary editing (long-press Forget, My words with split resets, and UTF-8 TSV export/import)." },
           { version: "1.41.0", date: "2026-12-20", sha: "57fbc61", desc: "Expanded the built-in English word list from 14,924 to 24,462 derived and compound entries (downloadable, readable, editable, reinstall), added natural Malayalam suffix derivations including able (ഏബിൾ, ഡൗൺലോഡബിൾ / ഡൗൺലോഡേബിൾ), and joined two-part words automatically or via a one-tap + chip without deleting a space." },
           { version: "1.40.0", date: "2026-12-19", sha: "79670ef", desc: "Camera-inspired typing priority modes (Auto, Mozhi, Natural Malayalam) in Customize → Typing → Priority with optional backward-compatible VM1 look-code bits, pronunciation hints for 82 short English words, and shared reading families across taps and glides." },
           { version: "1.39.0", date: "2026-12-19", sha: "c583fa3", desc: "Choose between Mozhi, English, and English in Malayalam letters word by word. Remember personal spelling choices and keep Malayalam in search fields." },

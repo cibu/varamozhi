@@ -3,11 +3,11 @@
   "updated": "2026-12-20",
   "platforms": {
     "android": {
-      "version": "1.42.0",
-      "versionCode": 72,
+      "version": "1.43.0",
+      "versionCode": 73,
       "url": "https://cibu.github.io/varamozhi/downloads/VaramozhiIME.apk",
       "updatePage": "https://cibu.github.io/varamozhi/update.html?p=android",
-      "summary": "Adaptive prefix-tree folding (top 4 whole words pinned plus branching .. groups with two-stage tail re-decoding) and an akshara-level slot switcher for long glides, stronger modal and chillu ranking (പറയണല്ലോ, പറയണില്ല, എഴുതണേ, പറയണമെങ്കിൽ), and three-layer learned vocabulary editing (long-press Forget, My words screen with split resets, and TSV export/import)."
+      "summary": "Seamless bilingual Malayalam and English with no mode switch: English prefix auto-complete, spell correction, 35,000-bigram next-word predictions, cross-sentence English context, safe Latin sentence-start capitalization, personal English learning in My words, bilingual ML Kit handwriting (Malayalam and English), and automatic bilingual voice dictation (Android 14+ language switch plus context-aware locale on older Android)."
     },
     "ios": {
       "version": "1.9.0",
