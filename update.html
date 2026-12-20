@@ -331,20 +331,36 @@
     const RELEASES = {
       android: {
         name: "Android",
-        version: "1.45.1",
+        version: "1.46.0",
         primaryUrl: "downloads/VaramozhiIME.apk",
-        primaryLabel: "Download APK (v1.45.1)",
+        primaryLabel: "Download APK (v1.46.0)",
         installHint: "Open the downloaded APK and tap Update. Your settings stay intact. Typing, glide, English auto-complete, spell correction, and transliteration stay offline. Enhanced bilingual handwriting uses Google ML Kit Digital Ink Recognition (subject to the ML Kit Terms of Service at https://developers.google.com/ml-kit/terms) and downloads one-time Malayalam (~10 MB) and English (~13 MB) model packs on first use (using internet, network state, and WorkManager background-download permissions), then runs on-device. Microphone permission is asked only if you tap the mic key; on Android 13 and newer, installed on-device speech packs unlock system language switching and punctuation, otherwise online recognition is used with built-in offline English recovery.",
         notes: [
           {
-            title: "Pixel app picker and wrapping search bars now start in Latin",
-            text: "Modern Android wrapping search bars (such as Pixel Launcher's app drawer search and the Google App search bar) can set the multi-line text flag so long queries wrap, which also causes Android's TextView to set IME_FLAG_NO_ENTER_ACTION while keeping IME_ACTION_SEARCH in the action bits. In v1.45.0, both flags caused those boxes to be treated as neutral chat fields and start in Malayalam (for example, s -> സ്). Launchers and strict English search/filter apps are now only treated as chat if an explicit message variation or Send action is set (launchers always start strict Latin-first in their search bucket), and IME_ACTION_SEARCH / IME_ACTION_GO are read directly without being masked by IME_FLAG_NO_ENTER_ACTION. Also added coverage for Settings search (settings.intelligence), Android's app chooser (intentresolver), Quick Search Box apps, and explicit app/phone search hints (such as \"Search apps\" or \"Search your phone\"), and refreshed the field classification in onStartInputView and on first tap.",
-            tryIt: "Swipe up into Pixel's app drawer and tap s to get s directly (instead of സ്), while WhatsApp chat still starts in instant Malayalam."
+            title: "Broader English glide vocabulary (backward stems and 7+ letter words)",
+            text: "Previously the wordlist only expanded forward from common stems to inflections, so words like nutrient, symptom, sibling, and circumstance were dropped even when nutrients, symptoms, siblings, and circumstances were included. The generator now adds 388 strict backward inflection stems (down to frequency 80) and 2,173 standalone 7+ letter lowercase words (down to frequency 90, such as antibiotic, transient, quotient, and nuisance), growing the list from 24,478 to 27,039 words with 0 words removed and 0.00 percentage points change across all Malayalam tap accuracy rows.",
+            tryIt: "Glide nutrient, symptom, sibling, or antibiotic in Malayalam mode to see the English spelling right away."
+          },
+          {
+            title: "Richer Malayalam transliterations for tapped and glided stems",
+            text: "The offline transliterator previously divided total word cost by raw letter count, penalizing shorter stems because of fixed start and end boundary cost (dropping nutrient at 8 letters while admitting nutrients at 9). Normalizing by length plus 1.5 characters admits clean Malayalam readings for stems such as nutrient (ന്യൂട്രിൻ്റ്, ന്യൂട്രിയൻ്റ്, ന്യൂട്രിയെൻ്റ്), recipient, transient, and quotient, with a gentle subword-LM tie-break on tap. Vocalic-r repair also now upgrades a weaker duplicate rather than skipping it (keeping hruswam -> ഹൃസ്വം).",
+            tryIt: "Tap nutrient letter by letter to see both nutrient and Malayalam choices including ന്യൂട്രിയൻ്റ്, ന്യൂട്രിൻ്റ്, and ന്യൂട്രിയെൻ്റ്."
+          },
+          {
+            title: "Pick any starting word and preview edits live in the equalizer",
+            text: "The akshara equalizer (slot tuner) no longer locks onto candidate #1. Long-press any Malayalam candidate tile to tune it directly (learned words show a Tune | Forget | × pill), or tap any chip in the new distinct-anchor row at the top of the equalizer to jump between structurally different candidates. Flipping akshara slots now updates the live text box directly via composing text (with a docked checkmark beside × to accept and × or Back to cancel and revert cleanly), while sandhi joins that replace prior characters safely stay in the local preview bar.",
+            tryIt: "Glide parayane or a long word, long-press a lower candidate to open the equalizer on it, switch anchors in the top row, flip individual letters to watch the text box update live, and tap ✓ to keep or × to revert."
+          },
+          {
+            title: "Updated 15-lesson animated walkthrough",
+            text: "Expanded the slow-motion demo reel in the Varamozhi app and online guide from 12 to 15 lessons, updating Handwrite, Voice, and Settings for bilingual input and adding dedicated demos for Bilingual auto-complete/next-word prediction, Tune letters (prefix folding and the live equalizer), and My words (hold to Tune or Forget).",
+            tryIt: "Open the Varamozhi Keyboard app or the Phone keyboard section of the online guide and tap Bilingual, Tune letters, or My words."
           }
         ],
         rollbackHint: "Android blocks installing an older version over a newer one. To roll back, copy your look code (VM1-...) in Customize if you want to save your styling, uninstall Varamozhi Keyboard, then install the older APK.",
         historyUrl: "https://github.com/cibu/varamozhi/commits/main/downloads/VaramozhiIME.apk",
         previous: [
+          { version: "1.45.1", date: "2026-12-20", sha: "691c8f6", desc: "Fixed Pixel app picker and wrapping search bars still starting in Malayalam (TYPE_TEXT_FLAG_MULTI_LINE and IME_FLAG_NO_ENTER_ACTION no longer disqualify launchers or mask IME_ACTION_SEARCH / IME_ACTION_GO), added Settings search, intent-resolver, Quick Search Box, and app/phone search hint coverage, and refreshed field classification in onStartInputView and on first tap." },
           { version: "1.45.0", date: "2026-12-20", sha: "bf8ba8d", desc: "Context-aware Latin-first touch typing in English runs and English-leaning apps/fields (keeping വരമൊഴി on the spacebar and instant Malayalam in chats), zero-permission EditorInfo app/field prior plus gentle private per-app learning (split by search vs. text), and clean in-place mid-word English editing (this house -> th + at -> that house)." },
           { version: "1.44.0", date: "2026-12-20", sha: "1656846", desc: "Fixed spoken English coming back in Malayalam script (വേർ ആർ യു ഗോയിങ് -> Where are you going?) by auto-promoting Android on-device speech recognition when installed (unlocking quick-response language switching and quality-mode OS formatting, with seamless online fallback), adding a CMUDict-backed offline phonetic English recovery fallback (11,935 words) with one-tap swap back to Malayalam, adding text-based punctuation fallback and spoken punctuation commands (plus apostrophe-preserving tokens), and adding a quiet on-device speech pack status line in the Varamozhi app." },
           { version: "1.43.0", date: "2026-12-20", sha: "97da0a9", desc: "Seamless bilingual Malayalam and English with no mode switch: English prefix auto-complete, spell correction, 35,000-bigram next-word predictions, cross-sentence English context, safe Latin sentence-start capitalization, personal English learning in My words with 3-store TSV export/import, bilingual ML Kit handwriting (Malayalam and English), and bilingual voice dictation." },

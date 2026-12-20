@@ -3,11 +3,11 @@
   "updated": "2026-12-20",
   "platforms": {
     "android": {
-      "version": "1.45.1",
-      "versionCode": 76,
+      "version": "1.46.0",
+      "versionCode": 77,
       "url": "https://cibu.github.io/varamozhi/downloads/VaramozhiIME.apk",
       "updatePage": "https://cibu.github.io/varamozhi/update.html?p=android",
-      "summary": "Fixes Pixel app picker / wrapping search bars still starting in Malayalam (TYPE_TEXT_FLAG_MULTI_LINE and IME_FLAG_NO_ENTER_ACTION no longer disqualify launchers, Google App search, Settings search, or other wrapping search bars from starting in Latin-first mode), adds app/phone search hint and Settings/intent-resolver coverage, and refreshes the active field prior in onStartInputView and on first tap."
+      "summary": "Expands the built-in English wordlist from 24,478 to 27,039 words (adding 2,173 standalone 7+ letter words down to f = 90 and 388 strict backward inflection stems down to f = 80, such as nutrient, symptom, sibling, and antibiotic), normalizes the offline WFST transliteration gate for fixed boundary overhead so stems like nutrient, recipient, and quotient surface their Malayalam readings (while upgrading weak vocalic-r duplicates like hruswam -> ഹൃസ്വം), upgrades the akshara equalizer with long-press-to-tune (Tune | Forget | × on learned chips), a distinct-anchor switcher row, and live composing-text preview with a docked checkmark (keeping local preview when sandhi deletes prior characters), and refreshes the animated in-app feature reel from 12 to 15 lessons."
     },
     "ios": {
       "version": "1.9.0",
