@@ -331,30 +331,36 @@
     const RELEASES = {
       android: {
         name: "Android",
-        version: "1.41.0",
+        version: "1.42.0",
         primaryUrl: "downloads/VaramozhiIME.apk",
-        primaryLabel: "Download APK (v1.41.0)",
+        primaryLabel: "Download APK (v1.42.0)",
         installHint: "Open the downloaded APK and tap Update. Your settings stay intact. Typing, glide, and transliteration stay offline. Enhanced Malayalam handwriting uses Google ML Kit Digital Ink Recognition (subject to the ML Kit Terms of Service at https://developers.google.com/ml-kit/terms) and downloads a one-time ~10 MB Malayalam model pack on first use (using internet, network state, and WorkManager background-download permissions), then runs on-device. Microphone permission is asked only if you tap the mic key.",
         notes: [
           {
-            title: "Glide and tap derived English words and compounds",
-            text: "The built-in English word list now grows from 14,924 to 24,462 real entries from the filtered Android dictionary, adding regular derivations (-able, -ible, -ness, -ment, -ful, -less, -tion, -ize, -er, -ly, un-, re-, dis-, non-, pre-) and two-part compounds while keeping the original word frequencies. Unlisted productive words like clickable also appear as suggestions when traced closely.",
-            tryIt: "Glide downloadable, readable, editable, shareable, reusable, reinstall or screenshot in one stroke. In Auto mode you get downloadable, with ഡൗൺലോഡബിൾ, ദൊവ്ൻലോദബ്ലെ and ഡൗൺലോഡേബിൾ right on the Suggest bar."
+            title: "Prefix-tree folding and tail re-decoding for long glides",
+            text: "When a glide produces a long list of similar Malayalam candidates (12 or more), the top 4 whole words stay directly tappable on row 1 while the rest fold into akshara-aligned .. groups at real branching points (never stranding vowel signs or virama). Tapping a group drills down inside the picker without committing partial text until you tap a finished word, and re-decodes the remaining tail of your stroke with that prefix locked so pruned words come back.",
+            tryIt: "Glide parayane to see പറയണേ, പറയാനേ, പറയണ്ടേ and പറയനെ on top, with പറയ.., പറയാ.., പര.. and പാ.. underneath. Tap പറയ.. to see ..ണേ, ..നെ, ..നേ and ..ൻ്റെ, or tap ← to go back."
           },
           {
-            title: "Natural Malayalam readings for able and English suffixes",
-            text: "Standalone able now transliterates to ഏബിൾ instead of falling back to അബ്ലെ, and words built from known English stems derive their Malayalam spelling across -able, -ing, -ed, -er, -ment, -ful, -less, -ness, -ly, un-, non- and uncertain re- words. Derived -able words show both -ബിൾ and -േബിൾ on the Suggest bar, just like ിംഗ് and ിങ്.",
-            tryIt: "Tap or glide able, then switch to ഏബിൾ (or pick Natural Malayalam in Customize → Typing → Priority). Try downloadable (ഡൗൺലോഡബിൾ / ഡൗൺലോഡേബിൾ), usable (യൂസബിൾ), unable (അൺഏബിൾ), replaced (റീപ്ലേസ്ഡ്) and reinstall (റീഇൻസ്റ്റാൾ)."
+            title: "Akshara-level slot switcher for tricky spellings",
+            text: "When a glide has multiple ambiguous aksharas, a compact three-column slot icon appears beside × in the candidate picker. Tapping it splits the word into side-by-side akshara columns with observed options plus direct vowel-length and close-consonant partners (ര / റ, ന / ണ, ല / ള, ൻ / ൺ, ൽ / ൾ), so you can flip just one syllable instead of scanning dozens of combinations. Tap the accented top bar with ✓ to insert the assembled word.",
+            tryIt: "Glide parayane or chirapunji, tap the three-column button beside ×, tap individual aksharas to build പറയണേ or ചിറാപുഞ്ചി, then tap the top preview bar to insert."
           },
           {
-            title: "Join two-part words without deleting a space",
-            text: "When you glide a word in two pieces, bound suffixes (ing, ed, er, ful, ness, ment, ly), bound prefixes (re, un, dis, pre, non) and attested +able endings attach automatically without inserting a space, both after English and after matching Malayalam loanwords. Ordinary two-word phrases such as not able, still able or care less stay separate, and compounds or silent-e drops show a one-tap + chip (also when tapping after a single space).",
-            tryIt: "Glide download then able for downloadable, or ഡൗൺലോഡ് then able for ഡൗൺലോഡബിൾ (with +ഡേബിൾ and spaced able one tap away). Try click then able and tap +able for clickable, or screen then shot and tap +shot for screenshot."
+            title: "Better Malayalam modal verbs, infinitives, and canonical chillu ൽ",
+            text: "Colloquial modal verb forms built from known ണം verb stems (such as പറയണല്ലോ, പറയണില്ല, എഴുതണേ, ചെയ്യണേ and പറയണമെങ്കിൽ) now score during glide, bogus noun case endings on ാൻ verb infinitives (such as പറയാനെ and പറയാൻ്റെ) are skipped, and canonical atomic chillu ൽ beats broken legacy trailing ല് entries in the lexicon while keeping genuine words like നാല്, പാല് and കല്ല് intact. Long out-of-lexicon glides (such as chirapunji -> ചിറാപുഞ്ചി) also run a wider prefix-anchored pass.",
+            tryIt: "Glide parayanallo (പറയണല്ലോ), parayanila (പറയണില്ല), ezhuthane (എഴുതണേ), parayanamenkil (പറയണമെങ്കിൽ) and chirapunji (ചിറാപുഞ്ചി)."
+          },
+          {
+            title: "Edit, forget, export and import your learned words",
+            text: "Three ways to manage what the keyboard remembers: (1) long-press any learned word chip on the Suggest bar or candidate picker and tap Forget to erase it on the spot (also removing word pairs referencing it); (2) open My words from the app home screen or Customize → Typing → Words to search, sort (Recent, Most used, A to Z), add, edit or delete learned words and saved spelling choices with undo, plus separate resets for words vs. touch and handwriting calibration; (3) export and import a clean UTF-8 TSV file via Android's file picker with no extra storage permission, choosing Merge or Replace.",
+            tryIt: "Open Varamozhi Keyboard → My words (or long-press 1#൧ → Typing → Words) to browse, edit, export or import a TSV file, or long-press a learned suggestion in the Suggest bar to forget it."
           }
         ],
         rollbackHint: "Android blocks installing an older version over a newer one. To roll back, copy your look code (VM1-...) in Customize if you want to save your styling, uninstall Varamozhi Keyboard, then install the older APK.",
         historyUrl: "https://github.com/cibu/varamozhi/commits/main/downloads/VaramozhiIME.apk",
         previous: [
+          { version: "1.41.0", date: "2026-12-20", sha: "57fbc61", desc: "Expanded the built-in English word list from 14,924 to 24,462 derived and compound entries (downloadable, readable, editable, reinstall), added natural Malayalam suffix derivations including able (ഏബിൾ, ഡൗൺലോഡബിൾ / ഡൗൺലോഡേബിൾ), and joined two-part words automatically or via a one-tap + chip without deleting a space." },
           { version: "1.40.0", date: "2026-12-19", sha: "79670ef", desc: "Camera-inspired typing priority modes (Auto, Mozhi, Natural Malayalam) in Customize → Typing → Priority with optional backward-compatible VM1 look-code bits, pronunciation hints for 82 short English words, and shared reading families across taps and glides." },
           { version: "1.39.0", date: "2026-12-19", sha: "c583fa3", desc: "Choose between Mozhi, English, and English in Malayalam letters word by word. Remember personal spelling choices and keep Malayalam in search fields." },
           { version: "1.38.0", date: "2026-12-19", sha: "84aa214", desc: "Gliding the letters of a common English word offers that word in English letters as the third choice, after the two best Malayalam readings, for about 12,000 everyday words (a-s-k gives അക്ക്, ആക്, ask); the expanded ▾ suggestion list keeps the height of the keyboard with its Suggest bar" },

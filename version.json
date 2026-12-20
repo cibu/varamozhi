@@ -3,11 +3,11 @@
   "updated": "2026-12-20",
   "platforms": {
     "android": {
-      "version": "1.41.0",
-      "versionCode": 71,
+      "version": "1.42.0",
+      "versionCode": 72,
       "url": "https://cibu.github.io/varamozhi/downloads/VaramozhiIME.apk",
       "updatePage": "https://cibu.github.io/varamozhi/update.html?p=android",
-      "summary": "Glide and tap 9,538 more derived and compound English words (downloadable, readable, editable, reinstall), derive natural Malayalam spellings across common suffixes including able (ഏബിൾ, ഡൗൺലോഡബിൾ / ഡൗൺലോഡേബിൾ), and join two-part words automatically or via a one-tap + chip without deleting a space."
+      "summary": "Adaptive prefix-tree folding (top 4 whole words pinned plus branching .. groups with two-stage tail re-decoding) and an akshara-level slot switcher for long glides, stronger modal and chillu ranking (പറയണല്ലോ, പറയണില്ല, എഴുതണേ, പറയണമെങ്കിൽ), and three-layer learned vocabulary editing (long-press Forget, My words screen with split resets, and TSV export/import)."
     },
     "ios": {
       "version": "1.9.0",
