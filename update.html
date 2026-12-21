@@ -331,30 +331,31 @@
     const RELEASES = {
       android: {
         name: "Android",
-        version: "1.49.0",
+        version: "1.50.0",
         primaryUrl: "downloads/VaramozhiIME.apk",
-        primaryLabel: "Download APK (v1.49.0)",
+        primaryLabel: "Download APK (v1.50.0)",
         installHint: "Open the downloaded APK and tap Update. Your settings stay intact. Typing, glide, English auto-complete, spell correction, and transliteration stay offline. Enhanced bilingual handwriting uses Google ML Kit Digital Ink Recognition (subject to the ML Kit Terms of Service at https://developers.google.com/ml-kit/terms) and automatically downloads one-time Malayalam (~10 MB) and English (~13 MB) model packs (~23 MB total) when you open the app or enable the keyboard (using internet, network state, and WorkManager background-download permissions), then runs on-device. Microphone permission is asked only if you tap the mic key; on Android 13 and newer, installed on-device speech packs unlock system language switching, punctuation, and on-device vocabulary biasing (learned words are never sent to online voice recognition), otherwise online recognition is used with built-in offline English recovery.",
         notes: [
           {
-            title: "Reversible undo after mid-word replacements",
-            text: "Picking a mid-word suggestion that replaces characters to both the left and right of the cursor now saves a full reversible undo record instead of clearing the undo stack. Tapping ↶ restores both sides of the original word and returns the cursor to the edit point while keeping earlier undo steps intact.",
-            tryIt: "Tap into the middle of an English or Malayalam word, pick a replacement from the Suggest bar, then tap ↶ to verify both halves of the original word come back cleanly."
+            title: "Shared bilingual context across tap, glide, and voice",
+            text: "Tap, glide, and voice now read one shared BilingualContext in Auto priority, so app/field cues (such as Google Maps, Play Store, or search boxes) and surrounding paragraph lean align across all three input modes. Standalone Latin glides and manual cross-script swaps from the glide list now also update per-app language learning symmetrically without double-counting (handwriting stays untouched).",
+            tryIt: "Open Google Maps or a search box and glide a common English word or tap the mic to confirm it favors English just like tapping does."
           },
           {
-            title: "Single non-handwriting touch mode and unified candidate long-press",
-            text: "Ten mutually exclusive non-handwriting touch flags (Suggest-bar drag/pull, picker vertical and horizontal scroll, Space cursor scrub, Space flick-up, Backspace swipe, long-press popup, and voice hold-to-talk) now share a single TouchMode state machine while leaving handwriting state completely untouched. Holding any candidate for 440ms across the Suggest bar, glide list, or expanded ▾ list now runs one shared Tune/Forget/disarm handler.",
-            tryIt: "Drag the Suggest bar sideways, scrub the cursor on Space, swipe-delete on Backspace, and hold both a Malayalam word and an unlearned English word in the bar and expanded list to confirm consistent behavior."
+            title: "One deferred auto-space rule for next-word picks",
+            text: "Next-word suggestions from the Suggest bar or Space-flick now use the same deferred leading-space rule as glide and voice commits instead of inserting an eager trailing space. Tapping a letter next adds the space automatically, while inserting punctuation directly (such as a danda or dash from symbols) no longer leaves a stray gap.",
+            tryIt: "Pick a next-word suggestion from the Suggest bar, then insert a comma, period, or symbol danda and confirm no extra space stays before it."
           },
           {
-            title: "Leaner voice dictation state machine",
-            text: "Removed unreachable paused and candidate-overlay voice states along with unused voice callbacks left over from earlier overlay-based dictation, and routed single-word and spoken-partial commits through the same shared phrase-commit helper so spacing, normalization, undo, and word-history tracking stay in sync.",
-            tryIt: "Dictate a single word and a multi-word sentence and verify both record alternates in the Suggest bar and support one-tap ↶ undo."
+            title: "TalkBack accessibility and explore-by-touch support",
+            text: "Added a virtual-node AccessibilityNodeProvider and hover dispatch to the keyboard view so TalkBack can announce and activate individual keys, special keys, Suggest-bar chips, Undo, Expand, voice strip buttons, and picker tiles (skipping active handwriting and settings overlays cleanly). The standalone customization panel also implements performClick() for accessibility parity.",
+            tryIt: "Turn on TalkBack and slide a finger across the letter row, Backspace, Space, and Suggest bar to hear each control labeled and activate it with a double-tap."
           }
         ],
         rollbackHint: "Android blocks installing an older version over a newer one. To roll back, copy your look code (VM1-...) in Customize and export your learned words as TSV in My words if you want to keep them, uninstall Varamozhi Keyboard, then install the older APK.",
         historyUrl: "https://github.com/cibu/varamozhi/commits/main/downloads/VaramozhiIME.apk",
         previous: [
+          { version: "1.49.0", date: "2026-12-21", sha: "2570b61", desc: "Phase 3 internal state cleanup and mid-word undo reliability (handwriting untouched): folded 10 mutually exclusive non-handwriting touch flags into one TouchMode enum, unified the 440ms candidate long-press Forget/Tune/disarm handler across the Suggest bar and candidate pickers, added right-side deleted text support to EditUndoStack so mid-word replacements stay reversible without clearing prior undo history, removed unreachable voice PAUSED and CANDIDATES states and dead listener hooks, and merged single-word voice commits into commitVoicePhrase." },
           { version: "1.48.0", date: "2026-12-21", sha: "e01f61e", desc: "Phase 2 UX pinning, equalizer, semiotics, and narrow-screen polish (handwriting untouched): pinned Undo (↶) and Expand (▾) to fixed right-hand Suggest-bar slots (zero horizontal jump), matched height and non-destructive × close across glide and expanded pickers, disarmed no-op 440ms long-presses, added an anchor divider, bottom control clearance, pinned ← / ✓ / × buttons, and horizontal scroll for 8 to 16 akshara words in the equalizer, changed folded glide-tree folders from .. to ▸, halved horizontal gaps on cramped 10-key symbol row 3 and narrow 360dp bottom keys, added en dash on long press of em dash, rendered dotted circle ◌ on ◌ൢ and ◌ൣ, added inline Priority gating notes on Typing (plus single-candidate Auto-accept and bar-off strict search), unlocked Look screen rotation with flexible chip widths, collapsed inline settings preview in short landscape, and respected reduced motion in the animated demo." },
           { version: "1.47.0", date: "2026-12-21", sha: "5dce369", desc: "Phase 1 UX correctness, voice privacy, and copy parity (handwriting untouched): hid the mic in URL and email fields while keeping English on Space, restricted voice EXTRA_BIASING_STRINGS to offline voice only, preserved bilingual voice on Use auto, finalized spoken partials on Enter/Send, fixed hold-Shift and Backspace rollover, voice pointer tracking, Backspace downward drag-off, repeat undo cleanup, Suggest-bar scroll preservation during drag, flick-up hysteresis, word-history offsets after swipe-delete, equalizer anchor + prefix, and GlideSignView font scaling; kept voiceOfflineOnly across look undo/redo, kept VM1 paste look-and-layout-only, hid the 6 spurious fresh-install slider reset buttons, and aligned in-app privacy and download copy with live behavior." },
           { version: "1.46.1", date: "2026-12-20", sha: "42a383d", desc: "Made long-press equalizer work consistently on every Malayalam word candidate (1 to 16 aksharas across glide list, Suggest bar, and expanded ▾ list, with extended anusvara, virama, vocalic-r, diphthong, chillu, and close-consonant partners), and hid the competing handwriting candidate strip and pencil edit button while inside equalizer mode." },

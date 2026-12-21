@@ -3,11 +3,11 @@
   "updated": "2026-12-21",
   "platforms": {
     "android": {
-      "version": "1.49.0",
-      "versionCode": 81,
+      "version": "1.50.0",
+      "versionCode": 82,
       "url": "https://cibu.github.io/varamozhi/downloads/VaramozhiIME.apk",
       "updatePage": "https://cibu.github.io/varamozhi/update.html?p=android",
-      "summary": "Phase 3 internal state cleanup and mid-word undo reliability (handwriting untouched): collapses 10 mutually exclusive non-handwriting touch/gesture booleans in KeyboardView into one TouchMode enum (leaving all handwriting state independent), unifies the 440ms candidate long-press Forget/Tune/disarm handler across the Suggest bar and candidate pickers, extends EditUndoStack to record right-side deleted text so mid-word replacements push a reversible undo entry instead of wiping prior undo history, removes unreachable voice PAUSED and CANDIDATES states and dead listener hooks, and merges single-word voice commits into the shared commitVoicePhrase path."
+      "summary": "Phase 4 shared bilingual context, deferred auto-space cleanup, and TalkBack accessibility (handwriting untouched): introduces a shared BilingualContext helper across tap, glide, and voice so Auto priority applies the same app/field and paragraph language lean consistently (and updates per-app language lean symmetrically on Latin glides and manual cross-script glide swaps with single-count guards), folds eager next-word trailing spaces into the single deferred pendingSpaceBeforeTap flag (so direct-inserted punctuation never leaves a stray space), and adds an AccessibilityNodeProvider with dispatchHoverEvent in KeyboardView (exposing keys, special keys, Suggest-bar chips, Undo, Expand, and picker tiles to TalkBack) plus performClick() in SettingsPanelView."
     },
     "ios": {
       "version": "1.9.0",
