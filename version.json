@@ -3,11 +3,11 @@
   "updated": "2026-12-21",
   "platforms": {
     "android": {
-      "version": "1.51.0",
-      "versionCode": 85,
+      "version": "1.52.0",
+      "versionCode": 86,
       "url": "https://cibu.github.io/varamozhi/downloads/VaramozhiIME.apk",
       "updatePage": "https://cibu.github.io/varamozhi/update.html?p=android",
-      "summary": "Makes pending Auto-accept readings unmistakable while touch typing (handwriting untouched): (1) the Suggest bar now shows a solid accent pill, bold text, and a crisp spacebar cue strictly on the chip that Space will auto-commit (ordinary top suggestions render as clean plain text with dividers); (2) after a 280ms typing pause in Auto or Natural Malayalam priority, same-script Malayalam winners (such as രമക്രിഷ്നൻ -> രാമകൃഷ്ണൻ, സ്ചൂൽ -> സ്കൂൾ, അമ്രുതം -> അമൃതം) preview directly inside the underlined composing word so you know you do not need to tap the bar and WhatsApp Send sends the natural spelling without pressing Space (raw Mozhi keys stay intact for Backspace and literal/Latin chips stay one tap away; cross-script English winners like the wait for Space to avoid mid-word bouncing, and Mozhi priority never rewrites); (3) direct-inserted symbol-pane punctuation and digits (such as !, ;, and …) now commit the pending Auto reading just like Space, period, comma, question mark, and Enter."
+      "summary": "Adds quiet, contextual, self-retiring idle phantom hints for seven non-obvious gestures (handwriting untouched) and moves the spacebar mark after the word on the highlighted Auto-accept chip (such as സ്കൂൾ ␣, keeping ⇄ before swap chips): (1) after a 4.5s idle pause with an empty composing word, one 2.8s low-opacity ghost motion plays right over the real keys with a one-line outcome caption inside the existing Suggest bar (or a compact floating pill opposite the gesture when the bar is hidden, with zero keyboard height shift and zero writes to the input box); (2) matches teachable moments (tapping the highlighted chip 3 times, Shift plus letter 3 times, 5 Backspaces in a row, repeated mid-word cursor moves, erasing and retyping a similar Malayalam word) plus glide and handwriting on empty boxes, plus at most one unused featured hint after an app update; (3) retires permanently once you use a gesture, caps at 1 hint per session and 3 showings per feature ever, auto-quiets after 4 ignored hints in a row, clears immediately on touch while passing your tap straight through to the key (only × consumes the tap), respects TalkBack and reduced motion, and adds a Show tips toggle (on by default) in Customize -> Typing."
     },
     "ios": {
       "version": "1.9.0",
