@@ -3,11 +3,11 @@
   "updated": "2026-12-21",
   "platforms": {
     "android": {
-      "version": "1.50.2",
-      "versionCode": 84,
+      "version": "1.51.0",
+      "versionCode": 85,
       "url": "https://cibu.github.io/varamozhi/downloads/VaramozhiIME.apk",
       "updatePage": "https://cibu.github.io/varamozhi/update.html?p=android",
-      "summary": "Fixes Auto-priority touch-typed words staying in literal Mozhi inside the input buffer in apps like WhatsApp even when the expected natural Malayalam reading appeared first in the Suggest bar (handwriting untouched): (1) a single passive tap of an unlisted literal spelling (or a literal seen no more often than a chosen dictionary word) no longer blocks Auto from surfacing and accepting the dictionary-backed natural reading (while repeated unlisted literals, explicit Spelling choices overrides, real learned dictionary words, and unlisted-to-unlisted guesses stay protected); (2) preserves pending Auto form choice and word-end replacement when an editor drops the composing span mid-word or right after the final key (also preserving chip-pick learning); (3) passes un-remapped Malayalam predictions into the form chooser during Latin-first composing; and (4) replaces the live composing span atomically when a fast Space, punctuation, or Enter arrives while the editor's before-cursor read still lags by one key."
+      "summary": "Makes pending Auto-accept readings unmistakable while touch typing (handwriting untouched): (1) the Suggest bar now shows a solid accent pill, bold text, and a crisp spacebar cue strictly on the chip that Space will auto-commit (ordinary top suggestions render as clean plain text with dividers); (2) after a 280ms typing pause in Auto or Natural Malayalam priority, same-script Malayalam winners (such as രമക്രിഷ്നൻ -> രാമകൃഷ്ണൻ, സ്ചൂൽ -> സ്കൂൾ, അമ്രുതം -> അമൃതം) preview directly inside the underlined composing word so you know you do not need to tap the bar and WhatsApp Send sends the natural spelling without pressing Space (raw Mozhi keys stay intact for Backspace and literal/Latin chips stay one tap away; cross-script English winners like the wait for Space to avoid mid-word bouncing, and Mozhi priority never rewrites); (3) direct-inserted symbol-pane punctuation and digits (such as !, ;, and …) now commit the pending Auto reading just like Space, period, comma, question mark, and Enter."
     },
     "ios": {
       "version": "1.9.0",
