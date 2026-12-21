@@ -3,11 +3,11 @@
   "updated": "2026-12-21",
   "platforms": {
     "android": {
-      "version": "1.52.1",
-      "versionCode": 87,
+      "version": "1.52.2",
+      "versionCode": 88,
       "url": "https://cibu.github.io/varamozhi/downloads/VaramozhiIME.apk",
       "updatePage": "https://cibu.github.io/varamozhi/update.html?p=android",
-      "summary": "Fixes idle-timer lifecycle bugs that could prevent phantom gesture hints from appearing after 4.5s (handwriting untouched): (1) closing Customize (Done or Back) now re-arms the idle timer instead of staying cancelled after long-pressing 1#൧; (2) releasing any non-editing key or cancelling a touch (ACTION_UP/ACTION_CANCEL) re-arms the timer after ACTION_DOWN cancels it; (3) added onWindowShown() to restore the visible flag and re-arm the timer when Android re-shows the keyboard without calling onStartInputView(), re-armed on focus return, and initialized sessionCount to 1 even when the first session after install starts with restarting=true; (4) treated whitespace-only text (such as a stray newline in an empty note) as an empty box, cleared the per-session latch when re-enabling Show tips (while keeping already-used gestures retired), and skipped the bugfix upgrade override so empty-box glide onboarding shows first."
+      "summary": "Toggling Show tips off and back on in Customize -> Typing now also resets retired phantom hints (used, dismissed, and shown counts, plus auto-quiet and the per-session latch) so you can replay gesture tips on demand, whether toggled from the keyboard or the Varamozhi app. Handwriting untouched."
     },
     "ios": {
       "version": "1.9.0",
