@@ -3,11 +3,11 @@
   "updated": "2026-12-21",
   "platforms": {
     "android": {
-      "version": "1.47.0",
-      "versionCode": 79,
+      "version": "1.48.0",
+      "versionCode": 80,
       "url": "https://cibu.github.io/varamozhi/downloads/VaramozhiIME.apk",
       "updatePage": "https://cibu.github.io/varamozhi/update.html?p=android",
-      "summary": "Phase 1 UX correctness, voice/privacy, and copy fixes (handwriting untouched): hides the mic in URL and email fields while keeping English on Space, restricts voice EXTRA_BIASING_STRINGS to offline voice only, preserves bilingual voice on Use auto, finalizes spoken partials on Enter/Send, fixes hold-Shift and Backspace rollover, voice pointer tracking, Backspace downward drag-off, repeat undo cleanup, Suggest-bar scroll preservation during drag, flick-up hysteresis, word-history offsets after swipe-delete, equalizer anchor + prefix, and GlideSignView font scaling. Keeps voiceOfflineOnly across look undo/redo, keeps VM1 paste look-and-layout-only, hides the 6 spurious fresh-install slider reset buttons, and aligns in-app privacy and download copy with live behavior."
+      "summary": "Phase 2 UX pinning, equalizer, semiotics, and narrow-screen polish (handwriting untouched): pins Undo (↶) and Expand (▾) to fixed right-hand slots inside the Suggest bar (zero horizontal jump), matches height and non-destructive close across both glide and expanded Suggest pickers, disarms no-op 440ms long-presses so releasing never accidentally commits, adds a clear anchor divider, bottom control clearance, pinned ← / ✓ / × buttons, and horizontal scroll for 8 to 16 akshara words in the equalizer, switches folded glide-tree folders from .. to ▸, widens cramped 320dp symbol/bottom keys, adds en dash (–) on long press of em dash, renders dotted circle ◌ on ◌ൢ and ◌ൣ, clarifies Priority gating inline on Typing (plus single-candidate Auto-accept and bar-off strict search), unlocks Look screen rotation with flexible chip widths, collapses inline settings preview in short landscape, and respects reduced motion in the animated demo."
     },
     "ios": {
       "version": "1.9.0",
