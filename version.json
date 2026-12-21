@@ -3,11 +3,11 @@
   "updated": "2026-12-21",
   "platforms": {
     "android": {
-      "version": "1.52.0",
-      "versionCode": 86,
+      "version": "1.52.1",
+      "versionCode": 87,
       "url": "https://cibu.github.io/varamozhi/downloads/VaramozhiIME.apk",
       "updatePage": "https://cibu.github.io/varamozhi/update.html?p=android",
-      "summary": "Adds quiet, contextual, self-retiring idle phantom hints for seven non-obvious gestures (handwriting untouched) and moves the spacebar mark after the word on the highlighted Auto-accept chip (such as സ്കൂൾ ␣, keeping ⇄ before swap chips): (1) after a 4.5s idle pause with an empty composing word, one 2.8s low-opacity ghost motion plays right over the real keys with a one-line outcome caption inside the existing Suggest bar (or a compact floating pill opposite the gesture when the bar is hidden, with zero keyboard height shift and zero writes to the input box); (2) matches teachable moments (tapping the highlighted chip 3 times, Shift plus letter 3 times, 5 Backspaces in a row, repeated mid-word cursor moves, erasing and retyping a similar Malayalam word) plus glide and handwriting on empty boxes, plus at most one unused featured hint after an app update; (3) retires permanently once you use a gesture, caps at 1 hint per session and 3 showings per feature ever, auto-quiets after 4 ignored hints in a row, clears immediately on touch while passing your tap straight through to the key (only × consumes the tap), respects TalkBack and reduced motion, and adds a Show tips toggle (on by default) in Customize -> Typing."
+      "summary": "Fixes idle-timer lifecycle bugs that could prevent phantom gesture hints from appearing after 4.5s (handwriting untouched): (1) closing Customize (Done or Back) now re-arms the idle timer instead of staying cancelled after long-pressing 1#൧; (2) releasing any non-editing key or cancelling a touch (ACTION_UP/ACTION_CANCEL) re-arms the timer after ACTION_DOWN cancels it; (3) added onWindowShown() to restore the visible flag and re-arm the timer when Android re-shows the keyboard without calling onStartInputView(), re-armed on focus return, and initialized sessionCount to 1 even when the first session after install starts with restarting=true; (4) treated whitespace-only text (such as a stray newline in an empty note) as an empty box, cleared the per-session latch when re-enabling Show tips (while keeping already-used gestures retired), and skipped the bugfix upgrade override so empty-box glide onboarding shows first."
     },
     "ios": {
       "version": "1.9.0",
