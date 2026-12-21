@@ -313,7 +313,7 @@
         <div class="badge" aria-hidden="true">വ</div>
         <div>
           <h1>Varamozhi Keyboard</h1>
-          <p>Offline Malayalam keyboards · Update check</p>
+          <p>Malayalam keyboards · Update check</p>
         </div>
       </a>
       <button class="theme-btn" id="themeToggle" type="button">Dark</button>
@@ -331,25 +331,31 @@
     const RELEASES = {
       android: {
         name: "Android",
-        version: "1.46.1",
+        version: "1.47.0",
         primaryUrl: "downloads/VaramozhiIME.apk",
-        primaryLabel: "Download APK (v1.46.1)",
-        installHint: "Open the downloaded APK and tap Update. Your settings stay intact. Typing, glide, English auto-complete, spell correction, and transliteration stay offline. Enhanced bilingual handwriting uses Google ML Kit Digital Ink Recognition (subject to the ML Kit Terms of Service at https://developers.google.com/ml-kit/terms) and downloads one-time Malayalam (~10 MB) and English (~13 MB) model packs on first use (using internet, network state, and WorkManager background-download permissions), then runs on-device. Microphone permission is asked only if you tap the mic key; on Android 13 and newer, installed on-device speech packs unlock system language switching and punctuation, otherwise online recognition is used with built-in offline English recovery.",
+        primaryLabel: "Download APK (v1.47.0)",
+        installHint: "Open the downloaded APK and tap Update. Your settings stay intact. Typing, glide, English auto-complete, spell correction, and transliteration stay offline. Enhanced bilingual handwriting uses Google ML Kit Digital Ink Recognition (subject to the ML Kit Terms of Service at https://developers.google.com/ml-kit/terms) and automatically downloads one-time Malayalam (~10 MB) and English (~13 MB) model packs (~23 MB total) when you open the app or enable the keyboard (using internet, network state, and WorkManager background-download permissions), then runs on-device. Microphone permission is asked only if you tap the mic key; on Android 13 and newer, installed on-device speech packs unlock system language switching, punctuation, and on-device vocabulary biasing (learned words are never sent to online voice recognition), otherwise online recognition is used with built-in offline English recovery.",
         notes: [
           {
-            title: "Long-press equalizer now works consistently on every Malayalam word candidate",
-            text: "Previously, long-pressing a candidate could silently do nothing in three places: chips in the Suggest bar and its expanded ▾ list, single-akshara or 8+ akshara Malayalam words, and words made of syllables with anusvara (◌ം), virama (◌്), vocalic-r (◌ൃ), or diphthongs (◌ൈ, ◌ൗ) that lacked a direct swap (such as ഹൃസ്വം, ദൃശ്യം, സൗഹൃദം, or ടൈപ്പ്). Long-pressing now opens the equalizer on every Malayalam word across the glide list, Suggest bar, and expanded ▾ list (1 to 16 aksharas, with extended vowel, anusvara, virama, vocalic-r, and close-consonant partners). Learned words still show Tune | Forget | ×; replacements that edit text before or after the cursor stay safely in the local preview bar. Only English/Latin words and .. prefix group folders do not open the equalizer.",
-            tryIt: "Long-press any Malayalam chip in the Suggest bar, the expanded ▾ list, or the glide picker (including short words like പൂ, long words like തിരുവനന്തപുരം, or ഹൃസ്വം) to tune it."
+            title: "Voice privacy, URL/email mic cleanup, and Enter/Send reliability",
+            text: "Voice vocabulary biasing (up to 100 learned words) is now sent only when speech recognition runs offline on your phone, never to online voice recognition (local reranking still works either way). The mic button is now hidden in URL and email fields while keeping English on the Space bar. Tapping Use auto from an offline-voice error now preserves bilingual voice and surrounding language context, pressing Enter or Send while a spoken partial is still on screen commits that partial before sending instead of dropping it, and hold-to-talk tracks the exact finger holding the mic.",
+            tryIt: "Focus a browser address bar or email field to verify the mic is hidden and Space says English. While dictating in a chat app, tap Send while a live partial word is visible and confirm it is included."
           },
           {
-            title: "Handwriting strip hidden while inside equalizer mode",
-            text: "When a glide opened with competing handwriting candidates and the pencil edit button along the top edge, that strip remained visible inside the equalizer. It is now hidden while tuning letters (giving the row back to the equalizer grid) and reappears automatically if you tap Back to return to the candidate list.",
-            tryIt: "Open the equalizer from a glide that shows handwriting suggestions at the top; the handwriting strip and pencil button stay out of the way until you tap Back."
+            title: "Two-thumb typing, touch hygiene, and recovery fixes",
+            text: "Holding Shift while tapping a letter now latches uppercase (so Shift + t types ട instead of റ്റ), and pressing Backspace before tapping a letter no longer drops the delete. Stray second fingers no longer cancel an active glide, cursor scrub, or Backspace swipe. Long-pressing Space cleanly clears the active touch, dragging straight down off Backspace cancels instead of deleting, repeat-Backspace clears all stale auto-accept undo state, flick-up Shift adds 18dp/12dp hysteresis, horizontal Suggest-bar scrolling no longer jumps back while your finger is still on it, Backspace swipe-delete keeps tracked word-history offsets aligned for later words, and space-picker equalizer anchors now show their + join prefix accurately.",
+            tryIt: "Hold Shift with one thumb and tap t with the other to type ട. Swipe-delete a word mid-sentence and tap a later tracked word to confirm its alternate list still loads cleanly."
+          },
+          {
+            title: "Cleaner fresh-install settings, safer VM1 paste, and accurate copy",
+            text: "All five slider reset arrows and Reset place now match and restore the curated install defaults instead of hidden sentinels, so a fresh install shows zero stray reset buttons. Look undo/redo no longer resets Offline voice back to off, and pasting a shared VM1-... look code applies look, layout, and priority without overwriting your local Learn typing, Auto-accept, or Offline voice switches. In-app disclosures now accurately state the automatic ~23 MB Malayalam + English handwriting download, reference the Typing tab (instead of Glide), and list English words and per-app language preferences in the My words reset dialog (also visible when only per-app preferences are stored).",
+            tryIt: "Open Customize and switch through Layout, Font, and Typing on a default setup to verify no reset buttons appear until you change a slider. Toggle Offline voice on, undo a theme change, and confirm Offline voice stays on."
           }
         ],
-        rollbackHint: "Android blocks installing an older version over a newer one. To roll back, copy your look code (VM1-...) in Customize if you want to save your styling, uninstall Varamozhi Keyboard, then install the older APK.",
+        rollbackHint: "Android blocks installing an older version over a newer one. To roll back, copy your look code (VM1-...) in Customize and export your learned words as TSV in My words if you want to keep them, uninstall Varamozhi Keyboard, then install the older APK.",
         historyUrl: "https://github.com/cibu/varamozhi/commits/main/downloads/VaramozhiIME.apk",
         previous: [
+          { version: "1.46.1", date: "2026-12-20", sha: "42a383d", desc: "Made long-press equalizer work consistently on every Malayalam word candidate (1 to 16 aksharas across glide list, Suggest bar, and expanded ▾ list, with extended anusvara, virama, vocalic-r, diphthong, chillu, and close-consonant partners), and hid the competing handwriting candidate strip and pencil edit button while inside equalizer mode." },
           { version: "1.46.0", date: "2026-12-20", sha: "0309afe", desc: "Expanded the English wordlist from 24,478 to 27,039 words (2,173 standalone 7+ letter words down to f = 90 and 388 strict backward inflection stems down to f = 80, such as nutrient, symptom, sibling, and antibiotic), normalized the offline WFST gate for fixed boundary overhead (+1.5 chars, surfacing ന്യൂട്രിയൻ്റ് on tap and upgrading weak vocalic-r duplicates like hruswam -> ഹൃസ്വം), upgraded the equalizer with long-press-to-tune (Tune | Forget | ×), distinct-anchor switcher row, and live composing-text preview with docked checkmark, and refreshed the in-app and web demo reels from 12 to 15 lessons." },
           { version: "1.45.1", date: "2026-12-20", sha: "691c8f6", desc: "Fixed Pixel app picker and wrapping search bars still starting in Malayalam (TYPE_TEXT_FLAG_MULTI_LINE and IME_FLAG_NO_ENTER_ACTION no longer disqualify launchers or mask IME_ACTION_SEARCH / IME_ACTION_GO), added Settings search, intent-resolver, Quick Search Box, and app/phone search hint coverage, and refreshed field classification in onStartInputView and on first tap." },
           { version: "1.45.0", date: "2026-12-20", sha: "bf8ba8d", desc: "Context-aware Latin-first touch typing in English runs and English-leaning apps/fields (keeping വരമൊഴി on the spacebar and instant Malayalam in chats), zero-permission EditorInfo app/field prior plus gentle private per-app learning (split by search vs. text), and clean in-place mid-word English editing (this house -> th + at -> that house)." },

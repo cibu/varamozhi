@@ -1,13 +1,13 @@
 {
   "schema": 1,
-  "updated": "2026-12-20",
+  "updated": "2026-12-21",
   "platforms": {
     "android": {
-      "version": "1.46.1",
-      "versionCode": 78,
+      "version": "1.47.0",
+      "versionCode": 79,
       "url": "https://cibu.github.io/varamozhi/downloads/VaramozhiIME.apk",
       "updatePage": "https://cibu.github.io/varamozhi/update.html?p=android",
-      "summary": "Makes long-press equalizer predictable across every Malayalam word candidate (glide list, Suggest bar, and expanded Suggest list, plus 1-akshara words, long words up to 16 aksharas, and syllables with anusvara, virama, vocalic-r, diphthongs, or close consonants such as ഹൃസ്വം, ദൃശ്യം, സൗഹൃദം, and ടൈപ്പ്; only Latin words and .. prefix folders stay untouched), and hides the competing handwriting candidate strip and pencil edit button while inside equalizer mode."
+      "summary": "Phase 1 UX correctness, voice/privacy, and copy fixes (handwriting untouched): hides the mic in URL and email fields while keeping English on Space, restricts voice EXTRA_BIASING_STRINGS to offline voice only, preserves bilingual voice on Use auto, finalizes spoken partials on Enter/Send, fixes hold-Shift and Backspace rollover, voice pointer tracking, Backspace downward drag-off, repeat undo cleanup, Suggest-bar scroll preservation during drag, flick-up hysteresis, word-history offsets after swipe-delete, equalizer anchor + prefix, and GlideSignView font scaling. Keeps voiceOfflineOnly across look undo/redo, keeps VM1 paste look-and-layout-only, hides the 6 spurious fresh-install slider reset buttons, and aligns in-app privacy and download copy with live behavior."
     },
     "ios": {
       "version": "1.9.0",
