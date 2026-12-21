@@ -3,11 +3,11 @@
   "updated": "2026-12-21",
   "platforms": {
     "android": {
-      "version": "1.50.0",
-      "versionCode": 82,
+      "version": "1.50.1",
+      "versionCode": 83,
       "url": "https://cibu.github.io/varamozhi/downloads/VaramozhiIME.apk",
       "updatePage": "https://cibu.github.io/varamozhi/update.html?p=android",
-      "summary": "Phase 4 shared bilingual context, deferred auto-space cleanup, and TalkBack accessibility (handwriting untouched): introduces a shared BilingualContext helper across tap, glide, and voice so Auto priority applies the same app/field and paragraph language lean consistently (and updates per-app language lean symmetrically on Latin glides and manual cross-script glide swaps with single-count guards), folds eager next-word trailing spaces into the single deferred pendingSpaceBeforeTap flag (so direct-inserted punctuation never leaves a stray space), and adds an AccessibilityNodeProvider with dispatchHoverEvent in KeyboardView (exposing keys, special keys, Suggest-bar chips, Undo, Expand, and picker tiles to TalkBack) plus performClick() in SettingsPanelView."
+      "summary": "Four fixes for touch typing, the equalizer, voice dictation, and symbol panes (handwriting untouched): (1) Auto-priority touch typing keeps close dictionary-backed transliterations ahead of unlisted guesses (veshyaavruththi -> വേശ്യാവൃത്തി) and accepts confident dictionary-backed vocalic-r/Manglish words and clear unlisted compounds (samskrutham -> സംസ്കൃതം, kurukshetram -> കുരുക്ഷേത്രം, amrutham -> അമൃതം, ratham -> രഥം, varnnavyavastha -> വർണ്ണവ്യവസ്ഥ) while protecting plausible Mozhi words, explicit capitals, prefixes, typos, and exact-tap top matches (eppol -> എപ്പോൾ, chetan -> ചേട്ടൻ); (2) the equalizer adds the combining ◌ൃ option whenever രു or റു follows a consonant as well as in auto-opened vocalic-r slots; (3) continuous voice keeps chime streams muted across the whole active session (with per-stream DND guards) instead of unmuting 450ms after start, stops bare ambient-noise onset from resetting the silent-restart counter, auto-stops after 45s without speech text, and fixes stuck/unresponsive voice button states (blocking hold-to-talk restart while active, clearing visual glow immediately on tap-to-stop/cancel, capping partial finalization at 1.8s, recovering from dropped push-to-talk releases, and cancelling on focus loss while thinking or window hide); (4) picking punctuation from a symbol pane returns to the primary a-z pane (keeping digits, decimals like 3.14, currency/math/letters, and numeric-only fields open)."
     },
     "ios": {
       "version": "1.9.0",
