@@ -3,11 +3,11 @@
   "updated": "2026-12-21",
   "platforms": {
     "android": {
-      "version": "1.52.2",
-      "versionCode": 88,
+      "version": "1.53.0",
+      "versionCode": 89,
       "url": "https://cibu.github.io/varamozhi/downloads/VaramozhiIME.apk",
       "updatePage": "https://cibu.github.io/varamozhi/update.html?p=android",
-      "summary": "Toggling Show tips off and back on in Customize -> Typing now also resets retired phantom hints (used, dismissed, and shown counts, plus auto-quiet and the per-session latch) so you can replay gesture tips on demand, whether toggled from the keyboard or the Varamozhi app. Handwriting untouched."
+      "summary": "Upgrades theme customization with full surface colors, HSL/Hex picking, key shadows, and saved custom themes (handwriting untouched): (1) editing any color or shadow automatically forks a Custom theme chip in Style so all 12 built-in themes stay clean when you switch back, plus optional named Save/Edit/Delete themes (up to 8) inside the Varamozhi app (and Custom/saved chips only appear once created); (2) expands Color from 4 to 11 independent light/dark targets (Keys, Special, Back, Enter, Accent, Text, Bar, Indicator for the Suggest-bar and picker scrollbars, Cand 1, Cand 2, Shadow), encoded in a backward-compatible VM1 trailing extension; (3) paints each selector chip's full body with its own live color and replaces the misleading Theme button with a circular reset-arrow icon; (4) switches the live preview to a sample candidate mosaic grid while editing Cand 1 or Cand 2 (and keeps the Suggest bar visible for Bar/Indicator); (5) adds a Swatches/HSL slider toggle (plus tappable Hex #RRGGBB dialog in the app); (6) adds Shadow depth (Off, Subtle, Medium, Deep) and a 3x3 direction/off pad; (7) fixes pale-on-light Suggest-bar first-word and chevron contrast when dark keys sit on a light background, and preserves Show tips across Settings undo/redo."
     },
     "ios": {
       "version": "1.9.0",
