@@ -1,13 +1,13 @@
 {
   "schema": 1,
-  "updated": "2026-12-21",
+  "updated": "2026-12-22",
   "platforms": {
     "android": {
-      "version": "1.54.0",
-      "versionCode": 90,
+      "version": "1.55.0",
+      "versionCode": 91,
       "url": "https://cibu.github.io/varamozhi/downloads/VaramozhiIME.apk",
       "updatePage": "https://cibu.github.io/varamozhi/update.html?p=android",
-      "summary": "Upgrades offline English spell correction across a much larger vocabulary without changing Malayalam glide or handwriting: (1) adds a separate 51,881-word extended spell-check dictionary from AOSP LatinIME (78,920 total English words alongside the unchanged 27,039-word core list, including everyday words such as ibuprofen, paracetamol, weird, asthma, cheque, tyre, and sanitiser) and tops up 4+ letter prefix completions from it; (2) adds compact sorted 64-bit primitive hash indexes plus a phonetic/orthographic skeleton for edit-2 and edit-3 misspellings (such as ibuprophen -> ibuprofen, spageti -> spaghetti, restaraunt -> restaurant, maintainance -> maintenance) while keeping extended and phonetic fixes suggestion-only; (3) fixes neutral-context sorting and Latin-first ordering so spelling fixes are no longer buried behind weak transliteration guesses; (4) offers one-tap spelling swap chips right after Space and when tapping anywhere inside or beside a committed misspelled English word (even across sessions or pasted text)."
+      "summary": "Fixes feature-discovery phantom hints and adds multi-gradient and image keyboard backgrounds (handwriting untouched): (1) phantom hints now render as a calm static overlay when system animations or Battery Saver are off, replay within about 1 second after toggling Show tips off and back on (even inside a non-empty text box or after an app restart), preview directly in the Varamozhi app look screen, ignore invisible blank characters (such as non-breaking and zero-width spaces), no longer stall behind an active Undo pill, and use higher-contrast trails and bar text; (2) renames Learn typing to Learn my words in Customize -> Typing so it is clearly distinct from Show tips; (3) adds 10 curated light/dark background gradient presets (including 2-layer and 3-layer meshes) plus up to 3 custom stacked linear or radial gradient layers (2 or 3 editable stops, edge fade, direction or anchor pad, and layer opacity) under Color -> Back -> Gradient, saved in backward-compatible VM1 codes and custom themes; (4) adds device-local background image support under Color -> Back -> Image (zero extra permissions) with opacity control, Crop, Stretch, and Tile scaling, and a Key opacity slider with automatic label contrast adjustment."
     },
     "ios": {
       "version": "1.9.0",
