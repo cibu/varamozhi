@@ -3,11 +3,11 @@
   "updated": "2026-12-23",
   "platforms": {
     "android": {
-      "version": "1.55.2",
-      "versionCode": 93,
+      "version": "1.55.3",
+      "versionCode": 94,
       "url": "https://cibu.github.io/varamozhi/downloads/VaramozhiIME.apk",
       "updatePage": "https://cibu.github.io/varamozhi/update.html?p=android",
-      "summary": "Improves Extreme Battery Saver voice feedback and makes Show tips trigger reliably (handwriting untouched): (1) stops the pulsing mic quickly under Battery Saver (immediately if Android suspended all standard speech services, within 2.5 to 5 seconds if speech fails to start, and within 8 to 10 seconds or on the first flat-audio no-match/timeout instead of looping 6 times) and shows a clear multi-line warning banner with a slashed mic indicator, workaround instructions to add Varamozhi Keyboard and Speech Recognition to Essential apps in Extreme Battery Saver, a one-tap Battery Saver settings button, and tap-mic-to-retry (zero extra permissions); (2) expands Show tips to cycle calmly through all 7 gesture tips (not only 2 on blank boxes) on both empty and non-empty idle boxes, triggers faster (2.5s initial pause, 4s between tips, 600ms after re-toggling Show tips, 3.6s display duration, stronger trail contrast), lowers teachable-moment thresholds, and raises per-tip (5) and auto-quiet (14) caps."
+      "summary": "Upgrades the idle Show tips demo to cycle continuously across all 11 features with live simulated input-buffer previews and fixes the handwriting and flick-up demos (handwriting behavior untouched): (1) when Show tips is on and the keyboard is idle, the demo now cycles continuously round robin across all 11 non-dismissed features (Glide, Flick up, Hold key, Space accept, Backspace swipe, Space cursor slide, Hold chip to tune, Handwrite, Emoji, Voice when visible, and Hold 1#൧ for Customize) instead of stopping after a few tips or hiding already-used features permanently (unused tips still show first, and × still skips individual tips until Show tips is toggled off and back on); (2) replaces plain text descriptions with a live animated mini input-buffer box (zero writes to your app's text box, zero height change) showing text composing, swapping, selecting, erasing, and cursor movement in sync with the ghost finger; (3) fixes the misleading handwriting demo (now drags up from Space into a softly dimmed pad and draws smooth വര strokes, or shows the Gboard handoff badge when Gboard handwriting is enabled) and aligns the flick-up demo to a -> ആ (and hold k -> ക്ഷ)."
     },
     "ios": {
       "version": "1.9.0",
