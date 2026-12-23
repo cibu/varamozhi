@@ -1,13 +1,13 @@
 {
   "schema": 1,
-  "updated": "2026-12-22",
+  "updated": "2026-12-23",
   "platforms": {
     "android": {
-      "version": "1.55.0",
-      "versionCode": 91,
+      "version": "1.55.1",
+      "versionCode": 92,
       "url": "https://cibu.github.io/varamozhi/downloads/VaramozhiIME.apk",
       "updatePage": "https://cibu.github.io/varamozhi/update.html?p=android",
-      "summary": "Fixes feature-discovery phantom hints and adds multi-gradient and image keyboard backgrounds (handwriting untouched): (1) phantom hints now render as a calm static overlay when system animations or Battery Saver are off, replay within about 1 second after toggling Show tips off and back on (even inside a non-empty text box or after an app restart), preview directly in the Varamozhi app look screen, ignore invisible blank characters (such as non-breaking and zero-width spaces), no longer stall behind an active Undo pill, and use higher-contrast trails and bar text; (2) renames Learn typing to Learn my words in Customize -> Typing so it is clearly distinct from Show tips; (3) adds 10 curated light/dark background gradient presets (including 2-layer and 3-layer meshes) plus up to 3 custom stacked linear or radial gradient layers (2 or 3 editable stops, edge fade, direction or anchor pad, and layer opacity) under Color -> Back -> Gradient, saved in backward-compatible VM1 codes and custom themes; (4) adds device-local background image support under Color -> Back -> Image (zero extra permissions) with opacity control, Crop, Stretch, and Tile scaling, and a Key opacity slider with automatic label contrast adjustment."
+      "summary": "Fixes three issues for voice dictation and single-letter English input (handwriting untouched): (1) under Battery Saver or restricted networking, voice now prefers on-device speech when installed, falls back once between online and on-device speech, retries failed on-device pack probes, and stops within 5 seconds with a clear message instead of silently glowing when the speech service is paused by Extreme Battery Saver (zero extra permissions); (2) voice on an empty or cleared input box now starts in Malayalam instead of inheriting an app-level English typing bias, while still starting in English when continuing an English run; (3) tapping any single English letter (including b, B, k, q, and L) now surfaces the verbatim Latin chip inside the first 3 Suggest-bar slots without shifting the active Malayalam streak toward English, and buried English chips are lifted into slot 3."
     },
     "ios": {
       "version": "1.9.0",
