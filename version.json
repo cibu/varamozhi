@@ -3,11 +3,11 @@
   "updated": "2026-12-23",
   "platforms": {
     "android": {
-      "version": "1.55.3",
-      "versionCode": 94,
+      "version": "1.55.4",
+      "versionCode": 95,
       "url": "https://cibu.github.io/varamozhi/downloads/VaramozhiIME.apk",
       "updatePage": "https://cibu.github.io/varamozhi/update.html?p=android",
-      "summary": "Upgrades the idle Show tips demo to cycle continuously across all 11 features with live simulated input-buffer previews and fixes the handwriting and flick-up demos (handwriting behavior untouched): (1) when Show tips is on and the keyboard is idle, the demo now cycles continuously round robin across all 11 non-dismissed features (Glide, Flick up, Hold key, Space accept, Backspace swipe, Space cursor slide, Hold chip to tune, Handwrite, Emoji, Voice when visible, and Hold 1#൧ for Customize) instead of stopping after a few tips or hiding already-used features permanently (unused tips still show first, and × still skips individual tips until Show tips is toggled off and back on); (2) replaces plain text descriptions with a live animated mini input-buffer box (zero writes to your app's text box, zero height change) showing text composing, swapping, selecting, erasing, and cursor movement in sync with the ghost finger; (3) fixes the misleading handwriting demo (now drags up from Space into a softly dimmed pad and draws smooth വര strokes, or shows the Gboard handoff badge when Gboard handwriting is enabled) and aligns the flick-up demo to a -> ആ (and hold k -> ക്ഷ)."
+      "summary": "Clarifies four idle Show tips demos across both animated and static (reduced-motion) modes (handwriting untouched): (1) the keralam glide tip now keeps the full swipe path visible from k to m without erasing earlier letters, bows the a -> l -> a reversal apart into a clean open loop, labels every visited key with step numbers (1 through 7, with 4,6 on a), syncs the composing text k -> ke -> ... -> keralam to exact key crossings before snapping to കേരളം, and parks its floating pill on the unused bottom row so all alphabet keys stay visible; (2) the Space-accept tip now reads Tap Space to accept [സ്കൂൾ ␣] (replaces സ്ചൂൽ) in static mode (or animates സ്ചൂൽ -> സ്കൂൾ when animations are on) with a clear tap ring on the right side of Space; (3) the Backspace swipe tip now says Swipe from Backspace to delete last word instead of Swipe നല്ല വീട് -> നല്ല, keeping the full leftward trail from Backspace in static mode; (4) the letter-tuner tip removes the word chip, reads Hold a suggestion to fix a letter, and adds a visual preview showing a held അമ്രുതം suggestion opening the mini 3-column tuner swapping മ്രു to മൃ."
     },
     "ios": {
       "version": "1.9.0",
