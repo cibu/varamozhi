@@ -3,11 +3,11 @@
   "updated": "2026-12-23",
   "platforms": {
     "android": {
-      "version": "1.55.1",
-      "versionCode": 92,
+      "version": "1.55.2",
+      "versionCode": 93,
       "url": "https://cibu.github.io/varamozhi/downloads/VaramozhiIME.apk",
       "updatePage": "https://cibu.github.io/varamozhi/update.html?p=android",
-      "summary": "Fixes three issues for voice dictation and single-letter English input (handwriting untouched): (1) under Battery Saver or restricted networking, voice now prefers on-device speech when installed, falls back once between online and on-device speech, retries failed on-device pack probes, and stops within 5 seconds with a clear message instead of silently glowing when the speech service is paused by Extreme Battery Saver (zero extra permissions); (2) voice on an empty or cleared input box now starts in Malayalam instead of inheriting an app-level English typing bias, while still starting in English when continuing an English run; (3) tapping any single English letter (including b, B, k, q, and L) now surfaces the verbatim Latin chip inside the first 3 Suggest-bar slots without shifting the active Malayalam streak toward English, and buried English chips are lifted into slot 3."
+      "summary": "Improves Extreme Battery Saver voice feedback and makes Show tips trigger reliably (handwriting untouched): (1) stops the pulsing mic quickly under Battery Saver (immediately if Android suspended all standard speech services, within 2.5 to 5 seconds if speech fails to start, and within 8 to 10 seconds or on the first flat-audio no-match/timeout instead of looping 6 times) and shows a clear multi-line warning banner with a slashed mic indicator, workaround instructions to add Varamozhi Keyboard and Speech Recognition to Essential apps in Extreme Battery Saver, a one-tap Battery Saver settings button, and tap-mic-to-retry (zero extra permissions); (2) expands Show tips to cycle calmly through all 7 gesture tips (not only 2 on blank boxes) on both empty and non-empty idle boxes, triggers faster (2.5s initial pause, 4s between tips, 600ms after re-toggling Show tips, 3.6s display duration, stronger trail contrast), lowers teachable-moment thresholds, and raises per-tip (5) and auto-quiet (14) caps."
     },
     "ios": {
       "version": "1.9.0",
