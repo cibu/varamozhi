@@ -3,11 +3,11 @@
   "updated": "2026-12-24",
   "platforms": {
     "android": {
-      "version": "1.59.0",
-      "versionCode": 99,
+      "version": "1.60.0",
+      "versionCode": 100,
       "url": "https://cibu.github.io/varamozhi/downloads/VaramozhiIME.apk",
       "updatePage": "https://cibu.github.io/varamozhi/update.html?p=android",
-      "summary": "UX polish, everyday basics, and Malayalam localization: (1) Dedicated 3x4 Number/Phone pad for numeric/phone fields plus contextual @ (Email) and / (URL) bottom keys; (2) Built-in visual Emoji picker (hold , to open, 8 categories backed by bundled shortcodes, incognito-safe recents); (3) 1-tap Clipboard / OTP paste chip in the Suggest bar (sensitive, stale, and incognito safe, never stored); (4) Double-space period ('. ') with 1-tap Undo and English SMS shorthand support (ur, u, tmrw, mrng, pls, thx, gud, etc.); (5) Reserved 36dp Suggest bar eliminating letter-1/Send layout jump, wider ↶/▾ buttons on 412dp+ screens, self-retiring idle tips (2 real uses, 5s/8s cadence, max 2 per pause), labeled keycap chips (Round/Square/Tall/Bare), Spelling rename, Haptic/Sound toggles, configurable Hold speed (Short/Med/Long, 420ms default), Try-it-first Setup with Bilingual as Lesson 1, and everyday Malayalam UI copy."
+      "summary": "Smaller download, faster cold start, and cleaner internals: (1) Drops unused x86/x86_64 emulator native libraries from the default phone APK (arm64-v8a + armeabi-v7a), cutting download size by 6.98 MB (28.70 MB to 21.72 MB, -24.3%; universal x86 builds remain available via --abi=universal and opt-in R8 shrinking via --r8); (2) Faster cold start and lighter RAM by publishing the core Malayalam + English glide decoder immediately while lazy-loading the 51.9k extended English spell dictionary, English voice phoneme recovery (~5 MB), and offline handwriting CNN (~0.7 MB) only on first use; (3) Eager background ML Kit handwriting model prefetch now waits for Wi-Fi (.requireWifi()), falling back to metered download automatically if you explicitly open handwriting or tap Retry; (4) Extracts KeyIconPainter, cuts Transliterator beam allocations (2x faster word inference), deduplicates hot-path InputConnection reads, and moves signing credentials out of the build script into a git-ignored local env file."
     },
     "ios": {
       "version": "1.9.0",
