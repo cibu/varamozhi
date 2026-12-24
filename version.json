@@ -3,11 +3,11 @@
   "updated": "2026-12-24",
   "platforms": {
     "android": {
-      "version": "1.57.0",
-      "versionCode": 97,
+      "version": "1.58.0",
+      "versionCode": 98,
       "url": "https://cibu.github.io/varamozhi/downloads/VaramozhiIME.apk",
       "updatePage": "https://cibu.github.io/varamozhi/update.html?p=android",
-      "summary": "Expanded 300k Malayalam vocabulary, sharper bilingual gliding and tapping, and Android 14+ voice upgrades: (1) Tap typing auto-accepts final samvruthokaram twins (ithu -> ഇത് with ഇതു on the swap bar), auto-corrects unambiguous 1-edit Malayalam typos (kerslam -> കേരളം) strictly after English spell-correction, and adapts faster per app (2 English starts in Gmail); (2) Glide expands from 200k to 300k trusted words (+56 strict-Mozhi suffix keys), puts everyday English words on equal footing at sentence start (ENGLISH_LEAD16 = 80, ENGLISH_OVER_JOIN16 = 32 for 3+ letter words while protecting 2-letter Malayalam case endings), curbs false run-on joins, tightens auto-accept precision (150 / 28), and adds an opt-in private local stroke logger (7-tap version in app); (3) Voice dictation parses Android 14+ word lattice alternatives (RESULTS_ALTERNATIVES) and offline word confidence (RECOGNITION_PARTS), enables offline device-context biasing, narrows chime audio muting to 350ms start/stop windows, skips synthetic periods on mid-sentence segments, and requires 2 consecutive English utterances before flipping locale when OS language switching is unavailable."
+      "summary": "Balanced bilingual handwriting upgrade: (1) Handles ML Kit's null confidence scores cleanly so known English words and 2-character Malayalam words (കര, മല) auto-accept while unlisted gibberish does not, and removes the synthetic 1-candidate gap bias; (2) Re-centers bilingual Malayalam/English script fusion with symmetric lexicon and context weights so English words written inside Malayalam chats compete on equal footing; (3) Conservatively reranks ML Kit's top 6 Malayalam and English candidates using sentence context, English bigrams, and My words while always keeping ML Kit's original top guess in slot 2; (4) Signals word boundaries cleanly in pre-context between chained handwritten words, captures full 120Hz+ MotionEvent touch history with in-place decimation past 512 points, unwraps overwritten multi-pass strokes horizontally for ML Kit, and logs optional private handwriting traces under the 7-tap developer toggle."
     },
     "ios": {
       "version": "1.9.0",
