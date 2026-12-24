@@ -3,11 +3,11 @@
   "updated": "2026-12-24",
   "platforms": {
     "android": {
-      "version": "1.58.0",
-      "versionCode": 98,
+      "version": "1.59.0",
+      "versionCode": 99,
       "url": "https://cibu.github.io/varamozhi/downloads/VaramozhiIME.apk",
       "updatePage": "https://cibu.github.io/varamozhi/update.html?p=android",
-      "summary": "Balanced bilingual handwriting upgrade: (1) Handles ML Kit's null confidence scores cleanly so known English words and 2-character Malayalam words (കര, മല) auto-accept while unlisted gibberish does not, and removes the synthetic 1-candidate gap bias; (2) Re-centers bilingual Malayalam/English script fusion with symmetric lexicon and context weights so English words written inside Malayalam chats compete on equal footing; (3) Conservatively reranks ML Kit's top 6 Malayalam and English candidates using sentence context, English bigrams, and My words while always keeping ML Kit's original top guess in slot 2; (4) Signals word boundaries cleanly in pre-context between chained handwritten words, captures full 120Hz+ MotionEvent touch history with in-place decimation past 512 points, unwraps overwritten multi-pass strokes horizontally for ML Kit, and logs optional private handwriting traces under the 7-tap developer toggle."
+      "summary": "UX polish, everyday basics, and Malayalam localization: (1) Dedicated 3x4 Number/Phone pad for numeric/phone fields plus contextual @ (Email) and / (URL) bottom keys; (2) Built-in visual Emoji picker (hold , to open, 8 categories backed by bundled shortcodes, incognito-safe recents); (3) 1-tap Clipboard / OTP paste chip in the Suggest bar (sensitive, stale, and incognito safe, never stored); (4) Double-space period ('. ') with 1-tap Undo and English SMS shorthand support (ur, u, tmrw, mrng, pls, thx, gud, etc.); (5) Reserved 36dp Suggest bar eliminating letter-1/Send layout jump, wider ↶/▾ buttons on 412dp+ screens, self-retiring idle tips (2 real uses, 5s/8s cadence, max 2 per pause), labeled keycap chips (Round/Square/Tall/Bare), Spelling rename, Haptic/Sound toggles, configurable Hold speed (Short/Med/Long, 420ms default), Try-it-first Setup with Bilingual as Lesson 1, and everyday Malayalam UI copy."
     },
     "ios": {
       "version": "1.9.0",
