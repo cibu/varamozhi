@@ -3,11 +3,11 @@
   "updated": "2026-12-25",
   "platforms": {
     "android": {
-      "version": "1.61.0",
-      "versionCode": 101,
+      "version": "1.62.0",
+      "versionCode": 102,
       "url": "https://cibu.github.io/varamozhi/downloads/VaramozhiIME.apk",
       "updatePage": "https://cibu.github.io/varamozhi/update.html?p=android",
-      "summary": "Glides come out right by themselves: a small neural network reads the finger, every spelling of a Malayalam word is followed at once, the likeliest word is entered when you lift and the others stand on the bar, and endings join while new words stand apart. In tests, 89 of 100 words of English sentences are right without another touch (41 in 1.60.0) and 72 of 100 words of Malayalam sentences (13 in 1.60.0). Also new: one language per message from its first words, capitals and abbreviations read naturally (Njan, bjp, e. m. s., don't), selected text in the other letters, and 13 things to try in the app."
+      "summary": "Glide everyday abbreviations in both Malayalam and English (cpm -> സിപിഎം / cpm, bjp -> ബിജെപി / bjp), context- and app-aware emojis on the Suggest bar (quick reaction emojis in chat apps, contextual matches like നന്ദി -> 🙏 😊, quiet in search bars), empty Suggest bar hidden automatically, Undo moved to the right edge when ▾ is absent, consistent + prefix for partial continuations (+ത്തിൻ്റെ, +ണ ▸, +L), and a 2.1 MB smaller R8-optimized APK (19.85 MB, verified on Android 15 Pixel 9 Pro emulator)."
     },
     "ios": {
       "version": "1.9.0",

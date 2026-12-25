@@ -331,55 +331,41 @@
     const RELEASES = {
       android: {
         name: "Android",
-        version: "1.61.0",
+        version: "1.62.0",
         primaryUrl: "downloads/VaramozhiIME.apk",
-        primaryLabel: "Download APK (v1.61.0)",
-        installHint: "Open the downloaded APK and tap Update (ARM phones: arm64-v8a & armeabi-v7a, ~22.0 MB). Your settings stay intact. Typing, glide, English auto-complete, spell correction, and transliteration stay offline. Enhanced bilingual handwriting uses Google ML Kit Digital Ink Recognition (subject to the ML Kit Terms of Service at https://developers.google.com/ml-kit/terms) and prefetches one-time Malayalam (~10 MB) and English (~13 MB) model packs (~23 MB total) over Wi-Fi in the background (or on mobile data if you open handwriting or tap Retry), then runs on-device. Microphone permission is asked only if you tap the mic key; on Android 13 and newer, installed on-device speech packs unlock system language switching, punctuation, offline word confidence, and on-device vocabulary and device-context biasing (learned words are never sent to online voice recognition), otherwise online recognition is used with built-in offline English recovery.",
+        primaryLabel: "Download APK (v1.62.0)",
+        installHint: "Open the downloaded APK and tap Update (ARM phones: arm64-v8a & armeabi-v7a, ~19.8 MB, R8-optimized). Your settings stay intact. Typing, glide, English auto-complete, spell correction, and transliteration stay offline. Enhanced bilingual handwriting uses Google ML Kit Digital Ink Recognition (subject to the ML Kit Terms of Service at https://developers.google.com/ml-kit/terms) and prefetches one-time Malayalam (~10 MB) and English (~13 MB) model packs (~23 MB total) over Wi-Fi in the background (or on mobile data if you open handwriting or tap Retry), then runs on-device. Microphone permission is asked only if you tap the mic key; on Android 13 and newer, installed on-device speech packs unlock system language switching, punctuation, offline word confidence, and on-device vocabulary and device-context biasing (learned words are never sent to online voice recognition), otherwise online recognition is used with built-in offline English recovery.",
         notes: [
           {
-            title: "Glides that come out right by themselves",
-            text: "A small neural network, trained on almost a million real swipes, now reads what your finger did. It knows how people cut corners and overshoot, but no spelling, so it reads Malayalam in English letters as well as English. In a test with swipes nobody had used before, 89 of 100 words of English sentences were right without another touch (41 in v1.60.0), and 72 of 100 words of Malayalam sentences (13 in v1.60.0; there are no real Malayalam swipes to test with yet, so these were put together from pieces of real ones). All of it runs on the phone, without a network.",
-            tryIt: "Glide n-j-a-n, v-e-e-t-t-i-l, p-o-k-u-n-n-u one after the other, then start a new line and glide I will be late."
+            title: "Glide abbreviations in both Malayalam and English",
+            text: "Everyday abbreviations can now be glided just like ordinary words, offering both the Malayalam letter-name spelling and the English letters side by side. Over 1,000 common abbreviations (such as cpm, bjp, udf, ldf, sbi, kpcc, sslc, and ksrtc) work across gliding and tapping without disturbing short everyday words like to, it, is, or ok.",
+            tryIt: "Glide c-p-m to get സിപിഎം with cpm on the bar (or pause briefly on j while gliding b-j-p for ബിജെപി and bjp)."
           },
           {
-            title: "Spell Malayalam your own way",
-            text: "Every way of spelling a word is followed at once while you glide: ente, yente or ante, katha or kadha, viswasam or vishwasam. The 300,000 words of the keyboard and your own words can all be glided like that, and 52,000 English words and names.",
-            tryIt: "Glide k-a-d-h-a and then k-a-t-h-a: both give കഥ."
+            title: "Context- and app-aware emojis on the Suggest bar",
+            text: "Chat apps like WhatsApp and Messages now show a quick row of common reaction emojis when the message box is empty or right after a sentence, while search bars and launchers stay quiet. Typing or gliding words with a clear emoji cue (such as നന്ദി, thanks, happy birthday, or ചായ) surfaces matching emojis right on the bar in chat and note apps.",
+            tryIt: "Open WhatsApp or Messages with an empty box to see quick emojis, or type നന്ദി in a note to see 🙏 and 😊 on the bar."
           },
           {
-            title: "The word is there when you lift the finger",
-            text: "While the finger moves, the bar shows what the word is becoming. When you lift it, the likeliest word is entered and the others stand on the bar, five of them when the keyboard is unsure. A list over the keys opens only when nothing fits, or when you ask for it with ▾.",
-            tryIt: "Glide a-n-a slowly and watch the bar, lift, and tap another word on it."
+            title: "Cleaner Suggest bar and rightmost Undo",
+            text: "When there is nothing to suggest (and no paste chip, prominent Undo, or chat emoji bar), the Suggest bar now hides out of the way instead of leaving an empty strip. Whenever there is no expand arrow (▾) next to it, the Undo button (↶) moves all the way to the right edge.",
+            tryIt: "Open Google Search to see the hidden empty bar, or swipe-delete a word and notice ↶ sitting flush at the right edge."
           },
           {
-            title: "Endings join, new words stand apart",
-            text: "The keyboard weighs whether a glide goes on with the last word or begins a new one. One glide in thirteen used to end up on the word before it by mistake; now it is one in seventy. Tapping and gliding mix as well: tap i and glide t-h-i-n-k for I think, or tap p-u-s and glide t-h-a-k-a-m for പുസ്തകം.",
-            tryIt: "Glide k-e-r-a-l-a-m, then i-l: കേരളത്തിൽ. Then glide o-r-u: a new word, with its space."
+            title: "Consistent + prefix for partial continuations",
+            text: "Suggestions that add only a suffix or extra characters onto text already in the box now consistently start with + (such as +ത്തിൻ്റെ or +ത്തിൽ after പടം, +ണ ▸ for grouped verb endings, and +L after 5), while complete words (such as പടം or പടത്തിൽ) appear without a prefix.",
+            tryIt: "Glide p-a-d-a-m or type കേരളം and look at the complete words alongside the + endings on the bar."
           },
           {
-            title: "One message, one language, no switch",
-            text: "The message itself tells whether it is in Malayalam or in English, from its first words on. An English word in a Malayalam message keeps its letters unless Malayalam has made it its own (സ്കൂൾ). When an earlier word turns out to be in the wrong letters, the bar offers to change it. In a test with 500 tapped English sentences, 91 of 100 came out right from the first word to the last (74 in v1.60.0).",
-            tryIt: "Type njan naale office pokum, then on a new line I will be late."
-          },
-          {
-            title: "Capitals, abbreviations, and words like don't",
-            text: "A word that starts with a capital is read like any other: Njan is ഞാൻ, Please stays Please, and Ani is still ആനി. Everyday Malayalam abbreviations and initials come out by their letter names (bjp is ബിജെപി, e. m. s. is ഇ. എം. എസ്.), while capitals and brands keep their letters (K.S.R.T.C, WhatsApp, t-shirt, 10th). Words like don't, we're and I'm stay in one piece, and a word glided in front of another word gets the space it needs.",
-            tryIt: "Type Njan bjp kandu, e. m. s., or I don't know."
-          },
-          {
-            title: "Selected text in the other letters",
-            text: "Select a friend's Manglish and the bar offers it in Malayalam letters. Select Malayalam and it can become English letters, for whoever cannot read the script.",
-            tryIt: "Type or paste njan naale varam, select it, and tap ഞാൻ നാളെ വരാം on the bar."
-          },
-          {
-            title: "Things to try",
-            text: "The first page of the app now lists 13 things the keyboard can do, with a tick on those you have used. Tap one and the keyboard plays it, with your own colours and size.",
-            tryIt: "Open Varamozhi Keyboard from the app list and tap Mix English and Malayalam."
+            title: "2.1 MB smaller download with R8 optimization",
+            text: "App code and bundled handwriting support are now shrunk and optimized with R8, trimming the APK download by 2.09 MiB (-9.94%, from 22.04 MB to 19.85 MB) while keeping typing, gliding, and handwriting quality intact, verified live on an Android 15 Pixel 9 Pro emulator.",
+            tryIt: "Install the update and drag up from Space to try the bundled handwriting pad."
           }
         ],
         rollbackHint: "Android blocks installing an older version over a newer one. To roll back, copy your look code (VM1-...) in Customize and export your learned words as TSV in My words if you want to keep them, uninstall Varamozhi Keyboard, then install the older APK.",
         historyUrl: "https://github.com/cibu/varamozhi/commits/main/downloads/VaramozhiIME.apk",
         previous: [
+          { version: "1.61.0", date: "2026-12-25", sha: "ec86fe8", desc: "Neural swipe reader, every-spelling Malayalam glide (89% English / 72% Malayalam sentences right without another touch), always-enter glide with live preview bar, fitted join-vs-new-word odds, one-scale tap reader, one-language-per-message detection, capitals/contractions/abbreviations/initials, selected-text script flip, 13 things to try in the app, and API 26 compatibility check." },
           { version: "1.60.0", date: "2026-12-24", sha: "1b6d84e", desc: "Smaller download, faster start, and cleaner code: 6.98 MB less for ARM phones (28.70 to 21.72 MB), typing and gliding ready before the larger word lists have loaded, handwriting models fetched over Wi-Fi only, and everyday Manglish read about twice as fast." },
           { version: "1.59.0", date: "2026-12-24", sha: "5c16a0c", desc: "UX polish, everyday basics, and Malayalam localization: dedicated 3x4 Number/Phone pad for numeric/phone fields plus Email @ and URL / bottom keys, built-in 8-category visual Emoji picker (hold , to open, incognito-safe recents), transient 1-tap Clipboard/OTP paste pill in the empty Suggest bar, double-space period ('. ') with 1-tap Undo, English SMS shorthand (ur, u, tmrw, mrng, pls, thx, gud), reserved 36dp Suggest bar eliminating letter-1/Send jump, wider Undo/Expand buttons on 412dp+ screens, self-retiring idle tips (2 real uses, 5s/8s cadence, max 2 per pause), labeled Round/Square/Tall/Bare keycap chips, Spelling rename, Vibrate/Sound/Hold-speed toggles, Try-it-first Setup with Bilingual as Lesson 1, and everyday Malayalam UI strings." },
           { version: "1.58.0", date: "2026-12-24", sha: "30fbbd9", desc: "Balanced bilingual handwriting upgrade: handled ML Kit's null confidence scores so known English words and 2-character Malayalam words (കര, മല) auto-accept while unlisted gibberish stays held back, re-centered bilingual Malayalam/English script fusion with symmetric lexicon and context weights, added conservative top-6 ML Kit reranking with Malayalam 3-gram context, English bigrams, and My words (always keeping ML Kit's #1 in slot 2), fixed chained pre-context word boundaries, drained full 120Hz+ MotionEvent touch history with 512-point decimation, unwrapped overwritten multi-pass strokes horizontally, and extended the opt-in private local stroke logger to handwriting." },
