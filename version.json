@@ -1,13 +1,13 @@
 {
   "schema": 1,
-  "updated": "2026-12-24",
+  "updated": "2026-12-25",
   "platforms": {
     "android": {
-      "version": "1.60.0",
-      "versionCode": 100,
+      "version": "1.61.0",
+      "versionCode": 101,
       "url": "https://cibu.github.io/varamozhi/downloads/VaramozhiIME.apk",
       "updatePage": "https://cibu.github.io/varamozhi/update.html?p=android",
-      "summary": "Smaller download, faster cold start, and cleaner internals: (1) Drops unused x86/x86_64 emulator native libraries from the default phone APK (arm64-v8a + armeabi-v7a), cutting download size by 6.98 MB (28.70 MB to 21.72 MB, -24.3%; universal x86 builds remain available via --abi=universal and opt-in R8 shrinking via --r8); (2) Faster cold start and lighter RAM by publishing the core Malayalam + English glide decoder immediately while lazy-loading the 51.9k extended English spell dictionary, English voice phoneme recovery (~5 MB), and offline handwriting CNN (~0.7 MB) only on first use; (3) Eager background ML Kit handwriting model prefetch now waits for Wi-Fi (.requireWifi()), falling back to metered download automatically if you explicitly open handwriting or tap Retry; (4) Extracts KeyIconPainter, cuts Transliterator beam allocations (2x faster word inference), deduplicates hot-path InputConnection reads, and moves signing credentials out of the build script into a git-ignored local env file."
+      "summary": "Glides come out right by themselves: a small neural network reads the finger, every spelling of a Malayalam word is followed at once, the likeliest word is entered when you lift and the others stand on the bar, and endings join while new words stand apart. In tests, 89 of 100 words of English sentences are right without another touch (41 in 1.60.0) and 72 of 100 words of Malayalam sentences (13 in 1.60.0). Also new: one language per message from its first words, capitals and abbreviations read naturally (Njan, bjp, e. m. s., don't), selected text in the other letters, and 13 things to try in the app."
     },
     "ios": {
       "version": "1.9.0",
