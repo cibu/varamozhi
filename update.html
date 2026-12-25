@@ -331,30 +331,36 @@
     const RELEASES = {
       android: {
         name: "Android",
-        version: "1.63.0",
+        version: "1.64.0",
         primaryUrl: "downloads/VaramozhiIME.apk",
-        primaryLabel: "Download APK (v1.63.0)",
+        primaryLabel: "Download APK (v1.64.0)",
         installHint: "Open the downloaded APK and tap Update (ARM phones: arm64-v8a & armeabi-v7a, ~19.9 MB, R8-optimized). Your settings stay intact. Typing, glide, English auto-complete, spell correction, and transliteration stay offline. Enhanced bilingual handwriting uses Google ML Kit Digital Ink Recognition (subject to the ML Kit Terms of Service at https://developers.google.com/ml-kit/terms) and prefetches one-time Malayalam (~10 MB) and English (~13 MB) model packs (~23 MB total) over Wi-Fi in the background (or on mobile data if you open handwriting or tap Retry), then runs on-device. Microphone permission is asked only if you tap the mic key; on Android 13 and newer, installed on-device speech packs unlock system language switching, punctuation, offline word confidence, and on-device vocabulary and device-context biasing (learned words are never sent to online voice recognition), otherwise online recognition is used with built-in offline English recovery.",
         notes: [
           {
-            title: "Live animated demos instead of static images",
-            text: "Idle keyboard demos (and the interactive walkthrough in the app) now always play as smooth live animations over your real keys, even when Battery Saver or system settings turn animations off. A crisp touch pointer, tap ripples, key highlights, glowing glide comet trails, dancing voice waveforms, and live text-box updates show both how to perform each gesture and its dynamic result.",
-            tryIt: "Leave the keyboard idle for 5 seconds and watch the moving pointer glide k-e-r-a-l-a-m to കേരളം, or hold k and slide to ക്ഷ."
+            title: "Faster 3-second idle demos, even with text in the buffer, with full action animations",
+            text: "Idle demos now pause only 3 seconds between demos (down from 15 seconds between pairs), trigger even when text is already in the text box (including right after gliding or typing), and animate the full gesture on every single feature. Select text now shows a ghost finger holding a word, dragging the selection handle across njan varam, and tapping ഞാൻ വരാം; Undo shows swiping Backspace left and tapping ↶ Undo.",
+            tryIt: "Type or glide a word, pause for 5 seconds, and watch multiple demos cycle smoothly 3 seconds apart."
           },
           {
-            title: "All 18 important features covered",
-            text: "Expanded the idle demos and the in-app Things to try checklist from 13 to 18 features, adding live demos for joining endings by gliding (കേരളം + il -> കേരളത്തിൽ), gliding acronyms and tapping ⇄ to swap scripts (cpm -> സിപിഎം -> cpm), pulling down the Suggest bar for full lists and + continuations (പടം -> +ത്തിൻ്റെ), holding comma (,) for the visual Emoji picker, and tapping ↶ Undo, plus alternating Malayalam and English voice examples.",
-            tryIt: "Open Varamozhi Keyboard from the app list and tap any of the 18 rows under Things to try to watch it play live on your keyboard."
+            title: "Personalized emojis that stay visible alongside Undo",
+            text: "Quick-reaction emojis in the chat Suggest bar, contextual emoji matches (like നന്ദി -> 🙏 or 😊), and the Recent tab of the Emoji picker now learn from both frequency and recency (strictly off in incognito). After wiping a chat box empty with a Backspace swipe-left, quick emojis stay right alongside the highlighted rightmost ↶ Undo button.",
+            tryIt: "Tap your favorite emoji a few times in WhatsApp, then wipe a message with Backspace swipe-left to see both your emojis and ↶ Undo on the bar."
           },
           {
-            title: "Repeating pairs of two demos while idle",
-            text: "Instead of stopping after the first two tips, keeping the keyboard idle now waits a calm 15-second breather and plays the next pair of two different demos, continuing cleanly across every remaining feature until you start typing.",
-            tryIt: "Open an empty note, watch the first two demos play 4 seconds apart, keep waiting 15 seconds, and see the next two different features play automatically."
+            title: "English twins for runner-up Malayalam loanwords on glide",
+            text: "When a slightly inaccurate glide (such as testing landing on test) lists Malayalam transliterations of English words as runner-ups (like ടെസ്റ്റിങ് or ട്രസ്റ്റ്), the Suggest bar and candidate list now pair their actual English spellings (testing, trust) right alongside them.",
+            tryIt: "Glide testing lightly so test is entered, then pull down ▾ to see testing and trust paired beside ടെസ്റ്റിങ് and ട്രസ്റ്റ്."
+          },
+          {
+            title: "Richer voice punctuation",
+            text: "Voice dictation now preserves recognizer-emitted commas, semicolons, colons, and ellipses (…), supports mid-sentence and trailing spoken punctuation in English and Malayalam (comma/കോമ, semicolon/സെമികോളൻ, colon/കോളൻ, full stop/ഫുൾ സ്റ്റോപ്പ്, ellipsis/dot dot dot, exclamation mark/ആശ്ചര്യചിഹ്നം), and automatically adds safe commas, semicolons (such as ; however,), exclamations (!), ellipses (…), and 3-word periods (.).",
+            tryIt: "Tap the mic and say 'I wanted to go however it started raining', 'Congratulations', or 'അതെ കോമ ഞാൻ വരാം'."
           }
         ],
         rollbackHint: "Android blocks installing an older version over a newer one. To roll back, copy your look code (VM1-...) in Customize and export your learned words as TSV in My words if you want to keep them, uninstall Varamozhi Keyboard, then install the older APK.",
         historyUrl: "https://github.com/cibu/varamozhi/commits/main/downloads/VaramozhiIME.apk",
         previous: [
+          { version: "1.63.0", date: "2026-12-25", sha: "5044c59", desc: "Live 30fps animated idle keyboard demos (touch pointer, tap ripples, glide comet trails, voice waveforms, and live text-box updates even with animations turned off), expanded from 13 to all 18 features, and repeating pairs of two demos while idle." },
           { version: "1.62.0", date: "2026-12-25", sha: "8f06b68", desc: "Glide abbreviations in both Malayalam and English (cpm -> സിപിഎം / cpm, bjp -> ബിജെപി / bjp), context- and app-aware Suggest-bar emojis (quick reactions in WhatsApp/Messages, contextual matches like നന്ദി -> 🙏 😊, quiet in Google Search), auto-hidden empty Suggest bar, rightmost Undo when ▾ is absent, consistent + prefix for partial continuations (+ത്തിൻ്റെ, +ണ ▸, +L), and R8 shrinking (-2.09 MiB, 22.04 MB to 19.85 MB)." },
           { version: "1.61.0", date: "2026-12-25", sha: "ec86fe8", desc: "Neural swipe reader, every-spelling Malayalam glide (89% English / 72% Malayalam sentences right without another touch), always-enter glide with live preview bar, fitted join-vs-new-word odds, one-scale tap reader, one-language-per-message detection, capitals/contractions/abbreviations/initials, selected-text script flip, 13 things to try in the app, and API 26 compatibility check." },
           { version: "1.60.0", date: "2026-12-24", sha: "1b6d84e", desc: "Smaller download, faster start, and cleaner code: 6.98 MB less for ARM phones (28.70 to 21.72 MB), typing and gliding ready before the larger word lists have loaded, handwriting models fetched over Wi-Fi only, and everyday Manglish read about twice as fast." },

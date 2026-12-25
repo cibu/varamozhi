@@ -3,11 +3,11 @@
   "updated": "2026-12-25",
   "platforms": {
     "android": {
-      "version": "1.63.0",
-      "versionCode": 103,
+      "version": "1.64.0",
+      "versionCode": 104,
       "url": "https://cibu.github.io/varamozhi/downloads/VaramozhiIME.apk",
       "updatePage": "https://cibu.github.io/varamozhi/update.html?p=android",
-      "summary": "Live animated idle keyboard demos (smooth 30fps touch pointer, ripples, glide comet trails, voice waveforms, and live text-box updates even when Battery Saver or system animation settings turn animators off), expanded from 13 to all 18 important features (adding glide word joining, acronym glide & ⇄ swap, Suggest bar pull-down & + continuations, hold-comma Emoji picker, and ↶ Undo), and repeating pairs of 2 different demos after a 15-second idle breather."
+      "summary": "Idle demos now trigger even with text in the buffer, repeat continuously with a calm 3-second breather, and animate full gestures (including dragging selection handles in Select text and Backspace-swipe into ↶ Undo); emojis now personalize by frequency and recency across the bar and picker and stay visible alongside ↶ Undo after Backspace swipe-delete; glide runner-up Malayalam loanwords (ടെസ്റ്റിങ്, ട്രസ്റ്റ്) now pair their English twins (testing, trust); and voice dictation preserves and adds commas, periods, semicolons, colons, exclamations, and ellipses."
     },
     "ios": {
       "version": "1.9.0",
