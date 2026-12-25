@@ -3,11 +3,11 @@
   "updated": "2026-12-25",
   "platforms": {
     "android": {
-      "version": "1.62.0",
-      "versionCode": 102,
+      "version": "1.63.0",
+      "versionCode": 103,
       "url": "https://cibu.github.io/varamozhi/downloads/VaramozhiIME.apk",
       "updatePage": "https://cibu.github.io/varamozhi/update.html?p=android",
-      "summary": "Glide everyday abbreviations in both Malayalam and English (cpm -> സിപിഎം / cpm, bjp -> ബിജെപി / bjp), context- and app-aware emojis on the Suggest bar (quick reaction emojis in chat apps, contextual matches like നന്ദി -> 🙏 😊, quiet in search bars), empty Suggest bar hidden automatically, Undo moved to the right edge when ▾ is absent, consistent + prefix for partial continuations (+ത്തിൻ്റെ, +ണ ▸, +L), and a 2.1 MB smaller R8-optimized APK (19.85 MB, verified on Android 15 Pixel 9 Pro emulator)."
+      "summary": "Live animated idle keyboard demos (smooth 30fps touch pointer, ripples, glide comet trails, voice waveforms, and live text-box updates even when Battery Saver or system animation settings turn animators off), expanded from 13 to all 18 important features (adding glide word joining, acronym glide & ⇄ swap, Suggest bar pull-down & + continuations, hold-comma Emoji picker, and ↶ Undo), and repeating pairs of 2 different demos after a 15-second idle breather."
     },
     "ios": {
       "version": "1.9.0",

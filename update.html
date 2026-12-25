@@ -331,40 +331,31 @@
     const RELEASES = {
       android: {
         name: "Android",
-        version: "1.62.0",
+        version: "1.63.0",
         primaryUrl: "downloads/VaramozhiIME.apk",
-        primaryLabel: "Download APK (v1.62.0)",
-        installHint: "Open the downloaded APK and tap Update (ARM phones: arm64-v8a & armeabi-v7a, ~19.8 MB, R8-optimized). Your settings stay intact. Typing, glide, English auto-complete, spell correction, and transliteration stay offline. Enhanced bilingual handwriting uses Google ML Kit Digital Ink Recognition (subject to the ML Kit Terms of Service at https://developers.google.com/ml-kit/terms) and prefetches one-time Malayalam (~10 MB) and English (~13 MB) model packs (~23 MB total) over Wi-Fi in the background (or on mobile data if you open handwriting or tap Retry), then runs on-device. Microphone permission is asked only if you tap the mic key; on Android 13 and newer, installed on-device speech packs unlock system language switching, punctuation, offline word confidence, and on-device vocabulary and device-context biasing (learned words are never sent to online voice recognition), otherwise online recognition is used with built-in offline English recovery.",
+        primaryLabel: "Download APK (v1.63.0)",
+        installHint: "Open the downloaded APK and tap Update (ARM phones: arm64-v8a & armeabi-v7a, ~19.9 MB, R8-optimized). Your settings stay intact. Typing, glide, English auto-complete, spell correction, and transliteration stay offline. Enhanced bilingual handwriting uses Google ML Kit Digital Ink Recognition (subject to the ML Kit Terms of Service at https://developers.google.com/ml-kit/terms) and prefetches one-time Malayalam (~10 MB) and English (~13 MB) model packs (~23 MB total) over Wi-Fi in the background (or on mobile data if you open handwriting or tap Retry), then runs on-device. Microphone permission is asked only if you tap the mic key; on Android 13 and newer, installed on-device speech packs unlock system language switching, punctuation, offline word confidence, and on-device vocabulary and device-context biasing (learned words are never sent to online voice recognition), otherwise online recognition is used with built-in offline English recovery.",
         notes: [
           {
-            title: "Glide abbreviations in both Malayalam and English",
-            text: "Everyday abbreviations can now be glided just like ordinary words, offering both the Malayalam letter-name spelling and the English letters side by side. Over 1,000 common abbreviations (such as cpm, bjp, udf, ldf, sbi, kpcc, sslc, and ksrtc) work across gliding and tapping without disturbing short everyday words like to, it, is, or ok.",
-            tryIt: "Glide c-p-m to get സിപിഎം with cpm on the bar (or pause briefly on j while gliding b-j-p for ബിജെപി and bjp)."
+            title: "Live animated demos instead of static images",
+            text: "Idle keyboard demos (and the interactive walkthrough in the app) now always play as smooth live animations over your real keys, even when Battery Saver or system settings turn animations off. A crisp touch pointer, tap ripples, key highlights, glowing glide comet trails, dancing voice waveforms, and live text-box updates show both how to perform each gesture and its dynamic result.",
+            tryIt: "Leave the keyboard idle for 5 seconds and watch the moving pointer glide k-e-r-a-l-a-m to കേരളം, or hold k and slide to ക്ഷ."
           },
           {
-            title: "Context- and app-aware emojis on the Suggest bar",
-            text: "Chat apps like WhatsApp and Messages now show a quick row of common reaction emojis when the message box is empty or right after a sentence, while search bars and launchers stay quiet. Typing or gliding words with a clear emoji cue (such as നന്ദി, thanks, happy birthday, or ചായ) surfaces matching emojis right on the bar in chat and note apps.",
-            tryIt: "Open WhatsApp or Messages with an empty box to see quick emojis, or type നന്ദി in a note to see 🙏 and 😊 on the bar."
+            title: "All 18 important features covered",
+            text: "Expanded the idle demos and the in-app Things to try checklist from 13 to 18 features, adding live demos for joining endings by gliding (കേരളം + il -> കേരളത്തിൽ), gliding acronyms and tapping ⇄ to swap scripts (cpm -> സിപിഎം -> cpm), pulling down the Suggest bar for full lists and + continuations (പടം -> +ത്തിൻ്റെ), holding comma (,) for the visual Emoji picker, and tapping ↶ Undo, plus alternating Malayalam and English voice examples.",
+            tryIt: "Open Varamozhi Keyboard from the app list and tap any of the 18 rows under Things to try to watch it play live on your keyboard."
           },
           {
-            title: "Cleaner Suggest bar and rightmost Undo",
-            text: "When there is nothing to suggest (and no paste chip, prominent Undo, or chat emoji bar), the Suggest bar now hides out of the way instead of leaving an empty strip. Whenever there is no expand arrow (▾) next to it, the Undo button (↶) moves all the way to the right edge.",
-            tryIt: "Open Google Search to see the hidden empty bar, or swipe-delete a word and notice ↶ sitting flush at the right edge."
-          },
-          {
-            title: "Consistent + prefix for partial continuations",
-            text: "Suggestions that add only a suffix or extra characters onto text already in the box now consistently start with + (such as +ത്തിൻ്റെ or +ത്തിൽ after പടം, +ണ ▸ for grouped verb endings, and +L after 5), while complete words (such as പടം or പടത്തിൽ) appear without a prefix.",
-            tryIt: "Glide p-a-d-a-m or type കേരളം and look at the complete words alongside the + endings on the bar."
-          },
-          {
-            title: "2.1 MB smaller download with R8 optimization",
-            text: "App code and bundled handwriting support are now shrunk and optimized with R8, trimming the APK download by 2.09 MiB (-9.94%, from 22.04 MB to 19.85 MB) while keeping typing, gliding, and handwriting quality intact, verified live on an Android 15 Pixel 9 Pro emulator.",
-            tryIt: "Install the update and drag up from Space to try the bundled handwriting pad."
+            title: "Repeating pairs of two demos while idle",
+            text: "Instead of stopping after the first two tips, keeping the keyboard idle now waits a calm 15-second breather and plays the next pair of two different demos, continuing cleanly across every remaining feature until you start typing.",
+            tryIt: "Open an empty note, watch the first two demos play 4 seconds apart, keep waiting 15 seconds, and see the next two different features play automatically."
           }
         ],
         rollbackHint: "Android blocks installing an older version over a newer one. To roll back, copy your look code (VM1-...) in Customize and export your learned words as TSV in My words if you want to keep them, uninstall Varamozhi Keyboard, then install the older APK.",
         historyUrl: "https://github.com/cibu/varamozhi/commits/main/downloads/VaramozhiIME.apk",
         previous: [
+          { version: "1.62.0", date: "2026-12-25", sha: "8f06b68", desc: "Glide abbreviations in both Malayalam and English (cpm -> സിപിഎം / cpm, bjp -> ബിജെപി / bjp), context- and app-aware Suggest-bar emojis (quick reactions in WhatsApp/Messages, contextual matches like നന്ദി -> 🙏 😊, quiet in Google Search), auto-hidden empty Suggest bar, rightmost Undo when ▾ is absent, consistent + prefix for partial continuations (+ത്തിൻ്റെ, +ണ ▸, +L), and R8 shrinking (-2.09 MiB, 22.04 MB to 19.85 MB)." },
           { version: "1.61.0", date: "2026-12-25", sha: "ec86fe8", desc: "Neural swipe reader, every-spelling Malayalam glide (89% English / 72% Malayalam sentences right without another touch), always-enter glide with live preview bar, fitted join-vs-new-word odds, one-scale tap reader, one-language-per-message detection, capitals/contractions/abbreviations/initials, selected-text script flip, 13 things to try in the app, and API 26 compatibility check." },
           { version: "1.60.0", date: "2026-12-24", sha: "1b6d84e", desc: "Smaller download, faster start, and cleaner code: 6.98 MB less for ARM phones (28.70 to 21.72 MB), typing and gliding ready before the larger word lists have loaded, handwriting models fetched over Wi-Fi only, and everyday Manglish read about twice as fast." },
           { version: "1.59.0", date: "2026-12-24", sha: "5c16a0c", desc: "UX polish, everyday basics, and Malayalam localization: dedicated 3x4 Number/Phone pad for numeric/phone fields plus Email @ and URL / bottom keys, built-in 8-category visual Emoji picker (hold , to open, incognito-safe recents), transient 1-tap Clipboard/OTP paste pill in the empty Suggest bar, double-space period ('. ') with 1-tap Undo, English SMS shorthand (ur, u, tmrw, mrng, pls, thx, gud), reserved 36dp Suggest bar eliminating letter-1/Send jump, wider Undo/Expand buttons on 412dp+ screens, self-retiring idle tips (2 real uses, 5s/8s cadence, max 2 per pause), labeled Round/Square/Tall/Bare keycap chips, Spelling rename, Vibrate/Sound/Hold-speed toggles, Try-it-first Setup with Bilingual as Lesson 1, and everyday Malayalam UI strings." },
