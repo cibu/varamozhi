@@ -3,11 +3,11 @@
   "updated": "2026-12-27",
   "platforms": {
     "android": {
-      "version": "1.65.0",
-      "versionCode": 105,
+      "version": "1.65.1",
+      "versionCode": 106,
       "url": "https://cibu.github.io/varamozhi/downloads/VaramozhiIME.apk",
       "updatePage": "https://cibu.github.io/varamozhi/update.html?p=android",
-      "summary": "Expanded Suggest list (▾) now organizes every glide and touch-typed input into three clear categories: Replace (actual word candidates like പടം, പദം, പാടാം), Continue (sandhi suffixes like +ത്തിൻ്റെ, +ത്തെ, +മല്ലോ), and Next (new space-separated next-word continuations with a ␣ cue like ␣ അല്ലേ, ␣ ആണ്, ␣ എന്ന്); any category wrapping past two lines folds dense prefix families into tappable prefix chips (പട.., +ത്തി.., ␣ അല്ലാ..) with multi-level ← Back drill-down; and the expanded Suggest list now stays open across selections with live refresh and a docked ↶ Undo button until you tap ×."
+      "summary": "Calm 6-second initial wait before idle demos start (and 4-second replay wait after upgrades or toggling Show tips, never starting abruptly); replaced the expanded Suggest list close × button with a ✓ tick-mark Done button; and tapping any folded prefix chip (പട.., +ത്തി.., +ണി.., ␣ അല്ലാ..) now commits that prefix straight into the input buffer while refreshing the open Suggest list with its remaining continuations."
     },
     "ios": {
       "version": "1.9.0",
