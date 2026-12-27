@@ -3,11 +3,11 @@
   "updated": "2026-12-27",
   "platforms": {
     "android": {
-      "version": "1.65.3",
-      "versionCode": 108,
+      "version": "1.65.4",
+      "versionCode": 109,
       "url": "https://cibu.github.io/varamozhi/downloads/VaramozhiIME.apk",
       "updatePage": "https://cibu.github.io/varamozhi/update.html?p=android",
-      "summary": "Deduplicates the equalizer's second-row starting-point candidates using reachability set-cover: omits the currently selected word, any candidate already reachable in the current equalizer grid, and any candidate already reachable from an earlier starting point in the row, freeing those slots for genuinely uncovered candidates (and adding an extra akshara row whenever no uncovered alternatives remain)."
+      "summary": "Makes every column of the akshara equalizer dynamically adapt to selections in other columns: models each column as single-slot whole-word replacements ranked by P(whole word | input, context) using the active glide stroke or tapped keys, 300k lexicon discovery, and VMG4 subword LM, keeping the tapped column stable under your thumb while re-ranking all other columns in under a millisecond."
     },
     "ios": {
       "version": "1.9.0",
