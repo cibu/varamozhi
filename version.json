@@ -3,11 +3,11 @@
   "updated": "2026-12-27",
   "platforms": {
     "android": {
-      "version": "1.65.1",
-      "versionCode": 106,
+      "version": "1.65.2",
+      "versionCode": 107,
       "url": "https://cibu.github.io/varamozhi/downloads/VaramozhiIME.apk",
       "updatePage": "https://cibu.github.io/varamozhi/update.html?p=android",
-      "summary": "Calm 6-second initial wait before idle demos start (and 4-second replay wait after upgrades or toggling Show tips, never starting abruptly); replaced the expanded Suggest list close × button with a ✓ tick-mark Done button; and tapping any folded prefix chip (പട.., +ത്തി.., +ണി.., ␣ അല്ലാ..) now commits that prefix straight into the input buffer while refreshing the open Suggest list with its remaining continuations."
+      "summary": "Never shows an empty 'No more suggestions' screen in the expanded Suggest list (shows common Malayalam beginning prefixes and emojis when empty, and enriches sparse stages with common Malayalam prefixes, punctuation, and emojis); enables long-press akshara equalizer on folded prefix chips across the Suggest list, Suggest bar, and glide picker (expanding short prefixes into continuation slots capped at 6 to avoid horizontal scrolling); and fills every equalizer column to full page height with lower-probability Malayalam akshara choices."
     },
     "ios": {
       "version": "1.9.0",

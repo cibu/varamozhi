@@ -331,30 +331,31 @@
     const RELEASES = {
       android: {
         name: "Android",
-        version: "1.65.1",
+        version: "1.65.2",
         primaryUrl: "downloads/VaramozhiIME.apk",
-        primaryLabel: "Download APK (v1.65.1)",
+        primaryLabel: "Download APK (v1.65.2)",
         installHint: "Open the downloaded APK and tap Update (ARM phones: arm64-v8a & armeabi-v7a, ~19.9 MB, R8-optimized). Your settings stay intact. Typing, glide, English auto-complete, spell correction, and transliteration stay offline. Enhanced bilingual handwriting uses Google ML Kit Digital Ink Recognition (subject to the ML Kit Terms of Service at https://developers.google.com/ml-kit/terms) and prefetches one-time Malayalam (~10 MB) and English (~13 MB) model packs (~23 MB total) over Wi-Fi in the background (or on mobile data if you open handwriting or tap Retry), then runs on-device. Microphone permission is asked only if you tap the mic key; on Android 13 and newer, installed on-device speech packs unlock system language switching, punctuation, offline word confidence, and on-device vocabulary and device-context biasing (learned words are never sent to online voice recognition), otherwise online recognition is used with built-in offline English recovery.",
         notes: [
           {
-            title: "Prefix chips now commit immediately into the text box",
-            text: "Tapping any folded prefix chip in the expanded Suggest list (such as പട.., +ത്തി.., +ണി.., or ␣ അല്ലാ..) now writes that prefix straight into the input buffer right away while keeping the Suggest list open with its remaining continuations. If the ending you want is not in the list, simply tap ✓ Done and finish typing from the committed prefix without starting over, or tap ↶ Undo to revert it.",
-            tryIt: "Type or glide കേരളം, tap ▾, tap +ത്തി.. to see കേരളത്തി appear in the text box immediately, then tap a continuation or tap ✓ to keep typing."
+            title: "Never empty or sparse in the expanded Suggest list",
+            text: "Removed the blank 'No more suggestions' dead-end (such as after tapping ↶ Undo back to an empty text box). When the Suggest list is empty, it now offers a balanced 3-row Start section of common Malayalam beginning prefixes and staples (എന്ന.., എന്ത.., അതി.., അവ.., ഞാൻ, എൻ്റെ, പറ.., ചെയ്യ.., വര..) plus your commonly used Emojis right below. When any stage has few suggestions, it also tops up Next with common Malayalam prefixes alongside compact Punctuation (. , ? ! … : ; \") and Emojis rows.",
+            tryIt: "Glide a word into an empty note, open ▾, tap ↶ Undo next to ✓, and tap പറ.. or an emoji directly from the Start list."
           },
           {
-            title: "Tick mark (✓) Done button on the expanded Suggest list",
-            text: "Because selections inside the expanded ▾ Suggest list commit live as you tap, the bottom-right close button is now an accent ✓ tick mark (Done) beside ↶ Undo instead of a red ×.",
-            tryIt: "Tap ▾ on any word and look at the bottom-right corner of the Suggest list."
+            title: "Long-press equalizer on prefix chips with continuation slots",
+            text: "Long-pressing any folded prefix chip (such as +ത്തി.., പറ.., പട.., ␣ അല്ലാ.. in the Suggest list, +ണ ▸ on the Suggest bar, or പറയ ▸ in the glide picker) now opens the akshara equalizer. Short prefixes automatically expand using their continuation (for example +ത്തി.. opens +ത്തിൻ്റെ / +ത്തിൽ, and പറ.. opens പറഞ്ഞു with പറയാനേ / പറയണം / പറയുന്നത് as anchors) while staying capped at 6 akshara slots so the equalizer never scrolls horizontally.",
+            tryIt: "Long-press പറ.. or +ത്തി.. inside the Suggest list (or +ണ ▸ on the Suggest bar) to adjust individual aksharas directly."
           },
           {
-            title: "Calmer initial delay before idle demos start",
-            text: "Raised the initial idle pause before the first keyboard demo starts to 6 seconds (and raised the post-upgrade and Show-tips replay wait from 0.6 seconds to 4 seconds) so demos never jump in abruptly while still keeping the 3-second breather between consecutive demos.",
-            tryIt: "Open a chat box and pause quietly for 6 seconds before the first demo begins."
+            title: "Full-page lower-probability choices in every equalizer column",
+            text: "Akshara columns in the equalizer are no longer limited to whatever candidates happened to survive decoding. Each position now fills the available page height with ranked Malayalam choices: observed candidates and continuation aksharas first, then vowel-length, close-consonant, single-to-geminate (ട ↔ ട്ട, ത്തി ↔ തി), nasal-stop cluster, and lower-probability vowel/chillu variations.",
+            tryIt: "Long-press any Malayalam word or prefix chip and see every akshara column filled cleanly down to the bottom controls."
           }
         ],
         rollbackHint: "Android blocks installing an older version over a newer one. To roll back, copy your look code (VM1-...) in Customize and export your learned words as TSV in My words if you want to keep them, uninstall Varamozhi Keyboard, then install the older APK.",
         historyUrl: "https://github.com/cibu/varamozhi/commits/main/downloads/VaramozhiIME.apk",
         previous: [
+          { version: "1.65.1", date: "2026-12-27", sha: "1b6cd06", desc: "Calmer 6-second initial wait before idle demos start (and 4-second wait after upgrades or toggling Show tips), replaced the expanded Suggest list × close button with an accent ✓ tick-mark Done button, and committed folded prefix chips (പട.., +ത്തി.., +ണി.., ␣ അല്ലാ..) immediately into the text box while keeping the Suggest list open with remaining continuations." },
           { version: "1.65.0", date: "2026-12-27", sha: "9a4f1a9", desc: "Organized the expanded ▾ Suggest list into three clear categories for every glide and touch-typed input (Replace, Continue with +, and a new Next category with a ␣ space cue), added >2-line per-category prefix folding (പട.., +ത്തി.., ␣ അല്ലാ..), and kept the expanded Suggest list open across selections with live refresh and a docked ↶ Undo button." },
           { version: "1.64.0", date: "2026-12-25", sha: "7e988c6", desc: "Faster 3-second continuous idle demos (even with text in the buffer) with full action animations for Select text and Undo, frequency-and-recency emoji personalization across the bar and picker (keeping emojis beside rightmost ↶ Undo after Backspace swipe-delete), English twins paired with runner-up Malayalam loanwords on glide (testing/trust beside ടെസ്റ്റിങ്/ട്രസ്റ്റ്), and richer voice punctuation (commas, periods, semicolons, colons, exclamations, and ellipses)." },
           { version: "1.63.0", date: "2026-12-25", sha: "5044c59", desc: "Live 30fps animated idle keyboard demos (touch pointer, tap ripples, glide comet trails, voice waveforms, and live text-box updates even with animations turned off), expanded from 13 to all 18 features, and repeating pairs of two demos while idle." },
