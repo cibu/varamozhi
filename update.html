@@ -331,20 +331,21 @@
     const RELEASES = {
       android: {
         name: "Android",
-        version: "1.65.6",
+        version: "1.65.7",
         primaryUrl: "downloads/VaramozhiIME.apk",
-        primaryLabel: "Download APK (v1.65.6)",
+        primaryLabel: "Download APK (v1.65.7)",
         installHint: "Open the downloaded APK and tap Update (ARM phones: arm64-v8a & armeabi-v7a, ~19.9 MB, R8-optimized). Your settings stay intact. Typing, glide, English auto-complete, spell correction, and transliteration stay offline. Enhanced bilingual handwriting uses Google ML Kit Digital Ink Recognition (subject to the ML Kit Terms of Service at https://developers.google.com/ml-kit/terms) and prefetches one-time Malayalam (~10 MB) and English (~13 MB) model packs (~23 MB total) over Wi-Fi in the background (or on mobile data if you open handwriting or tap Retry), then runs on-device. Microphone permission is asked only if you tap the mic key; on Android 13 and newer, installed on-device speech packs unlock system language switching, punctuation, offline word confidence, and on-device vocabulary and device-context biasing (learned words are never sent to online voice recognition), otherwise online recognition is used with built-in offline English recovery.",
         notes: [
           {
-            title: "Top-left candidate list buttons and leftward back arrow (←)",
-            text: "The candidate list action buttons now sit in the top-left corner of Row 0 (← and ↶ Undo beside the first section title in the Suggest list; ←, ×, equalizer, and +/␣ join beside the top candidates or breadcrumb in the glide list) instead of taking up a row at the bottom. Reclaiming the bottom button row frees room for an extra row of candidates so all three Suggest-list sections (Replace, Continue, and Next) fit cleanly together. The Suggest list ✓ tick button is now a leftward arrow (←) clearly showing that tapping it takes you back to the keyboard after making selections.",
-            tryIt: "Tap ▾ on the Suggest bar to open the full list: ← and ↶ sit in the top-left corner beside Replace, while all three sections fill cleanly down to the bottom edge."
+            title: "Unified top-right buttons, top punctuation + emoji strip, and equalizer role cues",
+            text: "Action buttons across the Suggest list, glide list/tree, and akshara equalizer now sit consistently in the top-right corner of Row 0 and share the same clean flat bordered pill style used in the Suggest bar (also applied across emoji and long-press pickers). In the Suggest list, punctuation marks and emojis are combined into a single titleless horizontally scrollable strip at the top beside ↶ and ← so they are always one tap away without taking up vertical section space. In the akshara equalizer, every top-header candidate now explicitly indicates its edit role: ⇄ for swapping the previous word, + for sandhi joins, and ␣ for new words.",
+            tryIt: "Tap ▾ on the Suggest bar to swipe through punctuation and emojis along the top strip beside ↶ and ←, then long-press a Replace word, + continuation, or Next word to see the matching ⇄, +, or ␣ cue in the equalizer."
           }
         ],
         rollbackHint: "Android blocks installing an older version over a newer one. To roll back, copy your look code (VM1-...) in Customize and export your learned words as TSV in My words if you want to keep them, uninstall Varamozhi Keyboard, then install the older APK.",
         historyUrl: "https://github.com/cibu/varamozhi/commits/main/downloads/VaramozhiIME.apk",
         previous: [
+          { version: "1.65.6", date: "2026-12-28", sha: "23b90ea", desc: "Reclaimed the full bottom row of the Suggest list and glide candidate list for an extra row of candidates by moving action buttons onto Row 0, and changed the Suggest list ✓ tick button into a leftward arrow (←) indicating going back to the keyboard." },
           { version: "1.65.5", date: "2026-12-27", sha: "5151e06", desc: "Compacted the akshara equalizer layout to fit 1 to 2 more akshara rows and more starting-point candidates: flowed the bold accented selected candidate first alongside uncovered starting-point candidates across 1 or 2 compact top rows instead of dedicating a separate full row to the selected word, and moved the ← / ✓ / × action buttons to the top-right corner." },
           { version: "1.65.4", date: "2026-12-27", sha: "0df8a08", desc: "Made every column of the akshara equalizer dynamically adapt to selections in other columns: modeled each column as single-slot whole-word replacements ranked by P(whole word | input, context) using the active glide stroke or tapped keys, 300k lexicon discovery, and VMG4 subword LM, keeping the tapped column steady while re-ranking all other columns in under a millisecond." },
           { version: "1.65.3", date: "2026-12-27", sha: "5b5a903", desc: "Deduplicated the equalizer's second-row starting-point candidates using greedy reachability set-cover: omitted the currently selected word, any candidate already assembleable in the current equalizer grid (including consonant + ◌ൃ merges), and any candidate already reachable from an earlier starting point in the row, reclaiming that row for an extra akshara row whenever no uncovered alternatives remain." },
