@@ -469,12 +469,11 @@ final class Transliterator {
     let emptyIds: [Int] = []
 
     for j in 0...n {
-      let row = at[j]
-      if row.isEmpty {
+      if at[j].isEmpty {
         continue
       }
       for e in 0...m {
-        guard let here = row[e] else {
+        guard let here = at[j][e] else {
           continue
         }
         var list = Array(here.values)

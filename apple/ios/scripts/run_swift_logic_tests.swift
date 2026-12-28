@@ -574,6 +574,11 @@ struct SwiftLogicRunner {
     if goldenMismatches > 0 {
       fail("Transliterator VMT1 differs from golden file in \(goldenMismatches) of \(goldenTotal) rows")
     }
+    // Verify forced alignment (`pairCost16` / `glidedCost16`) handles same-j epsilon-Malayalam
+    // transitions (e.g. silent inherent vowel 'a' in "tha" -> "ത").
+    let thaPair = tr.pairCost16("tha", "ത")
+    let thaGlide = tr.glidedCost16("tha", "ത")
+    assertTrue(thaPair > 0 && thaGlide > 0, "VMT1 pairCost16/glidedCost16('tha','ത') must align: \(thaPair)/\(thaGlide)")
     print(String(
       format: "[PASS] Transliterator VMT1 matches golden file: %d/%d exact (order=%d, vocab=%d, nodes=%d, load %.1f ms)",
       goldenTotal, goldenTotal, tr.order, tr.vocabSize, totalNodes, loadMs))
