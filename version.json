@@ -3,11 +3,11 @@
   "updated": "2026-12-28",
   "platforms": {
     "android": {
-      "version": "1.65.8",
-      "versionCode": 113,
+      "version": "1.65.9",
+      "versionCode": 114,
       "url": "https://cibu.github.io/varamozhi/downloads/VaramozhiIME.apk",
       "updatePage": "https://cibu.github.io/varamozhi/update.html?p=android",
-      "summary": "Marks the exact edited or added substring live in the text box with Android's composing underline across all equalizer modes (swap, sandhi join, and new word), adds an empty akshara option (∅) in equalizer columns (especially rightmost slots) to trim extra syllables cleanly, and unifies continuation indicators to regular-weight ▸ across the Suggest bar, Suggest list, and glide list."
+      "summary": "Inlines Suggest list section labels (Replace, Continue, Next, Start) onto the first candidate row to pack more candidates without pushing Next off-page, omits first-pane punctuation (. ? , : -) from the Suggest list top strip, removes vertical separators between emojis to pack more emojis, opens the equalizer directly on long-press in the Suggest list without the Tune | Forget menu, and leaves empty equalizer cells cleanly blank."
     },
     "ios": {
       "version": "1.9.0",
