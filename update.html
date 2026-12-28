@@ -442,16 +442,19 @@
       },
       ios: {
         name: "iPhone & iPad",
-        version: "1.9.0",
+        version: "2.0.0",
         primaryUrl: "https://github.com/cibu/varamozhi/releases/download/latest-apple/VaramozhiKeyboard-iOS.ipa",
-        primaryLabel: "Download .ipa (v1.9.0)",
+        primaryLabel: "Download .ipa (v2.0.0)",
         secondaryUrl: "https://github.com/cibu/varamozhi/releases/download/latest-apple/VaramozhiKeyboard-iOS-Xcode.zip",
         secondaryLabel: "Xcode project (.zip)",
-        installHint: "Install the new .ipa with AltStore, SideStore, or Sideloadly, or rebuild from the Xcode project.",
+        installHint: "Install the new .ipa with AltStore, SideStore, or Sideloadly, or rebuild from the Xcode project. Leave Allow Full Access off.",
         notes: [
-          "Added Sulekha 2022 (detached ◌ു and ◌ൂ handle signs) and Sulekha 1971 (detached ◌ു, ◌ൂ, ◌ൃ, and ◌്ര signs) to the Font tab in a balanced 3+4 Malayalam font layout, keeping your previously chosen font intact.",
-          "Refreshed the bundled Sulekha font with a native dotted circle (◌ [U+25CC]) for dangling combining marks.",
-          "The keyboard extension stays 100% offline and asks for no full access."
+          "Full bilingual Malayalam and English support without switching keyboards: three priority modes (Auto, Mozhi, Malayalam), English spell correction and contractions, Manglish natural transliteration, mid-word editing, field-aware Latin-first search/URL/email typing, and selection script flip.",
+          "Upgraded to the 300,000-word zero-copy mmap glide decoder with neural swipe reading, live look-ahead, acronyms, sandhi joins, and on-device learning inside the keyboard's own sandbox.",
+          "New uniform-baseline Suggest bar with contextual emojis and Undo, full-height expanded Suggest list with inline Replace/Continue/Next headers and ▸ prefix folding, and live Akshara Equalizer on long-press.",
+          "Built-in 100% offline Malayalam handwriting pad (drag up from Space) powered by an on-device 331-class CNN; use iOS's built-in dictation button for voice.",
+          "Expanded Customize panel with 12 themes (24 light and dark palettes), layered gradient backgrounds, key shadows, 11 custom color slots, 10 Malayalam fonts (Sulekha, Sulekha 2022/1971, Gayathri, Anek, Noto Sans/Serif, Bailey, RIT Ezhuthu, Nupuram), 4 Latin fonts, optional number row, offline VM1 config sharing, and 17 animated idle tips.",
+          "The keyboard extension stays 100% offline and asks for no Full Access (RequestsOpenAccess = false)."
         ]
       },
       windows: {
