@@ -1,13 +1,13 @@
 {
   "schema": 1,
-  "updated": "2026-12-27",
+  "updated": "2026-12-28",
   "platforms": {
     "android": {
-      "version": "1.65.5",
-      "versionCode": 110,
+      "version": "1.65.6",
+      "versionCode": 111,
       "url": "https://cibu.github.io/varamozhi/downloads/VaramozhiIME.apk",
       "updatePage": "https://cibu.github.io/varamozhi/update.html?p=android",
-      "summary": "Compacts the akshara equalizer layout to fit 1 to 2 more akshara rows and more starting-point candidates: flows the bold accented selected candidate first alongside uncovered starting-point candidates across 1 or 2 compact top rows (instead of dedicating a separate full row to the selected word) and moves the ← / ✓ / × action buttons to the top-right corner."
+      "summary": "Moves the candidate list action buttons (←, ↶ Undo, ×, equalizer, and +/␣ join) to the top-left corner of Row 0 so candidate lists reclaim the entire bottom row for an extra row of suggestions, and changes the Suggest list ✓ tick button into a leftward arrow (←) indicating going back to the keyboard."
     },
     "ios": {
       "version": "1.9.0",
