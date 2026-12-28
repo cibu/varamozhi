@@ -3,11 +3,11 @@
   "updated": "2026-12-28",
   "platforms": {
     "android": {
-      "version": "1.65.10",
-      "versionCode": 115,
+      "version": "1.65.11",
+      "versionCode": 116,
       "url": "https://cibu.github.io/varamozhi/downloads/VaramozhiIME.apk",
       "updatePage": "https://cibu.github.io/varamozhi/update.html?p=android",
-      "summary": "Aligns every Suggest bar candidate onto a single horizontal baseline at one uniform font size across Malayalam words, tall stacked conjuncts, English words, and ▸ continuation chips, and removes equal-width squeezing on short bars."
+      "summary": "Applies the same candidate mosaic background coloring to ▸ prefix tiles in the Suggest list and glide candidate list as non-prefix candidates for a clean, uniform grid."
     },
     "ios": {
       "version": "1.9.0",
