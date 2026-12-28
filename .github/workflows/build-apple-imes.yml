@@ -18,7 +18,7 @@ concurrency:
 jobs:
   build-apple:
     name: Build & Test MacBook & iPhone Keyboards
-    runs-on: macos-15
+    runs-on: macos-latest
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
