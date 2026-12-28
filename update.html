@@ -331,20 +331,21 @@
     const RELEASES = {
       android: {
         name: "Android",
-        version: "1.65.11",
+        version: "1.65.12",
         primaryUrl: "downloads/VaramozhiIME.apk",
-        primaryLabel: "Download APK (v1.65.11)",
+        primaryLabel: "Download APK (v1.65.12)",
         installHint: "Open the downloaded APK and tap Update (ARM phones: arm64-v8a & armeabi-v7a, ~19.9 MB, R8-optimized). Your settings stay intact. Typing, glide, English auto-complete, spell correction, and transliteration stay offline. Enhanced bilingual handwriting uses Google ML Kit Digital Ink Recognition (subject to the ML Kit Terms of Service at https://developers.google.com/ml-kit/terms) and prefetches one-time Malayalam (~10 MB) and English (~13 MB) model packs (~23 MB total) over Wi-Fi in the background (or on mobile data if you open handwriting or tap Retry), then runs on-device. Microphone permission is asked only if you tap the mic key; on Android 13 and newer, installed on-device speech packs unlock system language switching, punctuation, offline word confidence, and on-device vocabulary and device-context biasing (learned words are never sent to online voice recognition), otherwise online recognition is used with built-in offline English recovery.",
         notes: [
           {
-            title: "Consistent mosaic coloring on ▸ prefix tiles in candidate lists",
-            text: "Folded ▸ prefix tiles in the Suggest list (Replace, Continue, Next, and Start) and the glide candidate list now use the exact same candidate mosaic gradient colors as non-prefix candidates instead of a pale uncolored accent wash, keeping every section clean and visually uniform while ▸ marks expandable groups.",
-            tryIt: "Open ▾ on the Suggest bar when folded ▸ prefixes appear (such as പട ▸ beside പദം, or on an empty box in Start) and notice the smooth, consistent tile coloring across every row."
+            title: "Smooth, step-free glide trail when the Suggest bar opens mid-stroke",
+            text: "Fixed a vertical step-up and step-down jump in the middle of long glides (such as gliding from a to p when the Suggest bar started hidden). Previously, live glide look-ahead opened the Suggest bar after 3 keys and shifted existing trail points down immediately while Android's input dispatcher kept sending touch Y in the old window frame for 1 to 3 frames until the resized keyboard window committed, creating both a visible step in the trail and skewed decoder row coordinates. Touch and batched historical coordinates now anchor to Row 0's fixed screen position and rebase by the exact Row 0 shift, keeping both the trail and glide decoding completely smooth.",
+            tryIt: "In an empty search or note box (where the Suggest bar starts hidden), glide smoothly across the keyboard from a to p and verify the trail follows your finger in a continuous curve with no vertical step."
           }
         ],
         rollbackHint: "Android blocks installing an older version over a newer one. To roll back, copy your look code (VM1-...) in Customize and export your learned words as TSV in My words if you want to keep them, uninstall Varamozhi Keyboard, then install the older APK.",
         historyUrl: "https://github.com/cibu/varamozhi/commits/main/downloads/VaramozhiIME.apk",
         previous: [
+          { version: "1.65.11", date: "2026-12-28", sha: "efadcf5", desc: "Applied the same candidate mosaic background coloring to folded ▸ prefix tiles in the Suggest list and glide candidate list as non-prefix candidates instead of a pale uncolored accent wash." },
           { version: "1.65.10", date: "2026-12-28", sha: "b400fc1", desc: "Aligned every Suggest bar text candidate onto one straight horizontal baseline at one uniform font size across Malayalam words, tall stacked conjuncts, English words, and ▸ continuation chips, and switched short 2 to 3 chip bars to distribute only spare width so longer words are never squeezed." },
           { version: "1.65.9", date: "2026-12-28", sha: "8c9c2ab", desc: "Inlined Suggest list section labels (Replace, Continue, Next, Start) onto the first candidate row to keep Next on page 1, omitted first-pane punctuation (. ? , : -) from the Suggest list top strip, removed vertical separators between emojis to pack more emojis, opened the equalizer directly on long-press in the Suggest list without the Tune | Forget menu, and left empty equalizer cells cleanly blank." },
           { version: "1.65.8", date: "2026-12-28", sha: "9ccd5ae", desc: "Marked the exact edited or added substring live in the text box with Android's composing underline across all equalizer modes (swap, sandhi join, and new word), added an empty akshara option in equalizer columns (especially rightmost slots) to trim extra syllables cleanly, and unified continuation indicators to regular-weight ▸ across the Suggest bar, Suggest list, and glide list." },
