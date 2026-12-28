@@ -1,0 +1,14 @@
+mozhi_spellings.tsv
+
+How people write each group of Malayalam letters in English letters, and how often: 825 chances
+learned by scripts/learn_spellings.cpp from the Malayalam romanization lexicon of the Dakshina
+dataset, version 1.0 (Brian Roark, Lawrence Wolf-Sonkin, Christo Kirov, Sabrina J. Mielke, Cibu
+Johny, Isin Demirsahin and Keith Hall: Processing South Asian Languages Written in the Latin
+Script: the Dakshina Dataset, LREC 2020).
+
+  https://github.com/google-research-datasets/dakshina
+  Copyright 2020 Google LLC. Creative Commons Attribution-ShareAlike 4.0 International
+  (CC BY-SA 4.0), https://creativecommons.org/licenses/by-sa/4.0/
+
+This table is made from that dataset and is available under the same license. No words of the
+dataset are in it.

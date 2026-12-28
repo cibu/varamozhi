@@ -1,21 +1,22 @@
 import Foundation
 
 /// Builds the 4x9 sticky Malayalam long-press picker matrix for every alpha key.
-/// Exact Swift port of the Android Varamozhi Keyboard's `MalayalamPickerCatalog.java`.
+/// Exact Swift port of Android `v1.65.13` `MalayalamPickerCatalog.java`.
 ///
 /// Key invariants:
-/// - Combining signs use an invisible NBSP (U+00A0) shaping prefix so CoreText suppresses the
-///   dotted circle (U+25CC) while preserving authentic Malayalam shaping.
-/// - Standalone virama (U+0D4D) is omitted because the top-left key (`q`) already types it and
+/// - Combining signs use an invisible `NBSP` (`U+00A0`) shaping prefix so CoreText/HarfBuzz
+///   suppresses the dotted circle (`U+25CC`) while keeping authentic Malayalam shaping.
+/// - Standalone virama (`U+0D4D`) is omitted because the top-left key (`q`) already types it and
 ///   shows it at its corner.
 /// - Visually and functionally related keys stay adjacent (e.g. എ ഏ, െ േ, ഒ ഓ, ൊ ോ,
 ///   plain/geminate/aspirate/chillu families, and leading-consonant cluster families), filled
 ///   row-by-row without tearing pairs apart.
 /// - On consonant keys, every cluster containing the pressed letter (case-insensitively, e.g.
-///   s/S including ക്ഷ and സ്ത്ര) is exhausted before phonetically close neighbors, with േ and ോ
-///   placed together at [3][6..7].
+///   s/S including ക്ഷ) is exhausted before phonetically close neighbors, with obscure/archaic
+///   tails placed right before pinned `േ` and `ോ` at `[3][5..6]`.
 /// - Every character tile's `shade` strictly follows the unbroken diagonal gradient from top-left
-///   (0, 0) = 0.0 to bottom-right (3, 7) = 1.0 with zero exceptions, leaving [3][8] nil for ×.
+///   `(0, 0) = 0.0` to bottom-right `(3, 6) = 1.0` with zero exceptions, leaving `[3][7..8]` nil
+///   for the wide cancel (`×`) button.
 enum MalayalamPickerCatalog {
   static let gridRows = 4
   static let gridCols = 9
@@ -32,14 +33,22 @@ enum MalayalamPickerCatalog {
   private static let signU = sign("\u{0D41}")
   private static let signUU = sign("\u{0D42}")
   private static let signR = sign("\u{0D43}")
+  private static let signRR = sign("\u{0D44}")
+  private static let signVocL = sign("\u{0D62}")
+  private static let signVocLL = sign("\u{0D63}")
   private static let signE = sign("\u{0D46}")
   private static let signEE = sign("\u{0D47}")
   private static let signAI = sign("\u{0D48}")
   private static let signO = sign("\u{0D4A}")
   private static let signOO = sign("\u{0D4B}")
+  private static let signAuOld = sign("\u{0D4C}")
   private static let signAU = sign("\u{0D57}")
   private static let signAnusvara = sign("\u{0D02}")
+  private static let signAnusvaraAbove = sign("\u{0D00}")
+  private static let signCandrabindu = sign("\u{0D01}")
   private static let signVisarga = sign("\u{0D03}")
+  private static let signVbarVirama = sign("\u{0D3B}")
+  private static let signCircVirama = sign("\u{0D3C}")
   private static let signRa = sign("\u{0D4D}\u{0D30}")
   private static let signYa = sign("\u{0D4D}\u{0D2F}")
   private static let signVa = sign("\u{0D4D}\u{0D35}")
@@ -64,6 +73,7 @@ enum MalayalamPickerCatalog {
   struct Tile: Equatable {
     let alt: Alt
     let distance: Double
+    /// Monotonic diagonal gradient shade in `[0, 1]` from top-left to bottom-right.
     let shade: Float
   }
 
@@ -110,7 +120,8 @@ enum MalayalamPickerCatalog {
          let p0 = MalayalamPickerCatalog.phones[pb[0]],
          let p1 = MalayalamPickerCatalog.phones[pb[1]],
          !p0.vowel && !p1.vowel && abs(p0.a - p1.a) < 0.005
-           && p0.b == 0.0 && p1.b == 0.0 && p0.c == p1.c && p0.d == 0.0 && p1.d == 1.0 {
+           && p0.b == 0.0 && p1.b == 0.0 && p0.c == p1.c && p0.d == 0.0 && p1.d == 1.0
+      {
         ag = true
       }
       self.aspGeminate = ag
@@ -143,6 +154,7 @@ enum MalayalamPickerCatalog {
 
   private static let phones: [UInt32: Phone] = buildPhones()
   private static let primary: [String: [Alt]] = buildPrimary()
+  private static let obscureTail: [String: [Alt]] = buildObscureTail()
   private static let targetPhones: [String: [UInt32]] = buildTargetPhones()
   private static let curatedGrids: [String: [Alt]] = buildCuratedGrids()
   private static let universe: [Candidate] = buildUniverse()
@@ -155,7 +167,7 @@ enum MalayalamPickerCatalog {
     primary[base] != nil || curatedGrids[base] != nil
   }
 
-  /// Strictly monotonic diagonal shade from top-left (0, 0) = 0.0 to bottom-right (3, 6) = 1.0.
+  /// Strictly monotonic diagonal shade from top-left `(0, 0) = 0.0` to bottom-right `(3, 6) = 1.0`.
   static func gridShade(row r: Int, col c: Int) -> Float {
     let maxDiag = 1.0 + Float(gridCols - 1 - closeSpanCols) / Float(gridCols - 1)
     let diag = Float(r) / Float(gridRows - 1) + Float(c) / Float(gridCols - 1)
@@ -201,15 +213,20 @@ enum MalayalamPickerCatalog {
 
   private static func buildGroupedConsonantList(for base: String) -> [Alt] {
     let prim = primary[base] ?? []
+    let obscure = obscureTail[base]
+    let regularLimit = pickerSlots - (obscure?.count ?? 0)
     let targets = targetPhones[base] ?? []
     var result: [Alt] = []
     result.reserveCapacity(pickerSlots)
     var seen = Set<String>()
     for pin in pinnedSigns { seen.insert(pin.label) }
+    if let obscure {
+      for alt in obscure { seen.insert(alt.label) }
+    }
 
     // Tier 0: hand-grouped primary family for this key.
     for alt in prim {
-      if seen.insert(alt.label).inserted {
+      if result.count < regularLimit && seen.insert(alt.label).inserted {
         result.append(alt)
       }
     }
@@ -256,7 +273,11 @@ enum MalayalamPickerCatalog {
           tier1Buckets[key] = bucket
           tier1Order.append(key)
         }
-        bucket.add(GroupedEntry(cand: cand, rawDist: rawCandidateDist(base: base, targets: targets, cand: cand, minD: minD), roleOrder: role))
+        bucket.add(
+          GroupedEntry(
+            cand: cand,
+            rawDist: rawCandidateDist(base: base, targets: targets, cand: cand, minD: minD),
+            roleOrder: role))
       } else {
         let key: String
         let priority: Int
@@ -278,12 +299,28 @@ enum MalayalamPickerCatalog {
           tier2Buckets[key] = bucket
           tier2Order.append(key)
         }
-        bucket.add(GroupedEntry(cand: cand, rawDist: rawCandidateDist(base: base, targets: targets, cand: cand, minD: minD), roleOrder: role))
+        bucket.add(
+          GroupedEntry(
+            cand: cand,
+            rawDist: rawCandidateDist(base: base, targets: targets, cand: cand, minD: minD),
+            roleOrder: role))
       }
     }
 
-    appendSortedBuckets(out: &result, seen: &seen, order: tier1Order, buckets: tier1Buckets)
-    appendSortedBuckets(out: &result, seen: &seen, order: tier2Order, buckets: tier2Buckets)
+    appendSortedBuckets(
+      out: &result, seen: &seen, order: tier1Order, buckets: tier1Buckets, limit: regularLimit)
+    appendSortedBuckets(
+      out: &result, seen: &seen, order: tier2Order, buckets: tier2Buckets, limit: regularLimit)
+
+    // Lowest-priority tail: obscure/archaic characters related to this key sit right before
+    // the pinned long-vowel signs (േ, ോ).
+    if let obscure {
+      for alt in obscure {
+        if result.count < pickerSlots {
+          result.append(alt)
+        }
+      }
+    }
     return result
   }
 
@@ -291,7 +328,8 @@ enum MalayalamPickerCatalog {
     out: inout [Alt],
     seen: inout Set<String>,
     order: [String],
-    buckets: [String: Bucket]
+    buckets: [String: Bucket],
+    limit: Int
   ) {
     let list = order.compactMap { buckets[$0] }.sorted { a, b in
       if a.priority != b.priority { return a.priority < b.priority }
@@ -305,7 +343,7 @@ enum MalayalamPickerCatalog {
         return a.cand.rank < b.cand.rank
       }
       for e in entries {
-        if out.count >= pickerSlots { return }
+        if out.count >= limit { return }
         if seen.insert(e.cand.alt.label).inserted {
           out.append(e.cand.alt)
         }
@@ -452,7 +490,9 @@ enum MalayalamPickerCatalog {
   }
 
   private static func phoneDist(_ x: Phone, _ y: Phone) -> Double {
-    if x.vowel == y.vowel && x.a == y.a && x.b == y.b && x.c == y.c && x.d == y.d && x.chillu == y.chillu {
+    if x.vowel == y.vowel && x.a == y.a && x.b == y.b && x.c == y.c && x.d == y.d
+      && x.chillu == y.chillu
+    {
       return 0.0
     }
     if !x.vowel && !y.vowel {
@@ -506,41 +546,57 @@ enum MalayalamPickerCatalog {
       mozhi("യ", "ya"), mozhi("വ", "va"),
       mozhi("ൻ", "n"), mozhi("ൽ", "l"), mozhi("ർ", "r"), mozhi("ൾ", "L"), mozhi("ൺ", "N"),
     ]
-    let rowGlidesRounded = [
+    let rowGlidesA = [
+      mozhi("യ", "ya"), mozhi("വ", "va"),
+      mozhi("ൻ", "n"), mozhi("ൽ", "l"), mozhi("ർ", "r"), mozhi("ൾ", "L"), direct("ഽ"),
+    ]
+    let rowGlidesI = [
+      mozhi("യ", "ya"), mozhi("വ", "va"),
+      mozhi("ൻ", "n"), mozhi("ൽ", "l"), mozhi("ർ", "r"), mozhi("ൾ", "L"), direct("ൟ"),
+    ]
+    let rowGlidesO = [
+      mozhi("യ", "ya"), mozhi("വ", "va"),
+      mozhi("ൻ", "n"), mozhi("ൽ", "l"), mozhi("ർ", "r"), mozhi("ൾ", "L"), signAuOld,
+    ]
+    let rowGlidesU = [
       mozhi("വ", "va"), mozhi("യ", "ya"),
-      mozhi("ൻ", "n"), mozhi("ൽ", "l"), mozhi("ർ", "r"), mozhi("ൾ", "L"), mozhi("ൺ", "N"),
+      mozhi("ൻ", "n"), mozhi("ൽ", "l"), mozhi("ർ", "r"), mozhi("ൾ", "L"), signAuOld,
     ]
 
-    // Virama key (q): chillus, subjoined and vocalic signs, all vowel signs paired, yogavahas,
-    // vowels.
+    // Virama key (q): chillus + subjoined/vocalic signs, all vowel signs paired, yogavahas,
+    // vowels, ending with the two archaic virama marks (vertical bar & circular virama).
     let viramaGrid: [Alt] = [
       // Row 0 (9): 5 chillus + 4 consonant/r signs
       mozhi("ൻ", "n"), mozhi("ൽ", "l"), mozhi("ർ", "r"), mozhi("ൾ", "L"), mozhi("ൺ", "N"),
       signRa, signYa, signVa, signR,
-      // Row 1 (9): all 9 core vowel signs paired
+      // Row 1 (9): all 9 core vowel signs paired cleanly
       signA, signI, signII, signU, signUU, signE, signEE, signO, signOO,
-      // Row 2 (9): diphthong signs, yogavahas, vowels paired
+      // Row 2 (9): diphthong signs, yogavahas, paired vowels
       signAI, signAU, signAnusvara, signVisarga,
-      direct("അ"), direct("ആ"), direct("ഇ"), direct("ഈ"), direct("ഐ"),
-      // Row 3 (7): remaining vowels paired + 2-column ×
-      direct("ഉ"), direct("ഊ"), direct("എ"), direct("ഏ"),
-      direct("ഒ"), direct("ഓ"), direct("ഔ"),
+      direct("അ"), direct("ആ"), direct("ഇ"), direct("ഈ"), direct("ഉ"),
+      // Row 3 (7): remaining paired vowels + archaic virama marks + 2-col ×
+      direct("ഊ"), direct("എ"), direct("ഏ"), direct("ഒ"), direct("ഓ"),
+      signVbarVirama, signCircVirama,
     ]
 
     return [
-      "a": gA + gE + gAI + gO + gAU + gR + gM + gI + gU + gH + rowGlides,
+      "a": gA + gE + gAI + gO + gAU + gR + gM + gI + gU + gH + rowGlidesA,
       "e": gE + gAI + gA + gI + gO + gM + gU + gAU + gR + gH + rowGlides,
-      "i": gI + gAI + gA + gE + gU + gM + gO + gAU + gR + gH + rowGlides,
-      "o": gO + gAU + gA + gU + gE + gM + gI + gAI + gR + gH + rowGlides,
-      "u": gU + gAU + gA + gO + gI + gM + gE + gAI + gR + gH + rowGlidesRounded,
+      "i": gI + gAI + gA + gE + gU + gM + gO + gAU + gR + gH + rowGlidesI,
+      "o": gO + gAU + gA + gU + gE + gM + gI + gAI + gR + gH + rowGlidesO,
+      "u": gU + gAU + gA + gO + gI + gM + gE + gAI + gR + gH + rowGlidesU,
       "q": viramaGrid,
     ]
   }
 
   private static func buildPhones() -> [UInt32: Phone] {
     var m: [UInt32: Phone] = [:]
-    func putC(_ s: String, _ place: Double, _ manner: Double, _ voiced: Double, _ asp: Double, _ chillu: Bool) {
-      m[s.unicodeScalars.first!.value] = Phone(vowel: false, a: place, b: manner, c: voiced, d: asp, chillu: chillu)
+    func putC(
+      _ s: String, _ place: Double, _ manner: Double, _ voiced: Double, _ asp: Double,
+      _ chillu: Bool
+    ) {
+      m[s.unicodeScalars.first!.value] = Phone(
+        vowel: false, a: place, b: manner, c: voiced, d: asp, chillu: chillu)
     }
     putC("പ", 0.00, 0.00, 0, 0, false)
     putC("ഫ", 0.00, 0.00, 0, 1, false)
@@ -624,7 +680,7 @@ enum MalayalamPickerCatalog {
     // Emit the picked Malayalam character directly so a follow-up short press attaches to it via
     // context (e.g. long-press k -> ഖ, then i -> ഖി, not khai -> ഖൈ), while keeping keys for
     // letter-membership ranking.
-    return Alt(label: label, text: label, direct: true, keys: keys)
+    Alt(label: label, text: label, direct: true, keys: keys)
   }
 
   private static func direct(_ text: String) -> Alt {
@@ -659,7 +715,10 @@ enum MalayalamPickerCatalog {
       "g": [mozhi("ഗ", "ga"), mozhi("ഗ്ഗ", "gga"), mozhi("ഘ", "gha"), mozhi("ഗ്ന", "gna")],
       "h": [mozhi("ഹ", "ha"), signVisarga, mozhi("ഹ്മ", "hma"), mozhi("ഹ്ന", "hna")],
       "j": [mozhi("ജ", "ja"), mozhi("ജ്ജ", "jja"), mozhi("ഝ", "jha"), mozhi("ജ്ഞ", "jnja")],
-      "k": [mozhi("ക", "ka"), mozhi("ക്ക", "kka"), mozhi("ഖ", "kha"), mozhi("ക്ഷ", "ksha"), mozhi("ക്ത", "ktha")],
+      "k": [
+        mozhi("ക", "ka"), mozhi("ക്ക", "kka"), mozhi("ഖ", "kha"),
+        mozhi("ക്ഷ", "ksha"), mozhi("ക്ത", "ktha"),
+      ],
       "l": [
         mozhi("ല", "la"), mozhi("ല്ല", "lla"), mozhi("ൽ", "l"),
         mozhi("ള", "La"), mozhi("ള്ള", "LLa"), mozhi("ൾ", "L"),
@@ -677,6 +736,22 @@ enum MalayalamPickerCatalog {
         mozhi("ണ്ട", "NTa"), mozhi("ന്ത", "ntha"), mozhi("ന്ദ", "nda"), mozhi("ൻ്റ", "nta"),
       ],
       "m": [mozhi("മ", "ma"), mozhi("മ്മ", "mma"), mozhi("മ്പ", "mpa"), signAnusvara],
+    ]
+  }
+
+  /// Obscure and archaic Malayalam Unicode characters mapped to their natural Latin keys, appended
+  /// at the lowest-priority end of the consonant picker (right before the pinned `േ, ോ`).
+  private static func buildObscureTail() -> [String: [Alt]] {
+    [
+      "n": [direct("ഩ"), direct("൹")],
+      "l": [direct("ഌ"), direct("ൡ"), signVocL, signVocLL],
+      "r": [direct("ൠ"), signRR, direct("ൎ")],
+      "t": [direct("ഺ")],
+      "k": [direct("ൿ")],
+      "m": [direct("ൔ"), signAnusvaraAbove, signCandrabindu, direct("ഄ")],
+      "y": [direct("ൕ")],
+      "z": [direct("ൖ")],
+      "p": [direct("൏")],
     ]
   }
 
@@ -700,9 +775,11 @@ enum MalayalamPickerCatalog {
         order.append(alt.label)
       }
     }
+    // Alphabetical key order matches Java `new HashMap<>(26)` bucket iteration order on
+    // single-letter lowercase ASCII keys ('b'..'z'), keeping tie-breaking rank identical.
     let keyOrder = [
-      "w", "r", "t", "y", "p", "s", "d", "f", "g", "h",
-      "j", "k", "l", "z", "x", "c", "v", "b", "n", "m",
+      "b", "c", "d", "f", "g", "h", "j", "k", "l", "m",
+      "n", "p", "r", "s", "t", "v", "w", "x", "y", "z",
     ]
     for k in keyOrder {
       if let list = primary[k] {
@@ -711,33 +788,35 @@ enum MalayalamPickerCatalog {
     }
     // True ligatures and attached forms in Noto Sans Malayalam / reformed-script fonts only.
     let clusters: [Alt] = [
-      mozhi("ക്ക", "kka"), mozhi("ങ്ക", "nka"), mozhi("ങ്ങ", "ngnga"), mozhi("ക്ഷ", "ksha"), mozhi("ക്ത", "ktha"),
-      mozhi("ച്ച", "chcha"), mozhi("ഞ്ച", "ncha"), mozhi("ഞ്ഞ", "njnja"), mozhi("ജ്ഞ", "jnja"), mozhi("ഞ്ജ", "njja"),
-      mozhi("ച്ഛ", "ccha"), mozhi("ശ്ച", "Scha"), mozhi("ട്ട", "TTa"), mozhi("ണ്ട", "NTa"), mozhi("ണ്ണ", "NNa"),
-      mozhi("ണ്ഡ", "NDa"), mozhi("സ്റ്റ", "sta"), mozhi("ത്ത", "ththa"),
-      mozhi("ന്ത", "ntha"), mozhi("ന്ന", "nna"), mozhi("ന്ദ", "nda"), mozhi("ന്ധ", "ndha"), mozhi("ദ്ധ", "ddha"),
-      mozhi("ദ്ദ", "dda"), mozhi("ത്ഥ", "ththha"), mozhi("ൻ്റ", "nta"),
-      mozhi("റ്റ", "ta"), mozhi("പ്പ", "ppa"), mozhi("മ്പ", "mpa"), mozhi("മ്മ", "mma"),
-      mozhi("ബ്ബ", "bba"), mozhi("ല്ല", "lla"), mozhi("ള്ള", "LLa"), mozhi("സ്സ", "ssa"), mozhi("ശ്ശ", "SSa"),
-      mozhi("ഗ്ഗ", "gga"), mozhi("ജ്ജ", "jja"), mozhi("ഡ്ഡ", "DDa"), mozhi("യ്യ", "yya"), mozhi("വ്വ", "vva"),
-      mozhi("ത്സ", "thsa"), mozhi("ല്പ", "lpa"),
-      mozhi("ത്മ", "thma"), mozhi("ന്മ", "nma"), mozhi("ണ്മ", "Nma"),
-      mozhi("ഹ്മ", "hma"), mozhi("ഗ്മ", "gma"),
-      mozhi("ത്ന", "thna"), mozhi("ഗ്ന", "gna"), mozhi("ഹ്ന", "hna"),
-      mozhi("ത്ഭ", "thbha"), mozhi("ക്ര", "kra"), mozhi("പ്ര", "pra"),
-      mozhi("ത്ര", "thra"), mozhi("ദ്ര", "dra"), mozhi("ഗ്ര", "gra"), mozhi("ശ്ര", "Sra"), mozhi("ട്ര", "Tra"),
-      mozhi("ഡ്ര", "Dra"), mozhi("ബ്ര", "bra"), mozhi("ഭ്ര", "bhra"), mozhi("മ്ര", "mra"), mozhi("സ്ര", "sra"),
-      mozhi("ധ്ര", "dhra"), mozhi("വ്ര", "vra"), mozhi("ഹ്ര", "hra"), mozhi("ക്യ", "kya"), mozhi("ത്യ", "thya"),
-      mozhi("ദ്യ", "dya"), mozhi("ധ്യ", "dhya"), mozhi("ന്യ", "nya"), mozhi("ണ്യ", "Nya"), mozhi("ര്യ", "rya"),
-      mozhi("വ്യ", "vya"), mozhi("ശ്യ", "Sya"), mozhi("ഷ്യ", "shya"), mozhi("സ്യ", "sya"), mozhi("മ്യ", "mya"),
-      mozhi("പ്യ", "pya"), mozhi("ഭ്യ", "bhya"), mozhi("ജ്യ", "jya"), mozhi("ഗ്യ", "gya"), mozhi("ച്യ", "chya"),
-      mozhi("ല്യ", "lya"), mozhi("ള്യ", "Lya"), mozhi("ഖ്യ", "khya"), mozhi("ഹ്യ", "hya"), mozhi("സ്വ", "sva"),
-      mozhi("ത്വ", "thva"), mozhi("ദ്വ", "dva"), mozhi("ശ്വ", "Sva"), mozhi("ക്വ", "kva"), mozhi("ജ്വ", "jva"),
-      mozhi("ന്വ", "nva"), mozhi("ഴ്വ", "zhva"), mozhi("ഹ്വ", "hva"), mozhi("കൃ", "kr"), mozhi("തൃ", "thr"),
-      mozhi("ദൃ", "dr"), mozhi("പൃ", "pr"), mozhi("മൃ", "mr"), mozhi("വൃ", "vr"), mozhi("സൃ", "sr"),
-      mozhi("ഹൃ", "hr"), mozhi("നൃ", "nr"), mozhi("ബൃ", "br"), mozhi("ഭൃ", "bhr"), mozhi("പ്ല", "pla"),
-      mozhi("ക്ല", "kla"), mozhi("ഗ്ല", "gla"), mozhi("ബ്ല", "bla"), mozhi("മ്ല", "mla"), mozhi("ശ്ല", "Sla"),
-      mozhi("സ്ല", "sla"), mozhi("ഹ്ല", "hla"),
+      mozhi("ക്ക", "kka"), mozhi("ങ്ക", "nka"), mozhi("ങ്ങ", "ngnga"), mozhi("ക്ഷ", "ksha"),
+      mozhi("ക്ത", "ktha"), mozhi("ച്ച", "chcha"), mozhi("ഞ്ച", "ncha"), mozhi("ഞ്ഞ", "njnja"),
+      mozhi("ജ്ഞ", "jnja"), mozhi("ഞ്ജ", "njja"), mozhi("ച്ഛ", "ccha"), mozhi("ശ്ച", "Scha"),
+      mozhi("ട്ട", "TTa"), mozhi("ണ്ട", "NTa"), mozhi("ണ്ണ", "NNa"), mozhi("ണ്ഡ", "NDa"),
+      mozhi("സ്റ്റ", "sta"), mozhi("ത്ത", "ththa"), mozhi("ന്ത", "ntha"), mozhi("ന്ന", "nna"),
+      mozhi("ന്ദ", "nda"), mozhi("ന്ധ", "ndha"), mozhi("ദ്ധ", "ddha"), mozhi("ദ്ദ", "dda"),
+      mozhi("ത്ഥ", "ththha"), mozhi("ൻ്റ", "nta"), mozhi("റ്റ", "ta"), mozhi("പ്പ", "ppa"),
+      mozhi("മ്പ", "mpa"), mozhi("മ്മ", "mma"), mozhi("ബ്ബ", "bba"), mozhi("ല്ല", "lla"),
+      mozhi("ള്ള", "LLa"), mozhi("സ്സ", "ssa"), mozhi("ശ്ശ", "SSa"), mozhi("ഗ്ഗ", "gga"),
+      mozhi("ജ്ജ", "jja"), mozhi("ഡ്ഡ", "DDa"), mozhi("യ്യ", "yya"), mozhi("വ്വ", "vva"),
+      mozhi("ത്സ", "thsa"), mozhi("ല്പ", "lpa"), mozhi("ത്മ", "thma"), mozhi("ന്മ", "nma"),
+      mozhi("ണ്മ", "Nma"), mozhi("ഹ്മ", "hma"), mozhi("ഗ്മ", "gma"), mozhi("ത്ന", "thna"),
+      mozhi("ഗ്ന", "gna"), mozhi("ഹ്ന", "hna"), mozhi("ത്ഭ", "thbha"), mozhi("ക്ര", "kra"),
+      mozhi("പ്ര", "pra"), mozhi("ത്ര", "thra"), mozhi("ദ്ര", "dra"), mozhi("ഗ്ര", "gra"),
+      mozhi("ശ്ര", "Sra"), mozhi("ട്ര", "Tra"), mozhi("ഡ്ര", "Dra"), mozhi("ബ്ര", "bra"),
+      mozhi("ഭ്ര", "bhra"), mozhi("മ്ര", "mra"), mozhi("സ്ര", "sra"), mozhi("ധ്ര", "dhra"),
+      mozhi("വ്ര", "vra"), mozhi("ഹ്ര", "hra"), mozhi("ക്യ", "kya"), mozhi("ത്യ", "thya"),
+      mozhi("ദ്യ", "dya"), mozhi("ധ്യ", "dhya"), mozhi("ന്യ", "nya"), mozhi("ണ്യ", "Nya"),
+      mozhi("ര്യ", "rya"), mozhi("വ്യ", "vya"), mozhi("ശ്യ", "Sya"), mozhi("ഷ്യ", "shya"),
+      mozhi("സ്യ", "sya"), mozhi("മ്യ", "mya"), mozhi("പ്യ", "pya"), mozhi("ഭ്യ", "bhya"),
+      mozhi("ജ്യ", "jya"), mozhi("ഗ്യ", "gya"), mozhi("ച്യ", "chya"), mozhi("ല്യ", "lya"),
+      mozhi("ള്യ", "Lya"), mozhi("ഖ്യ", "khya"), mozhi("ഹ്യ", "hya"), mozhi("സ്വ", "sva"),
+      mozhi("ത്വ", "thva"), mozhi("ദ്വ", "dva"), mozhi("ശ്വ", "Sva"), mozhi("ക്വ", "kva"),
+      mozhi("ജ്വ", "jva"), mozhi("ന്വ", "nva"), mozhi("ഴ്വ", "zhva"), mozhi("ഹ്വ", "hva"),
+      mozhi("കൃ", "kr"), mozhi("തൃ", "thr"), mozhi("ദൃ", "dr"), mozhi("പൃ", "pr"),
+      mozhi("മൃ", "mr"), mozhi("വൃ", "vr"), mozhi("സൃ", "sr"), mozhi("ഹൃ", "hr"),
+      mozhi("നൃ", "nr"), mozhi("ബൃ", "br"), mozhi("ഭൃ", "bhr"), mozhi("പ്ല", "pla"),
+      mozhi("ക്ല", "kla"), mozhi("ഗ്ല", "gla"), mozhi("ബ്ല", "bla"), mozhi("മ്ല", "mla"),
+      mozhi("ശ്ല", "Sla"), mozhi("സ്ല", "sla"), mozhi("ഹ്ല", "hla"),
     ]
     for alt in clusters { add(alt) }
     if let vowelA = curatedGrids["a"] {

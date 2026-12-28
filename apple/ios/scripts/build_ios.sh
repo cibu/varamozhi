@@ -51,7 +51,7 @@ run_logged() {
   "$@" 2>&1 | tee -a "${LOG_FILE}"
 }
 
-echo "==> 1/5 Compiling and running Swift + C++17 shared logic suite (3,690 parity + cursor + 26x34 picker + 118/118 Unicode + full-pane glide + owner's words)..." | tee -a "${LOG_FILE}"
+echo "==> 1/5 Compiling and running Swift (all 50 Shared/*.swift modules) + C++17 shared logic suite..." | tee -a "${LOG_FILE}"
 for src in utf_util.cpp rule_compiler.cpp embedded_rules.cpp mozhi_engine.cpp; do
   run_logged clang++ -std=c++17 -O2 -Wall -Wextra -Werror \
     -I"${ROOT}/Shared/Core" \
@@ -63,24 +63,21 @@ run_logged clang++ -std=c++17 -O2 -Wall -Wextra -Werror -fobjc-arc \
   -c "${ROOT}/Shared/VaramozhiCoreBridge.mm" \
   -o "${BUILD_DIR}/test_obj/VaramozhiCoreBridge.mm.o"
 
-run_logged swiftc -O \
+run_logged swiftc -O -swift-version 5 \
   -import-objc-header "${ROOT}/Shared/Varamozhi-Bridging-Header.h" \
   -Xcc -I"${ROOT}/Shared" \
-  "${ROOT}/Shared/MozhiSession.swift" \
-  "${ROOT}/Shared/SymbolPanes.swift" \
-  "${ROOT}/Shared/MalayalamPickerCatalog.swift" \
-  "${ROOT}/Shared/GlideDecoder.swift" \
-  "${ROOT}/Shared/GlidePersonal.swift" \
-  "${ROOT}/Shared/KeyGeometry.swift" \
-  "${ROOT}/Shared/KeyboardColors.swift" \
+  "${ROOT}/Shared/"*.swift \
   "${ROOT}/scripts/run_swift_logic_tests.swift" \
   "${BUILD_DIR}/test_obj/"*.o \
   -lc++ -framework Foundation \
   -o "${BUILD_DIR}/varamozhi_ios_logic_test"
 
-run_logged "${BUILD_DIR}/varamozhi_ios_logic_test" "${ROOT}/Tests/Resources/Tests.tsv" "${ROOT}/Shared/Resources/mozhi_glide_model.bin" "${ROOT}/Tests/Resources/glide_golden.tsv" "${ROOT}/Tests/Resources/geometry_golden.tsv" "${ROOT}/Tests/Resources/personal_golden.tsv"
-# Surface the glide (with the owner's words) and geometry/color parity lines on the run page.
-grep -E "^\[PASS\] (Glide|Key geometry)" "${LOG_FILE}" | sed 's/^/::notice::/' || true
+run_logged "${BUILD_DIR}/varamozhi_ios_logic_test" \
+  "${ROOT}/Tests/Resources/Tests.tsv" \
+  "${ROOT}/Shared/Resources" \
+  "${ROOT}/Tests/Resources"
+# Surface all golden parity summary lines on the GitHub Actions run page.
+grep -E "^\[PASS\] " "${LOG_FILE}" | sed 's/^/::notice::/' || true
 
 echo "==> 2/5 Generating VaramozhiKeyboard.xcodeproj..." | tee -a "${LOG_FILE}"
 (cd "${ROOT}" && run_logged xcodegen generate)
@@ -110,10 +107,16 @@ if [[ ! -d "${APP_PATH}" ]]; then
   exit 1
 fi
 
-echo "==> 5/5 Verifying Keyboard Extension Info.plist and packaging .ipa + Xcode .zip..." | tee -a "${LOG_FILE}"
+echo "==> 5/5 Verifying App & Keyboard Extension Info.plist and packaging .ipa + Xcode .zip..." | tee -a "${LOG_FILE}"
+APP_PLIST="${APP_PATH}/Info.plist"
 APPEX_PLIST="${APP_PATH}/PlugIns/Varamozhi Keyboard.appex/Info.plist"
-APPEX_PLIST="${APPEX_PLIST}" python3 - <<'PYEOF' | tee -a "${LOG_FILE}"
+APP_PLIST="${APP_PLIST}" APPEX_PLIST="${APPEX_PLIST}" python3 - <<'PYEOF' | tee -a "${LOG_FILE}"
 import os, plistlib
+with open(os.environ["APP_PLIST"], "rb") as f:
+    app_pl = plistlib.load(f)
+assert app_pl.get("CFBundleShortVersionString") == "2.0.0", f"Bad app version: {app_pl}"
+assert app_pl.get("CFBundleVersion") == "16", f"Bad app build: {app_pl}"
+
 with open(os.environ["APPEX_PLIST"], "rb") as f:
     pl = plistlib.load(f)
 ext = pl.get("NSExtension", {})
@@ -121,7 +124,9 @@ attrs = ext.get("NSExtensionAttributes", {})
 assert ext.get("NSExtensionPointIdentifier") == "com.apple.keyboard-service", f"Bad ext: {ext}"
 assert attrs.get("RequestsOpenAccess") is False, f"OpenAccess must be False: {attrs}"
 assert pl.get("CFBundleDisplayName") == "Malayalam (Mozhi)", f"Bad display name: {pl}"
-print("Verified appex Info.plist: Malayalam (Mozhi), com.apple.keyboard-service, RequestsOpenAccess=False")
+assert pl.get("CFBundleShortVersionString") == "2.0.0", f"Bad appex version: {pl}"
+assert pl.get("CFBundleVersion") == "16", f"Bad appex build: {pl}"
+print("Verified app & appex Info.plist: v2.0.0 (build 16), Malayalam (Mozhi), com.apple.keyboard-service, RequestsOpenAccess=False")
 PYEOF
 
 IPA_STAGE="${BUILD_DIR}/ipa-stage"

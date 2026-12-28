@@ -1,7 +1,8 @@
 import Foundation
 
 /// Tracks a single active composing word in raw Manglish so Backspace steps cleanly across prior
-/// transliteration rules (chillus, joiners, shortcodes, related emoji cycles, and repositioned-cursor context).
+/// transliteration rules (chillus, joiners, shortcodes, related emoji cycles, and repositioned-
+/// caret context), mirroring Android `v1.65.13` `MozhiSession.java` over `VaramozhiCoreEngine`.
 final class MozhiSession {
   let engine: VaramozhiCoreEngine
   private(set) var raw: String = ""
@@ -29,9 +30,9 @@ final class MozhiSession {
   /// Starts a composing session anchored on `prefix` (already-committed Malayalam text immediately
   /// before a repositioned caret) and appends `text`.
   @discardableResult
-  func startWithContext(_ prefix: String, text: String) -> String {
+  func startWithContext(_ prefix: String?, text: String) -> String {
     raw = text
-    contextPrefix = prefix
+    contextPrefix = prefix ?? ""
     output = engine.transliterateFromContext(contextPrefix, raw: raw)
     return output
   }
@@ -53,6 +54,7 @@ final class MozhiSession {
     return true
   }
 
+  /// Returns the transliterated text and resets the composing buffer.
   @discardableResult
   func commit() -> String {
     let result = output
@@ -60,6 +62,7 @@ final class MozhiSession {
     return result
   }
 
+  /// Returns the raw unmodified Latin buffer (prefixed by any context) and resets composing state.
   @discardableResult
   func commitRaw() -> String {
     let result = contextPrefix + raw
@@ -73,13 +76,17 @@ final class MozhiSession {
     output = ""
   }
 
+  /// Returns related emoji suggestions for the active composing output, anchoring on the emoji
+  /// before any trailing related-cycle trigger characters (such as `?`) so tapping another
+  /// variant swaps cleanly instead of chaining off the replacement.
   func getRelatedEmojis() -> [String] {
     guard !raw.isEmpty else { return [] }
     let baseRaw = findRelatedBaseRaw()
-    let baseOut = baseRaw.count == raw.count ? output : engine.transliterateWord(baseRaw)
+    let baseOut = baseRaw.utf8.count == raw.utf8.count ? output : engine.transliterateWord(baseRaw)
     return engine.relatedEmojis(forOutput: baseOut)
   }
 
+  /// Selects a 1-based related emoji variant relative to the base emoji in the raw buffer.
   @discardableResult
   func selectRelated(_ oneBasedIndex: Int) -> String {
     let relKey = engine.relatedKey

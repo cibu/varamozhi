@@ -1,6 +1,15 @@
+import CoreGraphics
 import CoreText
 import UIKit
 
+/// Snapshot of a glide stroke retained for on-demand akshara equalizer re-scoring.
+struct GlideStrokeSnapshot: Equatable {
+  let xs: [Float]
+  let ys: [Float]
+  let ms: [Int64]
+}
+
+/// Complete delegate protocol connecting `KeyboardView` to `KeyboardViewController`.
 protocol KeyboardViewDelegate: AnyObject {
   func keyboardDidTapText(_ text: String)
   func keyboardDidInsertDirect(_ text: String)
@@ -8,83 +17,160 @@ protocol KeyboardViewDelegate: AnyObject {
   func keyboardDidTapBackspace()
   func keyboardDidTapEnter()
   func keyboardDidTapGlobe()
-  func keyboardDidToggleLanguage()
-  func keyboardDidMoveCursor(_ direction: Int)
-  func keyboardDidSyncGlideKeyLayout(_ lowerAscii: Character, normX: Float, normY: Float)
-  /// Decodes a finished stroke into new-word and continuation suggestions.
+  func keyboardDidMoveCursor(_ steps: Int)
+  func keyboardDidBackspaceSwipeSelect(_ wordCount: Int)
+  func keyboardDidBackspaceSwipeCommit(_ wordCount: Int)
+  func keyboardDidSyncGlideKeyLayout(_ letters: [UInt8], normX: [Float], normY: [Float])
+  func keyboardDidObserveTouch(_ lowerAscii: UInt8, normDx: Float, normDy: Float)
+
+  func keyboardDidLookAhead(
+    xs: [Float],
+    ys: [Float],
+    ms: [Int64],
+    preview: String,
+    completion: @escaping ([String], Bool) -> Void
+  )
+  func keyboardDidEndLookAhead(shown: Bool)
   func keyboardDidDecodeGlide(
-    xs: [Float], ys: [Float], startChar: Character?, endChar: Character?, maxResults: Int
+    xs: [Float],
+    ys: [Float],
+    ms: [Int64],
+    startChar: UInt8,
+    endChar: UInt8,
+    maxResults: Int,
+    preview: String
   ) -> GlideDecoder.Result
-  func keyboardDidCommitGlideCandidate(_ candidate: GlideDecoder.Candidate)
-  /// The user changed a setting on the keyboard's own settings page.
+  func keyboardDidDecodeGlideWithPrefix(
+    xs: [Float],
+    ys: [Float],
+    ms: [Int64],
+    prefix: String,
+    attachMode: Bool,
+    maxResults: Int
+  ) -> [GlideDecoder.Candidate]
+
+  func keyboardDidCommitGlideCandidate(
+    _ candidate: GlideDecoder.Candidate,
+    list: [GlideDecoder.Candidate],
+    otherList: [GlideDecoder.Candidate],
+    hwAlts: [String],
+    autoAccepted: Bool
+  )
+  func keyboardDidCommitSpacePrediction(_ pred: SpacePrediction)
+  func keyboardDidCommitEmoji(_ emoji: String)
+
+  func keyboardDidCreateEqualizerScorer(
+    anchor: GlideDecoder.Candidate,
+    deleteLeft: Int,
+    attach: Bool,
+    strokeSnapshot: GlideStrokeSnapshot?
+  ) -> GlideSlotWordScorer?
+  func keyboardDidPreviewEqualizer(
+    text: String,
+    deleteLeft: Int,
+    deleteRight: Int,
+    attach: Bool,
+    replaceWord: Bool
+  )
+  func keyboardDidAcceptEqualizer(
+    text: String,
+    deleteLeft: Int,
+    deleteRight: Int,
+    attach: Bool,
+    replaceWord: Bool
+  )
+  func keyboardDidCancelEqualizer()
+
+  func keyboardDidRecognizeHandwriting(
+    strokes: [HandwritingRecognizer.Stroke],
+    trimFirstLeadIn: Bool,
+    maxResults: Int
+  ) -> HandwritingRecognizer.Result
+  func keyboardDidCommitHandwriting(
+    _ candidate: HandwritingRecognizer.Candidate,
+    embedding: [Float]?,
+    replaceAutoGlide: Bool
+  )
+
+  func keyboardDidTapUndo()
+  func keyboardDidForgetWord(_ word: String) -> Bool
+  func keyboardLearnedWords() -> [PersonalStore.LearnedWord]
+  func keyboardDidForgetAllLearnedWords()
+  func keyboardDidResetCalibration()
+
   func keyboardDidChangeSettings(_ settings: KeyboardSettings)
-  /// The keyboard toggled its inline settings page and needs its height updated.
   func keyboardDidChangeHeight()
-  /// How many of the owner's words the keyboard has learned.
-  func keyboardLearnedWordCount() -> Int
-  /// Forgets every learned word.
-  func keyboardDidForgetLearnedWords()
+  func keyboardDidSendConfigCode(_ code: String) -> Bool
+  func keyboardDidLoadConfigCode() -> String?
+
+  func keyboardDidNotifyHintActivity()
+  func keyboardDidDismissHint(_ hintId: Int)
+  func keyboardDidUseHintFeature(_ hintId: Int)
+  func keyboardDidToggleShowTips(_ enabled: Bool)
 }
 
-/// Compact QWERTY, 4-pane Malayalam symbols, sticky 4x9 diagonal-shaded Malayalam long-press
-/// picker, an upward Shift flick, and full-pane glide suggestions. Theme, keycap shape, sizes,
-/// colors and fonts come from `KeyboardSettings`, and row layout from `KeyGeometry`; touching and
-/// holding `1#൧` opens `SettingsPanel` above the keys as a live preview.
+/// Complete v1.65.13-parity UIKit Malayalam + English keyboard view for iOS 16+
+/// (`RequestsOpenAccess = false`, `APPLICATION_EXTENSION_API_ONLY = YES`, extension-safe APIs
+/// only, zero custom Voice mic key).
 ///
-/// On the letter and symbol pages a tap counts on the keycap and a little beyond it, not on the
-/// whole of the key's share of the keyboard; a glide reads its path from those shares. The
-/// letters glided so far are shown by a `GlideSignView` laid over the keys.
-final class KeyboardView: UIView {
-  weak var delegate: KeyboardViewDelegate?
+/// Split cleanly across four cohesive files:
+/// - `KeyboardView.swift`: core layout, keys, gesture engine, drawing, `GlideSignView`, `HintPainter`,
+///   `SettingsPanelHost`, and VoiceOver accessibility.
+/// - `KeyboardView+SuggestBar.swift`: auto-hiding `36pt` Suggest bar with `v1.65.10` uniform
+///   baseline/size typography, two-zone Replace/Continue/Next layout, pull-down expand, and direct
+///   equalizer long-press.
+/// - `KeyboardView+Picker.swift`: zero-gap mosaic candidate panes (`spacePredPicker`, `glidePicker`,
+///   `emoji`), compact top-header akshara equalizer, titleless top punct/emoji strip, `v1.65.11`
+///   uniform mosaic coloring on `▸` tiles, and 8-category visual Emoji picker.
+/// - `HandwritingPad.swift`: 100% offline Malayalam handwriting pad & dual `glideHwStrip`.
+final class KeyboardView: UIView, UIInputViewAudioFeedback {
+  // MARK: - Constants
 
-  private enum Page {
-    case alpha, sym1, sym2, sym3, sym4, mlPicker, glidePicker
-  }
+  static let suggestionBarHeightPt: CGFloat = 36
+  static let candidateRowHeightPt: CGFloat = 36
+  static let candidateTextPt: CGFloat = 13.5
+  static let pickerSectionHeaderPt: CGFloat = 22
+  static let pickerSectionGapPt: CGFloat = 5
+  static let pickerInlineSectionGapPt: CGFloat = 3
+  static let pickerTopHeaderPt: CGFloat = 32
+  static let pickerTopCtrlW: CGFloat = 1.05
+  static let tunerCtrlBackW: CGFloat = 1.05
+  static let tunerCtrlAcceptW: CGFloat = 1.05
+  static let tunerCtrlCloseW: CGFloat = 1.05
+  static let maxTunerAnchors = 10
+  static let maxGlideCandidates = 48
+  static let maxGlidePoints = 160
+  static let lookAheadKeys = 3
+  static let lookAheadEveryMs: Int64 = 160
+  static let altOpenEmoji = "\u{263A}"
+  static let previewBannerHeightPt: CGFloat = 28
 
-  private enum ShiftState {
-    case off, once, caps
-  }
+  static let previewSuggestions: [SpacePrediction] = [
+    SpacePrediction(text: "കേരളം", display: "കേരളം", score: 10),
+    SpacePrediction(text: "കേരളത്തിൽ", display: "കേരളത്തിൽ", score: 20),
+    SpacePrediction(text: "ത്തിൽ", deleteLeft: 1, attach: true, display: "+ത്തിൽ", score: 30),
+    SpacePrediction(text: "ത്തിലെ", deleteLeft: 1, attach: true, display: "+ത്തിലെ", score: 40),
+    SpacePrediction(text: "ത്തിൻ്റെ", deleteLeft: 1, attach: true, display: "+ത്തിൻ്റെ", score: 50),
+    SpacePrediction(text: "ത്തിലേക്ക്", deleteLeft: 1, attach: true, display: "+ത്തിലേക്ക്", score: 60),
+  ]
 
-  private enum KeyCode {
-    case text, direct, shift, backspace, pageSym1, pageSym2, pageSym3, pageSym4, pageAlpha
-    case globe, space, enter, pickerAlt, pickerClose, glideWord, glideJoinToggle, spacer
-  }
+  private static let previewCandidateMosaic: [GlideDecoder.Candidate] = [
+    GlideDecoder.Candidate(text: "കേരളം", deleteLeft: 0, attach: false, keys: "keralam"),
+    GlideDecoder.Candidate(text: "കേരളത്തിൽ", deleteLeft: 0, attach: false, keys: "keralaththil"),
+    GlideDecoder.Candidate(text: "കേരളത്തിലെ", deleteLeft: 0, attach: false, keys: "keralaththile"),
+    GlideDecoder.Candidate(text: "കേരളത്തിൻ്റെ", deleteLeft: 0, attach: false, keys: "keralaththinte"),
+    GlideDecoder.Candidate(text: "കേരളീയർ", deleteLeft: 0, attach: false, keys: "keraleeyar"),
+    GlideDecoder.Candidate(text: "കേരളീയ", deleteLeft: 0, attach: false, keys: "keraleeya"),
+    GlideDecoder.Candidate(text: "കേൾക്കാം", deleteLeft: 0, attach: false, keys: "kelkkaam"),
+    GlideDecoder.Candidate(text: "കേൾക്കാൻ", deleteLeft: 0, attach: false, keys: "kelkkaan"),
+    GlideDecoder.Candidate(text: "കേൾക്കും", deleteLeft: 0, attach: false, keys: "kelkkum"),
+    GlideDecoder.Candidate(text: "കേട്ടിട്ടുണ്ട്", deleteLeft: 0, attach: false, keys: "kettittund"),
+    GlideDecoder.Candidate(text: "കേട്ടോ", deleteLeft: 0, attach: false, keys: "ketto"),
+    GlideDecoder.Candidate(text: "കേസ്", deleteLeft: 0, attach: false, keys: "kes"),
+  ]
 
-  private enum GestureState {
-    case none, flickUp, glide
-  }
-
-  private static let maxGlideCandidates = 24
-
-  /// A tap counts on the keycap and a little beyond it: this share of the cap's height on every
-  /// side, and never past the middle of the gap to the next key. A smaller cap asks for a more
-  /// exact touch and a larger one forgives more. Example: a round cap 28 across takes taps up to
-  /// 4.2 outside its edge.
-  static let hitGrow: CGFloat = 0.15
-
-  /// The q key shows ് small at its corner on a cap at least this wide and tall, else ് alone.
-  private static let qHintMinSide: CGFloat = 24.5
-
-  /// What the glide letters show while they are being placed in the settings.
-  private static let glideSample = "varamozhi"
-
-  /// How solid the sample letters are while they lie over the settings page's own controls.
-  private static let ghostStrength: CGFloat = 0.38
-
-  /// Space the glide letters keep from the top and the bottom of the keyboard.
-  private static let glideTopMin: CGFloat = 2
-  private static let glideBottomMin: CGFloat = 3
-
-  private static let previewBanner = "Preview only (not the active keyboard)"
-  private static let previewGlideRow = ["എൻ്റെ", "കേരളത്തിൽ", "മലയാളം", "സുഖം"]
-  private static let previewPickerRow = ["ക", "ക്ക", "ഖ", "ക്ഷ", "ക്ര", "ൻ്റ", "\u{00A0}\u{0D47}"]
-  private static let previewBannerHeight: CGFloat = 22
-  private static let previewSampleRowHeight: CGFloat = 31
-  private static let previewSamplesHeight: CGFloat = 2 * 31 + 5 + 8
-
-  // The one flick: a short stroke straight up types the Shift form of the key (t↑ ട്, n↑ ൺ,
-  // a↑ ആ, k↑ ക്ക്). Every other movement is a glide, so the two never compete.
-  private static let flickUp: [String: MalayalamPickerCatalog.Alt] = [
+  /// Short upward flick on any alpha key types the Shift form (`a↑ ആ`, `t↑ ട്`, `n↑ ൺ`, `k↑ ക്ക്`).
+  private static let flickUpMap: [String: MalayalamPickerCatalog.Alt] = [
     "q": .init(label: "ഖ്", text: "Q", direct: false),
     "a": .init(label: "ആ", text: "A", direct: false),
     "e": .init(label: "ഏ", text: "E", direct: false),
@@ -113,7 +199,93 @@ final class KeyboardView: UIView {
     "x": .init(label: "ക്സ്", text: "X", direct: false),
   ]
 
-  private final class Key {
+  // MARK: - Nested Enums & Helper Types
+
+  enum Page: Int {
+    case alpha = 0
+    case sym1 = 1
+    case sym2 = 2
+    case sym3 = 3
+    case sym4 = 4
+    case numpad = 5
+    case mlPicker = 6
+    case glidePicker = 7
+    case spacePredPicker = 8
+    case emoji = 9
+  }
+
+  enum ShiftState: Int {
+    case off = 0
+    case once = 1
+    case caps = 2
+  }
+
+  enum KeyCode: Int {
+    case text
+    case direct
+    case shift
+    case backspace
+    case pageSym1
+    case pageSym2
+    case pageSym3
+    case pageSym4
+    case pageAlpha
+    case globe
+    case space
+    case enter
+    case pickerAlt
+    case pickerClose
+    case glideWord
+    case glideJoinToggle
+    case spacer
+    case spacePredItem
+    case sectionHeader
+    case glideGroup
+    case glideBack
+    case glideTune
+    case glideSlotAccept
+    case glideSlotOpt
+    case glideSlotAnchor
+    case emojiCat
+    case emojiItem
+    case pickerUndo
+  }
+
+  enum GestureState: Int {
+    case none = 0
+    case flickUp = 1
+    case glide = 5
+  }
+
+  enum TouchMode: Int {
+    case idle
+    case barTouch
+    case barDrag
+    case barPull
+    case pickerScrollY
+    case tunerScrollX
+    case spaceDrag
+    case spaceFlick
+    case backspaceSwipe
+    case longPressPopup
+  }
+
+  enum RunScript: Int {
+    case neutral = 0
+    case latin = 1
+    case malayalam = 2
+    case danda = 3
+    case greek = 4
+    case latinExt = 5
+  }
+
+  enum TunerRole: Int {
+    case swap
+    case sandhi
+    case next
+  }
+
+  final class Key {
     let code: KeyCode
     let value: String
     let label: String
@@ -121,16 +293,25 @@ final class KeyboardView: UIView {
     let pickerAlt: MalayalamPickerCatalog.Alt?
     let pickerShade: Float
     let glideCand: GlideDecoder.Candidate?
+    let spacePred: SpacePrediction?
+    let alts: [MalayalamPickerCatalog.Alt]?
     let weight: CGFloat
     let special: Bool
-    /// A small sign drawn at the cap's upper right when there is room (് on q), or nil.
-    var corner: String?
-    /// The key itself: as tall as its row and as wide as its slot less the gap.
+
     var bounds: CGRect = .zero
-    /// Where a tap counts for this key: the keycap and a little beyond it.
-    var hitBounds: CGRect = .zero
-    /// The key's whole share of the keyboard, out to the middle of the gaps around it.
     var cellBounds: CGRect = .zero
+    var hitBounds: CGRect = .zero
+
+    /// Packed coordinates on `.glideSlotOpt` (`(col << 8) | optIdx`) or category index on `.emojiCat`.
+    var extraIndex: Int = -1
+    /// Accent highlight on selected equalizer header/options and active emoji category tab.
+    var tileAccent: Bool = false
+    /// Leading `⇄` cue on equalizer swap headers/anchors.
+    var leadingSwapCue: Bool = false
+    /// Leading `␣` cue on equalizer next-word headers/anchors and Suggest-list Next items.
+    var leadingSpaceCue: Bool = false
+    /// True on Row-0 inline section headers in `spacePredPicker`.
+    var inlineSectionHeader: Bool = false
 
     init(
       code: KeyCode,
@@ -140,6 +321,8 @@ final class KeyboardView: UIView {
       pickerAlt: MalayalamPickerCatalog.Alt? = nil,
       pickerShade: Float = -1,
       glideCand: GlideDecoder.Candidate? = nil,
+      spacePred: SpacePrediction? = nil,
+      alts: [MalayalamPickerCatalog.Alt]? = nil,
       weight: CGFloat = 1.0,
       special: Bool = false
     ) {
@@ -150,1474 +333,3503 @@ final class KeyboardView: UIView {
       self.pickerAlt = pickerAlt
       self.pickerShade = pickerShade
       self.glideCand = glideCand
+      self.spacePred = spacePred
+      self.alts = alts
       self.weight = weight
       self.special = special
     }
   }
 
-  private var topPad: CGFloat = 3
-  private var bottomPad: CGFloat = 3
-  private var sidePad: CGFloat = 3
-  private var keyGapX: CGFloat = 3
-  private var keyGapY: CGFloat = 6
-  private let keyRadius: CGFloat = 5
-  private let spaceDragThreshold: CGFloat = 16
-  private let spaceStep: CGFloat = 14
-  private let longPressDelay: TimeInterval = 0.32
-  private let repeatInitialDelay: TimeInterval = 0.38
-  private let repeatInterval: TimeInterval = 0.055
-  private let doubleTapShiftWindow: TimeInterval = 0.32
+  struct GlidePrefixFrame {
+    let prefix: String
+    let candidates: [GlideDecoder.Candidate]
+  }
 
-  private var palette = KeyboardSettings.palette(theme: .varamozhi, dark: false)
-  private(set) var settings = KeyboardSettings()
-  private var geo = KeyGeometry()
-  private var rows: [[Key]] = []
-  private var keyHeight: CGFloat = 44
-  private var keysTop: CGFloat = 0
-  private var settingsOpen = false
-  private var settingsPanel: SettingsPanel?
-  private var page: Page = .alpha
-  private var pickerBaseKey: String?
-  private var pickerJustOpened = false
-  private var glideResult = GlideDecoder.Result.empty
-  private var glideCandidates: [GlideDecoder.Candidate] = []
-  private var glideCanAttach = false
-  private var glideAttachMode = false
-  /// The last auto-accepted glide result so a single Backspace reopens its candidate pane.
-  private var lastAutoGlideResult: GlideDecoder.Result?
-  private var lastAutoGlideAttachMode = false
-  private var draggingGlideSign = false
-  private var glideDragOffset: CGPoint = .zero
-  private var shiftState: ShiftState = .off
-  private var lastShiftTapTime: TimeInterval = 0
-  private var malayalamMode = true
-  private var showGlobeKey = true
-  private var returnTitle = "↵"
+  struct SpacePickerSection {
+    let headerLabel: String
+    let inlineHeaderW: CGFloat
+    let items: [SpacePrediction]
+    let desiredW: [CGFloat]
+    let packed: [[Int]]
+    let leadingSpaceCue: Bool
+    let compactSymbols: Bool
+  }
 
-  private var activeTouch: UITouch?
-  private var activeKey: Key?
-  private var spaceDragging = false
-  private var spaceAnchorX: CGFloat = 0
-  private var backspaceRepeated = false
+  struct SpaceTunerResolved {
+    let anchorPred: SpacePrediction
+    let anchorCand: GlideDecoder.Candidate
+    let rawPool: [SpacePrediction]
+    let candPool: [GlideDecoder.Candidate]
+    let prefixMode: Bool
+  }
+
+  // MARK: - Delegate & Core State
+
+  weak var delegate: KeyboardViewDelegate?
+
+  var settings: KeyboardSettings = .load()
+  lazy var settingsHistory: SettingsHistory = settings.loadHistory()
+  var palette: KeyboardSettings.UIPalette = KeyboardSettings().uiPalette(dark: false)
+  let bgCache = BackgroundRenderer.Cache()
+
+  var page: Page = .alpha
+  var shiftState: ShiftState = .off
+  var malayalamMode: Bool = true
+  var needsInputModeSwitchKey: Bool = false
+  var returnKeyType: UIReturnKeyType = .default
+  var bypassFieldKind: Int = FieldClassifier.bypassNone
+  var numericField: Bool = false
+  var symLastWasDigit: Bool = false
+
+  /// True when used as a static/interactive look preview outside live typing.
+  var previewOnly: Bool = false
+  var lookPreview: Bool {
+    get { previewOnly }
+    set { previewOnly = newValue }
+  }
+  var compactPreview: Bool = false
+
+  // MARK: - Geometry & Layout State
+
+  var geo = KeyGeometry()
+  var keysTop: CGFloat = 0
+  var sidePad: CGFloat = 3
+  var topPad: CGFloat = 4
+  var bottomPad: CGFloat = 3
+  var keyGapX: CGFloat = 3
+  var keyGapY: CGFloat = 6
+  var keyHeight: CGFloat = 46
+  var keyRadius: CGFloat = 7
+  var lastUnitW: CGFloat = 36
+  var lastLayoutWidth: CGFloat = 0
+  var lastLaidOutPage: Page = .alpha
+
+  var rows: [[Key]] = []
+  var scrollRows: [[Key]] = []
+  var pickerControls: [Key] = []
+  var pickerScrollable: Bool = false
+  var pickerScrollY: CGFloat = 0
+  var pickerMaxScrollY: CGFloat = 0
+  var pickerViewportTop: CGFloat = 0
+  var pickerViewportBottom: CGFloat = 0
+  var pickerScrollDownY: CGFloat = 0
+  var pickerScrollStartY: CGFloat = 0
+  var pickerJustOpened: Bool = false
+  var pickerTouchInViewport: Bool = false
+
+  var tunerScrollX: CGFloat = 0
+  var tunerMaxScrollX: CGFloat = 0
+  var tunerScrollDownX: CGFloat = 0
+  var tunerScrollStartX: CGFloat = 0
+  var tunerHeaderDividerY: CGFloat = -1
+
+  // MARK: - Suggest Bar State
+
+  var spacePredictions: [SpacePrediction] = []
+  var visibleBarPredictions: [SpacePrediction] = []
+  var visibleBarAltCount: Int = 0
+  var barInlineAltLimit: Int = RecentWord.inlineReplaceLimit
+  var spacePrediction: SpacePrediction?
+  var spaceChoice: String = ""
+  var barReplaceTarget: String = ""
+  var pickerFallbackStarters: [SpacePrediction] = []
+  var pickerFallbackEmojis: [SpacePrediction] = []
+  var pickerBufferNeedsSpace: Bool = false
+  var pickerCanAttachPunct: Bool = false
+  var undoAvailable: Bool = false
+  var undoProminent: Bool = false
+
+  var barScrollX: CGFloat = 0
+  var barMaxScrollX: CGFloat = 0
+  var barViewportLeft: CGFloat = 0
+  var barViewportRight: CGFloat = 0
+  var barLayoutDirty: Bool = true
+  var barLayoutWidth: CGFloat = 0
+  var barChipRects: [CGRect] = []
+  var barUndoRect: CGRect = .zero
+  var barExpandRect: CGRect = .zero
+  var barExpandActive: Bool = false
+  var barUndoActive: Bool = false
+  var barDownPt: CGPoint = .zero
+  var barScrollStartX: CGFloat = 0
+  var activeBarSlot: Int = -1
+  var barLongPressTimer: Timer?
+  var spacePillRect: CGRect = .zero
+
+  // MARK: - Picker, Equalizer, Emoji & Top Strip State
+
+  var mlPickerBaseKey: String = ""
+  var glideResult: GlideDecoder.Result = .empty
+  var glideCandidates: [GlideDecoder.Candidate] = []
+  var glideCanAttach: Bool = false
+  var glideAttachMode: Bool = false
+  var glidePrefixStack: [GlidePrefixFrame] = []
+  var glideStrokeSnapshot: GlideStrokeSnapshot?
+  var glideSlotTuner: GlideSlotTuner?
+  var activeTunerScorer: GlideSlotWordScorer?
+  var glideTuneMode: Bool = false
+  var glideTunerPreviewActive: Bool = false
+  var tunerAnchors: [GlideDecoder.Candidate] = []
+  var tunerHeaderRows: Int = 1
+  var tunerReturnToAlpha: Bool = false
+  var tunerPrefixMode: Bool = false
+  var spaceTunerSource: SpacePrediction?
+  var spaceTunerPool: [GlideDecoder.Candidate] = []
+  var spaceTunerRawPool: [SpacePrediction] = []
+  var glideTunerPool: [GlideDecoder.Candidate] = []
+
+  var activeSpacePickerItems: [SpacePrediction] = []
+  var activeSpacePickerReplaceTarget: String = ""
+  var spacePickerIncludesBarHeight: Bool = false
+  var spacePickerPrefix: String = ""
+  var spacePickerPrefixCat: Int = -1
+
+  var pickerTopStripTop: CGFloat = 0
+  var pickerTopStripBottom: CGFloat = 0
+  var pickerTopStripViewportLeft: CGFloat = 0
+  var pickerTopStripViewportRight: CGFloat = 0
+  var pickerTopStripPunctCount: Int = 0
+  var pickerTopStripItems: [SpacePrediction] = []
+  var pickerTopStripRects: [CGRect] = []
+  var pickerTopStripScrollX: CGFloat = 0
+  var pickerTopStripMaxScrollX: CGFloat = 0
+  var pickerTopStripTouching: Bool = false
+  var pickerTopStripDragging: Bool = false
+  var pickerTopStripDownX: CGFloat = 0
+  var pickerTopStripStartScrollX: CGFloat = 0
+  var pickerTopStripPressed: Int = -1
+
+  var emojiCategory: Int = 0
+
+  // MARK: - Pending Forget Pill State
+
+  var pendingForgetWord: String?
+  var pendingTuneCandidate: GlideDecoder.Candidate?
+  var pendingSpaceTunePred: SpacePrediction?
+  var pendingSpaceTunePool: [SpacePrediction] = []
+  var pendingSpaceTuneFromBar: Bool = false
+  var forgetTuneRect: CGRect = .zero
+  var forgetConfirmRect: CGRect = .zero
+  var forgetCancelRect: CGRect = .zero
+  var forgetDismissTimer: Timer?
+
+  // MARK: - Dual Glide / Handwriting & Auto-Glide Undo State
+
+  var glideAltHwResult: HandwritingRecognizer.Result = .empty
+  var glideAltHwStroke0: HandwritingRecognizer.Stroke?
+  var glideAltHwReplacesAutoCommit: Bool = false
+
+  var lastAutoGlideResult: GlideDecoder.Result?
+  var lastAutoGlideStrokeSnapshot: GlideStrokeSnapshot?
+  var lastAutoGlideAttachMode: Bool = false
+  var lastAutoGlideAltHw: HandwritingRecognizer.Result?
+  var lastAutoGlideStroke0: HandwritingRecognizer.Stroke?
+  var lastAutoGlideHwPlausible: Bool = false
+
+  var lastAutoHwResult: HandwritingRecognizer.Result?
+  var lastAutoHwStroke0: HandwritingRecognizer.Stroke?
+  var lastAutoHwAltGlide: GlideDecoder.Result?
+  var lastAutoHwAltGlideAttach: Bool = false
+
+  // MARK: - Touch, Gesture & Glide State
+
+  var touchMode: TouchMode = .idle
+  var activeTouch: UITouch?
+  var activeKey: Key?
+  var tapDownKey: Key?
+  var tapDownPt: CGPoint = .zero
+  var lastTouchPt: CGPoint = .zero
+  var gestureStartKey: Key?
+  var gestureDownPt: CGPoint = .zero
+  var gesturePathLen: CGFloat = 0
+  var gestureState: GestureState = .none
+  var activeFlickAlt: MalayalamPickerCatalog.Alt?
+  var lastShiftTapTime: CFTimeInterval = 0
+  var lastSpaceTapTime: CFTimeInterval = 0
+
+  var glidePxPts: [CGPoint] = []
+  var glideNormX: [Float] = []
+  var glideNormY: [Float] = []
+  var glideTimeMs: [Int64] = []
+  var glideVisitedMask: UInt32 = 0
+  var glidePreviewWord: String = ""
+  var strokeNumber: Int = 0
+  var lookingAhead: Bool = false
+  var lookedAheadMs: Int64 = 0
+  var wordsOnTheWay: Bool = false
+  var wordOnLift: String = ""
+  private var lookAheadTimer: Timer?
+
+  /// Smooth mid-glide Suggest-bar resize screen-Y anchoring (`v1.65.12`/`v1.65.13`), strictly on `.alpha`.
+  var touchRawYAnchored: Bool = false
+  private var touchGridDistFromBottom: CGFloat = 0
+
+  // Space cursor slide & Backspace swipe-left state.
+  var spaceDownPt: CGPoint = .zero
+  var spaceDragAccumX: CGFloat = 0
+  var spaceDragMoved: Bool = false
+  var backspaceSwipeWords: Int = 0
+  private var backspaceRepeatTimer: Timer?
+
+  // Long-press timer & inline alt-character popup state.
   private var longPressTimer: Timer?
-  private var backspaceTimer: Timer?
-  private let feedback = UIImpactFeedbackGenerator(style: .light)
+  var longPressOriginPt: CGPoint = .zero
+  private var popupAnchorKey: Key?
+  private var popupAlts: [MalayalamPickerCatalog.Alt] = []
+  private var popupRect: CGRect = .zero
+  private var popupCellRects: [CGRect] = []
+  private var popupSelectedIndex: Int = 0
+  private var keyPreviewKey: Key?
 
-  // Flick & Glide gesture state
-  private var gestureStartKey: Key?
-  /// True when the touch began on a keycap; one that began between caps can only glide.
-  private var gestureFromCap = false
-  private var gestureDownPt: CGPoint = .zero
-  private var lastTouchPt: CGPoint = .zero
-  private var gesturePathLen: CGFloat = 0
-  private var gestureState: GestureState = .none
-  private var activeFlickAlt: MalayalamPickerCatalog.Alt?
-  private var glidePxPts: [CGPoint] = []
-  private var glideNormX: [Float] = []
-  private var glideNormY: [Float] = []
-  private var glideKeyAt: [Character?] = []
-  private var glideTimes: [TimeInterval] = []
-  private var glideVisitedKeys = Set<String>()
-  private var glidePreviewText: String?
-  private var lastUnitW: CGFloat = 36
-  // The glide letters are a view of their own, which outlives the touch so that it can fade away.
-  private var glideSign: GlideSignView?
+  // Touch calibration snapshot & last synced glide layout.
+  var touchCalib: TouchCalibration.Snapshot = .identity
+  private var syncedKeyLayoutWidth: CGFloat = -1
+  private var syncedKeyLayoutHeight: CGFloat = -1
+  private var syncedKeyLayoutNumberRow: Bool = false
+
+  // MARK: - Subcomponents (`HandwritingPad`, `SettingsPanel`, `GlideSignView`, `HintPainter`)
+
+  lazy var writing = HandwritingPad(view: self)
+  lazy var settingsPanel = SettingsPanel(host: self)
+  var settingsOpen: Bool = false
+  var settingsPreviewMode: SettingsPreviewMode = .normal
+  private var settingsShowingGlideSample: Bool = false
+  private var settingsSavedPage: Page = .alpha
+
+  let glideSignView = GlideSignView(frame: .zero)
+  let hintPainter = HintPainter()
+  var hintAvailable: Bool = true
+
+  private let hapticGenerator = UIImpactFeedbackGenerator(style: .light)
+  private var cachedAccessibilityElements: [UIAccessibilityElement] = []
+
+  // MARK: - UIInputViewAudioFeedback
+
+  var enableInputClicksWhenVisible: Bool {
+    settings.keySoundEnabled
+  }
+
+  // MARK: - Init & Lifecycle
 
   override init(frame: CGRect) {
     super.init(frame: frame)
-    isMultipleTouchEnabled = true
-    contentMode = .redraw
-    recomputeGeometry(width: frame.width)
-    refreshTheme()
-    rebuildKeys()
+    commonInit()
   }
 
   required init?(coder: NSCoder) {
     super.init(coder: coder)
-    isMultipleTouchEnabled = true
-    contentMode = .redraw
-    recomputeGeometry(width: 0)
-    refreshTheme()
-    rebuildKeys()
+    commonInit()
   }
 
   deinit {
     cancelTimers()
+    forgetDismissTimer?.invalidate()
+    hintPainter.clear()
+    writing.closeHandwriting()
   }
 
-  private func geometry(forWidth width: CGFloat) -> KeyGeometry {
-    var g = KeyGeometry()
-    let basis = Float(width > 0 ? width : 390)
-    g.compute(
-      profile: .iphone,
-      keycap: settings.keycap.rawValue,
-      keyHeightDp: settings.keyHeight,
-      rowGapDp: settings.rowGap,
-      bottomGapDp: settings.bottomGap,
-      widthPx: basis,
-      density: 1
-    )
-    return g
-  }
+  private func commonInit() {
+    isOpaque = false
+    backgroundColor = .clear
+    isMultipleTouchEnabled = false
+    contentMode = .redraw
 
-  private func recomputeGeometry(width: CGFloat) {
-    geo = geometry(forWidth: width)
-    topPad = CGFloat(geo.topPad)
-    bottomPad = CGFloat(geo.bottomGap)
-    sidePad = CGFloat(geo.sidePad)
-    keyGapX = CGFloat(geo.gapX)
-    keyGapY = CGFloat(geo.rowGap)
-    keyHeight = CGFloat(geo.capH)
-  }
+    KeyboardSettings.registerBundledFonts()
+    palette = settings.uiPalette(dark: isDarkMode)
 
-  private func screenHeight() -> CGFloat {
-    if let h = window?.windowScene?.screen.bounds.height, h > 0 { return h }
-    if let h = window?.screen.bounds.height, h > 0 { return h }
-    return 844
-  }
-
-  private func settingsPreviewHeight() -> CGFloat {
-    let room = screenHeight() * 0.82 - SettingsPanel.height
-    return max(120, min(304, room))
-  }
-
-  func preferredHeight(forWidth width: CGFloat) -> CGFloat {
-    if settingsOpen {
-      return ceil(SettingsPanel.height + settingsPreviewHeight())
+    glideSignView.isHidden = true
+    glideSignView.dragStageProvider = { [weak self] in
+      self?.makeGlideDragStage() ?? GlideSignView.DragStage(
+        containerBounds: .zero, keysTop: 0, edgeInset: 6, topMin: 4, bottomMin: 4)
     }
-    return ceil(CGFloat(geometry(forWidth: width).height))
+    glideSignView.onPlaced = { [weak self] normX, normY, isFinal in
+      guard let self else { return }
+      var next = self.settings
+      next.glideX = normX
+      next.glideY = normY
+      self.applySettingsFromPanel(next, recordHistory: isFinal)
+      self.updateGlideSignVisualState()
+    }
+    glideSignView.onSnapHaptic = { [weak self] in
+      self?.performKeyHaptic()
+    }
+    addSubview(glideSignView)
+
+    hintPainter.onNeedsDisplay = { [weak self] in
+      self?.setNeedsDisplay()
+    }
+    hintPainter.onFinished = { [weak self] in
+      self?.delegate?.keyboardDidNotifyHintActivity()
+    }
+
+    rebuildKeys()
+  }
+
+  override func layoutSubviews() {
+    super.layoutSubviews()
+    let w = bounds.width
+    guard w > 1 else { return }
+    if settingsOpen {
+      settingsPanel.layout(width: w)
+    }
+    layoutKeys(width: w)
+    positionGlideSign()
+  }
+
+  override func traitCollectionDidChange(_ previousTraitCollection: UITraitCollection?) {
+    super.traitCollectionDidChange(previousTraitCollection)
+    if traitCollection.userInterfaceStyle != previousTraitCollection?.userInterfaceStyle {
+      refreshTheme()
+    }
+  }
+
+  // MARK: - Public State Queries & API (for `KeyboardViewController`)
+
+  var isDarkMode: Bool {
+    settings.resolveDark(systemDark: traitCollection.userInterfaceStyle == .dark)
+  }
+
+  var isAlphaPage: Bool { page == .alpha }
+  var isSettingsOpen: Bool { settingsOpen }
+  var isHandwritingActive: Bool { writing.hwActive }
+  var isPhantomHintShown: Bool { hintPainter.isShown }
+
+  var showGlobeSwitchAvailable: Bool {
+    settings.effectiveShowGlobe(needsInputModeSwitchKey: needsInputModeSwitchKey)
+  }
+
+  func showingBarPreview() -> Bool {
+    settingsOpen && settingsPanel.isShowingBarPreview
+  }
+
+  func showingCandidatePreview() -> Bool {
+    settingsOpen && settingsPanel.isShowingCandidatePreview
+  }
+
+  func isBarTouch() -> Bool {
+    touchMode == .barTouch || touchMode == .barDrag || touchMode == .barPull
+  }
+
+  func isPickerScrolling() -> Bool {
+    touchMode == .pickerScrollY || touchMode == .tunerScrollX
+  }
+
+  /// Computes the desired total height of `KeyboardView` for `width` (including inline `SettingsPanel`,
+  /// auto-hiding `36pt` Suggest bar, or carried-over Suggest-bar height on expanded pickers).
+  func preferredHeight(forWidth width: CGFloat) -> CGFloat {
+    let w = width > 1 ? width : max(320, bounds.width)
+    recomputeGeometry(forWidth: w)
+    var h = CGFloat(geo.height)
+    if hasSuggestionBarSpace() {
+      h += Self.suggestionBarHeightPt - topPadTrim()
+    } else if isCandidatePickerPage() && spacePickerIncludesBarHeight {
+      h += spacePickerExtraHeight()
+    }
+    if settingsOpen {
+      h += settingsPanel.height
+    } else if lookPreview {
+      h += Self.previewBannerHeightPt
+    }
+    return ceil(max(120, h))
   }
 
   func refreshTheme() {
-    palette = settings.palette(dark: isDarkMode)
-    backgroundColor = palette.tray
-    setNeedsDisplay()
-    refreshGlideSignLook()
-  }
-
-  func clearAutoGlideUndo() {
-    lastAutoGlideResult = nil
-  }
-
-  private func openGlidePicker(_ result: GlideDecoder.Result, attachMode: Bool) {
-    glideResult = result
-    // The toggle beside × switches between continuing the word and starting a new one.
-    glideCanAttach = !result.join.isEmpty && !result.space.isEmpty
-    glideAttachMode = attachMode
-    glideCandidates = glideAttachMode ? result.join : result.space
-    page = .glidePicker
-    rebuildKeys()
-    layoutKeys(width: bounds.width)
+    palette = settings.uiPalette(dark: isDarkMode)
+    bgCache.invalidate()
+    syncGlideSignLook()
+    if settingsOpen {
+      settingsPanel.layout(width: bounds.width)
+    }
     setNeedsDisplay()
   }
 
-  /// Applies settings loaded at start or changed on the settings page.
   func applySettings(_ next: KeyboardSettings) {
+    let prevRows = settings.numberRow
+    let prevGlobe = settings.showGlobe
+    let prevHeight = preferredHeight(forWidth: bounds.width)
+    let prevBar = settings.suggestionBar
     settings = next
-    refreshTheme()
-    recomputeGeometry(width: bounds.width)
-    rebuildKeys()
-    layoutKeys(width: bounds.width)
-    setNeedsDisplay()
-    if let sign = glideSign, sign.isShowing {
-      placeGlideSign()
-    }
-  }
-
-  private func openSettings() {
-    cancelTouchState()
-    lastAutoGlideResult = nil
-    if settingsPanel == nil {
-      settingsPanel = SettingsPanel(host: self)
-    }
-    settingsOpen = true
-    pickerJustOpened = true
-    page = .alpha
-    shiftState = .off
-    pickerBaseKey = nil
-    glideResult = .empty
-    glideCandidates = []
-    glideCanAttach = false
-    glideAttachMode = false
-    rebuildKeys()
-    layoutKeys(width: bounds.width)
-    delegate?.keyboardDidChangeHeight()
-    setNeedsDisplay()
-    if settingsPanel?.showsGlideLetters == true {
-      // The Glide tab was left open: its sample letters come back with it.
-      showGlideSign(Self.glideSample)
-    }
-  }
-
-  private func closeSettings() {
-    guard settingsOpen else { return }
-    settingsOpen = false
-    settingsPanel?.cancelTouch()
-    fadeGlideSign()
-    rebuildKeys()
-    layoutKeys(width: bounds.width)
-    delegate?.keyboardDidChangeHeight()
-    setNeedsDisplay()
-  }
-
-  func updateState(malayalam: Bool, showGlobe: Bool, returnKeyType: UIReturnKeyType) {
-    let nextReturn = Self.returnLabel(for: returnKeyType)
-    if malayalamMode == malayalam && showGlobeKey == showGlobe && returnTitle == nextReturn {
-      return
-    }
-    malayalamMode = malayalam
-    showGlobeKey = showGlobe
-    returnTitle = nextReturn
-    if !malayalam && (page == .mlPicker || page == .glidePicker) {
-      page = .alpha
-      pickerBaseKey = nil
-      pickerJustOpened = false
-      lastAutoGlideResult = nil
-      glideResult = .empty
-      glideCandidates = []
-      glideCanAttach = false
-      glideAttachMode = false
-    }
-    rebuildKeys()
-    layoutKeys(width: bounds.width)
-    setNeedsDisplay()
-  }
-
-  func exitMalayalamPicker() {
-    closeSettings()
-    lastAutoGlideResult = nil
-    if page == .mlPicker || page == .glidePicker || pickerBaseKey != nil
-      || !glideCandidates.isEmpty
-    {
-      page = .alpha
-      pickerBaseKey = nil
-      pickerJustOpened = false
-      glideResult = .empty
-      glideCandidates = []
-      glideCanAttach = false
-      glideAttachMode = false
+    palette = settings.uiPalette(dark: isDarkMode)
+    bgCache.invalidate()
+    syncGlideSignLook()
+    if prevRows != next.numberRow || prevGlobe != next.showGlobe || prevBar != next.suggestionBar {
       rebuildKeys()
+    }
+    if bounds.width > 1 {
+      if settingsOpen {
+        settingsPanel.layout(width: bounds.width)
+      }
       layoutKeys(width: bounds.width)
+      positionGlideSign()
+    }
+    let nextHeight = preferredHeight(forWidth: bounds.width)
+    if abs(nextHeight - prevHeight) > 0.5 {
+      delegate?.keyboardDidChangeHeight()
+    }
+    setNeedsDisplay()
+    rebuildAccessibilityElements()
+  }
+
+  func updateState(
+    malayalam: Bool,
+    showGlobe: Bool,
+    returnKeyType: UIReturnKeyType,
+    bypassFieldKind: Int = FieldClassifier.bypassNone,
+    numericField: Bool = false
+  ) {
+    let changed =
+      malayalamMode != malayalam
+      || needsInputModeSwitchKey != showGlobe
+      || self.returnKeyType != returnKeyType
+      || self.bypassFieldKind != bypassFieldKind
+      || self.numericField != numericField
+    malayalamMode = malayalam
+    needsInputModeSwitchKey = showGlobe
+    self.returnKeyType = returnKeyType
+    self.bypassFieldKind = bypassFieldKind
+    self.numericField = numericField
+    if changed {
+      rebuildKeys()
+      if bounds.width > 1 {
+        layoutKeys(width: bounds.width)
+      }
       setNeedsDisplay()
+      rebuildAccessibilityElements()
+    }
+  }
+
+  func setTouchCalibration(_ snapshot: TouchCalibration.Snapshot) {
+    touchCalib = snapshot
+  }
+
+  func setSpacePredictions(
+    _ predictions: [SpacePrediction],
+    inlineAltLimit: Int = RecentWord.inlineReplaceLimit,
+    replaceTarget: String = ""
+  ) {
+    let hadBar = hasSuggestionBarSpace()
+    if wordsOnTheWay {
+      wordsOnTheWay = false
+      wordOnLift = ""
+    }
+    barInlineAltLimit = max(0, inlineAltLimit)
+    spacePredictions = predictions
+    barReplaceTarget = replaceTarget
+    spacePrediction = predictions.first(where: { !$0.isPrefixGroup && !$0.isEmoji && !Self.isReplaceAlternate($0) })
+      ?? predictions.first(where: { !$0.isPrefixGroup && !$0.isEmoji })
+    rebuildVisibleBarPredictions()
+    barScrollX = 0
+    barLayoutDirty = true
+
+    let nowBar = hasSuggestionBarSpace()
+    if hadBar != nowBar {
+      if bounds.width > 1 {
+        layoutKeys(width: bounds.width)
+      }
+      delegate?.keyboardDidChangeHeight()
+    } else if bounds.width > 1 {
+      updateSuggestionBarRects(width: bounds.width)
+    }
+    setNeedsDisplay()
+    rebuildAccessibilityElements()
+  }
+
+  func setSpaceChoice(_ choice: String?) {
+    let next = choice ?? ""
+    if spaceChoice != next {
+      spaceChoice = next
+      barLayoutDirty = true
+      if bounds.width > 1 {
+        updateSuggestionBarRects(width: bounds.width)
+      }
+      setNeedsDisplay()
+    }
+  }
+
+  func setSpacePickerFallback(
+    starters: [SpacePrediction],
+    emojis: [SpacePrediction],
+    bufferNeedsSpace: Bool,
+    canAttachPunct: Bool
+  ) {
+    pickerFallbackStarters = starters
+    pickerFallbackEmojis = emojis
+    pickerBufferNeedsSpace = bufferNeedsSpace
+    pickerCanAttachPunct = canAttachPunct
+    if page == .spacePredPicker {
+      rebuildKeys()
+      if bounds.width > 1 { layoutKeys(width: bounds.width) }
+      setNeedsDisplay()
+    }
+  }
+
+  func setUndoState(available: Bool, prominent: Bool) {
+    let hadBar = hasSuggestionBarSpace()
+    if undoAvailable == available && undoProminent == prominent { return }
+    undoAvailable = available
+    undoProminent = prominent
+    barLayoutDirty = true
+    let nowBar = hasSuggestionBarSpace()
+    if hadBar != nowBar {
+      if bounds.width > 1 { layoutKeys(width: bounds.width) }
+      delegate?.keyboardDidChangeHeight()
+    } else if page == .spacePredPicker {
+      rebuildKeys()
+      if bounds.width > 1 { layoutKeys(width: bounds.width) }
+    } else if bounds.width > 1 {
+      updateSuggestionBarRects(width: bounds.width)
+    }
+    setNeedsDisplay()
+  }
+
+  func setDefaultPage(numeric: Bool) {
+    numericField = numeric
+    let target: Page = numeric ? .numpad : .alpha
+    if page != target && !settingsOpen {
+      let hadBar = reservesBarHeight()
+      writing.closeHandwriting()
+      clearGlidePickerAssist(clearStroke: true)
+      clearGlideAltHw()
+      page = target
+      finishPageChange(hadBarSpace: hadBar)
+    }
+  }
+
+  func exitMalayalamPicker(clearUndo: Bool = false) {
+    if clearUndo {
+      clearAutoGlideUndo()
+    }
+    if page == .mlPicker || page == .glidePicker || page == .spacePredPicker || page == .emoji {
+      let hadBar = reservesBarHeight()
+      clearGlidePickerAssist(clearStroke: false)
+      clearGlideAltHw()
+      page = numericField ? .numpad : .alpha
+      spacePickerIncludesBarHeight = false
+      finishPageChange(hadBarSpace: hadBar)
     }
   }
 
   func resetShift() {
     if shiftState != .off {
       shiftState = .off
-      rebuildKeys()
-      layoutKeys(width: bounds.width)
-      setNeedsDisplay()
-    }
-  }
-
-  override func traitCollectionDidChange(_ previousTraitCollection: UITraitCollection?) {
-    super.traitCollectionDidChange(previousTraitCollection)
-    if previousTraitCollection?.userInterfaceStyle != traitCollection.userInterfaceStyle {
-      refreshTheme()
-    }
-  }
-
-  override func layoutSubviews() {
-    super.layoutSubviews()
-    if bounds.width > 0 {
-      recomputeGeometry(width: bounds.width)
-      if page == .glidePicker {
+      if page == .alpha {
         rebuildKeys()
+        if bounds.width > 1 { layoutKeys(width: bounds.width) }
+        setNeedsDisplay()
       }
+    }
+  }
+
+  func clearAutoGlideUndo() {
+    lastAutoGlideResult = nil
+    lastAutoGlideStrokeSnapshot = nil
+    lastAutoGlideAttachMode = false
+    lastAutoGlideAltHw = nil
+    lastAutoGlideStroke0 = nil
+    lastAutoGlideHwPlausible = false
+    lastAutoHwResult = nil
+    lastAutoHwStroke0 = nil
+    lastAutoHwAltGlide = nil
+    lastAutoHwAltGlideAttach = false
+  }
+
+  func dismissGlideLetters() {
+    glideSignView.removeNow()
+  }
+
+  func restoreGlideLetters() {
+    if settingsShowingGlideSample {
+      showGlideSignSample()
+    }
+  }
+
+  func openSettings() {
+    guard !settingsOpen else { return }
+    cancelTouchState()
+    hintPainter.clear()
+    writing.closeHandwriting()
+    dismissPendingForget()
+    settingsSavedPage = (page == .alpha || page == .numpad) ? page : .alpha
+    settingsOpen = true
+    page = .alpha
+    settingsPanel.open(width: max(320, bounds.width))
+    rebuildKeys()
+    if bounds.width > 1 {
       layoutKeys(width: bounds.width)
+    }
+    delegate?.keyboardDidChangeHeight()
+    setNeedsDisplay()
+    rebuildAccessibilityElements()
+  }
+
+  func closeSettings() {
+    guard settingsOpen else { return }
+    settingsOpen = false
+    settingsShowingGlideSample = false
+    settingsPreviewMode = .normal
+    settingsPanel.close()
+    glideSignView.isDraggable = false
+    glideSignView.removeNow()
+    page = numericField ? .numpad : settingsSavedPage
+    rebuildKeys()
+    if bounds.width > 1 {
+      layoutKeys(width: bounds.width)
+    }
+    delegate?.keyboardDidChangeHeight()
+    setNeedsDisplay()
+    rebuildAccessibilityElements()
+  }
+
+  func showPhantomHint(_ tipId: Int, turn: Int = 0, onPreview: Bool = false) {
+    guard hintAvailable, page == .alpha, !settingsOpen, !writing.hwActive else { return }
+    hintPainter.play(tip: tipId, turn: turn, onPreview: onPreview)
+    setNeedsDisplay()
+  }
+
+  func clearPhantomHint() {
+    if hintPainter.isShown {
+      hintPainter.clear()
       setNeedsDisplay()
-      if let sign = glideSign, sign.isShowing {
-        // The keyboard changed size under letters that are on show (the settings page opening
-        // or closing, the phone turning): they keep their place over the keys.
-        placeGlideSign()
+    }
+  }
+
+  // MARK: - Geometry & Key Layout (`v1.65.12`/`v1.65.13` Smooth Mid-Glide Resize)
+
+  func recomputeGeometry(forWidth width: CGFloat) {
+    let w = max(240, width)
+    // Reserve the 36pt Suggest bar inside the 50% screen ceiling so turning the bar on/off never
+    // resizes the keys.
+    let screenH = max(
+      568,
+      window?.windowScene?.screen.bounds.height ?? 852
+    )
+    let reserveBar: CGFloat = settings.suggestionBar ? Self.suggestionBarHeightPt : 0
+    let maxKeysH = max(120, screenH * CGFloat(KeyGeometry.maxScreenHeightFraction) - reserveBar)
+    geo.compute(
+      profile: .iphone,
+      fields: settings.fields,
+      widthPx: Float(w),
+      maxHeightPx: Float(maxKeysH),
+      density: 1.0
+    )
+    sidePad = CGFloat(geo.sidePad)
+    keyGapX = CGFloat(geo.gapX)
+    keyGapY = CGFloat(geo.rowGap)
+    topPad = CGFloat(geo.topPad)
+    bottomPad = CGFloat(geo.bottomGap)
+    keyHeight = CGFloat(geo.capH)
+    keyRadius = settings.keycap == .circle
+      ? keyHeight * 0.5
+      : min(8, max(4, keyHeight * 0.14))
+  }
+
+  func layoutKeys(width: CGFloat) {
+    guard width > 1 else { return }
+    let prevKeysTop = keysTop
+    let prevBarH = suggestionBarHeight()
+    let prevEffTopPad = effectiveTopPad()
+    let prevPage = lastLaidOutPage
+
+    recomputeGeometry(forWidth: width)
+    let panelTop: CGFloat = settingsOpen ? settingsPanel.height : (lookPreview ? Self.previewBannerHeightPt : 0)
+    keysTop = panelTop
+    let barH = suggestionBarHeight()
+    let effTopPad = effectiveTopPad()
+    let gridTop = keysTop + barH + effTopPad
+    let prevGridTop = prevKeysTop + prevBarH + prevEffTopPad
+    let gridTopDy = gridTop - prevGridTop
+
+    // v1.65.12/v1.65.13: Smooth mid-glide Suggest-bar resize rebasing strictly on `.alpha`!
+    // Never shift during `touchesBegan`, settings, bar touches, or candidate pickers.
+    if prevPage == .alpha && page == .alpha
+      && abs(gridTopDy) > 0.5
+      && activeTouch != nil
+      && !settingsOpen
+      && !isBarTouch()
+    {
+      tapDownPt.y += gridTopDy
+      lastTouchPt.y += gridTopDy
+      gestureDownPt.y += gridTopDy
+      writing.hwDownPt.y += gridTopDy
+      spaceDownPt.y += gridTopDy
+      longPressOriginPt.y += gridTopDy
+      pickerScrollDownY += gridTopDy
+      for i in 0..<glidePxPts.count {
+        glidePxPts[i].y += gridTopDy
+      }
+    }
+
+    lastLayoutWidth = width
+    lastLaidOutPage = page
+
+    let usableW = max(1, width - 2 * sidePad)
+    lastUnitW = usableW / 10.0
+
+    if showingCandidatePreview() {
+      layoutSettingsCandidatePreview(width: width)
+      return
+    }
+
+    if isCandidatePickerPage() {
+      layoutCandidatePickerKeys(width: width)
+      updateSuggestionBarRects(width: width)
+      return
+    }
+
+    if page == .mlPicker {
+      layoutMalayalamPicker(width: width)
+      updateSuggestionBarRects(width: width)
+      return
+    }
+
+    let rowCount = rows.count
+    let shape = settings.keycap
+    for r in 0..<rowCount {
+      let row = rows[r]
+      guard !row.isEmpty else { continue }
+      let rowTop = gridTop + CGFloat(r) * (keyHeight + keyGapY)
+      var totalWeight: CGFloat = 0
+      for k in row { totalWeight += k.weight }
+      if totalWeight <= 0 { totalWeight = CGFloat(row.count) }
+
+      var x = sidePad
+      let halfGapX = keyGapX * 0.5
+      let halfGapY = keyGapY * 0.5
+      for (ci, k) in row.enumerated() {
+        let slotW = usableW * (k.weight / totalWeight)
+        let left = x + halfGapX
+        let right = x + slotW - halfGapX
+        let capW = max(1, right - left)
+
+        let drawRect: CGRect
+        if shape == .circle && k.weight <= 1.05 && !k.special {
+          let side = min(capW, keyHeight)
+          let cx = x + slotW * 0.5
+          let cy = rowTop + keyHeight * 0.5
+          drawRect = CGRect(x: cx - side * 0.5, y: cy - side * 0.5, width: side, height: side)
+        } else {
+          drawRect = CGRect(x: left, y: rowTop, width: capW, height: keyHeight)
+        }
+        k.bounds = drawRect
+
+        let hitL = ci == 0 ? 0 : x
+        let hitR = ci == row.count - 1 ? width : (x + slotW)
+        let hitT = r == 0 ? (rowTop - effTopPad) : (rowTop - halfGapY)
+        let hitB = r == rowCount - 1 ? (rowTop + keyHeight + bottomPad) : (rowTop + keyHeight + halfGapY)
+        k.hitBounds = CGRect(x: hitL, y: hitT, width: max(1, hitR - hitL), height: max(1, hitB - hitT))
+        x += slotW
+      }
+    }
+
+    updateSuggestionBarRects(width: width)
+    if page == .alpha && !settingsOpen && !lookPreview {
+      syncGlideKeyLayoutIfNeeded(width: width)
+    }
+    if writing.hwActive {
+      writing.layoutHandwritingRects(width: width)
+    }
+  }
+
+  private func layoutMalayalamPicker(width: CGFloat) {
+    let usableW = max(1, width - 2 * sidePad)
+    let totalH = max(120, CGFloat(geo.height) - topPad - bottomPad)
+    let nRows = max(1, rows.count)
+    let rowH = totalH / CGFloat(nRows)
+    let top0 = keysTop + topPad
+    for (r, row) in rows.enumerated() {
+      let y = top0 + CGFloat(r) * rowH
+      var totalW: CGFloat = 0
+      for k in row { totalW += k.weight }
+      if totalW <= 0 { totalW = CGFloat(row.count) }
+      var x = sidePad
+      for k in row {
+        let kw = usableW * (k.weight / totalW)
+        let rect = CGRect(x: x, y: y, width: kw, height: rowH)
+        k.bounds = rect
+        k.hitBounds = rect
+        x += kw
       }
     }
   }
 
-  override func willMove(toWindow newWindow: UIWindow?) {
-    super.willMove(toWindow: newWindow)
-    if newWindow == nil {
-      removeGlideSign()
+  private func layoutSettingsCandidatePreview(width: CGFloat) {
+    // Build a read-only 4-row zero-gap mosaic preview so the user sees Cand 1 -> Cand 2 live.
+    rows.removeAll(keepingCapacity: true)
+    scrollRows.removeAll(keepingCapacity: true)
+    pickerControls.removeAll(keepingCapacity: true)
+    pickerScrollable = false
+
+    let usableW = max(1, width - 2 * sidePad)
+    let totalH = max(120, CGFloat(geo.height) - topPad - bottomPad)
+    let nRows = 4
+    let colsPerRow = 3
+    let rowH = totalH / CGFloat(nRows)
+    let top0 = keysTop + topPad
+    let items = Self.previewCandidateMosaic
+    let total = items.count
+    for r in 0..<nRows {
+      var row: [Key] = []
+      let y = top0 + CGFloat(r) * rowH
+      let cw = usableW / CGFloat(colsPerRow)
+      for c in 0..<colsPerRow {
+        let idx = r * colsPerRow + c
+        guard idx < total else { continue }
+        let cand = items[idx]
+        let shade = total <= 1 ? Float(0) : Float(idx) / Float(total - 1)
+        let k = Key(
+          code: .glideWord, value: cand.text, label: cand.text,
+          pickerShade: shade, glideCand: cand, weight: 10.0 / CGFloat(colsPerRow))
+        let rect = CGRect(x: sidePad + CGFloat(c) * cw, y: y, width: cw, height: rowH)
+        k.bounds = rect
+        k.hitBounds = rect
+        row.append(k)
+      }
+      rows.append(row)
     }
   }
 
-  override func didMoveToWindow() {
-    super.didMoveToWindow()
-    if window != nil {
-      restoreGlideLetters()
-    }
-  }
+  private func syncGlideKeyLayoutIfNeeded(width: CGFloat) {
+    guard abs(width - syncedKeyLayoutWidth) > 0.5
+      || abs(keyHeight - syncedKeyLayoutHeight) > 0.5
+      || settings.numberRow != syncedKeyLayoutNumberRow
+    else { return }
 
-  private static func returnLabel(for type: UIReturnKeyType) -> String {
-    switch type {
-    case .search, .google, .yahoo: return "Search"
-    case .go: return "Go"
-    case .send: return "Send"
-    case .next: return "Next"
-    case .done: return "Done"
-    default: return "↵"
+    let pitch = max(1, keyHeight + keyGapY)
+    let unitW = max(1, lastUnitW)
+    let alphaTop = keysTop + suggestionBarHeight() + alphaTopPadPx()
+    var letters: [UInt8] = []
+    var xs: [Float] = []
+    var ys: [Float] = []
+    letters.reserveCapacity(26)
+    xs.reserveCapacity(26)
+    ys.reserveCapacity(26)
+    for row in rows {
+      for k in row {
+        guard let pk = k.pickerKey, pk.utf8.count == 1, let b = pk.utf8.first,
+          b >= UInt8(ascii: "a") && b <= UInt8(ascii: "z")
+        else { continue }
+        letters.append(b)
+        xs.append(Float((k.bounds.midX - sidePad) / unitW))
+        ys.append(Float((k.bounds.midY - alphaTop) / pitch))
+      }
     }
+    guard letters.count == 26 else { return }
+    syncedKeyLayoutWidth = width
+    syncedKeyLayoutHeight = keyHeight
+    syncedKeyLayoutNumberRow = settings.numberRow
+    delegate?.keyboardDidSyncGlideKeyLayout(letters, normX: xs, normY: ys)
   }
 
   // MARK: - Key Construction
 
-  private func makeAlphaKey(_ base: String, upper: Bool) -> Key {
-    let ch = upper ? base.uppercased() : base
-    if malayalamMode && MalayalamPickerCatalog.hasKey(base) {
-      let key = Key(code: .text, value: ch, label: ch, pickerKey: base)
-      if base == "q" && !upper {
-        // q types the virama, as ` does, and the sign rides on the key as a reminder.
-        key.corner = "\u{00A0}\u{0D4D}"
-      }
-      return key
+  func rebuildKeys() {
+    rows.removeAll(keepingCapacity: true)
+    if showingCandidatePreview() {
+      return
     }
-    return Key(code: .text, value: ch, label: ch)
+    if page == .mlPicker {
+      resetPickerScroll()
+      buildMalayalamPickerRows()
+      return
+    }
+    if page == .glidePicker {
+      buildCandidatePickerRows(forGlide: true)
+      return
+    }
+    if page == .spacePredPicker {
+      buildCandidatePickerRows(forGlide: false)
+      return
+    }
+    if page == .emoji {
+      buildEmojiPickerRows()
+      return
+    }
+    resetPickerScroll()
+    if page == .numpad {
+      buildNumpadRows()
+      return
+    }
+
+    if page == .alpha {
+      if settings.numberRow {
+        rows.append(makeSimpleRow(SymbolPanes.row1Digits))
+      }
+      let upper = shiftState != .off
+      var r1: [Key] = []
+      r1.reserveCapacity(10)
+      for i in 0..<SymbolPanes.row1Alpha.count {
+        let base = SymbolPanes.row1Alpha[i]
+        let digit = settings.numberRow ? nil : SymbolPanes.row1Digits[i]
+        r1.append(makeAlphaKey(base: base, digitAlt: digit, upper: upper))
+      }
+      rows.append(r1)
+
+      // Half-key ':' and '-' fill the QWERTY stagger edges beside 'a' and 'l'.
+      var r2: [Key] = []
+      r2.reserveCapacity(11)
+      r2.append(Key(code: .text, value: ":", label: ":", alts: directAlts(["\\", ";"]), weight: 0.5, special: true))
+      for base in SymbolPanes.row2Alpha {
+        r2.append(makeAlphaKey(base: base, digitAlt: nil, upper: upper))
+      }
+      r2.append(Key(code: .text, value: "-", label: "-", alts: directAlts(["_", "#", "~"]), weight: 0.5, special: true))
+      rows.append(r2)
+
+      var r3: [Key] = []
+      r3.reserveCapacity(9)
+      r3.append(Key(code: .shift, weight: 1.5, special: true))
+      for base in SymbolPanes.row3Alpha {
+        r3.append(makeAlphaKey(base: base, digitAlt: nil, upper: upper))
+      }
+      r3.append(Key(code: .backspace, weight: 1.5, special: true))
+      rows.append(r3)
+    } else {
+      let panes = SymbolPanes.panes(numberRow: settings.numberRow)
+      let paneIdx: Int = {
+        switch page {
+        case .sym1: return 0
+        case .sym2: return min(1, panes.count - 1)
+        case .sym3: return min(2, panes.count - 1)
+        case .sym4: return min(3, panes.count - 1)
+        default: return 0
+        }
+      }()
+      let spec = panes[paneIdx]
+      for rSpec in spec.upperRows {
+        rows.append(rSpec.direct ? makeDirectRow(rSpec.keys) : makeSimpleRow(rSpec.keys))
+      }
+      let nextCode = pageCode(forSymIndex: spec.nextPaneIndex)
+      rows.append(
+        makeSymbolSwitcherRow(
+          switchCode: nextCode,
+          switchLabel: spec.nextSwitchLabel,
+          rowSpec: spec.switcherRow
+        )
+      )
+    }
+
+    // Bottom row (NO custom Voice mic key on iOS!).
+    let globe = showGlobeSwitchAvailable
+    let symW: CGFloat = globe ? 1.25 : 1.50
+    let punctL: CGFloat = globe ? 0.85 : 1.00
+    let globeW: CGFloat = globe ? 1.00 : 0
+    let spaceW: CGFloat = globe ? 3.60 : 4.00
+    let qW: CGFloat = globe ? 0.85 : 1.00
+    let dotW: CGFloat = globe ? 0.85 : 1.00
+    let enterW: CGFloat = globe ? 1.60 : 1.50
+
+    var bottom: [Key] = []
+    bottom.reserveCapacity(7)
+    bottom.append(
+      Key(
+        code: page == .alpha ? .pageSym1 : .pageAlpha,
+        value: "",
+        label: page == .alpha ? SymbolPanes.alphaSwitcherLabel(numberRow: settings.numberRow) : "abc",
+        weight: symW,
+        special: true
+      )
+    )
+    bottom.append(
+      Key(
+        code: .text,
+        value: ",",
+        label: ",",
+        alts: directAlts([Self.altOpenEmoji, ";", "`", "#"]),
+        weight: punctL,
+        special: true
+      )
+    )
+    if globe {
+      bottom.append(Key(code: .globe, weight: globeW, special: true))
+    }
+    bottom.append(
+      Key(
+        code: .space,
+        value: " ",
+        label: malayalamMode ? "വരമൊഴി" : "English",
+        weight: spaceW,
+        special: false
+      )
+    )
+    bottom.append(makeBottomAuxPunctKey(weight: qW))
+    bottom.append(
+      Key(
+        code: .text,
+        value: ".",
+        label: ".",
+        alts: directAlts(["_", "-", "/", "\u{2026}"]),
+        weight: dotW,
+        special: true
+      )
+    )
+    bottom.append(Key(code: .enter, weight: enterW, special: true))
+    rows.append(bottom)
+  }
+
+  private func pageCode(forSymIndex idx: Int) -> KeyCode {
+    switch idx {
+    case 1: return .pageSym1
+    case 2: return .pageSym2
+    case 3: return .pageSym3
+    case 4: return .pageSym4
+    default: return .pageSym1
+    }
+  }
+
+  private func makeAlphaKey(base: String, digitAlt: String?, upper: Bool) -> Key {
+    let ch = upper ? base.uppercased() : base
+    var alts: [MalayalamPickerCatalog.Alt]?
+    if let digitAlt {
+      alts = [MalayalamPickerCatalog.Alt(label: digitAlt, text: digitAlt, direct: false)]
+    }
+    return Key(
+      code: .text,
+      value: ch,
+      label: ch,
+      pickerKey: base,
+      alts: alts,
+      weight: 1.0,
+      special: false
+    )
+  }
+
+  private func makeSimpleRow(_ chars: [String]) -> [Key] {
+    chars.map { s in
+      Key(code: .text, value: s, label: s, alts: SymbolPanes.altsForSymbol(s), weight: 1.0, special: false)
+    }
+  }
+
+  private func makeDirectRow(_ chars: [String]) -> [Key] {
+    chars.map { s in
+      Key(
+        code: .direct,
+        value: s,
+        label: SymbolPanes.displayLabelForDirect(s),
+        alts: SymbolPanes.altsForSymbol(s),
+        weight: 1.0,
+        special: false
+      )
+    }
+  }
+
+  private func makeSymbolSwitcherRow(
+    switchCode: KeyCode, switchLabel: String, rowSpec: SymbolPanes.RowSpec
+  ) -> [Key] {
+    let count = max(1, rowSpec.keys.count)
+    let perKeyW = 7.0 / CGFloat(count)
+    var row: [Key] = []
+    row.reserveCapacity(count + 2)
+    row.append(Key(code: switchCode, label: switchLabel, weight: 1.5, special: true))
+    for s in rowSpec.keys {
+      if rowSpec.direct {
+        row.append(
+          Key(
+            code: .direct,
+            value: s,
+            label: SymbolPanes.displayLabelForDirect(s),
+            alts: SymbolPanes.altsForSymbol(s),
+            weight: perKeyW,
+            special: false
+          )
+        )
+      } else {
+        row.append(
+          Key(
+            code: .text,
+            value: s,
+            label: s,
+            alts: SymbolPanes.altsForSymbol(s),
+            weight: perKeyW,
+            special: false
+          )
+        )
+      }
+    }
+    row.append(Key(code: .backspace, weight: 1.5, special: true))
+    return row
+  }
+
+  private func makeBottomAuxPunctKey(weight: CGFloat) -> Key {
+    if page == .alpha && bypassFieldKind == FieldClassifier.bypassEmail {
+      return Key(code: .direct, value: "@", label: "@", alts: directAlts(["?", "_", "-"]), weight: weight, special: true)
+    }
+    if page == .alpha && bypassFieldKind == FieldClassifier.bypassURI {
+      return Key(code: .direct, value: "/", label: "/", alts: directAlts(["?", ":", "&", "="]), weight: weight, special: true)
+    }
+    return Key(code: .text, value: "?", label: "?", weight: weight, special: true)
+  }
+
+  private func buildNumpadRows() {
+    for specRow in SymbolPanes.numpadRows {
+      var row: [Key] = []
+      row.reserveCapacity(specRow.count)
+      for s in specRow {
+        let alts = s.alts.isEmpty ? nil : directAlts(s.alts)
+        switch s.kind {
+        case .direct(let ch):
+          row.append(Key(code: .direct, value: ch, label: s.label, alts: alts, weight: CGFloat(s.weight), special: s.special))
+        case .backspace:
+          row.append(Key(code: .backspace, weight: CGFloat(s.weight), special: true))
+        case .pageSym(let lbl):
+          row.append(Key(code: .pageSym1, label: lbl, weight: CGFloat(s.weight), special: true))
+        case .enter:
+          row.append(Key(code: .enter, weight: CGFloat(s.weight), special: true))
+        }
+      }
+      rows.append(row)
+    }
   }
 
   private func buildMalayalamPickerRows() {
-    guard let base = pickerBaseKey else { return }
-    let matrix = MalayalamPickerCatalog.buildMatrix(for: base)
+    let matrix = MalayalamPickerCatalog.buildMatrix(for: mlPickerBaseKey)
     let closeStartCol = MalayalamPickerCatalog.gridCols - MalayalamPickerCatalog.closeSpanCols
     for r in 0..<MalayalamPickerCatalog.gridRows {
       var row: [Key] = []
       row.reserveCapacity(MalayalamPickerCatalog.gridCols)
       for c in 0..<MalayalamPickerCatalog.gridCols {
         if r == MalayalamPickerCatalog.gridRows - 1 && c == closeStartCol {
-          row.append(
-            Key(
-              code: .pickerClose,
-              weight: CGFloat(MalayalamPickerCatalog.closeSpanCols),
-              special: true
-            ))
+          row.append(Key(code: .pickerClose, weight: CGFloat(MalayalamPickerCatalog.closeSpanCols), special: true))
           break
         }
         if let tile = matrix[r][c] {
           row.append(
             Key(
               code: .pickerAlt,
+              value: tile.alt.text,
               label: tile.alt.label,
               pickerAlt: tile.alt,
               pickerShade: tile.shade,
               weight: 1.0,
               special: false
-            ))
+            )
+          )
+        } else {
+          row.append(Key(code: .spacer, weight: 1.0, special: true))
         }
       }
       rows.append(row)
     }
   }
 
-  private func makeSimpleRow(_ values: [String]) -> [Key] {
-    values.map { Key(code: .text, value: $0, label: $0) }
+  private func directAlts(_ values: [String]) -> [MalayalamPickerCatalog.Alt] {
+    values.map { MalayalamPickerCatalog.Alt(label: $0, text: $0, direct: true) }
   }
 
-  private func makeDirectRow(_ values: [String]) -> [Key] {
-    values.map { Key(code: .direct, value: $0, label: SymbolPanes.displayLabelForDirect($0)) }
+  // MARK: - Page & Picker Open/Close Helpers
+
+  func finishPageChange(hadBarSpace: Bool) {
+    rebuildKeys()
+    if bounds.width > 1 {
+      layoutKeys(width: bounds.width)
+    }
+    let nowBarSpace = reservesBarHeight()
+    if hadBarSpace != nowBarSpace {
+      delegate?.keyboardDidChangeHeight()
+    }
+    setNeedsDisplay()
+    rebuildAccessibilityElements()
   }
 
-  private func makeSymbolThirdRow(switchCode: KeyCode, switchLabel: String, values: [String]) -> [Key] {
-    var row: [Key] = [Key(code: switchCode, label: switchLabel, weight: 1.5, special: true)]
-    for s in values {
-      row.append(
-        Key(
-          code: .direct,
-          value: s,
-          label: SymbolPanes.displayLabelForDirect(s),
-          weight: 0.778
-        ))
-    }
-    row.append(Key(code: .backspace, weight: 1.5, special: true))
-    return row
+  func openMalayalamPicker(for baseKey: String) {
+    guard MalayalamPickerCatalog.hasKey(baseKey) else { return }
+    let hadBar = reservesBarHeight()
+    dismissKeyPopup()
+    mlPickerBaseKey = baseKey
+    page = .mlPicker
+    performKeyHaptic()
+    delegate?.keyboardDidUseHintFeature(PhantomHint.longPress)
+    finishPageChange(hadBarSpace: hadBar)
   }
 
-  private func buildGlidePickerRows() {
-    let totalRows = MalayalamPickerCatalog.gridRows
-    let closeWeight: CGFloat = 1.6
-    let toggleWeight: CGFloat = glideCanAttach ? 1.6 : 0.0
-    let rightControls = closeWeight + toggleWeight
-    let width = bounds.width > 0 ? bounds.width : 390
-    let usableW = width - 2 * sidePad
-    let unitW = max(28, usableW / 10.0)
-    let measureSize = min(16.0, CGFloat(geo.glyphBasis) * 0.45)
+  func closeGlidePicker() {
+    clearGlidePickerAssist(clearStroke: false)
+    clearGlideAltHw()
+    let hadBar = reservesBarHeight()
+    page = .alpha
+    pickerScrollY = 0
+    glideResult = .empty
+    glideCandidates = []
+    glideCanAttach = false
+    glideAttachMode = false
+    spacePickerIncludesBarHeight = false
+    finishPageChange(hadBarSpace: hadBar)
+  }
 
-    let count = glideCandidates.count
-    let labels: [String] = glideCandidates.map { cand in
-      glideAttachMode ? ("\u{2026}" + cand.text) : cand.text
+  func exitGlideTunerMode() {
+    glideTuneMode = false
+    glideSlotTuner = nil
+    activeTunerScorer = nil
+    spaceTunerSource = nil
+    spaceTunerPool = []
+    spaceTunerRawPool = []
+    glideTunerPool = []
+    tunerAnchors = []
+    tunerHeaderRows = 1
+    tunerHeaderDividerY = -1
+    tunerReturnToAlpha = false
+    tunerPrefixMode = false
+    tunerScrollX = 0
+    tunerMaxScrollX = 0
+    if touchMode == .tunerScrollX { touchMode = .idle }
+    clearGlideTunerPreview()
+    pickerScrollY = 0
+    rebuildKeys()
+    if bounds.width > 1 { layoutKeys(width: bounds.width) }
+    setNeedsDisplay()
+    rebuildAccessibilityElements()
+  }
+
+  func findPickerControl(at pt: CGPoint) -> Key? {
+    for ctrl in pickerControls where ctrl.code != .spacer {
+      if ctrl.hitBounds.contains(pt) || ctrl.bounds.contains(pt) {
+        return ctrl
+      }
     }
-    let desiredW: [CGFloat] = labels.map { label in
-      let textW = settings.attributedLabel(label, size: measureSize, color: palette.ink).size().width
-      let units = (textW + 14) / unitW
-      return max(1.85, min(4.6, units))
+    return nil
+  }
+
+  // MARK: - Hit Testing
+
+  func findKey(at pt: CGPoint) -> Key? {
+    if isCandidatePickerPage() {
+      if let ctrl = findPickerControl(at: pt) {
+        return ctrl
+      }
+      if pickerScrollable && pt.y >= pickerViewportTop && pt.y <= pickerViewportBottom {
+        let sy = pt.y + pickerScrollY
+        let optClipR = bounds.width - sidePad - 6
+        for row in scrollRows {
+          let xScroll = tunerMaxScrollX > 0 && Self.isTunerOptionRow(row)
+          if xScroll && (pt.x < sidePad - 2 || pt.x > optClipR + 2) { continue }
+          let sx = xScroll ? (pt.x + tunerScrollX) : pt.x
+          for k in row where k.code != .spacer && k.code != .sectionHeader {
+            if k.hitBounds.contains(CGPoint(x: sx, y: sy)) {
+              return k
+            }
+          }
+        }
+        return nil
+      }
     }
 
-    var rowIndices: [[Int]] = Array(repeating: [], count: totalRows)
-    var cursor = 0
-    for r in 0..<totalRows where cursor < count {
-      let budget: CGFloat = (r == totalRows - 1) ? (10.0 - rightControls) : 10.0
-      let minItems = (r == totalRows - 1) ? 1 : 2
-      var used: CGFloat = 0
-      while cursor < count {
-        let w = desiredW[cursor]
-        if !rowIndices[r].isEmpty && rowIndices[r].count >= minItems && used + w > budget + 0.35 {
+    var rawHit: Key?
+    for row in rows {
+      for k in row where k.code != .spacer && k.code != .sectionHeader {
+        if k.hitBounds.contains(pt) {
+          rawHit = k
           break
         }
-        rowIndices[r].append(cursor)
-        used += w
-        cursor += 1
-        if used >= budget - 0.15 { break }
       }
+      if rawHit != nil { break }
     }
 
-    if count >= 4 && count <= 8 && rowIndices[totalRows - 1].isEmpty {
-      rowIndices = Array(repeating: [], count: totalRows)
-      let perRow = max(1, (count + totalRows - 1) / totalRows)
-      var idx = 0
-      for r in 0..<totalRows where idx < count {
-        let cap = (r == totalRows - 1) ? max(1, perRow - 1) : perRow
-        for _ in 0..<cap where idx < count {
-          rowIndices[r].append(idx)
-          idx += 1
-        }
-      }
-      while idx < count {
-        rowIndices[totalRows - 1].append(idx)
-        idx += 1
-      }
+    guard page == .alpha, touchCalib.active, lastUnitW > 0 else {
+      return rawHit
+    }
+    if let rawHit, letterByteOf(rawHit) == 0 {
+      return rawHit
     }
 
-    for r in 0..<totalRows {
-      let idxs = rowIndices[r]
-      var row: [Key] = []
-      let rowWeightSum = idxs.reduce(CGFloat(0)) { $0 + desiredW[$1] }
-      let targetSpan: CGFloat = (r == totalRows - 1) ? (10.0 - rightControls) : 10.0
-      var acc: CGFloat = 0
-      for (pos, i) in idxs.enumerated() {
-        let w = rowWeightSum > 0 ? (desiredW[i] / rowWeightSum) * targetSpan : targetSpan
-        let midXFrac = Float((acc + w * 0.5) / 10.0)
-        let shade: Float = (r == 0 && pos == 0)
-          ? 0.0
-          : max(0.0, min(1.0, (Float(r) / Float(totalRows - 1)) * 0.62 + midXFrac * 0.48))
-        let cand = glideCandidates[i]
-        row.append(
-          Key(
-            code: .glideWord,
-            value: cand.text,
-            label: labels[i],
-            pickerShade: shade,
-            glideCand: cand,
-            weight: w
-          )
-        )
-        acc += w
-      }
-      if r == totalRows - 1 {
-        if row.isEmpty {
-          row.append(Key(code: .spacer, weight: 10.0 - rightControls, special: true))
-        }
-        if glideCanAttach {
-          row.append(Key(code: .glideJoinToggle, weight: toggleWeight, special: true))
-        }
-        row.append(Key(code: .pickerClose, weight: closeWeight, special: true))
-      } else if row.isEmpty {
-        row.append(Key(code: .spacer, weight: 10.0, special: true))
-      }
-      rows.append(row)
-    }
-  }
-
-  private func rebuildKeys() {
-    rows.removeAll(keepingCapacity: true)
-    if page == .mlPicker {
-      buildMalayalamPickerRows()
-      return
-    }
-    if page == .glidePicker {
-      buildGlidePickerRows()
-      return
-    }
-    switch page {
-    case .alpha:
-      let upper = shiftState != .off
-      rows.append(SymbolPanes.row1Alpha.map { makeAlphaKey($0, upper: upper) })
-
-      var r2: [Key] = [Key(code: .text, value: ":", label: ":", weight: 0.5, special: true)]
-      r2.append(contentsOf: SymbolPanes.row2Alpha.map { makeAlphaKey($0, upper: upper) })
-      r2.append(Key(code: .text, value: "-", label: "-", weight: 0.5, special: true))
-      rows.append(r2)
-
-      var r3: [Key] = [Key(code: .shift, weight: 1.5, special: true)]
-      r3.append(contentsOf: SymbolPanes.row3Alpha.map { makeAlphaKey($0, upper: upper) })
-      r3.append(Key(code: .backspace, weight: 1.5, special: true))
-      rows.append(r3)
-
-    case .sym1:
-      rows.append(makeSimpleRow(SymbolPanes.row1Digits))
-      rows.append(makeSimpleRow(SymbolPanes.sym1Row2))
-      var r3: [Key] = [Key(code: .pageSym2, label: "%₹൧", weight: 1.5, special: true)]
-      for s in SymbolPanes.sym1Row3 {
-        r3.append(Key(code: .text, value: s, label: s, weight: 0.778))
-      }
-      r3.append(Key(code: .backspace, weight: 1.5, special: true))
-      rows.append(r3)
-
-    case .sym2:
-      rows.append(makeDirectRow(SymbolPanes.sym2MlDigits))
-      rows.append(makeSimpleRow(SymbolPanes.sym2Signs))
-      rows.append(makeSymbolThirdRow(switchCode: .pageSym3, switchLabel: "൰൳൘", values: SymbolPanes.sym2Row3))
-
-    case .sym3:
-      rows.append(makeDirectRow(SymbolPanes.sym3Row1))
-      rows.append(makeDirectRow(SymbolPanes.sym3Row2))
-      rows.append(
-        makeSymbolThirdRow(
-          switchCode: .pageSym4, switchLabel: "൹ൠ൏", values: SymbolPanes.sym3Row3))
-
-    case .sym4:
-      rows.append(makeDirectRow(SymbolPanes.sym4Row1))
-      rows.append(makeDirectRow(SymbolPanes.sym4Row2))
-      rows.append(makeSymbolThirdRow(switchCode: .pageSym1, switchLabel: "1#൧", values: SymbolPanes.sym4Row3))
-
-    case .mlPicker, .glidePicker:
-      break
-    }
-
-    let bottom: [Key] = [
-      Key(
-        code: page == .alpha ? .pageSym1 : .pageAlpha,
-        label: page == .alpha ? "1#൧" : "abc",
-        weight: 1.25,
-        special: true
-      ),
-      Key(
-        code: .globe,
-        label: showGlobeKey ? "" : (malayalamMode ? "En" : "മ"),
-        weight: 1.0,
-        special: true
-      ),
-      Key(code: .text, value: ",", label: ",", weight: 0.85, special: true),
-      Key(code: .space, value: " ", label: malayalamMode ? "വരമൊഴി" : "English", weight: 3.6),
-      Key(code: .text, value: "?", label: "?", weight: 0.85, special: true),
-      Key(code: .text, value: ".", label: ".", weight: 0.85, special: true),
-      Key(code: .enter, label: returnTitle, weight: 1.6, special: true),
-    ]
-    rows.append(bottom)
-  }
-
-  private func layoutKeys(width: CGFloat) {
-    guard width > 0 else { return }
-    let usableW = width - 2 * sidePad
-    lastUnitW = max(1, (usableW - 9 * keyGapX) / 10.0)
-    let rowPitch = max(1, keyHeight + keyGapY)
-    keysTop = settingsOpen ? (preferredHeight(forWidth: width) - CGFloat(geo.height)) : 0
-    var y = keysTop + topPad
-    for (r, row) in rows.enumerated() {
-      let totalWeight = row.reduce(CGFloat(0)) { $0 + $1.weight }
-      let gaps = CGFloat(max(0, row.count - 1)) * keyGapX
-      let unitW = (usableW - gaps) / max(1, totalWeight)
-      var x = sidePad
-      for (c, key) in row.enumerated() {
-        let kw = unitW * key.weight
-        key.bounds = CGRect(x: x, y: y, width: kw, height: keyHeight)
-        let hitLeft = c == 0 ? -24 : x - keyGapX / 2
-        let hitRight = c == row.count - 1 ? width + 24 : x + kw + keyGapX / 2
-        let hitTop = r == 0 ? -24 : y - keyGapY / 2
-        let hitBottom = r == rows.count - 1 ? max(bounds.height, y + keyHeight + bottomPad) + 48 : y + keyHeight + keyGapY / 2
-        key.cellBounds = CGRect(
-          x: hitLeft, y: hitTop, width: hitRight - hitLeft, height: hitBottom - hitTop)
-        if page == .alpha, let pk = key.pickerKey, pk.count == 1, let ch = pk.first, ch >= "a", ch <= "z" {
-          let nx = Float((key.bounds.midX - sidePad) / max(1, lastUnitW + keyGapX))
-          let ny = Float((key.bounds.midY - keysTop - topPad - keyHeight * 0.5) / rowPitch)
-          delegate?.keyboardDidSyncGlideKeyLayout(ch, normX: nx, normY: ny)
-        }
-        x += kw + keyGapX
-      }
-      if (page == .mlPicker || page == .glidePicker) && r == rows.count - 1
-        && row.count >= 2
-      {
-        let closeKey = row[row.count - 1]
-        let prevKey = row[row.count - 2]
-        if closeKey.code == .pickerClose {
-          let bias = keyGapX * 0.5
-          closeKey.cellBounds = CGRect(
-            x: closeKey.cellBounds.minX - bias,
-            y: closeKey.cellBounds.minY,
-            width: closeKey.cellBounds.width + bias,
-            height: closeKey.cellBounds.height
-          )
-          prevKey.cellBounds = CGRect(
-            x: prevKey.cellBounds.minX,
-            y: prevKey.cellBounds.minY,
-            width: prevKey.cellBounds.width - bias,
-            height: prevKey.cellBounds.height
-          )
-        }
-      }
-      // On the letter and symbol pages a tap must land on the keycap or just beside it. The
-      // pickers show words and letters on tiles that fill their cells, so there the cell counts.
-      let tiles = page == .mlPicker || page == .glidePicker
-      let shape = settings.keycap
-      for key in row {
-        if tiles {
-          key.hitBounds = key.cellBounds
-          continue
-        }
-        let cap = capRect(for: key, shape: shape)
-        let grow = Self.hitGrow * cap.height
-        let cell = key.cellBounds
-        let left = max(cell.minX, cap.minX - grow)
-        let top = max(cell.minY, cap.minY - grow)
-        let right = min(cell.maxX, cap.maxX + grow)
-        let bottom = min(cell.maxY, cap.maxY + grow)
-        key.hitBounds = CGRect(x: left, y: top, width: right - left, height: bottom - top)
-      }
-      y += keyHeight + keyGapY
-    }
-  }
-
-  /// The key a tap at this point types: the one whose keycap, grown a little, holds it.
-  private func findKey(at pt: CGPoint) -> Key? {
+    let pitch = max(1, keyHeight + keyGapY)
+    var best: Key?
+    var bestD2 = CGFloat.greatestFiniteMagnitude
     for row in rows {
-      for key in row where key.code != .spacer && key.hitBounds.contains(pt) {
-        return key
+      for k in row {
+        let b = letterByteOf(k)
+        guard b >= UInt8(ascii: "a") && b <= UInt8(ascii: "z") else { continue }
+        let idx = Int(b - UInt8(ascii: "a"))
+        let cx = k.bounds.midX + CGFloat(touchCalib.muX[idx]) * lastUnitW
+        let cy = k.bounds.midY + CGFloat(touchCalib.muY[idx]) * pitch
+        let sx = max(0.12, CGFloat(touchCalib.sigmaX[idx])) * lastUnitW
+        let sy = max(0.12, CGFloat(touchCalib.sigmaY[idx])) * pitch
+        let dx = (pt.x - cx) / sx
+        let dy = (pt.y - cy) / sy
+        let d2 = dx * dx + dy * dy
+        if d2 < bestD2 {
+          bestD2 = d2
+          best = k
+        }
       }
     }
-    return nil
+    if let best, bestD2 <= 6.25 {
+      return best
+    }
+    return rawHit
   }
 
-  /// The key whose share of the keyboard holds this point: how a glide reads its path.
-  private func findKeyLoose(at pt: CGPoint) -> Key? {
+  func findKeyLoose(at pt: CGPoint) -> Key? {
+    if let exact = findKey(at: pt) { return exact }
+    var best: Key?
+    var bestD2 = CGFloat.greatestFiniteMagnitude
     for row in rows {
-      for key in row where key.code != .spacer && key.cellBounds.contains(pt) {
-        return key
+      for k in row where k.code != .spacer && k.code != .sectionHeader {
+        let dx = pt.x - k.bounds.midX
+        let dy = pt.y - k.bounds.midY
+        let d2 = dx * dx + dy * dy
+        if d2 < bestD2 {
+          bestD2 = d2
+          best = k
+        }
       }
     }
-    return nil
+    return best
   }
 
-  // MARK: - Touch Handling
+  func letterByteOf(_ k: Key?) -> UInt8 {
+    guard let pk = k?.pickerKey, pk.utf8.count == 1, let b = pk.utf8.first,
+      b >= UInt8(ascii: "a") && b <= UInt8(ascii: "z")
+    else { return 0 }
+    return b
+  }
+
+  // MARK: - Touch Handling & Gesture Engine
+
+  private func eventYInCurrentLayout(localY: CGFloat) -> CGFloat {
+    // v1.65.12/v1.65.13: Screen-bottom-anchored Y compensation strictly while dragging on `.alpha`
+    // so mid-glide Suggest-bar open/close never causes a 36pt coordinate jump.
+    if touchRawYAnchored && page == .alpha && !settingsOpen && !isBarTouch() {
+      let currentGridTop = keysTop + suggestionBarHeight() + effectiveTopPad()
+      let distFromBottom = bounds.height - localY
+      return currentGridTop + (touchGridDistFromBottom - distFromBottom)
+    }
+    return localY
+  }
 
   override func touchesBegan(_ touches: Set<UITouch>, with event: UIEvent?) {
     guard let touch = touches.first else { return }
+    let rawPt = touch.location(in: self)
+
+    // 1. Settings panel owns touches inside its top region.
     if settingsOpen {
-      pickerJustOpened = false
-      let pt = touch.location(in: self)
-      activeTouch = touch
-      if settingsPanel?.showsGlideLetters == true {
-        if let sign = glideSign, sign.isShowing, sign.frame.insetBy(dx: -8, dy: -8).contains(pt) {
-          draggingGlideSign = true
-          glideDragOffset = CGPoint(x: sign.frame.midX - pt.x, y: sign.frame.midY - pt.y)
-          feedback.impactOccurred()
-          return
-        }
-        if pt.y >= SettingsPanel.height {
-          draggingGlideSign = true
-          glideDragOffset = .zero
-          moveGlideSign(to: pt)
-          return
-        }
+      if settingsPanel.onTouch(phase: .began, point: rawPt) {
+        activeTouch = touch
+        return
       }
-      draggingGlideSign = false
-      settingsPanel?.handleTouch(.began, at: pt)
+      if showingCandidatePreview() {
+        return
+      }
+    }
+
+    // 2. Phantom hint tap handling: only `×` or caption consumes the tap; all other touches clear
+    //    the hint and pass straight through to the keyboard beneath!
+    if hintPainter.isShown {
+      let id = hintPainter.shown
+      if hintPainter.isCloseTap(at: rawPt) {
+        hintPainter.clear()
+        delegate?.keyboardDidDismissHint(id)
+        setNeedsDisplay()
+        return
+      }
+      if hintPainter.isCaptionTap(at: rawPt) {
+        hintPainter.clear()
+        setNeedsDisplay()
+        return
+      }
+      hintPainter.clear()
+    }
+    delegate?.keyboardDidNotifyHintActivity()
+
+    // 3. Pending forget pill overlay.
+    if pendingForgetWord != nil {
+      if handlePendingForgetTap(at: rawPt) {
+        return
+      }
+      dismissPendingForget()
+    }
+
+    // 4. Active handwriting pad owns all touches until closed.
+    if writing.hwActive {
+      activeTouch = touch
+      writing.handleTouchBegan(touch, event: event)
       return
     }
-    if activeTouch != nil, let prev = activeKey,
-       !pickerJustOpened, page != .mlPicker, page != .glidePicker,
-       !spaceDragging, gestureState == .none,
-       prev.code != .backspace, prev.code != .shift {
-      commitKey(prev)
+
+    // 5. Dual glide/handwriting strip docked inside candidate pickers.
+    if writing.hasGlideHwStrip {
+      let hit = writing.hitTestGlideHwStrip(at: rawPt)
+      if hit != -2 {
+        activeTouch = touch
+        writing.glideHwTouching = true
+        writing.glideHwPressed = hit
+        setNeedsDisplay()
+        return
+      }
     }
-    cancelTouchState()
-    let pt = touch.location(in: self)
+
+    // 6. Scrollable top punct/emoji strip inside `spacePredPicker`.
+    if hasPickerTopStrip() && rawPt.y >= pickerTopStripTop - 4 && rawPt.y <= pickerTopStripBottom + 2 {
+      activeTouch = touch
+      pickerTopStripTouching = true
+      pickerTopStripDragging = false
+      pickerTopStripDownX = rawPt.x
+      pickerTopStripStartScrollX = pickerTopStripScrollX
+      pickerTopStripPressed = hitPickerTopStripSlot(at: rawPt)
+      setNeedsDisplay()
+      return
+    }
+
+    // 7. Auto-hiding Suggest bar above Row 0 on `.alpha`.
+    if showsSuggestionBar() && rawPt.y >= keysTop && rawPt.y < keysTop + Self.suggestionBarHeightPt {
+      activeTouch = touch
+      beginBarTouch(at: CGPoint(x: rawPt.x, y: rawPt.y - keysTop))
+      return
+    }
+
+    // 8. Normal key grid / candidate picker touch.
     activeTouch = touch
+    touchMode = .idle
+    touchRawYAnchored = false
+    if page == .alpha && !settingsOpen {
+      let gridTop = keysTop + suggestionBarHeight() + effectiveTopPad()
+      touchRawYAnchored = true
+      touchGridDistFromBottom = bounds.height - gridTop
+    }
+
+    let pt = rawPt // Never shift touchesBegan!
+    tapDownPt = pt
     lastTouchPt = pt
-    spaceAnchorX = pt.x
-    let key = findKey(at: pt)
-    // A glide may begin between two keycaps: the key whose cell it is starts the glide, though
-    // a tap there types nothing.
-    let start = key ?? findKeyLoose(at: pt)
-    gestureFromCap = key != nil
-    if let k = start, page == .alpha, malayalamMode, shiftState == .off,
-       k.code == .text, k.pickerKey != nil {
-      gestureStartKey = k
-      gestureDownPt = pt
-      appendGlidePoint(pt, under: k)
+    gestureDownPt = pt
+    gesturePathLen = 0
+    gestureState = .none
+    activeFlickAlt = nil
+    backspaceSwipeWords = 0
+    spaceDragMoved = false
+    spaceDragAccumX = 0
+
+    let k = findKey(at: pt)
+    activeKey = k
+    tapDownKey = k
+    gestureStartKey = k
+    longPressOriginPt = pt
+
+    if isCandidatePickerPage() {
+      pickerScrollDownY = pt.y
+      pickerScrollStartY = pickerScrollY
+      tunerScrollDownX = pt.x
+      tunerScrollStartX = tunerScrollX
+      if let k, k.code == .glideWord || k.code == .spacePredItem || k.code == .glideGroup {
+        scheduleCandidateLongPress(for: k)
+      }
+      setNeedsDisplay()
+      return
     }
-    switchActiveKey(key, anchorX: pt.x)
-    if key != nil {
-      feedback.impactOccurred()
+
+    if let k {
+      if k.code == .space {
+        spaceDownPt = pt
+        writing.hwDownPt = pt
+        writing.hwOriginKey = k
+      } else if k.code == .backspace {
+        writing.hwDownPt = pt
+        writing.hwOriginKey = k
+        scheduleBackspaceRepeat()
+      } else if HandwritingPad.isHandwritingStartKey(k) {
+        writing.hwDownPt = pt
+        writing.hwOriginKey = k
+        if k.code == .pageSym1 || k.code == .pageAlpha {
+          scheduleSettingsLongPress()
+        } else if let alts = k.alts, !alts.isEmpty {
+          schedulePopupLongPress(for: k)
+        }
+      } else if page == .alpha && letterByteOf(k) != 0 {
+        // Alpha letter key: ready for tap, flick-up, long-press Malayalam picker, or glide.
+        keyPreviewKey = k
+        beginGlideTrack(at: pt, key: k, event: event)
+        scheduleAlphaLongPress(for: k)
+      } else {
+        keyPreviewKey = k.special ? nil : k
+        if let alts = k.alts, !alts.isEmpty {
+          schedulePopupLongPress(for: k)
+        }
+      }
     }
+    setNeedsDisplay()
   }
 
   override func touchesMoved(_ touches: Set<UITouch>, with event: UIEvent?) {
+    guard let touch = activeTouch, touches.contains(touch) else { return }
+    let rawPt = touch.location(in: self)
+
     if settingsOpen {
-      if pickerJustOpened { return }
-      guard let touch = activeTouch, touches.contains(touch) else { return }
-      let pt = touch.location(in: self)
-      if draggingGlideSign {
-        moveGlideSign(to: CGPoint(x: pt.x + glideDragOffset.x, y: pt.y + glideDragOffset.y))
+      if settingsPanel.onTouch(phase: .moved, point: rawPt) {
         return
       }
-      settingsPanel?.handleTouch(.moved, at: pt)
+      if showingCandidatePreview() { return }
+    }
+
+    if writing.hwActive {
+      writing.handleTouchMoved(touch, event: event)
       return
     }
-    guard let touch = activeTouch, touches.contains(touch) else { return }
-    let pt = touch.location(in: self)
-    lastTouchPt = pt
-    if pickerJustOpened { return }
 
-    if let key = activeKey, key.code == .space {
-      let dx = pt.x - spaceAnchorX
-      if !spaceDragging && abs(dx) >= spaceDragThreshold {
-        spaceDragging = true
-        cancelTimers()
-        spaceAnchorX = pt.x
+    if writing.glideHwTouching {
+      let hit = writing.hitTestGlideHwStrip(at: rawPt)
+      if hit != writing.glideHwPressed {
+        writing.glideHwPressed = hit
+        setNeedsDisplay()
       }
-      if spaceDragging {
-        var stepDx = pt.x - spaceAnchorX
-        while abs(stepDx) >= spaceStep {
-          let dir = stepDx > 0 ? 1 : -1
-          delegate?.keyboardDidMoveCursor(dir)
-          feedback.impactOccurred()
-          spaceAnchorX += CGFloat(dir) * spaceStep
-          stepDx = pt.x - spaceAnchorX
+      return
+    }
+
+    if pickerTopStripTouching {
+      let dx = rawPt.x - pickerTopStripDownX
+      if !pickerTopStripDragging && abs(dx) > 8 && pickerTopStripMaxScrollX > 0 {
+        pickerTopStripDragging = true
+        pickerTopStripPressed = -1
+      }
+      if pickerTopStripDragging {
+        pickerTopStripScrollX = max(0, min(pickerTopStripMaxScrollX, pickerTopStripStartScrollX - dx))
+        setNeedsDisplay()
+      } else {
+        let hit = hitPickerTopStripSlot(at: rawPt)
+        if hit != pickerTopStripPressed {
+          pickerTopStripPressed = hit
+          setNeedsDisplay()
         }
       }
       return
     }
-    if activeKey?.code == .backspace { return }
-    if let key = activeKey, key.code == .pickerClose {
-      let slop: CGFloat = 18
-      if key.bounds.insetBy(dx: -slop, dy: -slop).contains(pt) {
-        return
-      }
-    }
-    if handleAlphaGestureMove(pt) {
-      return
-    }
-    // A finger that rolls off its keycap keeps the key while it stays in that key's cell.
-    if let key = activeKey, key.cellBounds.contains(pt) {
+
+    if isBarTouch() {
+      moveBarTouch(to: CGPoint(x: rawPt.x, y: rawPt.y - keysTop))
       return
     }
 
-    let moved = pt.y >= -16 ? findKey(at: pt) : nil
-    if moved !== activeKey {
-      switchActiveKey(moved, anchorX: pt.x)
+    let pt = CGPoint(x: rawPt.x, y: eventYInCurrentLayout(localY: rawPt.y))
+
+    // Inline long-press alt popup sliding.
+    if touchMode == .longPressPopup {
+      updatePopupSelection(at: pt)
+      setNeedsDisplay()
+      return
     }
+
+    // Candidate picker vertical scroll / horizontal equalizer scroll.
+    if isCandidatePickerPage() {
+      let dx = pt.x - tapDownPt.x
+      let dy = pt.y - pickerScrollDownY
+      if touchMode == .idle {
+        if tunerMaxScrollX > 0 && abs(dx) > 10 && abs(dx) > abs(dy) * 1.2
+          && pt.y >= pickerViewportTop && pt.y <= pickerViewportBottom
+        {
+          cancelTimers()
+          touchMode = .tunerScrollX
+          activeKey = nil
+        } else if pickerScrollable && abs(dy) > 10 {
+          cancelTimers()
+          touchMode = .pickerScrollY
+          activeKey = nil
+        }
+      }
+      if touchMode == .tunerScrollX {
+        tunerScrollX = max(0, min(tunerMaxScrollX, tunerScrollStartX - (pt.x - tunerScrollDownX)))
+        setNeedsDisplay()
+      } else if touchMode == .pickerScrollY {
+        pickerScrollY = max(0, min(pickerMaxScrollY, pickerScrollStartY - dy))
+        setNeedsDisplay()
+      }
+      lastTouchPt = pt
+      return
+    }
+
+    // Space bar cursor slide / upward flick / handwriting trigger.
+    if let downK = tapDownKey, downK.code == .space {
+      let dx = pt.x - spaceDownPt.x
+      let dy = pt.y - spaceDownPt.y
+      if touchMode == .idle {
+        if dy < -26 && abs(dy) > abs(dx) * 1.35 {
+          if !lookPreview && !settingsOpen && malayalamMode {
+            // Upward drag from Space: if Space pill prediction exists and drag stays short, flick
+            // accepts prediction; deeper drag opens offline handwriting pad!
+            if spacePrediction != nil && !settings.suggestionBar && dy > -56 {
+              touchMode = .spaceFlick
+            } else {
+              writing.hwOriginKey = downK
+              writing.enterHandwriting(at: pt)
+              return
+            }
+          }
+        } else if abs(dx) > 14 && abs(dx) > abs(dy) * 1.2 {
+          touchMode = .spaceDrag
+          spaceDragMoved = true
+          spaceDragAccumX = 0
+          lastTouchPt = pt
+          delegate?.keyboardDidUseHintFeature(PhantomHint.spaceCursor)
+        }
+      } else if touchMode == .spaceFlick {
+        if dy < -56 && !lookPreview && !settingsOpen && malayalamMode {
+          writing.hwOriginKey = downK
+          writing.enterHandwriting(at: pt)
+          return
+        } else if dy > -14 {
+          touchMode = .idle
+        }
+      } else if touchMode == .spaceDrag {
+        spaceDragAccumX += pt.x - lastTouchPt.x
+        let stepPx: CGFloat = 14
+        while abs(spaceDragAccumX) >= stepPx {
+          let dir = spaceDragAccumX > 0 ? 1 : -1
+          spaceDragAccumX -= CGFloat(dir) * stepPx
+          delegate?.keyboardDidMoveCursor(dir)
+          performKeyHaptic()
+        }
+      }
+      lastTouchPt = pt
+      setNeedsDisplay()
+      return
+    }
+
+    // Backspace swipe-left whole-word delete OR upward handwriting trigger.
+    if let downK = tapDownKey, downK.code == .backspace {
+      let dx = pt.x - tapDownPt.x
+      let dy = pt.y - tapDownPt.y
+      if touchMode == .idle {
+        if dy < -28 && abs(dy) > abs(dx) * 1.4 && !lookPreview && !settingsOpen && malayalamMode && page == .alpha {
+          cancelTimers()
+          writing.hwOriginKey = downK
+          writing.enterHandwriting(at: pt)
+          return
+        }
+        if dx < -22 && abs(dx) > abs(dy) * 1.3 {
+          cancelTimers()
+          touchMode = .backspaceSwipe
+          delegate?.keyboardDidUseHintFeature(PhantomHint.backspaceSwipe)
+        }
+      }
+      if touchMode == .backspaceSwipe {
+        let count = max(0, Int(floor((-dx - 16) / 34)) + 1)
+        if count != backspaceSwipeWords {
+          backspaceSwipeWords = count
+          delegate?.keyboardDidBackspaceSwipeSelect(count)
+          performKeyHaptic()
+        }
+      }
+      lastTouchPt = pt
+      setNeedsDisplay()
+      return
+    }
+
+    // Other meta keys (`:`, `-`, `,`, `.`, `1#൧`, etc.) dragging upward into handwriting pad.
+    if let downK = tapDownKey, page == .alpha, HandwritingPad.isHandwritingStartKey(downK),
+      !lookPreview, !settingsOpen, malayalamMode
+    {
+      let dx = pt.x - writing.hwDownPt.x
+      let dy = pt.y - writing.hwDownPt.y
+      if dy < -28 && abs(dy) > abs(dx) * 1.35 && pt.y < downK.bounds.minY - 4 {
+        cancelTimers()
+        writing.hwOriginKey = downK
+        writing.enterHandwriting(at: pt)
+        return
+      }
+    }
+
+    // Alpha letter gesture: flick-up Shift OR continuous glide (with 120Hz coalesced touch draining).
+    if page == .alpha, let startK = gestureStartKey, letterByteOf(startK) != 0 {
+      if let coalesced = event?.coalescedTouches(for: touch), !coalesced.isEmpty {
+        for ct in coalesced {
+          let rawC = ct.location(in: self)
+          let cPt = CGPoint(x: rawC.x, y: eventYInCurrentLayout(localY: rawC.y))
+          processAlphaMove(to: cPt, timestamp: ct.timestamp)
+        }
+      } else {
+        processAlphaMove(to: pt, timestamp: touch.timestamp)
+      }
+      setNeedsDisplay()
+      return
+    }
+
+    // Standard key tracking (symbol/numpad/ML picker).
+    let movedDist = hypot(pt.x - longPressOriginPt.x, pt.y - longPressOriginPt.y)
+    if movedDist > 12 {
+      cancelTimers()
+    }
+    let cur = findKey(at: pt)
+    if cur !== activeKey {
+      activeKey = cur
+      if let cur, !cur.special, page != .mlPicker {
+        keyPreviewKey = cur
+      } else {
+        keyPreviewKey = nil
+      }
+    }
+    lastTouchPt = pt
+    setNeedsDisplay()
   }
 
   override func touchesEnded(_ touches: Set<UITouch>, with event: UIEvent?) {
+    guard let touch = activeTouch, touches.contains(touch) else { return }
+    let rawPt = touch.location(in: self)
+
     if settingsOpen {
-      if pickerJustOpened {
-        pickerJustOpened = false
+      if settingsPanel.onTouch(phase: .ended, point: rawPt) {
         activeTouch = nil
-        draggingGlideSign = false
         return
       }
-      guard let touch = activeTouch, touches.contains(touch) else { return }
+      if showingCandidatePreview() {
+        activeTouch = nil
+        return
+      }
+    }
+
+    if writing.hwActive {
+      writing.handleTouchEnded(touch, event: event)
       activeTouch = nil
-      if draggingGlideSign {
-        draggingGlideSign = false
-        return
-      }
-      settingsPanel?.handleTouch(.ended, at: touch.location(in: self))
       return
     }
-    guard let touch = activeTouch, touches.contains(touch) else { return }
-    if pickerJustOpened {
-      pickerJustOpened = false
+
+    if writing.glideHwTouching {
+      let hit = writing.hitTestGlideHwStrip(at: rawPt)
+      writing.glideHwTouching = false
+      writing.glideHwPressed = -2
       activeTouch = nil
-      activeKey = nil
+      if hit == -1 {
+        let hwRes = glideAltHwResult
+        let stroke0 = glideAltHwStroke0
+        let altG = glideResult.isEmpty ? nil : glideResult
+        let altAttach = glideAttachMode
+        exitMalayalamPicker(clearUndo: false)
+        writing.openHandwritingFromStroke(
+          rawStroke0: stroke0,
+          result: hwRes,
+          altGlide: altG,
+          altGlideAttach: altAttach,
+          suppressAuto: true
+        )
+      } else if hit >= 0 && hit < glideAltHwResult.candidates.count {
+        let cand = glideAltHwResult.candidates[hit]
+        let emb = glideAltHwResult.embedding
+        let replaceAuto = glideAltHwReplacesAutoCommit
+        exitMalayalamPicker(clearUndo: false)
+        performKeyHaptic()
+        delegate?.keyboardDidCommitHandwriting(cand, embedding: emb, replaceAutoGlide: replaceAuto)
+        releaseOneShotShift()
+      }
       setNeedsDisplay()
       return
     }
-    if gestureState == .glide && glideNormX.count >= 2 {
-      let upPt = touch.location(in: self)
-      let endKey = upPt.y >= -16 ? findKeyLoose(at: upPt) : nil
-      if let lastPt = glidePxPts.last, hypot(upPt.x - lastPt.x, upPt.y - lastPt.y) >= 1 {
-        appendGlidePoint(upPt, under: endKey)
+
+    if pickerTopStripTouching {
+      let wasDrag = pickerTopStripDragging
+      let hit = wasDrag ? -1 : hitPickerTopStripSlot(at: rawPt)
+      pickerTopStripTouching = false
+      pickerTopStripDragging = false
+      pickerTopStripPressed = -1
+      activeTouch = nil
+      if hit >= 0 && hit < pickerTopStripItems.count {
+        commitPickerTopStripItem(pickerTopStripItems[hit])
       }
-      let startChar = Self.letterChar(of: gestureStartKey)
-      let endChar = Self.letterChar(of: endKey)
-      let xs = glideNormX
-      let ys = glideNormY
-      cancelTouchState()
-      let result = delegate?.keyboardDidDecodeGlide(
-        xs: xs, ys: ys, startChar: startChar, endChar: endChar, maxResults: Self.maxGlideCandidates
-      ) ?? .empty
-      if !result.isEmpty {
-        let attachMode = result.space.isEmpty || (result.preferJoin && !result.join.isEmpty)
-        let list = attachMode ? result.join : result.space
-        if settings.autoAcceptGlide && result.autoAccept, let first = list.first {
-          lastAutoGlideResult = result
-          lastAutoGlideAttachMode = attachMode
-          feedback.impactOccurred()
-          delegate?.keyboardDidCommitGlideCandidate(first)
-          releaseOneShotShift()
-        } else {
-          lastAutoGlideResult = nil
-          feedback.impactOccurred()
-          openGlidePicker(result, attachMode: attachMode)
-        }
-      }
+      setNeedsDisplay()
       return
     }
-    if gestureState == .flickUp, let picked = activeFlickAlt {
-      lastAutoGlideResult = nil
+
+    if isBarTouch() {
+      endBarTouch()
+      return
+    }
+
+    let pt = CGPoint(x: rawPt.x, y: eventYInCurrentLayout(localY: rawPt.y))
+    cancelTimers()
+
+    if touchMode == .longPressPopup {
+      commitPopupSelection()
       cancelTouchState()
-      feedback.impactOccurred()
-      if picked.direct {
-        delegate?.keyboardDidInsertDirect(picked.text)
+      setNeedsDisplay()
+      return
+    }
+
+    if touchMode == .pickerScrollY || touchMode == .tunerScrollX {
+      cancelTouchState()
+      setNeedsDisplay()
+      return
+    }
+
+    if touchMode == .backspaceSwipe {
+      let words = backspaceSwipeWords
+      cancelTouchState()
+      delegate?.keyboardDidBackspaceSwipeCommit(words)
+      setNeedsDisplay()
+      return
+    }
+
+    if touchMode == .spaceDrag {
+      cancelTouchState()
+      setNeedsDisplay()
+      return
+    }
+
+    if touchMode == .spaceFlick {
+      let pred = spacePrediction
+      cancelTouchState()
+      if let pred {
+        performKeyHaptic()
+        delegate?.keyboardDidCommitSpacePrediction(pred)
+      }
+      setNeedsDisplay()
+      return
+    }
+
+    if gestureState == .flickUp, let alt = activeFlickAlt {
+      cancelTouchState()
+      performKeyHaptic()
+      delegate?.keyboardDidUseHintFeature(PhantomHint.flickUp)
+      if alt.direct {
+        delegate?.keyboardDidInsertDirect(alt.text)
       } else {
-        delegate?.keyboardDidTapText(picked.text)
+        delegate?.keyboardDidTapText(alt.text)
       }
       releaseOneShotShift()
+      setNeedsDisplay()
       return
     }
-    let released = activeKey
-    let skip = spaceDragging || backspaceRepeated
+
+    if gestureState == .glide && glidePxPts.count >= 2 {
+      finishGlide(at: pt, timestamp: touch.timestamp)
+      setNeedsDisplay()
+      return
+    }
+
+    let hitKey = findKey(at: pt) ?? activeKey
+    let downK = tapDownKey
+    let downPt = tapDownPt
     cancelTouchState()
-    if let released, !skip {
-      commitKey(released)
-    }
-  }
 
-  private func handleAlphaGestureMove(_ pt: CGPoint) -> Bool {
-    guard let startKey = gestureStartKey, page == .alpha, malayalamMode, let base = startKey.pickerKey else {
-      return false
-    }
-    let prevPt = glidePxPts.last ?? gestureDownPt
-    let seg = hypot(pt.x - prevPt.x, pt.y - prevPt.y)
-    if seg >= 3 {
-      gesturePathLen += seg
-      let under = pt.y >= -16 ? findKeyLoose(at: pt) : nil
-      appendGlidePoint(pt, under: under)
-    }
-    let dx = pt.x - gestureDownPt.x
-    let dy = pt.y - gestureDownPt.y
-    let absDx = abs(dx)
-    let absDy = abs(dy)
-    let dist = hypot(dx, dy)
-
-    if dist >= 14 || gesturePathLen >= 16 {
-      longPressTimer?.invalidate()
-      longPressTimer = nil
-    }
-
-    if gestureState == .glide {
-      updateGlidePreview()
-      setNeedsDisplay()
-      return true
-    }
-
-    // A flick is a short, straight stroke upward. Anything else that travels is a glide. A touch
-    // that began between two keycaps can only glide.
-    let upward = dy < 0 && absDy >= 1.5 * absDx
-    let straight = gesturePathLen <= dist * 1.24 + 5
-    let candFlick: MalayalamPickerCatalog.Alt? = upward && gestureFromCap ? Self.flickUp[base] : nil
-    let briskOffEdge = straight && candFlick != nil && pt.y < topPad
-
-    let maxFlickDist = (keyHeight + keyGapY) * 1.3
-    let inFlickRange = dist >= 18 && (briskOffEdge || dist <= maxFlickDist)
-
-    // Glide once the stroke goes further than one row, touches 3+ keys, bends, or heads in
-    // any direction but up.
-    let enterGlide = !briskOffEdge && (
-      gesturePathLen > maxFlickDist * 1.08
-        || glideVisitedKeys.count >= 3
-        || (dist >= 24 && (!straight || candFlick == nil) && pt.y >= -8)
-    )
-
-    if enterGlide {
-      gestureState = .glide
-      activeFlickAlt = nil
-      activeKey = nil
-      updateGlidePreview()
-      setNeedsDisplay()
-      return true
-    }
-
-    if straight && inFlickRange, let flick = candFlick {
-      if gestureState != .flickUp || activeFlickAlt != flick {
-        gestureState = .flickUp
-        activeFlickAlt = flick
-        // The glide letters show a flick too: the capital of the key.
-        showGlideSign(flick.text)
-        setNeedsDisplay()
+    if let k = hitKey {
+      // Record touch calibration offset on clean alpha taps.
+      if page == .alpha, k === downK, let b = Optional(letterByteOf(k)), b != 0,
+        lastUnitW > 0, keyHeight + keyGapY > 0
+      {
+        let ndx = Float((downPt.x - k.bounds.midX) / lastUnitW)
+        let ndy = Float((downPt.y - k.bounds.midY) / (keyHeight + keyGapY))
+        delegate?.keyboardDidObserveTouch(b, normDx: ndx, normDy: ndy)
       }
-      return true
+      activateKey(k)
     }
-
-    if dist < 18 && gestureState != .none {
-      gestureState = .none
-      activeFlickAlt = nil
-      fadeGlideSign()
-      setNeedsDisplay()
-      return true
-    }
-    // While undecided between 12 and 24 points, avoid jumping onto a neighboring key.
-    return dist >= 12
-  }
-
-  private func appendGlidePoint(_ pt: CGPoint, under: Key?) {
-    if let pk = under?.pickerKey, pk.count == 1, let ch = pk.first, ch >= "a", ch <= "z" {
-      glideVisitedKeys.insert(pk)
-    }
-    if glidePxPts.count >= 160 {
-      var newPts = [glidePxPts[0]]
-      var newX = [glideNormX[0]]
-      var newY = [glideNormY[0]]
-      var newKeys = [glideKeyAt[0]]
-      var newTimes = [glideTimes[0]]
-      var i = 2
-      while i < glidePxPts.count {
-        newPts.append(glidePxPts[i])
-        newX.append(glideNormX[i])
-        newY.append(glideNormY[i])
-        newKeys.append(glideKeyAt[i])
-        newTimes.append(glideTimes[i])
-        i += 2
-      }
-      glidePxPts = newPts
-      glideNormX = newX
-      glideNormY = newY
-      glideKeyAt = newKeys
-      glideTimes = newTimes
-    }
-    let rowPitch = max(1, keyHeight + keyGapY)
-    glidePxPts.append(pt)
-    glideNormX.append(Float((pt.x - sidePad) / max(1, lastUnitW + keyGapX)))
-    glideNormY.append(Float((pt.y - keysTop - topPad - keyHeight * 0.5) / rowPitch))
-    glideKeyAt.append(Self.letterChar(of: under))
-    glideTimes.append(CACurrentMediaTime())
-  }
-
-  private static func letterChar(of key: Key?) -> Character? {
-    guard let key, key.code == .text, let pk = key.pickerKey, pk.count == 1,
-          let ch = pk.first, ch >= "a", ch <= "z" else {
-      return nil
-    }
-    return ch
-  }
-
-  private func updateGlidePreview() {
-    guard !glidePxPts.isEmpty else { return }
-    let letters = buildGlidedLetterPreview()
-    if !letters.isEmpty && letters != glidePreviewText {
-      glidePreviewText = letters
-      showGlideSign(letters)
-    }
-  }
-
-  /// Builds the live Latin letter trace (start key + turning/dwell keys + current key under finger)
-  /// shown by the glide letters while gliding.
-  private func buildGlidedLetterPreview() -> String {
-    var out = ""
-    var lastEmitted: Character? = nil
-    if let startChar = Self.letterChar(of: gestureStartKey) {
-      out.append(startChar)
-      lastEmitted = startChar
-    }
-
-    let n = glidePxPts.count
-    if n >= 3 {
-      let armDist = 18.0
-      let minArm = 10.0
-      let minCornerSpacing = 20.0
-      let minAngleRad = 36.0 * Double.pi / 180.0
-
-      var angles = Array(repeating: 0.0, count: n)
-      for i in 1..<(n - 1) {
-        let ix = Double(glidePxPts[i].x)
-        let iy = Double(glidePxPts[i].y)
-        var a = i - 1
-        while a > 0 && hypot(ix - Double(glidePxPts[a].x), iy - Double(glidePxPts[a].y)) < armDist {
-          a -= 1
-        }
-        var b = i + 1
-        while b < n - 1 && hypot(Double(glidePxPts[b].x) - ix, Double(glidePxPts[b].y) - iy) < armDist {
-          b += 1
-        }
-        let v1x = ix - Double(glidePxPts[a].x)
-        let v1y = iy - Double(glidePxPts[a].y)
-        let v2x = Double(glidePxPts[b].x) - ix
-        let v2y = Double(glidePxPts[b].y) - iy
-        let n1 = hypot(v1x, v1y)
-        let n2 = hypot(v2x, v2y)
-        if n1 < minArm || n2 < minArm { continue }
-        let cosV = max(-1.0, min(1.0, (v1x * v2x + v1y * v2y) / (n1 * n2)))
-        angles[i] = acos(cosV)
-      }
-
-      var mark = Array(repeating: false, count: n)
-      var lastMarkX = Double(glidePxPts[0].x)
-      var lastMarkY = Double(glidePxPts[0].y)
-      for i in 1..<(n - 1) {
-        let ix = Double(glidePxPts[i].x)
-        let iy = Double(glidePxPts[i].y)
-        if angles[i] >= minAngleRad && angles[i] >= angles[i - 1] && angles[i] >= angles[i + 1]
-            && hypot(ix - lastMarkX, iy - lastMarkY) >= minCornerSpacing {
-          mark[i] = true
-          lastMarkX = ix
-          lastMarkY = iy
-        }
-      }
-
-      // Also capture deliberate dwells (>= 80ms on a collinear key without turning).
-      var runStart = 1
-      while runStart < n - 1 {
-        let k = glideKeyAt[runStart]
-        var runEnd = runStart
-        while runEnd + 1 < n - 1 && glideKeyAt[runEnd + 1] == k {
-          runEnd += 1
-        }
-        if k != nil && (glideTimes[runEnd] - glideTimes[runStart]) >= 0.08 {
-          mark[runStart] = true
-        }
-        runStart = runEnd + 1
-      }
-
-      for i in 1..<(n - 1) where mark[i] {
-        if let k = glideKeyAt[i], k != lastEmitted {
-          out.append(k)
-          lastEmitted = k
-        }
-      }
-    }
-
-    let under = lastTouchPt.y >= -16 ? findKeyLoose(at: lastTouchPt) : nil
-    if let curChar = Self.letterChar(of: under), curChar != lastEmitted {
-      out.append(curChar)
-    }
-
-    if out.count > 24 {
-      return String(out.suffix(24))
-    }
-    return out
+    setNeedsDisplay()
   }
 
   override func touchesCancelled(_ touches: Set<UITouch>, with event: UIEvent?) {
+    guard let touch = activeTouch, touches.contains(touch) else { return }
+    let rawPt = touch.location(in: self)
     if settingsOpen {
-      pickerJustOpened = false
-      activeTouch = nil
-      draggingGlideSign = false
-      settingsPanel?.handleTouch(.cancelled, at: .zero)
-      return
+      _ = settingsPanel.onTouch(phase: .cancelled, point: rawPt)
     }
+    if writing.hwActive {
+      writing.handleTouchCancelled()
+    }
+    if touchMode == .backspaceSwipe && backspaceSwipeWords > 0 {
+      delegate?.keyboardDidBackspaceSwipeCommit(0)
+    }
+    writing.glideHwTouching = false
+    writing.glideHwPressed = -2
+    pickerTopStripTouching = false
+    pickerTopStripDragging = false
+    pickerTopStripPressed = -1
     cancelTouchState()
-  }
-
-  /// Repositions the sample glide letters directly on the keyboard to the dragged center point.
-  private func moveGlideSign(to center: CGPoint) {
-    let stage = makeGlideStage()
-    guard stage.width > 0, stage.height > 0 else { return }
-    let tx = max(0, min(1, center.x / stage.width))
-    let ty = max(0, min(1, (center.y - keysTop) / stage.height))
-    let gx = Int((tx * CGFloat(KeyboardSettings.glidePosMax)).rounded())
-    let gy = Int((ty * CGFloat(KeyboardSettings.glidePosMax)).rounded())
-    if gx != settings.glideX || gy != settings.glideY {
-      var next = settings
-      next.glideX = gx
-      next.glideY = gy
-      settingsPanelDidChange(next)
-    }
-  }
-
-  private func switchActiveKey(_ key: Key?, anchorX: CGFloat) {
-    cancelTimers()
-    activeKey = key
-    spaceAnchorX = anchorX
-    if let key {
-      if key.code == .backspace {
-        backspaceTimer = Timer.scheduledTimer(withTimeInterval: repeatInitialDelay, repeats: false) { [weak self] _ in
-          guard let self, self.activeKey?.code == .backspace else { return }
-          self.lastAutoGlideResult = nil
-          self.backspaceRepeated = true
-          self.feedback.impactOccurred()
-          self.delegate?.keyboardDidTapBackspace()
-          self.backspaceTimer = Timer.scheduledTimer(withTimeInterval: self.repeatInterval, repeats: true) { [weak self] _ in
-            guard let self, self.activeKey?.code == .backspace else { return }
-            self.feedback.impactOccurred()
-            self.delegate?.keyboardDidTapBackspace()
-          }
-        }
-      } else if key.code == .globe {
-        longPressTimer = Timer.scheduledTimer(withTimeInterval: longPressDelay + 0.1, repeats: false) { [weak self] _ in
-          guard let self, self.activeKey?.code == .globe else { return }
-          self.cancelTouchState()
-          self.feedback.impactOccurred()
-          self.delegate?.keyboardDidToggleLanguage()
-        }
-      } else if key.code == .pageSym1 || key.code == .pageAlpha {
-        let held = key.code
-        longPressTimer = Timer.scheduledTimer(withTimeInterval: longPressDelay + 0.12, repeats: false) { [weak self] _ in
-          guard let self, self.activeKey?.code == held else { return }
-          self.feedback.impactOccurred()
-          self.openSettings()
-        }
-      } else if let pk = key.pickerKey {
-        longPressTimer = Timer.scheduledTimer(withTimeInterval: longPressDelay, repeats: false) { [weak self] _ in
-          guard let self, self.activeKey?.pickerKey == pk else { return }
-          self.pickerBaseKey = pk
-          self.pickerJustOpened = true
-          self.page = .mlPicker
-          self.activeKey = nil
-          self.cancelTimers()
-          self.feedback.impactOccurred()
-          self.rebuildKeys()
-          self.layoutKeys(width: self.bounds.width)
-          self.setNeedsDisplay()
-        }
-      }
-    }
     setNeedsDisplay()
   }
 
-  private func cancelTimers() {
+  func cancelTimers() {
     longPressTimer?.invalidate()
     longPressTimer = nil
-    backspaceTimer?.invalidate()
-    backspaceTimer = nil
+    barLongPressTimer?.invalidate()
+    barLongPressTimer = nil
+    backspaceRepeatTimer?.invalidate()
+    backspaceRepeatTimer = nil
+    lookAheadTimer?.invalidate()
+    lookAheadTimer = nil
   }
 
-  private func cancelTouchState() {
+  func cancelTouchState() {
     cancelTimers()
-    fadeGlideSign()
+    dropWordsOnTheWay()
     activeTouch = nil
     activeKey = nil
-    pickerJustOpened = false
-    spaceDragging = false
-    backspaceRepeated = false
+    tapDownKey = nil
     gestureStartKey = nil
+    keyPreviewKey = nil
     gestureState = .none
     activeFlickAlt = nil
-    gesturePathLen = 0
+    touchMode = .idle
+    touchRawYAnchored = false
+    activeBarSlot = -1
+    barExpandActive = false
+    barUndoActive = false
+    backspaceSwipeWords = 0
+    spaceDragMoved = false
     glidePxPts.removeAll(keepingCapacity: true)
     glideNormX.removeAll(keepingCapacity: true)
     glideNormY.removeAll(keepingCapacity: true)
-    glideKeyAt.removeAll(keepingCapacity: true)
-    glideTimes.removeAll(keepingCapacity: true)
-    glideVisitedKeys.removeAll(keepingCapacity: true)
-    glidePreviewText = nil
+    glideTimeMs.removeAll(keepingCapacity: true)
+    glideVisitedMask = 0
+    glidePreviewWord = ""
+    dismissKeyPopup()
+    fadeGlideSign()
+  }
+
+  func dismissKeyPopup() {
+    popupAnchorKey = nil
+    popupAlts.removeAll(keepingCapacity: true)
+    popupRect = .zero
+    popupCellRects.removeAll(keepingCapacity: true)
+    popupSelectedIndex = 0
+    keyPreviewKey = nil
+  }
+
+  // MARK: - Long-Press Timers & Inline Alt Popup
+
+  private func scheduleAlphaLongPress(for key: Key) {
+    cancelTimers()
+    let delay = Double(settings.longPressSpeed.pickerDelayMs) / 1000.0
+    longPressTimer = Timer.scheduledTimer(withTimeInterval: delay, repeats: false) { [weak self] _ in
+      guard let self, self.gestureState == .none, self.tapDownKey === key else { return }
+      if self.malayalamMode, let pk = key.pickerKey, MalayalamPickerCatalog.hasKey(pk) {
+        self.cancelTouchState()
+        self.openMalayalamPicker(for: pk)
+      } else if let alts = key.alts, !alts.isEmpty {
+        self.showInlinePopup(for: key, alts: alts)
+      }
+    }
+  }
+
+  private func schedulePopupLongPress(for key: Key) {
+    cancelTimers()
+    let delay = Double(settings.longPressSpeed.popupDelayMs) / 1000.0
+    longPressTimer = Timer.scheduledTimer(withTimeInterval: delay, repeats: false) { [weak self] _ in
+      guard let self, self.tapDownKey === key, let alts = key.alts, !alts.isEmpty else { return }
+      self.showInlinePopup(for: key, alts: alts)
+    }
+  }
+
+  private func scheduleSettingsLongPress() {
+    cancelTimers()
+    let delay = Double(settings.longPressSpeed.switcherDelayMs) / 1000.0
+    longPressTimer = Timer.scheduledTimer(withTimeInterval: delay, repeats: false) { [weak self] _ in
+      guard let self, !self.lookPreview, !self.settingsOpen else { return }
+      self.performKeyHaptic()
+      self.delegate?.keyboardDidUseHintFeature(PhantomHint.settings)
+      self.openSettings()
+    }
+  }
+
+  private func scheduleBackspaceRepeat() {
+    cancelTimers()
+    backspaceRepeatTimer = Timer.scheduledTimer(withTimeInterval: 0.42, repeats: false) { [weak self] _ in
+      guard let self, self.touchMode == .idle, self.tapDownKey?.code == .backspace else { return }
+      self.delegate?.keyboardDidTapBackspace()
+      self.performKeyHaptic()
+      self.backspaceRepeatTimer = Timer.scheduledTimer(withTimeInterval: 0.065, repeats: true) { [weak self] _ in
+        guard let self, self.touchMode == .idle, self.tapDownKey?.code == .backspace else { return }
+        self.delegate?.keyboardDidTapBackspace()
+      }
+    }
+  }
+
+  private func scheduleCandidateLongPress(for key: Key) {
+    cancelTimers()
+    let delay = Double(settings.longPressSpeed.popupDelayMs) / 1000.0
+    longPressTimer = Timer.scheduledTimer(withTimeInterval: delay, repeats: false) { [weak self] _ in
+      guard let self, self.touchMode == .idle, self.activeKey === key else { return }
+      if key.code == .glideGroup {
+        self.openGlidePrefixTuner(prefix: key.value)
+      } else if key.code == .glideWord, let cand = key.glideCand {
+        self.handleCandidateLongPress(
+          target: cand.text, tuneCand: cand, spacePred: nil, spacePool: [], fromBar: false)
+      } else if key.code == .spacePredItem, let pred = key.spacePred {
+        self.handleCandidateLongPress(
+          target: pred.isPrefixGroup ? nil : pred.text,
+          tuneCand: nil,
+          spacePred: pred,
+          spacePool: self.activeSpacePickerItems,
+          fromBar: false
+        )
+      }
+    }
+  }
+
+  private func showInlinePopup(for key: Key, alts: [MalayalamPickerCatalog.Alt]) {
+    touchMode = .longPressPopup
+    keyPreviewKey = nil
+    popupAnchorKey = key
+    popupAlts = alts
+    popupSelectedIndex = 0
+    performKeyHaptic()
+
+    let cellW = max(36, min(46, key.bounds.width * 1.05))
+    let cellH: CGFloat = 40
+    let pad: CGFloat = 4
+    let totalW = CGFloat(alts.count) * cellW + 2 * pad
+    let totalH = cellH + 2 * pad
+    let left = max(sidePad + 2, min(bounds.width - sidePad - 2 - totalW, key.bounds.midX - totalW * 0.5))
+    let top = max(keysTop + 2, key.bounds.minY - totalH - 6)
+    popupRect = CGRect(x: left, y: top, width: totalW, height: totalH)
+    popupCellRects = (0..<alts.count).map { i in
+      CGRect(x: left + pad + CGFloat(i) * cellW, y: top + pad, width: cellW, height: cellH)
+    }
     setNeedsDisplay()
   }
 
-  private func commitKey(_ key: Key) {
-    if key.code != .backspace {
-      lastAutoGlideResult = nil
+  private func updatePopupSelection(at pt: CGPoint) {
+    guard !popupCellRects.isEmpty else { return }
+    var bestIdx = 0
+    var bestDist = CGFloat.greatestFiniteMagnitude
+    for (i, r) in popupCellRects.enumerated() {
+      let d = abs(pt.x - r.midX)
+      if d < bestDist {
+        bestDist = d
+        bestIdx = i
+      }
     }
-    switch key.code {
+    popupSelectedIndex = bestIdx
+  }
+
+  private func commitPopupSelection() {
+    guard popupSelectedIndex >= 0 && popupSelectedIndex < popupAlts.count else { return }
+    let alt = popupAlts[popupSelectedIndex]
+    performKeyHaptic()
+    if alt.text == Self.altOpenEmoji {
+      openEmojiPicker()
+      return
+    }
+    if alt.direct {
+      delegate?.keyboardDidInsertDirect(alt.text)
+    } else {
+      delegate?.keyboardDidTapText(alt.text)
+    }
+    maybeAutoReturnFromSymbolPane(text: alt.text)
+  }
+
+  // MARK: - Glide Tracking, Live LookAhead & Decoding
+
+  private func beginGlideTrack(at pt: CGPoint, key: Key, event: UIEvent?) {
+    strokeNumber += 1
+    glidePxPts.removeAll(keepingCapacity: true)
+    glideNormX.removeAll(keepingCapacity: true)
+    glideNormY.removeAll(keepingCapacity: true)
+    glideTimeMs.removeAll(keepingCapacity: true)
+    glideVisitedMask = 0
+    glidePreviewWord = ""
+    let ms = Self.timestampMs(event?.timestamp)
+    appendGlidePoint(pt, under: key, ms: ms)
+  }
+
+  private func processAlphaMove(to pt: CGPoint, timestamp: TimeInterval) {
+    let step = hypot(pt.x - lastTouchPt.x, pt.y - lastTouchPt.y)
+    gesturePathLen += step
+    lastTouchPt = pt
+
+    let dx = pt.x - gestureDownPt.x
+    let dy = pt.y - gestureDownPt.y
+    let dist = hypot(dx, dy)
+
+    if gestureState == .none {
+      if dist > 12 {
+        cancelTimers()
+      }
+      if dist >= 18 {
+        let upRatio = -dy / max(1, abs(dx))
+        let under = findKeyLoose(at: pt)
+        if dy < -18 && upRatio >= 1.65 && dist < keyHeight * 1.45,
+          let pk = gestureStartKey?.pickerKey,
+          let flick = Self.flickUpMap[pk]
+        {
+          gestureState = .flickUp
+          activeFlickAlt = flick
+          keyPreviewKey = nil
+          showGlideSign(flick.label)
+        } else if under !== gestureStartKey || dist >= 26 {
+          gestureState = .glide
+          activeFlickAlt = nil
+          keyPreviewKey = nil
+          appendGlidePoint(pt, under: under, ms: Self.timestampMs(timestamp))
+          updateGlidePreview(under: under)
+        }
+      }
+      return
+    }
+
+    if gestureState == .flickUp {
+      let upRatio = -dy / max(1, abs(dx))
+      if dist > keyHeight * 1.75 || upRatio < 1.15 || dy > -10 {
+        // Upgraded from straight upward flick into a real glide stroke.
+        gestureState = .glide
+        activeFlickAlt = nil
+        let under = findKeyLoose(at: pt)
+        appendGlidePoint(pt, under: under, ms: Self.timestampMs(timestamp))
+        updateGlidePreview(under: under)
+      }
+      return
+    }
+
+    if gestureState == .glide {
+      let under = findKeyLoose(at: pt)
+      if let last = glidePxPts.last, hypot(pt.x - last.x, pt.y - last.y) >= 1.5 {
+        appendGlidePoint(pt, under: under, ms: Self.timestampMs(timestamp))
+        updateGlidePreview(under: under)
+      }
+    }
+  }
+
+  private func appendGlidePoint(_ pt: CGPoint, under: Key?, ms: Int64) {
+    let b = letterByteOf(under)
+    if b >= UInt8(ascii: "a") && b <= UInt8(ascii: "z") {
+      glideVisitedMask |= (1 << UInt32(b - UInt8(ascii: "a")))
+    }
+    if glidePxPts.count >= Self.maxGlidePoints {
+      var dst = 1
+      var src = 2
+      while src < glidePxPts.count - 1 {
+        glidePxPts[dst] = glidePxPts[src]
+        glideNormX[dst] = glideNormX[src]
+        glideNormY[dst] = glideNormY[src]
+        glideTimeMs[dst] = glideTimeMs[src]
+        dst += 1
+        src += 2
+      }
+      glidePxPts[dst] = glidePxPts[glidePxPts.count - 1]
+      glideNormX[dst] = glideNormX[glideNormX.count - 1]
+      glideNormY[dst] = glideNormY[glideNormY.count - 1]
+      glideTimeMs[dst] = glideTimeMs[glideTimeMs.count - 1]
+      let newCount = dst + 1
+      glidePxPts.removeSubrange(newCount...)
+      glideNormX.removeSubrange(newCount...)
+      glideNormY.removeSubrange(newCount...)
+      glideTimeMs.removeSubrange(newCount...)
+    }
+    let pitch = max(1, keyHeight + keyGapY)
+    let unitW = max(1, lastUnitW)
+    let alphaTop = keysTop + suggestionBarHeight() + alphaTopPadPx()
+    glidePxPts.append(pt)
+    glideNormX.append(Float((pt.x - sidePad) / unitW))
+    glideNormY.append(Float((pt.y - alphaTop) / pitch))
+    glideTimeMs.append(ms)
+  }
+
+  private func updateGlidePreview(under: Key?) {
+    if let pk = under?.pickerKey, !pk.isEmpty {
+      if !glidePreviewWord.hasSuffix(pk) {
+        glidePreviewWord.append(pk)
+      }
+    }
+    if !glidePreviewWord.isEmpty {
+      showGlideSign(glidePreviewWord)
+    }
+    lookAhead()
+  }
+
+  private func lookAhead() {
+    guard settings.suggestionBar, !lookPreview, !settingsOpen,
+      glideVisitedMask.nonzeroBitCount >= Self.lookAheadKeys
+    else { return }
+
+    lookAheadTimer?.invalidate()
+    let now = Self.uptimeMs()
+    let wait = lookedAheadMs + Self.lookAheadEveryMs - now
+    if lookingAhead || wait > 0 {
+      let delaySec = max(0.02, Double(wait) / 1000.0)
+      lookAheadTimer = Timer.scheduledTimer(withTimeInterval: delaySec, repeats: false) { [weak self] _ in
+        if self?.gestureState == .glide {
+          self?.lookAhead()
+        }
+      }
+      return
+    }
+    lookingAhead = true
+    lookedAheadMs = now
+    let xs = glideNormX
+    let ys = glideNormY
+    let ms = glideTimeMs
+    let preview = glidePreviewWord
+    let stroke = strokeNumber
+    delegate?.keyboardDidLookAhead(xs: xs, ys: ys, ms: ms, preview: preview) { [weak self] words, sure in
+      DispatchQueue.main.async {
+        guard let self else { return }
+        self.lookingAhead = false
+        if stroke == self.strokeNumber && self.gestureState == .glide && !words.isEmpty {
+          self.showWordsOnTheWay(words, sure: sure)
+        }
+      }
+    }
+  }
+
+  private func showWordsOnTheWay(_ words: [String], sure: Bool) {
+    let chips = words.enumerated().map { idx, w in
+      SpacePrediction(text: w, display: w, score: 100 + idx)
+    }
+    setSpaceChoice(nil)
+    setSpacePredictions(chips)
+    wordsOnTheWay = true
+    wordOnLift = sure ? (words.first ?? "") : ""
+    if bounds.width > 1 {
+      updateSuggestionBarRects(width: bounds.width)
+    }
+    setNeedsDisplay()
+  }
+
+  private func dropWordsOnTheWay() {
+    let shown = wordsOnTheWay
+    wordsOnTheWay = false
+    wordOnLift = ""
+    if shown || lookingAhead {
+      lookingAhead = false
+      delegate?.keyboardDidEndLookAhead(shown: shown)
+    }
+  }
+
+  private func finishGlide(at pt: CGPoint, timestamp: TimeInterval) {
+    let endKey = pt.y >= keysTop - 16 ? findKeyLoose(at: pt) : nil
+    if let last = glidePxPts.last, hypot(pt.x - last.x, pt.y - last.y) >= 1.0 {
+      appendGlidePoint(pt, under: endKey, ms: Self.timestampMs(timestamp))
+    }
+    let startChar = letterByteOf(gestureStartKey)
+    let endChar = letterByteOf(endKey)
+    let n = glidePxPts.count
+    let pxX = glidePxPts.map { Float($0.x) }
+    let pxY = glidePxPts.map { Float($0.y) }
+    let nx = glideNormX
+    let ny = glideNormY
+    let ms = glideTimeMs
+    let distinct = glideVisitedMask.nonzeroBitCount
+    let shape = StrokeIntent.extract(
+      pxX: pxX, pxY: pxY, normX: nx, normY: ny, count: n, distinctKeys: distinct)
+    let longEnough = gesturePathLen >= 34
+    let preview = glidePreviewWord
+    cancelTouchState()
+
+    let words =
+      delegate?.keyboardDidDecodeGlide(
+        xs: nx, ys: ny, ms: ms, startChar: startChar, endChar: endChar,
+        maxResults: Self.maxGlideCandidates, preview: preview)
+      ?? .empty
+    let hasWords = !words.isEmpty
+    let attachMode = hasWords && (words.space.isEmpty || (words.preferJoin && !words.join.isEmpty))
+
+    var stroke: HandwritingRecognizer.Stroke?
+    var letters: HandwritingRecognizer.Result = .empty
+    let clearlyWord =
+      hasWords && words.autoAccept && settings.autoAcceptGlide
+      && !(attachMode ? words.join : words.space).isEmpty
+      && StrokeIntent.isGlideAnyway(shape, glide: StrokeIntent.Evidence.of(glide: words, drawn: nil))
+    if !clearlyWord && longEnough && !settingsOpen && !lookPreview && malayalamMode
+      && max(Self.extentOf(pxX), Self.extentOf(pxY)) >= 20
+    {
+      let s = HandwritingRecognizer.Stroke(
+        xs: pxX, ys: pxY, count: n, startMs: ms.first ?? 0, endMs: ms.last ?? 0, ts: ms)
+      stroke = s
+      if let read = delegate?.keyboardDidRecognizeHandwriting(
+        strokes: [s], trimFirstLeadIn: false, maxResults: HandwritingPad.maxResults)
+      {
+        letters = read
+      }
+    }
+
+    let meant = StrokeIntent.classify(shape, StrokeIntent.Evidence.of(glide: words, drawn: letters))
+    if !letters.isEmpty && meant.primary == StrokeIntent.modeHandwriting, let stroke {
+      writing.openHandwritingFromStroke(
+        rawStroke0: stroke,
+        result: letters,
+        altGlide: hasWords ? words : nil,
+        altGlideAttach: attachMode,
+        suppressAuto: meant.ambiguous
+      )
+    } else if hasWords {
+      let snap = GlideStrokeSnapshot(xs: nx, ys: ny, ms: ms)
+      enterGlidedWord(
+        words: words, attachMode: attachMode, stroke: stroke,
+        letters: letters, meant: meant, snapshot: snap)
+    }
+  }
+
+  private func enterGlidedWord(
+    words: GlideDecoder.Result,
+    attachMode: Bool,
+    stroke: HandwritingRecognizer.Stroke?,
+    letters: HandwritingRecognizer.Result,
+    meant: StrokeIntent.Decision,
+    snapshot: GlideStrokeSnapshot
+  ) {
+    clearAutoGlideUndo()
+    performKeyHaptic()
+    let list = attachMode ? words.join : words.space
+    let otherList = attachMode ? words.space : words.join
+    let single = list.count == 1
+    let enter =
+      !list.isEmpty && !meant.ambiguous && settings.autoAcceptGlide
+      && (single || words.entersFirst())
+    if !enter {
+      openGlidePicker(
+        words, attachMode: attachMode, stroke0: stroke,
+        altHw: letters.isEmpty ? nil : letters, snapshot: snapshot)
+      return
+    }
+    let maybeDrawn = !letters.isEmpty && meant.isPlausiblyDrawn
+    if list.count > 1 || !otherList.isEmpty || maybeDrawn {
+      lastAutoGlideResult = words
+      lastAutoGlideStrokeSnapshot = snapshot
+      lastAutoGlideAttachMode = (single && !otherList.isEmpty) ? !attachMode : attachMode
+      lastAutoGlideAltHw = letters.isEmpty ? nil : letters
+      lastAutoGlideStroke0 = letters.isEmpty ? nil : stroke
+      lastAutoGlideHwPlausible = maybeDrawn
+    }
+    let first = list[0]
+    delegate?.keyboardDidCommitGlideCandidate(
+      words.autoAccept ? first : first.asGuess(),
+      list: list,
+      otherList: otherList,
+      hwAlts: HandwritingPad.collectHwTexts(maybeDrawn ? letters : nil),
+      autoAccepted: true
+    )
+    delegate?.keyboardDidUseHintFeature(PhantomHint.glide)
+    if attachMode {
+      delegate?.keyboardDidUseHintFeature(PhantomHint.glideJoin)
+    }
+    releaseOneShotShift()
+  }
+
+  private static func extentOf(_ v: [Float]) -> Float {
+    guard let first = v.first else { return 0 }
+    var lo = first
+    var hi = first
+    for x in v {
+      if x < lo { lo = x }
+      if x > hi { hi = x }
+    }
+    return hi - lo
+  }
+
+  // MARK: - Key Activation & Symbol Auto-Return (`v1.50.1`)
+
+  private func activateKey(_ k: Key) {
+    performKeyHaptic()
+    switch k.code {
     case .text:
-      delegate?.keyboardDidTapText(key.value)
+      if k.value == "," || k.value == "." || k.value == "?" {
+        symLastWasDigit = false
+      }
+      delegate?.keyboardDidTapText(k.value)
       releaseOneShotShift()
+      maybeAutoReturnFromSymbolPane(text: k.value)
+
     case .direct:
-      delegate?.keyboardDidInsertDirect(key.value)
+      delegate?.keyboardDidInsertDirect(k.value)
+      releaseOneShotShift()
+      maybeAutoReturnFromSymbolPane(text: k.value)
+
     case .shift:
-      handleShiftTap()
+      let now = CACurrentMediaTime()
+      if shiftState == .once && (now - lastShiftTapTime) < 0.35 {
+        shiftState = .caps
+      } else if shiftState == .off {
+        shiftState = .once
+      } else {
+        shiftState = .off
+      }
+      lastShiftTapTime = now
+      rebuildKeys()
+      if bounds.width > 1 { layoutKeys(width: bounds.width) }
+
     case .backspace:
-      if let recover = lastAutoGlideResult {
-        let recoverAttach = lastAutoGlideAttachMode
-        lastAutoGlideResult = nil
-        delegate?.keyboardDidTapBackspace()
-        openGlidePicker(recover, attachMode: recoverAttach)
-      } else {
-        delegate?.keyboardDidTapBackspace()
-      }
-    case .pageSym1:
-      page = .sym1; rebuildKeys(); layoutKeys(width: bounds.width); setNeedsDisplay()
-    case .pageSym2:
-      page = .sym2; rebuildKeys(); layoutKeys(width: bounds.width); setNeedsDisplay()
-    case .pageSym3:
-      page = .sym3; rebuildKeys(); layoutKeys(width: bounds.width); setNeedsDisplay()
-    case .pageSym4:
-      page = .sym4; rebuildKeys(); layoutKeys(width: bounds.width); setNeedsDisplay()
-    case .pageAlpha:
-      page = .alpha; rebuildKeys(); layoutKeys(width: bounds.width); setNeedsDisplay()
-    case .globe:
-      if showGlobeKey {
-        delegate?.keyboardDidTapGlobe()
-      } else {
-        delegate?.keyboardDidToggleLanguage()
-      }
+      delegate?.keyboardDidTapBackspace()
+
     case .space:
+      let now = CACurrentMediaTime()
+      if settings.doubleSpacePeriod && (now - lastSpaceTapTime) < 0.35 && spaceChoice.isEmpty {
+        lastSpaceTapTime = 0
+      } else {
+        lastSpaceTapTime = now
+      }
       delegate?.keyboardDidTapSpace()
+
     case .enter:
       delegate?.keyboardDidTapEnter()
+
+    case .globe:
+      delegate?.keyboardDidTapGlobe()
+
+    case .pageSym1:
+      switchPage(to: .sym1)
+    case .pageSym2:
+      switchPage(to: .sym2)
+    case .pageSym3:
+      switchPage(to: .sym3)
+    case .pageSym4:
+      switchPage(to: .sym4)
+    case .pageAlpha:
+      switchPage(to: numericField && page == .sym1 ? .numpad : .alpha)
+
     case .pickerAlt:
-      page = .alpha
-      pickerBaseKey = nil
-      if let alt = key.pickerAlt {
+      if let alt = k.pickerAlt {
         if alt.direct {
           delegate?.keyboardDidInsertDirect(alt.text)
         } else {
           delegate?.keyboardDidTapText(alt.text)
         }
-        releaseOneShotShift()
       }
-      rebuildKeys()
-      layoutKeys(width: bounds.width)
-      setNeedsDisplay()
+      exitMalayalamPicker(clearUndo: false)
+
+    case .pickerClose:
+      if glideTuneMode {
+        delegate?.keyboardDidCancelEqualizer()
+        if tunerReturnToAlpha {
+          closeSpacePredPicker()
+        } else {
+          exitGlideTunerMode()
+        }
+      } else if page == .glidePicker {
+        closeGlidePicker()
+      } else if page == .spacePredPicker {
+        closeSpacePredPicker()
+      } else {
+        exitMalayalamPicker(clearUndo: false)
+      }
+
+    case .pickerUndo:
+      closeSpacePredPicker()
+      delegate?.keyboardDidTapUndo()
+
     case .glideWord:
-      page = .alpha
-      glideResult = .empty
-      glideCandidates = []
-      glideCanAttach = false
-      glideAttachMode = false
-      if let cand = key.glideCand {
-        delegate?.keyboardDidCommitGlideCandidate(cand)
+      if let cand = k.glideCand {
+        let list = glideAttachMode ? glideResult.join : glideResult.space
+        let other = glideAttachMode ? glideResult.space : glideResult.join
+        let hwAlts = HandwritingPad.collectHwTexts(glideAltHwResult.isEmpty ? nil : glideAltHwResult)
+        closeGlidePicker()
+        delegate?.keyboardDidCommitGlideCandidate(
+          cand, list: list, otherList: other, hwAlts: hwAlts, autoAccepted: false)
         releaseOneShotShift()
       }
-      rebuildKeys()
-      layoutKeys(width: bounds.width)
-      setNeedsDisplay()
+
+    case .glideGroup:
+      if !k.value.isEmpty {
+        drillIntoGlidePrefix(k.value)
+      }
+
+    case .glideBack:
+      if glideTuneMode {
+        delegate?.keyboardDidCancelEqualizer()
+        if tunerReturnToAlpha {
+          closeSpacePredPicker()
+        } else {
+          exitGlideTunerMode()
+        }
+      } else if page == .spacePredPicker {
+        if !spacePickerPrefix.isEmpty {
+          spacePickerPrefix = ""
+          spacePickerPrefixCat = -1
+          pickerScrollY = 0
+          rebuildKeys()
+          if bounds.width > 1 { layoutKeys(width: bounds.width) }
+        } else {
+          closeSpacePredPicker()
+        }
+      } else if !glidePrefixStack.isEmpty {
+        glidePrefixStack.removeLast()
+        pickerScrollY = 0
+        rebuildKeys()
+        if bounds.width > 1 { layoutKeys(width: bounds.width) }
+      } else {
+        closeGlidePicker()
+      }
+
+    case .glideTune:
+      if let first = currentGlideFrameCandidates().first ?? glideCandidates.first {
+        openGlideTunerOn(first)
+      }
+
     case .glideJoinToggle:
-      if glideCanAttach && page == .glidePicker {
+      if glideCanAttach {
         glideAttachMode.toggle()
         glideCandidates = glideAttachMode ? glideResult.join : glideResult.space
-        feedback.impactOccurred()
+        glidePrefixStack.removeAll(keepingCapacity: true)
+        refreshGlideSlotTuner()
+        pickerScrollY = 0
         rebuildKeys()
-        layoutKeys(width: bounds.width)
-        setNeedsDisplay()
+        if bounds.width > 1 { layoutKeys(width: bounds.width) }
       }
-    case .pickerClose:
-      exitMalayalamPicker()
-    case .spacer:
+
+    case .glideSlotAccept:
+      acceptGlideTuner()
+
+    case .glideSlotOpt:
+      if let t = glideSlotTuner, k.extraIndex >= 0 {
+        let col = k.extraIndex >> 8
+        let optIdx = k.extraIndex & 0xFF
+        let changed = t.selectAndUpdate(slot: col, option: optIdx, overrideScorer: activeTunerScorer)
+        if changed {
+          syncGlideTunerPreview()
+          rebuildKeys()
+          if bounds.width > 1 { layoutKeys(width: bounds.width) }
+        }
+      }
+
+    case .glideSlotAnchor:
+      if let cand = k.glideCand {
+        switchTunerAnchor(to: cand)
+      }
+
+    case .spacePredItem:
+      if let pred = k.spacePred {
+        commitSpacePickerItem(pred)
+      }
+
+    case .emojiCat:
+      if k.extraIndex >= 0 && k.extraIndex < EmojiPickerData.categoryCount {
+        emojiCategory = k.extraIndex
+        pickerScrollY = 0
+        rebuildKeys()
+        if bounds.width > 1 { layoutKeys(width: bounds.width) }
+      }
+
+    case .emojiItem:
+      if !k.value.isEmpty {
+        delegate?.keyboardDidCommitEmoji(k.value)
+      }
+
+    case .spacer, .sectionHeader:
       break
     }
   }
 
-  private func releaseOneShotShift() {
+  private func switchPage(to next: Page) {
+    let hadBar = reservesBarHeight()
+    page = next
+    symLastWasDigit = false
+    finishPageChange(hadBarSpace: hadBar)
+  }
+
+  private func drillIntoGlidePrefix(_ prefix: String) {
+    let cur = currentGlideFrameCandidates()
+    var sub = cur.filter { $0.text.hasPrefix(prefix) }
+    if let snap = glideStrokeSnapshot,
+      let extra = delegate?.keyboardDidDecodeGlideWithPrefix(
+        xs: snap.xs, ys: snap.ys, ms: snap.ms, prefix: prefix,
+        attachMode: glideAttachMode, maxResults: Self.maxGlideCandidates),
+      !extra.isEmpty
+    {
+      var seen = Set(sub.map(\.text))
+      for c in extra where seen.insert(c.text).inserted {
+        sub.append(c)
+      }
+    }
+    guard !sub.isEmpty else { return }
+    glidePrefixStack.append(GlidePrefixFrame(prefix: prefix, candidates: sub))
+    pickerScrollY = 0
+    rebuildKeys()
+    if bounds.width > 1 { layoutKeys(width: bounds.width) }
+  }
+
+  private func switchTunerAnchor(to cand: GlideDecoder.Candidate) {
+    if spaceTunerSource != nil {
+      if let matched = Self.findSpacePredForTunerCand(cand, rawPool: spaceTunerRawPool) {
+        openSpaceTunerOn(
+          pred: matched,
+          rawPool: spaceTunerRawPool,
+          returnToAlpha: tunerReturnToAlpha,
+          inheritPrefixMode: tunerPrefixMode
+        )
+      }
+    } else {
+      openGlideTunerOn(cand, poolOverride: glideTunerPool.isEmpty ? nil : glideTunerPool, prefixMode: tunerPrefixMode)
+    }
+  }
+
+  private func acceptGlideTuner() {
+    guard let t = glideSlotTuner else {
+      exitGlideTunerMode()
+      return
+    }
+    let assembled = t.assembledCandidate()
+    let sp = spaceTunerSource
+    let delLeft = sp.map { max(0, $0.deleteLeft) } ?? assembled.deleteLeft
+    let delRight = sp.map { max(0, $0.deleteRight) } ?? 0
+    let attach = sp?.attach ?? assembled.attach
+    let replace = sp?.replaceWord ?? (delLeft > 0 || delRight > 0)
+    clearGlidePickerAssist(clearStroke: false)
+    clearGlideAltHw()
+    let hadBar = reservesBarHeight()
+    page = .alpha
+    spacePickerIncludesBarHeight = false
+    finishPageChange(hadBarSpace: hadBar)
+    delegate?.keyboardDidAcceptEqualizer(
+      text: assembled.text, deleteLeft: delLeft, deleteRight: delRight,
+      attach: attach, replaceWord: replace)
+    releaseOneShotShift()
+  }
+
+  private func commitSpacePickerItem(_ pred: SpacePrediction) {
+    // Immediate commit on folded `▸` prefix chips while keeping Suggest list open so subsequent
+    // continuations/replacements stay one tap away (`v1.65.9`).
+    if pred.isPrefixGroup {
+      let stem = pred.text
+      let members = pred.groupMembers ?? []
+      if !stem.isEmpty {
+        let leaf = SpacePrediction(
+          text: stem,
+          deleteLeft: pred.deleteLeft,
+          deleteRight: pred.deleteRight,
+          attach: pred.attach,
+          replaceWord: pred.replaceWord,
+          isAlternate: pred.isAlternate,
+          insertWithoutSpace: true,
+          display: stem,
+          score: pred.score
+        )
+        delegate?.keyboardDidCommitSpacePrediction(leaf)
+        if members.count > 1 {
+          spacePickerPrefix = stem
+          pickerScrollY = 0
+          rebuildKeys()
+          if bounds.width > 1 { layoutKeys(width: bounds.width) }
+          return
+        }
+      }
+      closeSpacePredPicker()
+      return
+    }
+    if pred.isEmoji {
+      delegate?.keyboardDidCommitEmoji(pred.text)
+      closeSpacePredPicker()
+      return
+    }
+    delegate?.keyboardDidCommitSpacePrediction(pred)
+    closeSpacePredPicker()
+  }
+
+  private func commitPickerTopStripItem(_ item: SpacePrediction) {
+    performKeyHaptic()
+    if item.isEmoji {
+      delegate?.keyboardDidCommitEmoji(item.text)
+    } else {
+      delegate?.keyboardDidCommitSpacePrediction(item)
+    }
+    closeSpacePredPicker()
+  }
+
+  func releaseOneShotShift() {
     if shiftState == .once {
       shiftState = .off
-      rebuildKeys()
-      layoutKeys(width: bounds.width)
-      setNeedsDisplay()
-    }
-  }
-
-  private func handleShiftTap() {
-    let now = CACurrentMediaTime()
-    if shiftState == .off {
-      shiftState = .once
-      lastShiftTapTime = now
-    } else if shiftState == .once && (now - lastShiftTapTime) <= doubleTapShiftWindow {
-      shiftState = .caps
-    } else {
-      shiftState = .off
-    }
-    rebuildKeys()
-    layoutKeys(width: bounds.width)
-    setNeedsDisplay()
-  }
-
-  // MARK: - Glide letters
-
-  /// The keyboard's own area as the place the glide letters can be put, measured from the top
-  /// of the keys. At 100 percent the letters are a bar as wide as the keys and as tall as one
-  /// row, and until they are placed the bar lies across the space-bar row.
-  private func makeGlideStage() -> KeyboardSettings.GlideStage {
-    var stage = KeyboardSettings.GlideStage()
-    let bottomRowTop = topPad + 3 * (keyHeight + keyGapY)
-    stage.width = bounds.width
-    stage.height = CGFloat(geo.height)
-    stage.baseW = max(1, bounds.width - 2 * sidePad)
-    stage.baseH = keyHeight
-    stage.autoX = bounds.width / 2
-    stage.autoY = bottomRowTop + keyHeight / 2
-    stage.edge = sidePad
-    stage.topMin = Self.glideTopMin
-    // Never more than the room there is under the space bar, so that a bar of the usual size
-    // in its usual place lies exactly on that row.
-    stage.bottomMin = min(
-      Self.glideBottomMin, max(0, stage.height - bottomRowTop - keyHeight))
-    return stage
-  }
-
-  /// Shows the glide letters at full strength where the owner put them: the letters passed so
-  /// far, the capital of a flicked key, or a sample while they are being placed.
-  private func showGlideSign(_ letters: String) {
-    guard window != nil, bounds.width > 0 else { return }
-    let sign: GlideSignView
-    if let existing = glideSign {
-      sign = existing
-    } else {
-      sign = GlideSignView(frame: .zero)
-      addSubview(sign)
-      glideSign = sign
-    }
-    sign.show(letters)
-    placeGlideSign()
-  }
-
-  /// Puts the glide letters where the settings say, in the keyboard's present colors and font.
-  private func placeGlideSign() {
-    guard let sign = glideSign else { return }
-    sign.setLook(
-      background: palette.actionBg, ink: palette.actionInk, settings: settings,
-      baseHeight: keyHeight)
-    let stage = makeGlideStage()
-    let h = settings.glideSignHeight(in: stage)
-    let maxW = max(1, stage.width - 2 * stage.edge)
-    let wantW = sign.preferredWidth(forHeight: h, maxWidth: maxW)
-    let signFrame =
-      settings.glideSignRect(in: stage, desiredWidth: wantW).offsetBy(dx: 0, dy: keysTop)
-    sign.frame = signFrame
-    // While the settings page is open it covers the upper rows of the keys. Sample letters
-    // whose place is over the page's controls are shown see-through, so the controls stay
-    // readable.
-    let overPage = settingsOpen && signFrame.maxY > 0 && signFrame.minY < SettingsPanel.height
-    sign.setStrength(overPage ? Self.ghostStrength : 1)
-    sign.setNeedsDisplay()
-  }
-
-  /// Gives letters that are on show the keyboard's present colors.
-  private func refreshGlideSignLook() {
-    if let sign = glideSign, sign.isShowing {
-      placeGlideSign()
-    }
-  }
-
-  /// Lets the glide letters fade away, if they are on show and not already going. The sample on
-  /// the Glide tab of the settings stays for as long as that tab is open.
-  private func fadeGlideSign() {
-    if settingsOpen && settingsPanel?.showsGlideLetters == true { return }
-    glideSign?.fadeAway()
-  }
-
-  private func removeGlideSign() {
-    glideSign?.removeNow()
-  }
-
-  /// Takes the glide letters away at once: the keyboard is being hidden.
-  func dismissGlideLetters() {
-    removeGlideSign()
-  }
-
-  /// The keyboard is on show again: the sample letters of a Glide tab that was left open come
-  /// back with it.
-  func restoreGlideLetters() {
-    if settingsOpen && settingsPanel?.showsGlideLetters == true {
-      showGlideSign(Self.glideSample)
-    }
-  }
-
-  // MARK: - Drawing
-
-  override func draw(_ rect: CGRect) {
-    guard let ctx = UIGraphicsGetCurrentContext() else { return }
-    palette.tray.setFill()
-    ctx.fill(bounds)
-
-    palette.topBorder.setFill()
-    ctx.fill(CGRect(x: 0, y: 0, width: bounds.width, height: 1))
-
-    // Under the settings page only whole rows are shown; a row the page or banner would cut is left out.
-    let firstVisibleTop: CGFloat = settingsOpen ? (SettingsPanel.height + Self.previewBannerHeight + 2) : -.infinity
-    for row in rows {
-      guard let first = row.first, first.bounds.minY >= firstVisibleTop else { continue }
-      for key in row {
-        drawKey(key, in: ctx)
+      if page == .alpha {
+        rebuildKeys()
+        if bounds.width > 1 { layoutKeys(width: bounds.width) }
       }
     }
-    if settingsOpen {
-      if settingsPanel?.showsTouchAreas == true {
-        drawTouchAreas(firstVisibleTop: firstVisibleTop)
-      }
-      let sampleStartY = keysTop - Self.previewSamplesHeight
-      drawPreviewSampleRows(startY: sampleStartY, minTop: firstVisibleTop, in: ctx)
-      drawPreviewBanner(top: SettingsPanel.height, in: ctx)
-      settingsPanel?.draw(in: ctx, width: bounds.width)
+  }
+
+  private func maybeAutoReturnFromSymbolPane(text: String) {
+    guard page == .sym1 || page == .sym2 || page == .sym3 || page == .sym4 else { return }
+    if Self.isDigitOrNumberText(text) {
+      symLastWasDigit = true
+      return
     }
-    if gestureState == .glide && glidePxPts.count >= 2 {
-      drawGlideTrail(in: ctx)
-    } else if gestureState == .flickUp,
-              let flick = activeFlickAlt, let startKey = gestureStartKey {
-      let badgeTop = max(topPad + 2, startKey.bounds.minY - 38)
-      drawFloatingBadge(
-        text: "↑ \(flick.label)",
-        anchorX: startKey.bounds.midX,
-        topY: badgeTop,
-        in: ctx
-      )
+    let goAlpha = Self.shouldReturnToAlphaAfterSymbol(text, lastWasDigit: symLastWasDigit)
+    symLastWasDigit = false
+    if goAlpha {
+      switchPage(to: .alpha)
     }
   }
 
-  /// Clear non-interactive banner so users never mistake the look preview for the active keyboard.
-  private func drawPreviewBanner(top: CGFloat, in ctx: CGContext) {
-    let h = Self.previewBannerHeight
-    KeyboardSettings.blend(palette.tray, palette.trayInk, t: 0.06).setFill()
-    ctx.fill(CGRect(x: 0, y: top, width: bounds.width, height: h))
-    palette.topBorder.setFill()
-    ctx.fill(CGRect(x: 0, y: top, width: bounds.width, height: 1))
-    ctx.fill(CGRect(x: 0, y: top + h - 1, width: bounds.width, height: 1))
-    let color = KeyboardSettings.blend(palette.trayInk, palette.tray, t: 0.34)
-    drawText(
-      Self.previewBanner,
-      in: CGRect(x: 8, y: top, width: max(10, bounds.width - 16), height: h),
-      size: 11.5,
-      color: color,
-      strong: false,
-      ctx: ctx
+  static func isDigitOrNumberText(_ text: String) -> Bool {
+    guard let first = text.unicodeScalars.first else { return false }
+    let cat = first.properties.generalCategory
+    return cat == .decimalNumber || cat == .letterNumber || cat == .otherNumber
+  }
+
+  static func shouldReturnToAlphaAfterSymbol(_ text: String, lastWasDigit: Bool) -> Bool {
+    guard let first = text.unicodeScalars.first else { return false }
+    if lastWasDigit && (text == "." || text == ",") {
+      return false
+    }
+    switch first.properties.generalCategory {
+    case .connectorPunctuation, .dashPunctuation, .openPunctuation, .closePunctuation,
+      .initialPunctuation, .finalPunctuation, .otherPunctuation:
+      return true
+    default:
+      return false
+    }
+  }
+
+  private func handlePendingForgetTap(at pt: CGPoint) -> Bool {
+    guard let word = pendingForgetWord else { return false }
+    if !forgetTuneRect.isEmpty && forgetTuneRect.contains(pt) {
+      let tc = pendingTuneCandidate
+      let sp = pendingSpaceTunePred
+      let pool = pendingSpaceTunePool
+      let fromBar = pendingSpaceTuneFromBar
+      dismissPendingForget()
+      if let tc {
+        openGlideTunerOn(tc)
+      } else if let sp {
+        openSpaceTunerOn(pred: sp, rawPool: pool, returnToAlpha: fromBar)
+      }
+      return true
+    }
+    if !forgetConfirmRect.isEmpty && forgetConfirmRect.contains(pt) {
+      dismissPendingForget()
+      if delegate?.keyboardDidForgetWord(word) == true {
+        removeForgottenFromVisibleLists(word)
+        performKeyHaptic()
+      }
+      return true
+    }
+    if !forgetCancelRect.isEmpty && forgetCancelRect.contains(pt) {
+      dismissPendingForget()
+      return true
+    }
+    return false
+  }
+
+  func performKeyHaptic() {
+    if settings.hapticFeedback {
+      hapticGenerator.impactOccurred(intensity: 0.65)
+    }
+    if settings.keySoundEnabled {
+      UIDevice.current.playInputClick()
+    }
+  }
+
+  // MARK: - GlideSignView Integration
+
+  func syncGlideSignLook() {
+    let font = settings.latinUIFont(size: 18, strong: true)
+    glideSignView.setLook(palette: palette.raw, font: font, fields: settings.fields, strong: true)
+  }
+
+  func makeGlideStage() -> KeyboardSettings.GlideStage {
+    let w = max(1, bounds.width)
+    let h = max(1, bounds.height)
+    let kbTop = keysTop
+    let gridTop = keysTop + suggestionBarHeight() + effectiveTopPad()
+    let baseH = max(32, min(46, keyHeight * 0.84))
+    let baseW = max(92, min(w * 0.45, 160))
+    return KeyboardSettings.GlideStage(
+      width: w,
+      height: h,
+      keyboardTop: kbTop,
+      keysTop: gridTop,
+      baseW: baseW,
+      baseH: baseH,
+      autoX: w * 0.5,
+      autoY: gridTop + baseH * 0.5,
+      edge: sidePad + 4,
+      topMin: 4,
+      bottomMin: bottomPad + 4
     )
   }
 
-  /// Draws two sample shaded Malayalam candidate and long-press rows above the preview keys so
-  /// users can inspect their Malayalam font, bold weight, theme gradient, and appearance live.
-  private func drawPreviewSampleRows(startY: CGFloat, minTop: CGFloat, in ctx: CGContext) {
-    let padX = sidePad
-    let gapX: CGFloat = 4
-    let rowH = Self.previewSampleRowHeight
-    let rowGap: CGFloat = 5
-    let usableW = max(1, bounds.width - 2 * padX)
-    let radius = settings.keycap == .circle ? rowH / 2 : keyRadius
-    let sampleRows = [Self.previewGlideRow, Self.previewPickerRow]
-    let shadeStarts: [Float] = [0.0, 0.48]
-    let shadeEnds: [Float] = [0.44, 0.96]
-    for r in 0..<sampleRows.count {
-      let y = startY + 4 + CGFloat(r) * (rowH + rowGap)
-      if y < minTop { continue }
-      let items = sampleRows[r]
-      let tileW = (usableW - CGFloat(items.count - 1) * gapX) / CGFloat(items.count)
-      for i in 0..<items.count {
-        let frac: Float = items.count <= 1 ? 0 : Float(i) / Float(items.count - 1)
-        let shade = shadeStarts[r] + (shadeEnds[r] - shadeStarts[r]) * frac
-        let bg = pickerFill(shade: shade)
-        let fg = blendColor(palette.pickerInkNear, palette.pickerInkFar, t: CGFloat(shade))
-        let tile = CGRect(x: padX + CGFloat(i) * (tileW + gapX), y: y, width: tileW, height: rowH)
-        palette.keyShadow.setFill()
-        UIBezierPath(roundedRect: tile.offsetBy(dx: 0, dy: 1), cornerRadius: radius).fill()
-        bg.setFill()
-        UIBezierPath(roundedRect: tile, cornerRadius: radius).fill()
-        let baseSize: CGFloat = r == 0 ? 14.5 : 16.0
-        drawText(items[i], in: tile, size: baseSize, color: fg, strong: false, ctx: ctx)
+  private func makeGlideDragStage() -> GlideSignView.DragStage {
+    let s = makeGlideStage()
+    return GlideSignView.DragStage(
+      containerBounds: bounds,
+      keysTop: s.keysTop,
+      edgeInset: s.edge,
+      topMin: s.topMin,
+      bottomMin: s.bottomMin
+    )
+  }
+
+  func showGlideSign(_ text: String) {
+    guard !text.isEmpty else { return }
+    syncGlideSignLook()
+    glideSignView.show(text)
+    positionGlideSign()
+    updateGlideSignVisualState()
+  }
+
+  func fadeGlideSign() {
+    if !settingsShowingGlideSample && glideSignView.isShowing {
+      glideSignView.fadeAway()
+    }
+  }
+
+  private func showGlideSignSample() {
+    syncGlideSignLook()
+    glideSignView.isDraggable = true
+    glideSignView.show("varamozhi")
+    positionGlideSign()
+    updateGlideSignVisualState()
+  }
+
+  func positionGlideSign() {
+    guard glideSignView.isShowing, bounds.width > 1, bounds.height > 1 else { return }
+    let stage = makeGlideStage()
+    let h = settings.glideSignHeight(in: stage)
+    let maxW = max(1, stage.width - 2 * stage.edge)
+    let desiredW = glideSignView.preferredWidth(forHeight: h, maxWidth: maxW)
+    let rect = settings.glideSignRect(in: stage, desiredWidth: desiredW)
+    glideSignView.frame = rect
+    bringSubviewToFront(glideSignView)
+    updateGlideSignVisualState()
+  }
+
+  private func updateGlideSignVisualState() {
+    // Softly ghost the sample pill when it overlaps the inline Settings panel so controls stay readable.
+    if settingsOpen && settingsShowingGlideSample && glideSignView.frame.minY < settingsPanel.height {
+      glideSignView.setStrength(0.62)
+    } else {
+      glideSignView.setStrength(1.0)
+    }
+  }
+
+  // MARK: - Main Drawing
+
+  override func draw(_ rect: CGRect) {
+    guard let ctx = UIGraphicsGetCurrentContext(), bounds.width > 1, bounds.height > 1 else { return }
+    let dark = isDarkMode
+
+    // 1. Background fill + stacked custom gradients.
+    let trayRect = CGRect(x: 0, y: keysTop, width: bounds.width, height: max(0, bounds.height - keysTop))
+    BackgroundRenderer.drawBackground(
+      in: ctx, rect: trayRect, settings: settings, dark: dark, palette: palette, cache: bgCache)
+
+    if !settingsOpen && !lookPreview {
+      ctx.setFillColor(palette.topBorder.cgColor)
+      ctx.fill(CGRect(x: 0, y: 0, width: bounds.width, height: 0.5))
+    }
+
+    // 2. Inline Settings panel (or static look preview banner).
+    if settingsOpen {
+      settingsPanel.draw(in: ctx)
+    } else if lookPreview {
+      drawPreviewBanner(in: ctx)
+    }
+
+    // 3. Suggest bar (on `.alpha` when non-empty or Undo prominent).
+    if showsSuggestionBar() && !showingCandidatePreview() {
+      drawSuggestionBar(in: ctx, barTop: keysTop)
+    }
+
+    // 4. Keys or Candidate Picker Mosaic.
+    if showingCandidatePreview() {
+      drawCandidatePreviewMosaic(in: ctx)
+    } else if isCandidatePickerPage() {
+      drawCandidatePicker(in: ctx)
+    } else {
+      drawStandardRows(in: ctx)
+    }
+
+    // 5. Active glide comet trail over `.alpha` keys.
+    if gestureState == .glide && glidePxPts.count >= 2 {
+      drawGlideTrail(in: ctx)
+    }
+
+    // 6. Active key preview badge or inline long-press alt popup (clamped inside `bounds`).
+    if touchMode == .longPressPopup && !popupRect.isEmpty {
+      drawInlinePopup(in: ctx)
+    } else if let previewK = keyPreviewKey, !settingsOpen, page != .mlPicker, !isCandidatePickerPage() {
+      drawKeyPreviewBadge(previewK, in: ctx)
+    }
+
+    // 7. Pending forget pill overlay.
+    if pendingForgetWord != nil {
+      drawPendingForgetPill(in: ctx)
+    }
+
+    // 8. 30fps Phantom hint overlay (below handwriting pad).
+    if hintPainter.isShown && !writing.hwActive {
+      hintPainter.draw(in: ctx, lookup: buildHintLayoutLookup())
+    }
+
+    // 9. Offline Malayalam handwriting pad overlay.
+    if writing.hwActive {
+      writing.drawHandwritingOverlay(in: ctx)
+    }
+  }
+
+  private func drawPreviewBanner(in ctx: CGContext) {
+    let r = CGRect(x: 0, y: 0, width: bounds.width, height: Self.previewBannerHeightPt)
+    ctx.setFillColor(palette.tray.cgColor)
+    ctx.fill(r)
+    ctx.setFillColor(palette.topBorder.cgColor)
+    ctx.fill(CGRect(x: 0, y: r.maxY - 0.5, width: r.width, height: 0.5))
+    drawFittedCenteredLabel(
+      "Live preview",
+      in: r,
+      baseSize: compactPreview ? 11 : 12,
+      maxWidth: r.width - 16,
+      maxHeight: r.height - 6,
+      color: palette.trayMutedInk,
+      strong: false,
+      in: ctx
+    )
+  }
+
+  private func drawStandardRows(in ctx: CGContext) {
+    let isMlPicker = page == .mlPicker
+    for row in rows {
+      for k in row where k.code != .spacer {
+        if isMlPicker {
+          drawMalayalamPickerTile(k, in: ctx)
+        } else {
+          drawKey(k, in: ctx)
+        }
       }
     }
   }
 
-  /// Outlines where a tap counts for each key, so that the size sliders show what they do.
-  private func drawTouchAreas(firstVisibleTop: CGFloat) {
-    palette.accentBg.withAlphaComponent(0.5).setStroke()
+  private func drawCandidatePreviewMosaic(in ctx: CGContext) {
+    let bgAlpha = keyCapAlpha()
     for row in rows {
-      guard let first = row.first, first.bounds.minY >= firstVisibleTop else { continue }
-      for key in row where key.code != .spacer {
-        let outline = UIBezierPath(
-          roundedRect: key.hitBounds.insetBy(dx: 0.5, dy: 0.5), cornerRadius: 5)
-        outline.lineWidth = 1
-        outline.stroke()
+      for k in row {
+        let base = pickerShadeColor(k.pickerShade)
+        let fill = bgAlpha < 0.999 ? base.withAlphaComponent(bgAlpha) : base
+        ctx.setFillColor(fill.cgColor)
+        ctx.fill(k.bounds)
+        let fg = KeyboardSettings.contrastInk(for: base)
+        drawFittedCenteredLabel(
+          k.label,
+          in: k.bounds,
+          baseSize: Self.candidateTextPt,
+          maxWidth: max(12, k.bounds.width - 8),
+          maxHeight: max(12, k.bounds.height - 6),
+          color: fg,
+          strong: false,
+          in: ctx
+        )
       }
+    }
+  }
+
+  private func drawCandidatePicker(in ctx: CGContext) {
+    // 1. Top punct/emoji strip on `spacePredPicker`.
+    if hasPickerTopStrip() {
+      drawPickerTopStrip(in: ctx)
+    }
+    // 2. Dual glide/handwriting strip.
+    if writing.hasGlideHwStrip {
+      writing.drawGlideHwStrip(in: ctx)
+    }
+    // 3. Fixed rows (headers / equalizer anchor rows / emoji tabs).
+    for row in rows {
+      for k in row where k.code != .spacer {
+        drawCandidateKey(k, in: ctx)
+      }
+    }
+    // Thin separator between equalizer anchor header rows and column option rows.
+    if glideTuneMode && tunerHeaderDividerY > 0 {
+      ctx.setFillColor(palette.topBorder.withAlphaComponent(isDarkMode ? 0.55 : 0.45).cgColor)
+      ctx.fill(CGRect(x: sidePad, y: tunerHeaderDividerY, width: max(0, bounds.width - 2 * sidePad), height: 1.0))
+    }
+    // 4. Vertically (and optionally horizontally) scrollable candidate/equalizer rows.
+    if pickerScrollable && pickerViewportBottom > pickerViewportTop {
+      let viewport = CGRect(
+        x: 0, y: pickerViewportTop, width: bounds.width, height: pickerViewportBottom - pickerViewportTop)
+      ctx.saveGState()
+      ctx.clip(to: viewport)
+      for row in scrollRows {
+        let xScroll = tunerMaxScrollX > 0 && Self.isTunerOptionRow(row)
+        ctx.saveGState()
+        if xScroll {
+          let optClip = CGRect(
+            x: sidePad, y: pickerViewportTop,
+            width: max(1, bounds.width - 2 * sidePad - 6),
+            height: viewport.height)
+          ctx.clip(to: optClip)
+          ctx.translateBy(x: -tunerScrollX, y: -pickerScrollY)
+        } else {
+          ctx.translateBy(x: 0, y: -pickerScrollY)
+        }
+        for k in row where k.code != .spacer {
+          let visMinY = k.bounds.minY - pickerScrollY
+          let visMaxY = k.bounds.maxY - pickerScrollY
+          if visMaxY < pickerViewportTop - 4 || visMinY > pickerViewportBottom + 4 { continue }
+          drawCandidateKey(k, in: ctx)
+        }
+        ctx.restoreGState()
+      }
+      ctx.restoreGState()
+
+      drawPickerScrollbarAndFade(in: ctx)
+      if tunerMaxScrollX > 0 {
+        drawHorizontalStripFadesAndThumb(
+          in: ctx,
+          viewL: sidePad,
+          viewR: bounds.width - sidePad - 6,
+          fadeTop: pickerViewportTop,
+          bottom: pickerViewportBottom,
+          scrollX: tunerScrollX,
+          maxScrollX: tunerMaxScrollX,
+          baseStripColor: palette.tray
+        )
+      }
+    }
+    // 5. Floating bordered action controls (`[↶][←]`, `[←][🎛️][+/␣][×]`, `[←][✓][×]`).
+    for ctrl in pickerControls {
+      drawPickerControlButton(ctrl, in: ctx)
+    }
+  }
+
+  private func drawMalayalamPickerTile(_ k: Key, in ctx: CGContext) {
+    let pressed = k === activeKey
+    let r = k.bounds
+    if k.code == .pickerClose {
+      let bg = pressed ? palette.keyPressed : palette.pickerCloseBg
+      ctx.setFillColor(bg.cgColor)
+      ctx.fill(r)
+      KeyIconPainter.drawClose(
+        in: ctx, box: r, glyphBasis: CGFloat(geo.glyphBasis),
+        iconScale: iconFontScale(strong: true), color: palette.pickerCloseInk)
+      return
+    }
+    let base = pickerShadeColor(k.pickerShade)
+    let fill = pressed ? palette.keyPressed : base
+    ctx.setFillColor(fill.cgColor)
+    ctx.fill(r)
+    let fg = pressed ? palette.ink : KeyboardSettings.contrastInk(for: base)
+    drawFittedCenteredLabel(
+      k.label,
+      in: r,
+      baseSize: min(17, r.height * 0.46),
+      maxWidth: max(12, r.width - 4),
+      maxHeight: max(12, r.height - 4),
+      color: fg,
+      strong: false,
+      in: ctx
+    )
+  }
+
+  private func drawCandidateKey(_ k: Key, in ctx: CGContext) {
+    let r = k.bounds
+    let pressed = k === activeKey
+
+    // Section header (inline row 0 label or full-width bar).
+    if k.code == .sectionHeader {
+      let bg = KeyboardSettings.blend(palette.tray, palette.trayInk, t: isDarkMode ? 0.08 : 0.05)
+      ctx.setFillColor(bg.cgColor)
+      ctx.fill(r)
+      if k.label.contains("\n") {
+        let lines = k.label.split(separator: "\n", maxSplits: 1).map(String.init)
+        let topR = CGRect(x: r.minX + 3, y: r.minY + 2, width: max(8, r.width - 6), height: r.height * 0.44)
+        let botR = CGRect(x: r.minX + 3, y: r.minY + r.height * 0.46, width: max(8, r.width - 6), height: r.height * 0.48)
+        drawFittedCenteredLabel(
+          lines[0], in: topR, baseSize: 9.5, maxWidth: topR.width, maxHeight: topR.height,
+          color: palette.trayMutedInk, strong: true, in: ctx)
+        if lines.count > 1 {
+          drawFittedCenteredLabel(
+            lines[1], in: botR, baseSize: 11.0, maxWidth: botR.width, maxHeight: botR.height,
+            color: palette.trayInk, strong: false, in: ctx)
+        }
+      } else {
+        drawFittedCenteredLabel(
+          k.label, in: r.insetBy(dx: 4, dy: 2), baseSize: 10.5,
+          maxWidth: max(10, r.width - 8), maxHeight: max(10, r.height - 4),
+          color: palette.trayMutedInk, strong: true, in: ctx)
+      }
+      return
+    }
+
+    // Emoji category tab.
+    if k.code == .emojiCat {
+      let bg = k.tileAccent ? palette.accentBg : (pressed ? palette.keyPressed : palette.tray)
+      ctx.setFillColor(bg.cgColor)
+      ctx.addPath(UIBezierPath(roundedRect: r.insetBy(dx: 2, dy: 2), cornerRadius: 6).cgPath)
+      ctx.fillPath()
+      drawFittedCenteredLabel(
+        k.label, in: r, baseSize: 16, maxWidth: r.width - 4, maxHeight: r.height - 4,
+        color: k.tileAccent ? palette.accentInk : palette.trayInk, strong: false, in: ctx)
+      return
+    }
+
+    // Emoji grid item.
+    if k.code == .emojiItem {
+      if pressed {
+        ctx.setFillColor(palette.keyPressed.cgColor)
+        ctx.addPath(UIBezierPath(roundedRect: r.insetBy(dx: 2, dy: 2), cornerRadius: 6).cgPath)
+        ctx.fillPath()
+      }
+      drawFittedCenteredLabel(
+        k.label, in: r, baseSize: 22, maxWidth: r.width - 4, maxHeight: r.height - 4,
+        color: palette.ink, strong: false, in: ctx)
+      return
+    }
+
+    // Equalizer selected header pill (`.glideSlotAccept` with label).
+    if k.code == .glideSlotAccept && !k.label.isEmpty {
+      let bg = pressed ? palette.keyPressed : palette.accentBg
+      let fg = pressed ? palette.ink : palette.accentInk
+      ctx.setFillColor(bg.cgColor)
+      ctx.fill(r)
+      drawCandidateLabelWithOptionalCue(k, in: r, color: fg, strong: true, in: ctx)
+      return
+    }
+
+    // Equalizer option cell (`.glideSlotOpt`): blank visually when empty (`v1.65.8`), accent tint when selected.
+    if k.code == .glideSlotOpt {
+      let bg: UIColor
+      let fg: UIColor
+      if pressed {
+        bg = palette.keyPressed
+        fg = palette.ink
+      } else if k.tileAccent {
+        bg = palette.accentBg
+        fg = palette.accentInk
+      } else {
+        bg = pickerShadeColor(k.pickerShade)
+        fg = KeyboardSettings.contrastInk(for: bg)
+      }
+      ctx.setFillColor(bg.cgColor)
+      ctx.fill(r)
+      if !k.label.isEmpty {
+        drawFittedCenteredLabel(
+          k.label, in: r.insetBy(dx: 2, dy: 2), baseSize: Self.candidateTextPt,
+          maxWidth: max(8, r.width - 4), maxHeight: max(10, r.height - 4),
+          color: fg, strong: k.tileAccent, in: ctx)
+      }
+      return
+    }
+
+    // Bottom-right emoji picker action buttons (`.pageAlpha`, `.backspace`, `.pickerClose`).
+    if k.code == .pageAlpha || k.code == .backspace || k.code == .pickerClose {
+      drawPickerControlButton(k, in: ctx)
+      return
+    }
+
+    // Standard zero-gap mosaic tile (`.glideWord`, `.glideGroup`, `.spacePredItem`, `.glideSlotAnchor`).
+    // v1.65.11: `▸` prefix tiles share the exact `Cand 1..Cand 2` mosaic gradient (`tileAccent` is false)
+    // and regular font weight!
+    let base: UIColor =
+      k.tileAccent
+      ? KeyboardSettings.blend(palette.keyBg, palette.accentBg, t: isDarkMode ? 0.24 : 0.14)
+      : pickerShadeColor(k.pickerShade)
+    let fill = pressed ? palette.keyPressed : base
+    ctx.setFillColor(fill.cgColor)
+    ctx.fill(r)
+    let fg = pressed ? palette.ink : KeyboardSettings.contrastInk(for: base)
+    drawCandidateLabelWithOptionalCue(k, in: r, color: fg, strong: false, in: ctx)
+  }
+
+  private func drawCandidateLabelWithOptionalCue(
+    _ k: Key,
+    in r: CGRect,
+    color: UIColor,
+    strong: Bool,
+    in ctx: CGContext
+  ) {
+    let hasSwap = k.leadingSwapCue
+    let hasSpace = !hasSwap && k.leadingSpaceCue
+    if hasSwap || hasSpace {
+      let iconW: CGFloat = hasSwap ? 10 : 8
+      let iconGap: CGFloat = 3
+      let padX: CGFloat = 4
+      let availTextW = max(10, r.width - 2 * padX - iconW - iconGap)
+      let textW = min(availTextW, measureVisualWidth(k.label, size: Self.candidateTextPt, strong: strong))
+      let totalW = iconW + iconGap + textW
+      let startX = r.midX - totalW * 0.5
+      let cueColor = color.withAlphaComponent(strong ? 0.88 : 0.65)
+      if hasSwap {
+        KeyIconPainter.drawSwapCue(
+          in: ctx, center: CGPoint(x: startX + iconW * 0.5, y: r.midY), width: iconW, color: cueColor)
+      } else {
+        KeyIconPainter.drawSpaceCue(
+          in: ctx, center: CGPoint(x: startX + iconW * 0.5, y: r.midY + 2), width: iconW, color: cueColor)
+      }
+      let labelR = CGRect(
+        x: startX + iconW + iconGap, y: r.minY + 2, width: max(10, r.maxX - padX - (startX + iconW + iconGap)),
+        height: max(10, r.height - 4))
+      drawFittedCenteredLabel(
+        k.label, in: labelR, baseSize: Self.candidateTextPt,
+        maxWidth: labelR.width, maxHeight: labelR.height, color: color, strong: strong, in: ctx)
+    } else {
+      drawFittedCenteredLabel(
+        k.label, in: r.insetBy(dx: 4, dy: 2), baseSize: Self.candidateTextPt,
+        maxWidth: max(12, r.width - 8), maxHeight: max(12, r.height - 4),
+        color: color, strong: strong, in: ctx)
+    }
+  }
+
+  private func drawPickerControlButton(_ ctrl: Key, in ctx: CGContext) {
+    let r = ctrl.bounds.insetBy(dx: 1.5, dy: 1.5)
+    let pressed = ctrl === activeKey
+    let isAccept = ctrl.code == .glideSlotAccept
+    let bg: UIColor
+    let fg: UIColor
+    if pressed {
+      bg = palette.keyPressed
+      fg = palette.ink
+    } else if isAccept {
+      bg = palette.accentBg
+      fg = palette.accentInk
+    } else if ctrl.code == .pickerClose {
+      bg = palette.pickerCloseBg
+      fg = palette.pickerCloseInk
+    } else {
+      bg = KeyboardSettings.blend(palette.tray, palette.keyBg, t: isDarkMode ? 0.72 : 0.84)
+      fg = palette.ink
+    }
+
+    ctx.setFillColor(bg.cgColor)
+    ctx.addPath(UIBezierPath(roundedRect: r, cornerRadius: 6).cgPath)
+    ctx.fillPath()
+
+    ctx.setStrokeColor(palette.topBorder.withAlphaComponent(isDarkMode ? 0.45 : 0.35).cgColor)
+    ctx.setLineWidth(0.75)
+    ctx.addPath(UIBezierPath(roundedRect: r, cornerRadius: 6).cgPath)
+    ctx.strokePath()
+
+    switch ctrl.code {
+    case .glideBack:
+      KeyIconPainter.drawBackArrow(in: ctx, box: r, color: fg)
+    case .glideTune:
+      KeyIconPainter.drawTuneColumns(in: ctx, box: r, color: fg)
+    case .glideJoinToggle:
+      KeyIconPainter.drawJoinToggle(
+        in: ctx, box: r, glyphBasis: CGFloat(geo.glyphBasis),
+        iconScale: iconFontScale(strong: true), color: fg, toJoin: !glideAttachMode)
+    case .glideSlotAccept:
+      KeyIconPainter.drawCheck(in: ctx, box: r, color: fg)
+    case .pickerUndo:
+      KeyIconPainter.drawUndoCue(in: ctx, center: CGPoint(x: r.midX, y: r.midY), size: 15, color: fg)
+    case .backspace:
+      KeyIconPainter.drawBackspace(
+        in: ctx, box: r, glyphBasis: CGFloat(geo.glyphBasis),
+        iconScale: iconFontScale(strong: true), color: fg)
+    case .pageAlpha:
+      drawFittedCenteredLabel(
+        ctrl.label, in: r, baseSize: 13, maxWidth: r.width - 6, maxHeight: r.height - 4,
+        color: fg, strong: true, in: ctx)
+    default:
+      KeyIconPainter.drawClose(
+        in: ctx, box: r, glyphBasis: CGFloat(geo.glyphBasis),
+        iconScale: iconFontScale(strong: true), color: fg)
+    }
+  }
+
+  private func drawKey(_ k: Key, in ctx: CGContext) {
+    let r = k.bounds
+    let pressed = k === activeKey
+    let shape = settings.keycap
+    let bare = shape == .bare
+    let ovalCap = shape == .circle && abs(r.width - r.height) < 1.5
+    let radius = shape == .circle ? min(r.width, r.height) * 0.5 : keyRadius
+    let capAlpha = keyCapAlpha()
+
+    let baseBg: UIColor
+    let fg: UIColor
+    switch k.code {
+    case .enter:
+      baseBg = pressed ? palette.keyPressed : palette.actionBg
+      fg = pressed ? palette.ink : palette.actionInk
+    case .shift where shiftState != .off:
+      baseBg = palette.accentBg
+      fg = palette.accentInk
+    default:
+      if k.special {
+        baseBg = pressed ? palette.keyPressed : palette.specialBg
+        fg = bare && !pressed ? palette.trayInk : palette.specialInk
+      } else {
+        baseBg = pressed ? palette.keyPressed : palette.keyBg
+        fg = bare && !pressed ? palette.trayInk : palette.ink
+      }
+    }
+
+    if !bare || pressed {
+      if !bare && !pressed {
+        drawKeyShadow(in: ctx, rect: r, radius: radius, ovalCap: ovalCap, alphaScale: capAlpha)
+      }
+      let fill = capAlpha < 0.999 && !pressed ? baseBg.withAlphaComponent(capAlpha) : baseBg
+      ctx.setFillColor(fill.cgColor)
+      drawCapShape(in: ctx, rect: r, radius: radius, ovalCap: ovalCap)
+    }
+
+    // Special icons & Space bar with prediction pill.
+    switch k.code {
+    case .shift:
+      let st: KeyIconPainter.ShiftVisualState =
+        shiftState == .caps ? .capsLock : (shiftState == .once ? .on : .off)
+      KeyIconPainter.drawShift(
+        in: ctx, box: r, glyphBasis: CGFloat(geo.glyphBasis),
+        iconScale: iconFontScale(strong: true), state: st, color: fg)
+      return
+
+    case .backspace:
+      KeyIconPainter.drawBackspace(
+        in: ctx, box: r, glyphBasis: CGFloat(geo.glyphBasis),
+        iconScale: iconFontScale(strong: true), color: fg)
+      return
+
+    case .globe:
+      KeyIconPainter.drawGlobe(
+        in: ctx, box: r, glyphBasis: CGFloat(geo.glyphBasis),
+        iconScale: iconFontScale(strong: true), color: fg)
+      return
+
+    case .enter:
+      if let label = returnActionLabel() {
+        drawFittedCenteredLabel(
+          label, in: r.insetBy(dx: 4, dy: 2), baseSize: 13.5,
+          maxWidth: max(12, r.width - 8), maxHeight: max(12, r.height - 6),
+          color: fg, strong: true, in: ctx)
+      } else {
+        KeyIconPainter.drawReturn(
+          in: ctx, box: r, glyphBasis: CGFloat(geo.glyphBasis),
+          iconScale: iconFontScale(strong: true), color: fg)
+      }
+      return
+
+    case .space:
+      if !settings.suggestionBar, let pred = spacePrediction, !pred.display.isEmpty, page == .alpha {
+        drawSpaceWithPrediction(in: ctx, key: k, pred: pred, bare: bare, pressed: pressed, keyBg: baseBg)
+      } else {
+        spacePillRect = .zero
+        drawFittedCenteredLabel(
+          k.label, in: r.insetBy(dx: 6, dy: 2), baseSize: 12.5,
+          maxWidth: max(16, r.width - 12), maxHeight: max(12, r.height - 6),
+          color: bare && !pressed ? palette.trayMutedInk : palette.mutedInk, strong: false, in: ctx)
+      }
+      return
+
+    default:
+      break
+    }
+
+    // Subtle top-right `്` (virama) hint on `q` in Malayalam mode (`v1.56+`).
+    if page == .alpha && malayalamMode && k.pickerKey == "q" {
+      let hintColor = (bare && !pressed ? palette.trayMutedInk : palette.mutedInk).withAlphaComponent(0.75)
+      let hintRect = CGRect(x: r.maxX - 13, y: r.minY + 2, width: 11, height: 11)
+      drawFittedCenteredLabel(
+        "\u{00A0}\u{0D4D}", in: hintRect, baseSize: 9.5, maxWidth: 11, maxHeight: 11,
+        color: hintColor, strong: false, in: ctx)
+    }
+
+    // Standard text / symbol keycap label.
+    let basis = CGFloat(geo.glyphBasis)
+    let isLetter = k.code == .text && k.label.count == 1 && !k.special
+    let basePt: CGFloat = isLetter ? min(22, basis * 0.50) : min(16.5, basis * 0.39)
+    drawFittedCenteredLabel(
+      k.label,
+      in: r.insetBy(dx: 2, dy: 2),
+      baseSize: basePt,
+      maxWidth: max(10, r.width - 4),
+      maxHeight: max(10, r.height - 4),
+      color: fg,
+      strong: k.special,
+      in: ctx
+    )
+  }
+
+  private func drawSpaceWithPrediction(
+    in ctx: CGContext,
+    key k: Key,
+    pred: SpacePrediction,
+    bare: Bool,
+    pressed: Bool,
+    keyBg: UIColor
+  ) {
+    let r = k.bounds
+    let padX: CGFloat = settings.keycap == .circle ? min(8, r.height * 0.22) : 4.5
+    let padY = max(3, r.height * 0.13)
+    let availW = max(24, r.width - 2 * padX)
+    let pillH = max(18, r.height - 2 * padY)
+    let arrowSlot: CGFloat = 10.5
+    let pillPadX: CGFloat = 6.5
+
+    let baseSize = min(12.5, pillH * 0.52)
+    let textW = min(max(16, availW - arrowSlot - 2 * pillPadX), measureVisualWidth(pred.display, size: baseSize, strong: false))
+    let pillW = min(availW, textW + arrowSlot + 2 * pillPadX)
+    let brandGap: CGFloat = 4
+    let showBrand = (availW - pillW - brandGap) >= 36 && !k.label.isEmpty
+
+    let pillRight = r.maxX - padX
+    var pillLeft = showBrand ? (pillRight - pillW) : (r.midX - pillW * 0.5)
+    if showBrand {
+      pillLeft = max(r.minX + padX + 36 + brandGap, pillLeft)
+    }
+    spacePillRect = CGRect(x: pillLeft, y: r.minY + padY, width: pillRight - pillLeft, height: pillH)
+    let pillR = settings.keycap == .circle ? pillH * 0.5 : min(6, pillH * 0.5)
+
+    let pillBg: UIColor
+    let pillFg: UIColor
+    let arrowFg: UIColor
+    if touchMode == .spaceFlick {
+      pillBg = palette.accentBg
+      pillFg = palette.accentInk
+      arrowFg = palette.accentInk
+    } else {
+      let baseSurface = bare && !pressed ? palette.tray : keyBg
+      pillBg =
+        bare && !pressed
+        ? KeyboardSettings.blend(palette.tray, palette.trayInk, t: 0.12)
+        : KeyboardSettings.blend(baseSurface, palette.accentBg, t: isDarkMode ? 0.22 : 0.14)
+      pillFg = bare && !pressed ? palette.trayInk : palette.ink
+      arrowFg = KeyboardSettings.blend(pillFg, palette.accentBg, t: 0.55)
+    }
+
+    if showBrand {
+      let brandR = CGRect(x: r.minX + padX, y: r.minY, width: max(10, pillLeft - brandGap - (r.minX + padX)), height: r.height)
+      drawFittedCenteredLabel(
+        k.label, in: brandR, baseSize: 11, maxWidth: brandR.width, maxHeight: r.height - 6,
+        color: bare && !pressed ? palette.trayMutedInk : palette.mutedInk, strong: false, in: ctx)
+    }
+
+    ctx.setFillColor(pillBg.cgColor)
+    ctx.addPath(UIBezierPath(roundedRect: spacePillRect, cornerRadius: pillR).cgPath)
+    ctx.fillPath()
+
+    KeyIconPainter.drawUpArrow(
+      in: ctx,
+      center: CGPoint(x: spacePillRect.minX + pillPadX + arrowSlot * 0.45, y: spacePillRect.midY),
+      size: 4.0,
+      color: arrowFg
+    )
+    let labelR = CGRect(
+      x: spacePillRect.minX + pillPadX + arrowSlot,
+      y: spacePillRect.minY,
+      width: max(8, spacePillRect.width - 2 * pillPadX - arrowSlot),
+      height: spacePillRect.height
+    )
+    drawFittedCenteredLabel(
+      pred.display, in: labelR, baseSize: baseSize,
+      maxWidth: labelR.width, maxHeight: labelR.height - 4,
+      color: pillFg, strong: touchMode == .spaceFlick, in: ctx)
+  }
+
+  private func drawKeyShadow(
+    in ctx: CGContext, rect r: CGRect, radius: CGFloat, ovalCap: Bool, alphaScale: CGFloat
+  ) {
+    let depth = settings.shadowDepth
+    guard depth != .off, alphaScale > 0.01 else { return }
+    let dir = max(0, min(ShadowDirection.count - 1, settings.shadowDir))
+    let dxUnit = CGFloat(ShadowDirection.dx[dir])
+    let dyUnit = CGFloat(ShadowDirection.dy[dir])
+
+    if depth == .subtle {
+      let shR = r.offsetBy(dx: dxUnit * 1.0, dy: dyUnit * 1.0)
+      let col = alphaScale < 0.999 ? palette.keyShadow.withAlphaComponent(alphaScale) : palette.keyShadow
+      ctx.setFillColor(col.cgColor)
+      drawCapShape(in: ctx, rect: shR, radius: radius, ovalCap: ovalCap)
+      return
+    }
+    let deep = depth == .deep
+    let layers = deep ? 3 : 2
+    let maxOff: CGFloat = deep ? 3.6 : 2.2
+    let alphas: [CGFloat] = deep ? [0.22, 0.42, 0.72] : [0.34, 0.72]
+    for i in 0..<layers {
+      let frac = CGFloat(layers - i) / CGFloat(layers)
+      let ox = dxUnit * maxOff * frac
+      let oy = dyUnit * maxOff * frac
+      let spread = CGFloat(layers - 1 - i) * 0.65
+      let shR = r.insetBy(dx: -spread, dy: -spread).offsetBy(dx: ox, dy: oy)
+      ctx.setFillColor(palette.keyShadow.withAlphaComponent(alphas[i] * alphaScale).cgColor)
+      drawCapShape(in: ctx, rect: shR, radius: radius + spread * 0.5, ovalCap: ovalCap)
+    }
+  }
+
+  private func drawCapShape(in ctx: CGContext, rect: CGRect, radius: CGFloat, ovalCap: Bool) {
+    if ovalCap {
+      ctx.fillEllipse(in: rect)
+    } else {
+      ctx.addPath(UIBezierPath(roundedRect: rect, cornerRadius: min(radius, min(rect.width, rect.height) * 0.5)).cgPath)
+      ctx.fillPath()
     }
   }
 
   private func drawGlideTrail(in ctx: CGContext) {
+    let n = glidePxPts.count
+    guard n >= 2 else { return }
+    let tailStart = max(0, n - 24)
     ctx.saveGState()
     ctx.setLineCap(.round)
     ctx.setLineJoin(.round)
-    let start = max(1, glidePxPts.count - 36)
-    let span = max(1, glidePxPts.count - start)
-    for i in start..<glidePxPts.count {
-      let frac = CGFloat(i - start + 1) / CGFloat(span)
-      palette.accentBg.withAlphaComponent(0.18 + 0.72 * frac).setStroke()
-      ctx.setLineWidth(2.2 + 4.8 * frac)
+    for i in (tailStart + 1)..<n {
+      let frac = CGFloat(i - tailStart) / CGFloat(max(1, n - 1 - tailStart))
+      ctx.setStrokeColor(palette.accentBg.withAlphaComponent(0.18 + 0.62 * frac).cgColor)
+      ctx.setLineWidth(2.0 + 4.5 * frac)
       ctx.beginPath()
       ctx.move(to: glidePxPts[i - 1])
       ctx.addLine(to: glidePxPts[i])
@@ -1626,409 +3838,553 @@ final class KeyboardView: UIView {
     ctx.restoreGState()
   }
 
-  /// A small badge centered on `anchorX`, kept inside the keyboard's left and right edges.
-  private func drawFloatingBadge(text: String, anchorX: CGFloat, topY: CGFloat, in ctx: CGContext) {
-    let attr = settings.attributedLabel(text, size: 18, color: palette.accentInk, strong: true)
-    let size = attr.size()
-    let w = min(bounds.width - 24, max(44, size.width + 24))
+  private func drawKeyPreviewBadge(_ k: Key, in ctx: CGContext) {
+    guard !k.label.isEmpty else { return }
+    let w = max(40, k.bounds.width * 1.18)
+    let h = max(44, k.bounds.height * 1.05)
+    let left = max(sidePad + 2, min(bounds.width - sidePad - 2 - w, k.bounds.midX - w * 0.5))
+    let top = max(keysTop + 2, k.bounds.minY - h - 6)
+    let r = CGRect(x: left, y: top, width: w, height: h)
+
+    ctx.setFillColor(palette.popupBg.cgColor)
+    ctx.addPath(UIBezierPath(roundedRect: r, cornerRadius: 8).cgPath)
+    ctx.fillPath()
+    ctx.setStrokeColor(palette.popupBorder.cgColor)
+    ctx.setLineWidth(1.0)
+    ctx.addPath(UIBezierPath(roundedRect: r, cornerRadius: 8).cgPath)
+    ctx.strokePath()
+
+    drawFittedCenteredLabel(
+      k.label, in: r, baseSize: 22, maxWidth: r.width - 6, maxHeight: r.height - 6,
+      color: palette.ink, strong: true, in: ctx)
+  }
+
+  private func drawInlinePopup(in ctx: CGContext) {
+    ctx.setFillColor(palette.popupBg.cgColor)
+    ctx.addPath(UIBezierPath(roundedRect: popupRect, cornerRadius: 9).cgPath)
+    ctx.fillPath()
+    ctx.setStrokeColor(palette.popupBorder.cgColor)
+    ctx.setLineWidth(1.0)
+    ctx.addPath(UIBezierPath(roundedRect: popupRect, cornerRadius: 9).cgPath)
+    ctx.strokePath()
+
+    for (i, cell) in popupCellRects.enumerated() where i < popupAlts.count {
+      let sel = i == popupSelectedIndex
+      if sel {
+        ctx.setFillColor(palette.popupSelect.cgColor)
+        ctx.addPath(UIBezierPath(roundedRect: cell.insetBy(dx: 1, dy: 1), cornerRadius: 6).cgPath)
+        ctx.fillPath()
+      }
+      drawFittedCenteredLabel(
+        popupAlts[i].label, in: cell, baseSize: 17, maxWidth: cell.width - 4, maxHeight: cell.height - 4,
+        color: sel ? palette.accentInk : palette.ink, strong: sel, in: ctx)
+    }
+  }
+
+  private func drawPendingForgetPill(in ctx: CGContext) {
+    guard let word = pendingForgetWord else { return }
+    let hasTune = pendingTuneCandidate != nil || pendingSpaceTunePred != nil
     let h: CGFloat = 34
-    let left = max(8, min(bounds.width - w - 8, anchorX - w / 2))
-    let box = CGRect(x: left, y: topY, width: w, height: h)
-    let path = UIBezierPath(roundedRect: box, cornerRadius: 8)
-    palette.accentBg.setFill()
-    path.fill()
-    let drawRect = CGRect(
-      x: box.minX + (box.width - size.width) / 2,
-      y: box.minY + (box.height - size.height) / 2,
-      width: size.width,
-      height: size.height
-    )
-    attr.draw(in: drawRect)
+    let pad: CGFloat = 6
+    let btnW: CGFloat = 62
+    let cancelW: CGFloat = 30
+    let tuneW: CGFloat = hasTune ? 54 : 0
+    let wordW = min(140, max(50, measureVisualWidth(word, size: 13.5, strong: true) + 14))
+    let totalW = min(bounds.width - 12, wordW + tuneW + btnW + cancelW + pad * 4)
+    let left = (bounds.width - totalW) * 0.5
+    let top = keysTop + 2
+    let pillR = CGRect(x: left, y: top, width: totalW, height: h)
+
+    ctx.setFillColor(palette.popupBg.cgColor)
+    ctx.addPath(UIBezierPath(roundedRect: pillR, cornerRadius: 10).cgPath)
+    ctx.fillPath()
+    ctx.setStrokeColor(palette.popupBorder.cgColor)
+    ctx.setLineWidth(1.0)
+    ctx.addPath(UIBezierPath(roundedRect: pillR, cornerRadius: 10).cgPath)
+    ctx.strokePath()
+
+    var x = pillR.minX + pad
+    let labelR = CGRect(x: x, y: top, width: max(20, pillR.maxX - pad - cancelW - btnW - tuneW - pad * 2 - x), height: h)
+    drawFittedCenteredLabel(
+      word, in: labelR, baseSize: 13.5, maxWidth: labelR.width, maxHeight: h - 6,
+      color: palette.ink, strong: true, in: ctx)
+    x = labelR.maxX + pad
+
+    if hasTune {
+      forgetTuneRect = CGRect(x: x, y: top + 3, width: tuneW, height: h - 6)
+      ctx.setFillColor(palette.specialBg.cgColor)
+      ctx.addPath(UIBezierPath(roundedRect: forgetTuneRect, cornerRadius: 7).cgPath)
+      ctx.fillPath()
+      drawFittedCenteredLabel(
+        "Tune", in: forgetTuneRect, baseSize: 12, maxWidth: tuneW - 4, maxHeight: h - 8,
+        color: palette.ink, strong: true, in: ctx)
+      x = forgetTuneRect.maxX + 4
+    } else {
+      forgetTuneRect = .zero
+    }
+
+    forgetConfirmRect = CGRect(x: x, y: top + 3, width: btnW, height: h - 6)
+    ctx.setFillColor(palette.accentBg.cgColor)
+    ctx.addPath(UIBezierPath(roundedRect: forgetConfirmRect, cornerRadius: 7).cgPath)
+    ctx.fillPath()
+    drawFittedCenteredLabel(
+      "Forget", in: forgetConfirmRect, baseSize: 12, maxWidth: btnW - 4, maxHeight: h - 8,
+      color: palette.accentInk, strong: true, in: ctx)
+
+    forgetCancelRect = CGRect(x: forgetConfirmRect.maxX + 4, y: top + 3, width: cancelW, height: h - 6)
+    KeyIconPainter.drawClose(
+      in: ctx, box: forgetCancelRect, glyphBasis: 28, iconScale: 1.0, color: palette.mutedInk)
   }
 
-  private func blendColor(_ a: UIColor, _ b: UIColor, t: CGFloat) -> UIColor {
-    var r1: CGFloat = 0, g1: CGFloat = 0, b1: CGFloat = 0, a1: CGFloat = 0
-    var r2: CGFloat = 0, g2: CGFloat = 0, b2: CGFloat = 0, a2: CGFloat = 0
-    a.getRed(&r1, green: &g1, blue: &b1, alpha: &a1)
-    b.getRed(&r2, green: &g2, blue: &b2, alpha: &a2)
-    let c = max(0, min(1, t))
-    return UIColor(
-      red: r1 + (r2 - r1) * c,
-      green: g1 + (g2 - g1) * c,
-      blue: b1 + (b2 - b1) * c,
-      alpha: a1 + (a2 - a1) * c
-    )
+  private func returnActionLabel() -> String? {
+    switch returnKeyType {
+    case .search, .google, .yahoo: return "Search"
+    case .send: return "Send"
+    case .go: return "Go"
+    case .next: return "Next"
+    case .done: return "Done"
+    case .join: return "Join"
+    case .route: return "Route"
+    case .continue: return "Continue"
+    default: return nil
+    }
   }
 
-  private func pickerFill(shade: Float) -> UIColor {
-    let s = CGFloat(max(0, min(1, shade)))
-    return s <= 0.5
-      ? blendColor(palette.pickerNear, palette.pickerMid, t: s * 2)
-      : blendColor(palette.pickerMid, palette.pickerFar, t: (s - 0.5) * 2)
+  func keyCapAlpha() -> CGFloat {
+    let pct = max(KeyboardSettings.keyOpacityMin, min(KeyboardSettings.keyOpacityMax, settings.keyOpacity))
+    return CGFloat(pct) / 100.0
   }
 
-  /// Minimum height-to-width ratio kept by portrait rectangular letter keys when shrunk.
-  private static let rectMinAspect: CGFloat = 1.45
+  func iconFontScale(strong: Bool) -> CGFloat {
+    min(1.45, max(0.85, settings.latinUserFontScale * (strong ? 1.0 : 0.96)))
+  }
 
-  /// The drawn keycap of a key. Round and square caps stay as wide as they are tall and never
-  /// wider than a letter slot; rectangular caps keep a tall Gboard-like portrait proportion even
-  /// when the user lowers the key height slider; wider keys match the side margin.
-  private func capRect(for key: Key, shape: KeyboardSettings.Keycap) -> CGRect {
-    let b = key.bounds
-    if shape == .rect {
-      let tile = key.pickerShade >= 0 || key.code == .pickerClose || key.code == .glideJoinToggle
-      let capMaxW = CGFloat(geo.capMaxW)
-      if !tile && capMaxW <= CGFloat(geo.square) * 1.15 {
-        let targetW = min(capMaxW, b.height / Self.rectMinAspect)
-        if targetW < capMaxW - 0.01 {
-          if key.weight <= 1.05 {
-            let w = min(targetW, b.width)
-            return CGRect(x: b.midX - w / 2, y: b.minY, width: w, height: b.height)
-          }
-          let margin = max(0, (capMaxW - targetW) / 2)
-          let halfW = max(targetW / 2, b.width / 2 - margin)
-          return CGRect(x: b.midX - halfW, y: b.minY, width: halfW * 2, height: b.height)
+  // MARK: - Mixed-Script CoreText Typography (`v1.65.10` `hasLatinScript` Gating)
+
+  static func scriptOf(_ c: UInt16) -> RunScript {
+    if c == 0x0964 || c == 0x0965 { return .danda }
+    if (c >= 0x0D00 && c <= 0x0D7F) || c == 0x200C || c == 0x200D { return .malayalam }
+    if c >= 0x0370 && c <= 0x03FF { return .greek }
+    if (c >= 0x2190 && c <= 0x21FF) || (c >= 0x25A0 && c <= 0x25FF && c != 0x25CC) {
+      return .greek
+    }
+    if (c >= 0x0100 && c <= 0x024F) || (c >= 0x1E00 && c <= 0x1EFF) || (c >= 0x2200 && c <= 0x22FF) {
+      return .latinExt
+    }
+    if c == 0x0020 || c == 0x00A0 || c == 0x25CC || c == 0x2026 || c == 0x002E || c == 0x002B {
+      return .neutral
+    }
+    return .latin
+  }
+
+  /// Returns the single script of `text`, or `nil` when multiple scripts are mixed.
+  static func scriptOfText(_ text: String) -> RunScript? {
+    var found: RunScript = .neutral
+    for c in text.utf16 {
+      let sc = scriptOf(c)
+      if sc == .neutral { continue }
+      if found == .neutral {
+        found = sc
+      } else if found != sc {
+        return nil
+      }
+    }
+    return found == .neutral ? .latin : found
+  }
+
+  static func hasLatinScript(_ text: String) -> Bool {
+    for c in text.utf16 {
+      let sc = scriptOf(c)
+      if sc == .latin || sc == .latinExt { return true }
+    }
+    return false
+  }
+
+  static func runEnd(_ units: [UInt16], start: Int) -> Int {
+    var run: RunScript = .neutral
+    var i = start
+    while i < units.count {
+      let sc = scriptOf(units[i])
+      if sc != .neutral {
+        if run == .neutral {
+          run = sc
+        } else if sc != run {
+          break
         }
       }
-      return b
+      i += 1
     }
-    guard shape == .circle || shape == .square else { return b }
-    let capMaxW = CGFloat(geo.capMaxW)
-    let d = min(b.height, capMaxW)
-    if key.weight <= 1.05 {
-      let side = min(d, b.width)
-      return CGRect(x: b.midX - side / 2, y: b.midY - side / 2, width: side, height: side)
-    }
-    let margin = max(0, (capMaxW - d) / 2)
-    let halfW = max(d / 2, b.width / 2 - margin)
-    return CGRect(x: b.midX - halfW, y: b.midY - d / 2, width: halfW * 2, height: d)
+    return max(start + 1, i)
   }
 
-  private func drawKey(_ key: Key, in ctx: CGContext) {
-    if key.code == .spacer { return }
-    let pressed = (key === activeKey)
-    // Pages whose key colors carry meaning (the shaded pickers) always keep a keycap.
-    let shaded = key.pickerShade >= 0 || key.code == .pickerClose || key.code == .glideJoinToggle
-    let shape = settings.keycap
-    let bare = shape == .bare && !shaded
-    let r = capRect(for: key, shape: shape)
-    let radius = shape == .circle ? r.height / 2 : keyRadius
-
-    let bg: UIColor
-    if pressed {
-      bg = palette.keyPressed
-    } else if key.code == .enter {
-      bg = palette.actionBg
-    } else if key.code == .shift && shiftState != .off {
-      bg = palette.accentBg
-    } else if key.code == .pickerClose {
-      bg = palette.pickerCloseBg
-    } else if (key.code == .pickerAlt || key.code == .glideWord) && key.pickerShade >= 0 {
-      bg = pickerFill(shade: key.pickerShade)
-    } else if key.special {
-      bg = palette.specialBg
-    } else {
-      bg = palette.keyBg
+  static func runScript(_ units: [UInt16], start: Int, end: Int) -> RunScript {
+    for i in start..<end {
+      let sc = scriptOf(units[i])
+      if sc != .neutral { return sc }
     }
+    return .latin
+  }
 
-    let marked = pressed || key.code == .enter || (key.code == .shift && shiftState != .off)
-    let fg = (bare && !marked) ? palette.trayInk : palette.ink
-    if bare {
-      // No keycaps: only a pressed key, the action key and an active Shift show a shape.
-      if marked {
-        bg.setFill()
-        UIBezierPath(roundedRect: r, cornerRadius: keyRadius).fill()
-      } else if key.code == .space {
-        // The space bar still needs to be findable: a thin rule marks where it is.
-        palette.keyShadow.setFill()
-        ctx.fill(CGRect(x: r.minX + 10, y: r.maxY - 7, width: max(0, r.width - 20), height: 1.5))
+  private func keyRunAttributes(
+    script: RunScript,
+    baseSize: CGFloat,
+    color: UIColor,
+    strong: Bool,
+    matchLatinScale: Bool
+  ) -> [NSAttributedString.Key: Any] {
+    let ctColorKey = NSAttributedString.Key(kCTForegroundColorAttributeName as String)
+    switch script {
+    case .danda:
+      let opt = CGFloat(MlFontSpec.opticalScale(font: KeyboardSettings.MlFont.notoSans.rawValue, heavy: settings.bold || strong))
+      let font = KeyboardSettings.mlUIFont(
+        font: .notoSans, size: max(1, baseSize * opt * settings.mlUserFontScale), heavy: settings.bold || strong)
+      return [.font: font, .foregroundColor: color, ctColorKey: color.cgColor]
+
+    case .malayalam:
+      let userScale = matchLatinScale ? settings.latinUserFontScale : settings.mlUserFontScale
+      let font = settings.mlUIFont(
+        size: max(1, baseSize * settings.mlFontScale(strong: strong) * userScale), strong: strong)
+      var attrs: [NSAttributedString.Key: Any] = [
+        .font: font, .foregroundColor: color, ctColorKey: color.cgColor,
+      ]
+      if settings.mlNeedsFakeBold(strong: strong) {
+        attrs[.strokeColor] = color.cgColor
+        attrs[.strokeWidth] = -3.0
       }
-    } else {
-      palette.keyShadow.setFill()
-      UIBezierPath(roundedRect: r.offsetBy(dx: 0, dy: 1), cornerRadius: radius).fill()
-      bg.setFill()
-      UIBezierPath(roundedRect: r, cornerRadius: radius).fill()
-    }
+      return attrs
 
-    switch key.code {
-    case .shift:
-      drawShiftIcon(in: r, ctx: ctx, color: shiftState != .off ? palette.accentInk : fg)
-    case .backspace:
-      drawBackspaceIcon(in: r, ctx: ctx, color: fg)
-    case .globe where showGlobeKey:
-      drawGlobeIcon(in: r, ctx: ctx, color: fg)
-    case .pickerClose:
-      drawCloseIcon(in: r, ctx: ctx, color: palette.pickerCloseInk)
-    case .glideJoinToggle:
-      // The key shows what a tap switches to, not what is listed now.
-      drawJoinToggleIcon(in: r, ctx: ctx, color: fg, toJoin: !glideAttachMode)
-    default:
-      drawLabel(for: key, in: r, ctx: ctx, bare: bare, pressed: pressed, fg: fg, bg: bg)
+    case .greek:
+      // v1.65.10: Malayalam labels carrying geometric `▸` keep Malayalam scale (`!matchLatinScale`).
+      let scale = matchLatinScale ? settings.latinUserFontScale : (settings.mlUserFontScale * 0.85)
+      let font = UIFont.systemFont(
+        ofSize: max(1, baseSize * scale), weight: (settings.bold || strong) ? .bold : .regular)
+      return [.font: font, .foregroundColor: color, ctColorKey: color.cgColor]
+
+    case .latinExt where settings.latinFont == .notoSans:
+      let font = UIFont.systemFont(
+        ofSize: max(1, baseSize * settings.latinUserFontScale), weight: (settings.bold || strong) ? .bold : .regular)
+      return [.font: font, .foregroundColor: color, ctColorKey: color.cgColor]
+
+    case .latin, .latinExt, .neutral:
+      let font = settings.latinUIFont(
+        size: max(1, baseSize * settings.latinKeyFontScale(strong: strong)), strong: strong)
+      return [.font: font, .foregroundColor: color, ctColorKey: color.cgColor]
     }
   }
 
-  private func drawLabel(
-    for key: Key, in rect: CGRect, ctx: CGContext, bare: Bool, pressed: Bool, fg: UIColor,
-    bg: UIColor
+  private func buildKeyAttributedString(
+    _ text: String, baseSize: CGFloat, color: UIColor, strong: Bool
+  ) -> NSAttributedString {
+    if let single = Self.scriptOfText(text) {
+      let attrs = keyRunAttributes(
+        script: single, baseSize: baseSize, color: color, strong: strong, matchLatinScale: false)
+      return NSAttributedString(string: text, attributes: attrs)
+    }
+    let matchLatin = Self.hasLatinScript(text)
+    let out = NSMutableAttributedString()
+    let units = Array(text.utf16)
+    var start = 0
+    while start < units.count {
+      let end = Self.runEnd(units, start: start)
+      let sub = String(decoding: units[start..<end], as: UTF16.self)
+      let rScript = Self.runScript(units, start: start, end: end)
+      let attrs = keyRunAttributes(
+        script: rScript, baseSize: baseSize, color: color, strong: strong, matchLatinScale: matchLatin)
+      out.append(NSAttributedString(string: sub, attributes: attrs))
+      start = end
+    }
+    return out
+  }
+
+  func measureVisualWidth(_ text: String, size: CGFloat, strong: Bool) -> CGFloat {
+    guard !text.isEmpty else { return 0 }
+    let attr = buildKeyAttributedString(text, baseSize: size, color: .black, strong: strong)
+    let line = CTLineCreateWithAttributedString(attr)
+    let adv = CGFloat(CTLineGetTypographicBounds(line, nil, nil, nil))
+    let img = CTLineGetBoundsWithOptions(line, .useGlyphPathBounds)
+    if text.utf16.count > 1 && text.utf16.first == 0x00A0 && !img.isEmpty {
+      return img.width
+    }
+    return max(adv, img.isEmpty ? 0 : img.width)
+  }
+
+  func drawFittedCenteredLabel(
+    _ text: String,
+    in rect: CGRect,
+    baseSize: CGFloat,
+    maxWidth: CGFloat,
+    maxHeight: CGFloat,
+    color: UIColor,
+    strong: Bool,
+    in ctx: CGContext
   ) {
-    let text = key.label
-    guard !text.isEmpty else { return }
+    guard !text.isEmpty, rect.width > 1, rect.height > 1 else { return }
+    let minSz: CGFloat = 6.5
+    var sz = max(minSz, baseSize)
+    var attr = buildKeyAttributedString(text, baseSize: sz, color: color, strong: strong)
+    var line = CTLineCreateWithAttributedString(attr)
+    var img = CTLineGetBoundsWithOptions(line, .useGlyphPathBounds)
+    var adv = CGFloat(CTLineGetTypographicBounds(line, nil, nil, nil))
+    var curW = max(adv, img.isEmpty ? 0 : img.width)
+    var curH = img.isEmpty ? sz : img.height
 
-    let color: UIColor
-    if key.code == .enter {
-      color = pressed ? palette.ink : palette.actionInk
-    } else if key.code == .space {
-      color = (bare && !pressed) ? blendColor(palette.trayInk, palette.tray, t: 0.42) : palette.mutedInk
-    } else if (key.code == .pickerAlt || key.code == .glideWord) && key.pickerShade >= 0 {
-      color = blendColor(palette.pickerInkNear, palette.pickerInkFar, t: CGFloat(key.pickerShade))
-    } else {
-      color = fg
+    for _ in 0..<4 {
+      guard sz > minSz, (curW > maxWidth && curW > 0) || (curH > maxHeight && curH > 0) else { break }
+      let sx = curW > maxWidth ? (maxWidth / curW) : 1.0
+      let sy = curH > maxHeight ? (maxHeight / curH) : 1.0
+      sz = max(minSz, sz * min(sx, sy) * 0.96)
+      attr = buildKeyAttributedString(text, baseSize: sz, color: color, strong: strong)
+      line = CTLineCreateWithAttributedString(attr)
+      img = CTLineGetBoundsWithOptions(line, .useGlyphPathBounds)
+      adv = CGFloat(CTLineGetTypographicBounds(line, nil, nil, nil))
+      curW = max(adv, img.isEmpty ? 0 : img.width)
+      curH = img.isEmpty ? sz : img.height
     }
 
-    let glyphBasis = CGFloat(geo.glyphBasis)
-    let textScale = min(1, glyphBasis / max(1, CGFloat(geo.square)))
-    var fontSize: CGFloat = (key.weight < 0.7 ? 16 : 19) * textScale
-    var strong = false
-    if key.code == .space {
-      fontSize = 13.5 * textScale
-    } else if key.code == .enter {
-      fontSize = (text.count > 1 ? 13 : 19) * textScale
-      strong = true
-    } else if key.code == .pageSym1 || key.code == .pageSym2 || key.code == .pageSym3
-      || key.code == .pageSym4 || key.code == .pageAlpha || key.code == .globe {
-      fontSize = (text.count >= 4 ? 11.5 : 13.5) * textScale
-      strong = true
-    } else if key.code == .glideWord {
-      fontSize = min(16.0, glyphBasis * 0.45)
-    } else if key.code == .pickerAlt {
-      fontSize = (text.count >= 3 ? 14 : 16.5) * textScale
-    } else if key.code == .direct {
-      fontSize = 16.5 * textScale
-    }
-    if let corner = key.corner {
-      drawLabelWithCorner(
-        text, corner: corner, in: rect, size: fontSize, color: color, capColor: bg, ctx: ctx)
-      return
-    }
-    drawText(text, in: rect, size: fontSize, color: color, strong: strong, ctx: ctx)
+    let drawX: CGFloat =
+      !img.isEmpty
+      ? (rect.midX - img.midX)
+      : (rect.midX - adv * 0.5)
+    let baselineY: CGFloat =
+      !img.isEmpty
+      ? (rect.midY + img.midY)
+      : (rect.midY + sz * 0.34)
+
+    ctx.saveGState()
+    ctx.textMatrix = CGAffineTransform(scaleX: 1, y: -1)
+    ctx.textPosition = CGPoint(x: drawX, y: baselineY)
+    CTLineDraw(line, ctx)
+    ctx.restoreGState()
   }
 
-  /// The q key: q with the sign it types (്) small at its upper right, or the sign alone on a
-  /// cap too small for both.
-  private func drawLabelWithCorner(
-    _ text: String, corner: String, in rect: CGRect, size: CGFloat, color: UIColor,
-    capColor: UIColor, ctx: CGContext
-  ) {
-    if min(rect.width, rect.height) < Self.qHintMinSide {
-      drawText(corner, in: rect, size: size, color: color, strong: false, ctx: ctx)
-      return
-    }
-    // Both are placed from the size of the letter, so the pair looks the same on every shape
-    // of cap: the letter a little left of the middle, the sign up beside its shoulder.
-    drawText(
-      text, in: rect.offsetBy(dx: -size * 0.1, dy: size * 0.03), size: size, color: color,
-      strong: false, ctx: ctx)
-    drawText(
-      corner, in: rect.offsetBy(dx: size * 0.42, dy: -size * 0.36), size: size * 0.8,
-      color: blendColor(color, capColor, t: 0.2), strong: false, ctx: ctx)
-  }
+  // MARK: - HintPainter Lookup Bridge
 
-  /// Draws `text` centered in `rect` in the chosen fonts, shrinking it to fit the width.
-  private func drawText(
-    _ text: String, in rect: CGRect, size fontSize: CGFloat, color: UIColor, strong: Bool,
-    ctx: CGContext
-  ) {
-    let maxW = rect.width - 4
-    // Optically center NBSP-prefixed combining marks using tight ink bounds so invisible NBSP
-    // advance width never shifts signs off-center or shrinks them unnecessarily.
-    if text.unicodeScalars.first?.value == 0x00A0 && text.unicodeScalars.count > 1 {
-      func makeLine(_ size: CGFloat) -> CTLine {
-        CTLineCreateWithAttributedString(
-          settings.attributedLabel(text, size: size, color: color, strong: strong, forCoreText: true))
+  private func buildHintLayoutLookup() -> HintLayoutLookup {
+    var spaceR: CGRect = .zero
+    var bkspR: CGRect = .zero
+    var enterR: CGRect = .zero
+    var symR: CGRect = .zero
+    var commaR: CGRect = .zero
+    for row in rows {
+      for k in row {
+        switch k.code {
+        case .space: spaceR = k.bounds
+        case .backspace: bkspR = k.bounds
+        case .enter: enterR = k.bounds
+        case .pageSym1, .pageAlpha: symR = k.bounds
+        case .text where k.value == ",": commaR = k.bounds
+        default: break
+        }
       }
-      ctx.saveGState()
-      ctx.translateBy(x: rect.midX, y: rect.midY)
-      ctx.scaleBy(x: 1, y: -1)
-      ctx.textMatrix = .identity
-      ctx.textPosition = .zero
-      var line = makeLine(fontSize)
-      var imgBounds = CTLineGetImageBounds(line, ctx)
-      if imgBounds.width > maxW && maxW > 6 {
-        let scale = max(0.65, maxW / imgBounds.width)
-        line = makeLine(fontSize * scale)
-        imgBounds = CTLineGetImageBounds(line, ctx)
-      }
-      if !imgBounds.isEmpty {
-        ctx.textPosition = CGPoint(x: -imgBounds.midX, y: -imgBounds.midY)
-        CTLineDraw(line, ctx)
-        ctx.restoreGState()
-        return
-      }
-      ctx.restoreGState()
     }
-
-    var attr = settings.attributedLabel(text, size: fontSize, color: color, strong: strong)
-    var size = attr.size()
-    if size.width > maxW && maxW > 6 {
-      let scale = max(0.65, maxW / size.width)
-      attr = settings.attributedLabel(text, size: fontSize * scale, color: color, strong: strong)
-      size = attr.size()
-    }
-    let drawRect = CGRect(
-      x: rect.minX + (rect.width - size.width) / 2,
-      y: rect.minY + (rect.height - size.height) / 2,
-      width: size.width,
-      height: size.height
+    let barRect: CGRect =
+      showsSuggestionBar()
+      ? CGRect(x: 0, y: keysTop, width: bounds.width, height: Self.suggestionBarHeightPt)
+      : .zero
+    let effBg = BackgroundRenderer.effectiveBackgroundColor(settings: settings, dark: isDarkMode, palette: palette)
+    let effInk = KeyboardSettings.contrastInk(for: effBg)
+    return HintLayoutLookup(
+      bounds: bounds,
+      keysTop: keysTop + suggestionBarHeight(),
+      sidePad: sidePad,
+      bottomPad: bottomPad,
+      keyRadius: keyRadius,
+      keycap: settings.keycap.rawValue,
+      keyOpacity: settings.keyOpacity,
+      suggestBarRect: barRect,
+      spaceRect: spaceR,
+      backspaceRect: bkspR,
+      enterRect: enterR,
+      symRect: symR,
+      commaRect: commaR,
+      isDarkMode: isDarkMode,
+      palette: HintPalette(keyboardPalette: palette.raw),
+      bgEffectiveColor: effBg,
+      bgEffectiveInk: effInk,
+      keyFrameForName: { [weak self] name in
+        guard let self else { return nil }
+        for row in self.rows {
+          for k in row {
+            if k.pickerKey == name || k.value == name || k.label == name {
+              return k.bounds
+            }
+          }
+        }
+        return nil
+      },
+      labelFont: { [weak self] size, strong in
+        self?.settings.latinUIFont(size: size, strong: strong) ?? UIFont.systemFont(ofSize: size)
+      },
+      mlFont: { [weak self] size, strong in
+        self?.settings.mlUIFont(size: size, strong: strong) ?? UIFont.systemFont(ofSize: size)
+      },
+      mlNeedsFakeBold: { [weak self] strong in
+        self?.settings.mlNeedsFakeBold(strong: strong) ?? false
+      },
+      externalHandwritingAvailable: false
     )
-    attr.draw(in: drawRect)
   }
 
-  private func drawShiftIcon(in r: CGRect, ctx: CGContext, color: UIColor) {
-    let cx = r.midX
-    let cy = r.midY
-    let s = min(8.0, CGFloat(geo.glyphBasis) * 0.22)
-    ctx.saveGState()
-    color.setStroke()
-    color.setFill()
-    ctx.setLineWidth(1.8)
-    ctx.setLineCap(.round)
-    ctx.setLineJoin(.round)
-    ctx.beginPath()
-    ctx.move(to: CGPoint(x: cx, y: cy - s))
-    ctx.addLine(to: CGPoint(x: cx + s, y: cy + 1))
-    ctx.addLine(to: CGPoint(x: cx + s * 0.42, y: cy + 1))
-    ctx.addLine(to: CGPoint(x: cx + s * 0.42, y: cy + s * 0.85))
-    ctx.addLine(to: CGPoint(x: cx - s * 0.42, y: cy + s * 0.85))
-    ctx.addLine(to: CGPoint(x: cx - s * 0.42, y: cy + 1))
-    ctx.addLine(to: CGPoint(x: cx - s, y: cy + 1))
-    ctx.closePath()
-    if shiftState == .caps {
-      ctx.fillPath()
-      ctx.fill(CGRect(x: cx - s * 0.6, y: cy + s + 1.5, width: s * 1.2, height: 2))
-    } else {
-      ctx.strokePath()
+  // MARK: - VoiceOver Accessibility (`UIAccessibilityElement`)
+
+  override var isAccessibilityElement: Bool {
+    get { false }
+    set {}
+  }
+
+  override var accessibilityElements: [Any]? {
+    get {
+      if cachedAccessibilityElements.isEmpty {
+        rebuildAccessibilityElements()
+      }
+      return cachedAccessibilityElements
     }
-    ctx.restoreGState()
+    set {}
   }
 
-  private func drawBackspaceIcon(in r: CGRect, ctx: CGContext, color: UIColor) {
-    let cx = r.midX
-    let cy = r.midY
-    let w = min(10.0, CGFloat(geo.glyphBasis) * 0.27)
-    let h = w * 0.65
-    ctx.saveGState()
-    color.setStroke()
-    ctx.setLineWidth(1.7)
-    ctx.setLineCap(.round)
-    ctx.setLineJoin(.round)
-    ctx.beginPath()
-    ctx.move(to: CGPoint(x: cx - w, y: cy))
-    ctx.addLine(to: CGPoint(x: cx - w * 0.4, y: cy - h))
-    ctx.addLine(to: CGPoint(x: cx + w * 0.9, y: cy - h))
-    ctx.addLine(to: CGPoint(x: cx + w * 0.9, y: cy + h))
-    ctx.addLine(to: CGPoint(x: cx - w * 0.4, y: cy + h))
-    ctx.closePath()
-    ctx.strokePath()
-
-    ctx.beginPath()
-    ctx.move(to: CGPoint(x: cx - w * 0.05, y: cy - w * 0.28))
-    ctx.addLine(to: CGPoint(x: cx + w * 0.5, y: cy + w * 0.28))
-    ctx.move(to: CGPoint(x: cx + w * 0.5, y: cy - w * 0.28))
-    ctx.addLine(to: CGPoint(x: cx - w * 0.05, y: cy + w * 0.28))
-    ctx.strokePath()
-    ctx.restoreGState()
-  }
-
-  private func drawGlobeIcon(in r: CGRect, ctx: CGContext, color: UIColor) {
-    let cx = r.midX
-    let cy = r.midY
-    let rad = min(8.5, CGFloat(geo.glyphBasis) * 0.22)
-    ctx.saveGState()
-    color.setStroke()
-    ctx.setLineWidth(1.4)
-    ctx.strokeEllipse(in: CGRect(x: cx - rad, y: cy - rad, width: rad * 2, height: rad * 2))
-    ctx.strokeEllipse(in: CGRect(x: cx - rad * 0.48, y: cy - rad, width: rad * 0.96, height: rad * 2))
-    ctx.beginPath()
-    ctx.move(to: CGPoint(x: cx - rad, y: cy))
-    ctx.addLine(to: CGPoint(x: cx + rad, y: cy))
-    ctx.move(to: CGPoint(x: cx - rad * 0.82, y: cy - rad * 0.48))
-    ctx.addLine(to: CGPoint(x: cx + rad * 0.82, y: cy - rad * 0.48))
-    ctx.move(to: CGPoint(x: cx - rad * 0.82, y: cy + rad * 0.48))
-    ctx.addLine(to: CGPoint(x: cx + rad * 0.82, y: cy + rad * 0.48))
-    ctx.strokePath()
-    ctx.restoreGState()
-  }
-
-  private func drawCloseIcon(in r: CGRect, ctx: CGContext, color: UIColor) {
-    let cx = r.midX
-    let cy = r.midY
-    let s = min(5.5, CGFloat(geo.glyphBasis) * 0.18)
-    ctx.saveGState()
-    color.setStroke()
-    ctx.setLineWidth(2.0)
-    ctx.setLineCap(.round)
-    ctx.beginPath()
-    ctx.move(to: CGPoint(x: cx - s, y: cy - s))
-    ctx.addLine(to: CGPoint(x: cx + s, y: cy + s))
-    ctx.move(to: CGPoint(x: cx + s, y: cy - s))
-    ctx.addLine(to: CGPoint(x: cx - s, y: cy + s))
-    ctx.strokePath()
-    ctx.restoreGState()
-  }
-
-  /// The key beside × in the glide suggestions. `toJoin` draws a tie, for switching to words
-  /// that continue the text before the cursor; otherwise a space bar, for switching to words
-  /// that start afresh after a space.
-  private func drawJoinToggleIcon(in r: CGRect, ctx: CGContext, color: UIColor, toJoin: Bool) {
-    let cx = r.midX
-    let cy = r.midY
-    let s = min(8.5, CGFloat(geo.glyphBasis) * 0.24)
-    ctx.saveGState()
-    color.setStroke()
-    ctx.setLineWidth(2.0)
-    ctx.setLineCap(.round)
-    ctx.setLineJoin(.round)
-    ctx.beginPath()
-    if toJoin {
-      // Tie-arc (join without space): two short segments bridged by a smooth bottom curve.
-      ctx.move(to: CGPoint(x: cx - s * 1.05, y: cy - s * 0.15))
-      ctx.addLine(to: CGPoint(x: cx - s * 0.42, y: cy - s * 0.15))
-      ctx.addQuadCurve(
-        to: CGPoint(x: cx + s * 0.42, y: cy - s * 0.15),
-        control: CGPoint(x: cx, y: cy + s * 0.85)
-      )
-      ctx.addLine(to: CGPoint(x: cx + s * 1.05, y: cy - s * 0.15))
-    } else {
-      // Spacebar bracket icon (insert space before word).
-      ctx.move(to: CGPoint(x: cx - s, y: cy - s * 0.25))
-      ctx.addLine(to: CGPoint(x: cx - s, y: cy + s * 0.35))
-      ctx.addLine(to: CGPoint(x: cx + s, y: cy + s * 0.35))
-      ctx.addLine(to: CGPoint(x: cx + s, y: cy - s * 0.25))
+  func rebuildAccessibilityElements() {
+    var elems: [UIAccessibilityElement] = []
+    guard bounds.width > 1, bounds.height > 1 else {
+      cachedAccessibilityElements = elems
+      return
     }
-    ctx.strokePath()
-    ctx.restoreGState()
+
+    if writing.hwActive {
+      cachedAccessibilityElements = writing.accessibilityElements(in: self)
+      return
+    }
+
+    if showsSuggestionBar() {
+      let preds = barPredictions()
+      for (i, r) in barChipRects.enumerated() where i < preds.count {
+        let vis = r.offsetBy(dx: -barScrollX, dy: keysTop)
+        guard vis.maxX > barViewportLeft && vis.minX < barViewportRight else { continue }
+        let el = UIAccessibilityElement(accessibilityContainer: self)
+        el.accessibilityFrameInContainerSpace = vis
+        el.accessibilityLabel = preds[i].display
+        el.accessibilityTraits = .button
+        elems.append(el)
+      }
+      if !barUndoRect.isEmpty {
+        let el = UIAccessibilityElement(accessibilityContainer: self)
+        el.accessibilityFrameInContainerSpace = barUndoRect.offsetBy(dx: 0, dy: keysTop)
+        el.accessibilityLabel = "Undo"
+        el.accessibilityTraits = .button
+        elems.append(el)
+      }
+      if !barExpandRect.isEmpty {
+        let el = UIAccessibilityElement(accessibilityContainer: self)
+        el.accessibilityFrameInContainerSpace = barExpandRect.offsetBy(dx: 0, dy: keysTop)
+        el.accessibilityLabel = "Expand suggestions"
+        el.accessibilityTraits = .button
+        elems.append(el)
+      }
+    }
+
+    for row in rows {
+      for k in row where k.code != .spacer && k.code != .sectionHeader && !k.bounds.isEmpty {
+        let el = UIAccessibilityElement(accessibilityContainer: self)
+        el.accessibilityFrameInContainerSpace = k.bounds
+        el.accessibilityLabel = accessibilityLabelForKey(k)
+        el.accessibilityTraits = k.code == .space || k.code == .text || k.code == .direct ? .keyboardKey : .button
+        elems.append(el)
+      }
+    }
+    for ctrl in pickerControls where !ctrl.bounds.isEmpty {
+      let el = UIAccessibilityElement(accessibilityContainer: self)
+      el.accessibilityFrameInContainerSpace = ctrl.bounds
+      el.accessibilityLabel = accessibilityLabelForKey(ctrl)
+      el.accessibilityTraits = .button
+      elems.append(el)
+    }
+    cachedAccessibilityElements = elems
+  }
+
+  private func accessibilityLabelForKey(_ k: Key) -> String {
+    switch k.code {
+    case .shift: return shiftState == .caps ? "Caps Lock" : (shiftState == .once ? "Shift on" : "Shift")
+    case .backspace: return "Delete"
+    case .space: return "Space"
+    case .enter: return returnActionLabel() ?? "Return"
+    case .globe: return "Next keyboard"
+    case .pickerClose: return "Close"
+    case .glideBack: return "Back"
+    case .glideTune: return "Letter equalizer"
+    case .glideJoinToggle: return glideAttachMode ? "Switch to new word" : "Switch to join word"
+    case .glideSlotAccept: return k.label.isEmpty ? "Accept" : k.label
+    case .pickerUndo: return "Undo"
+    default: return k.label.isEmpty ? k.value : k.label
+    }
+  }
+
+  // MARK: - Monotonic Time Helpers
+
+  private static func uptimeMs() -> Int64 {
+    Int64(ProcessInfo.processInfo.systemUptime * 1000.0)
+  }
+
+  private static func timestampMs(_ ts: TimeInterval?) -> Int64 {
+    if let ts, ts > 0 { return Int64(ts * 1000.0) }
+    return uptimeMs()
   }
 }
 
+// MARK: - SettingsPanelHost Conformance
+
 extension KeyboardView: SettingsPanelHost {
   var currentSettings: KeyboardSettings { settings }
-  var currentPalette: KeyboardSettings.Palette { palette }
-  var isDarkMode: Bool {
-    settings.resolveDark(systemDark: traitCollection.userInterfaceStyle == .dark)
-  }
+  var currentPalette: KeyboardSettings.UIPalette { palette }
   var currentGeometry: KeyGeometry { geo }
   var glideStage: KeyboardSettings.GlideStage { makeGlideStage() }
-  var learnedWordCount: Int { delegate?.keyboardLearnedWordCount() ?? 0 }
+  var learnedWordCount: Int { delegate?.keyboardLearnedWords().count ?? 0 }
+  var canUndoSettings: Bool { settingsHistory.canUndo }
+  var canRedoSettings: Bool { settingsHistory.canRedo }
+
+  private func applySettingsFromPanel(_ next: KeyboardSettings, recordHistory: Bool) {
+    if recordHistory {
+      next.recordHistory(settingsHistory)
+    }
+    next.save()
+    applySettings(next)
+    delegate?.keyboardDidChangeSettings(next)
+  }
 
   func settingsPanelDidChange(_ next: KeyboardSettings) {
-    var clean = next
-    clean.sanitize()
-    applySettings(clean)
-    delegate?.keyboardDidChangeSettings(clean)
+    applySettingsFromPanel(next, recordHistory: !settingsPanel.isDraggingSize)
+    if settingsShowingGlideSample {
+      showGlideSignSample()
+    }
   }
 
   func settingsPanelDidTapDone() {
+    settings.persistCustomThemeIfNeeded()
+    settings.recordHistory(settingsHistory)
+    settings.save()
     closeSettings()
+  }
+
+  func settingsPanelDidTapUndo() {
+    var next = settings
+    if next.undo(using: settingsHistory) {
+      next.save()
+      applySettings(next)
+      delegate?.keyboardDidChangeSettings(next)
+    }
+  }
+
+  func settingsPanelDidTapRedo() {
+    var next = settings
+    if next.redo(using: settingsHistory) {
+      next.save()
+      applySettings(next)
+      delegate?.keyboardDidChangeSettings(next)
+    }
+  }
+
+  func settingsPanelDidTapReset() {
+    var next = settings
+    next.reset()
+    applySettingsFromPanel(next, recordHistory: true)
   }
 
   func settingsPanelNeedsRedraw() {
@@ -2036,18 +4392,59 @@ extension KeyboardView: SettingsPanelHost {
   }
 
   func settingsPanelTapFeedback() {
-    feedback.impactOccurred()
+    performKeyHaptic()
   }
 
   func settingsPanelShowGlideSample(_ show: Bool) {
+    settingsShowingGlideSample = show
     if show {
-      showGlideSign(Self.glideSample)
+      showGlideSignSample()
     } else {
-      fadeGlideSign()
+      glideSignView.isDraggable = false
+      glideSignView.removeNow()
+    }
+  }
+
+  func settingsPanelDidChangePreviewMode(_ mode: SettingsPreviewMode) {
+    let hadBar = hasSuggestionBarSpace()
+    settingsPreviewMode = mode
+    rebuildKeys()
+    if bounds.width > 1 {
+      layoutKeys(width: bounds.width)
+    }
+    if hadBar != hasSuggestionBarSpace() {
+      delegate?.keyboardDidChangeHeight()
+    }
+    setNeedsDisplay()
+  }
+
+  func settingsPanelDidToggleShowTips(_ enabled: Bool) {
+    delegate?.keyboardDidToggleShowTips(enabled)
+  }
+
+  func settingsPanelLearnedWords() -> [PersonalStore.LearnedWord] {
+    delegate?.keyboardLearnedWords() ?? []
+  }
+
+  func settingsPanelForgetWord(_ word: String) {
+    if delegate?.keyboardDidForgetWord(word) == true {
+      removeForgottenFromVisibleLists(word)
     }
   }
 
   func settingsPanelForgetLearnedWords() {
-    delegate?.keyboardDidForgetLearnedWords()
+    delegate?.keyboardDidForgetAllLearnedWords()
+  }
+
+  func settingsPanelResetCalibration() {
+    delegate?.keyboardDidResetCalibration()
+  }
+
+  func settingsPanelSendConfigCode(_ code: String) -> Bool {
+    delegate?.keyboardDidSendConfigCode(code) ?? false
+  }
+
+  func settingsPanelLoadConfigCode() -> String? {
+    delegate?.keyboardDidLoadConfigCode()
   }
 }

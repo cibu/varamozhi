@@ -1,3 +1,5 @@
+import Foundation
+
 /// What this phone's owner writes, so that glide suggestions lean towards their own language:
 ///
 /// 1. Words they typed key by key or chose from glide suggestions, with keys and counts.
@@ -8,9 +10,9 @@
 ///    consonants that show up often in the owner's writing.
 ///
 /// Kept on the phone only; this class reads and writes nothing itself. A line-by-line Swift port
-/// of the Android keyboard's `GlidePersonal.java`, kept in the same order and with the same names
-/// so the two produce bit-identical snapshots and serialization checksums. Inside, all text is
-/// UTF-16 code units (`[UInt16]`), exactly as a Java `String` is.
+/// of the Android keyboard's `GlidePersonal.java` (v1.65.13), kept in the same order and with the
+/// same names so the two produce bit-identical snapshots and serialization checksums. Inside, all
+/// text is UTF-16 code units (`[UInt16]`), exactly as a Java `String` is.
 final class GlidePersonal {
   static let maxWords = 3000
   static let maxBigrams = 2000
@@ -20,6 +22,8 @@ final class GlidePersonal {
   /// A word typed key by key counts once; one chosen from glide suggestions counts twice.
   static let weightTyped = 1
   static let weightChosen = 2
+  /// Cost in sixteenths of a nat assigned to a word seen once from a single passive tap.
+  static let passiveOnceCost = 136
   static let pairSep: UInt16 = 0x0001
 
   private static let headerV1: [UInt16] = Array("VMP1".utf16)
@@ -37,6 +41,21 @@ final class GlidePersonal {
 
     init(_ text: [UInt16]) {
       self.text = text
+    }
+  }
+
+  /// Immutable snapshot of one learned word row for UI listing and TSV export.
+  struct WordRecord: Equatable {
+    let text: String
+    let keys: String
+    let count: Int
+    let day: Int
+
+    init(text: String, keys: String, count: Int, day: Int) {
+      self.text = text
+      self.keys = keys
+      self.count = count
+      self.day = day
     }
   }
 
@@ -80,6 +99,21 @@ final class GlidePersonal {
       return words.isEmpty && bigramKeys.isEmpty && morphemes.isEmpty && clusters.isEmpty
     }
 
+    /// Cost in sixteenths of a nat for a learned word, or `-1` if absent.
+    func wordCostOf(_ word: [UInt16]) -> Int {
+      if words.isEmpty || word.isEmpty {
+        return -1
+      }
+      let idx = GlidePersonal.binarySearch(words, word)
+      return idx >= 0 ? cost[idx] : -1
+    }
+
+    /// Cost in sixteenths of a nat for a learned word, or `-1` if absent.
+    func wordCostOf(_ word: String?) -> Int {
+      guard let word, !word.isEmpty else { return -1 }
+      return wordCostOf(Array(word.utf16))
+    }
+
     func bigramBonusOf(_ prev: [UInt16], _ next: [UInt16]) -> Int {
       if bigramKeys.isEmpty || prev.isEmpty || next.isEmpty {
         return 0
@@ -93,6 +127,11 @@ final class GlidePersonal {
       return idx >= 0 ? bigramBonus[idx] : 0
     }
 
+    func bigramBonusOf(_ prev: String?, _ next: String?) -> Int {
+      guard let prev, !prev.isEmpty, let next, !next.isEmpty else { return 0 }
+      return bigramBonusOf(Array(prev.utf16), Array(next.utf16))
+    }
+
     func morphemeBonusOf(_ piece: [UInt16]) -> Int {
       if morphemes.isEmpty || piece.isEmpty {
         return 0
@@ -101,12 +140,22 @@ final class GlidePersonal {
       return idx >= 0 ? morphemeBonus[idx] : 0
     }
 
+    func morphemeBonusOf(_ piece: String?) -> Int {
+      guard let piece, !piece.isEmpty else { return 0 }
+      return morphemeBonusOf(Array(piece.utf16))
+    }
+
     func clusterBonusOf(_ cluster: [UInt16]) -> Int {
       if clusters.isEmpty || cluster.isEmpty {
         return 0
       }
       let idx = GlidePersonal.binarySearch(clusters, cluster)
       return idx >= 0 ? clusterBonus[idx] : 0
+    }
+
+    func clusterBonusOf(_ cluster: String?) -> Int {
+      guard let cluster, !cluster.isEmpty else { return 0 }
+      return clusterBonusOf(Array(cluster.utf16))
     }
   }
 
@@ -146,6 +195,102 @@ final class GlidePersonal {
     return entries.isEmpty && bigrams.isEmpty && morphemes.isEmpty && clusters.isEmpty
   }
 
+  func countOf(_ text: String?) -> Int {
+    guard let text, !text.isEmpty else {
+      return 0
+    }
+    return entries[Array(text.utf16)]?.count ?? 0
+  }
+
+  /// Top learned words ranked by count then recency (e.g. for ASR biasing strings).
+  func topWords(_ maxResults: Int) -> [String] {
+    if entries.isEmpty || maxResults <= 0 {
+      return []
+    }
+    var all = Array(entries.values)
+    all.sort { (a: Entry, b: Entry) -> Bool in
+      if a.count != b.count { return a.count > b.count }
+      if a.day != b.day { return a.day > b.day }
+      return Self.compareText(a.text, b.text) < 0
+    }
+    let n = min(maxResults, all.count)
+    var out: [String] = []
+    out.reserveCapacity(n)
+    for i in 0..<n {
+      out.append(String(decoding: all[i].text, as: UTF16.self))
+    }
+    return out
+  }
+
+  /// Learned words within edit distance 2 of `query` (3 for 6+ UTF-16 chars), ranked by distance.
+  func fuzzyMatches(_ query: String?, maxResults: Int) -> [String] {
+    guard !entries.isEmpty, let query, maxResults > 0 else {
+      return []
+    }
+    let q = Array(query.utf16)
+    let qLen = q.count
+    if qLen < 2 {
+      return []
+    }
+    let maxDist = qLen >= 6 ? 3 : 2
+    var prev = [Int](repeating: 0, count: qLen + 1)
+    var curr = [Int](repeating: 0, count: qLen + 1)
+    var hits: [(entry: Entry, dist: Int)] = []
+    for e in entries.values {
+      let w = e.text
+      if w == q || abs(w.count - qLen) > maxDist {
+        continue
+      }
+      if w[0] != q[0] {
+        continue
+      }
+      for j in 0...qLen {
+        prev[j] = j
+      }
+      var ok = true
+      for i in 1...w.count {
+        let ca = w[i - 1]
+        curr[0] = i
+        var rowMin = i
+        for j in 1...qLen {
+          let v = min(
+            min(prev[j] + 1, curr[j - 1] + 1),
+            prev[j - 1] + (ca == q[j - 1] ? 0 : 1)
+          )
+          curr[j] = v
+          if v < rowMin {
+            rowMin = v
+          }
+        }
+        if rowMin > maxDist {
+          ok = false
+          break
+        }
+        for j in 0...qLen {
+          prev[j] = curr[j]
+        }
+      }
+      if ok && prev[qLen] <= maxDist {
+        hits.append((entry: e, dist: prev[qLen]))
+      }
+    }
+    if hits.isEmpty {
+      return []
+    }
+    hits.sort { a, b in
+      if a.dist != b.dist { return a.dist < b.dist }
+      if a.entry.count != b.entry.count { return a.entry.count > b.entry.count }
+      return Self.compareText(a.entry.text, b.entry.text) < 0
+    }
+    let n = min(maxResults, hits.count)
+    var out: [String] = []
+    out.reserveCapacity(n)
+    for i in 0..<n {
+      out.append(String(decoding: hits[i].entry.text, as: UTF16.self))
+    }
+    return out
+  }
+
   /// Cost of a word used `count` times, in sixteenths of a nat. Once is about as likely as
   /// the 3000th commonest word, twenty-five times as the 50th.
   static func costOfCount(_ count: Int) -> Int {
@@ -155,7 +300,7 @@ final class GlidePersonal {
     if count >= 6 { return 84 }
     if count >= 4 { return 92 }
     if count == 3 { return 100 }
-    return count == 2 ? 112 : 136
+    return count == 2 ? 112 : Self.passiveOnceCost
   }
 
   /// Personal LM transition bonus in sixteenths of a nat (14 to 44).
@@ -215,6 +360,18 @@ final class GlidePersonal {
     return Self.isLearnableUnits(Array(text.utf16))
   }
 
+  /// True for a subword, morpheme, or glided chunk (2 to 14 glide characters).
+  static func isLearnablePiece(_ text: String?) -> Bool {
+    guard let text = text else { return false }
+    return Self.isLearnablePieceUnits(Array(text.utf16))
+  }
+
+  /// True for a consonant cluster or distinct consonant worth counting.
+  static func isLearnableCluster(_ text: String?) -> Bool {
+    guard let text = text else { return false }
+    return Self.isLearnableClusterUnits(Array(text.utf16))
+  }
+
   private static func isLearnableUnits(_ text: [UInt16]) -> Bool {
     let n = text.count
     if n < 2 || n > 24 { return false }
@@ -269,6 +426,11 @@ final class GlidePersonal {
     }
   }
 
+  /// Splits a Malayalam word into aksharas (`[String]`).
+  static func splitAksharas(_ text: String) -> [String] {
+    return splitAksharasUnits(Array(text.utf16)).map { String(decoding: $0, as: UTF16.self) }
+  }
+
   /// Splits a Malayalam word into aksharas (`[UInt16]` slices).
   static func splitAksharasUnits(_ text: [UInt16]) -> [[UInt16]] {
     var out: [[UInt16]] = []
@@ -310,6 +472,11 @@ final class GlidePersonal {
       out.append(Array(text[start..<i]))
     }
     return out
+  }
+
+  /// Extracts consonant clusters (containing virama + consonant) and distinct consonants (`[String]`).
+  static func extractClusters(_ text: String) -> [String] {
+    return extractClustersUnits(Array(text.utf16)).map { String(decoding: $0, as: UTF16.self) }
   }
 
   /// Extracts consonant clusters (containing virama + consonant) and distinct consonants.
@@ -486,12 +653,151 @@ final class GlidePersonal {
     ce.day = day
   }
 
+  func containsWord(_ text: String?) -> Bool {
+    guard let text else { return false }
+    return entries[Array(text.utf16)] != nil
+  }
+
+  /// Returns a snapshot of every learned word entry without exposing internal mutable state.
+  func listWords() -> [WordRecord] {
+    var out: [WordRecord] = []
+    out.reserveCapacity(entries.count)
+    for e in entries.values {
+      out.append(
+        WordRecord(
+          text: String(decoding: e.text, as: UTF16.self),
+          keys: String(decoding: e.keys, as: UTF8.self),
+          count: e.count,
+          day: e.day
+        )
+      )
+    }
+    return out
+  }
+
+  /// Adds or updates one word from the editor or TSV import. Returns `1` when inserted, `0` when
+  /// an existing entry was updated, `-2` when already identical, or `-1` when rejected as invalid.
   @discardableResult
-  func forget(_ text: String) -> Bool {
-    if entries.removeValue(forKey: Array(text.utf16)) == nil {
-      return false
+  func mergeWord(_ text: String?, typedKeys: String?, count: Int, day: Int) -> Int {
+    let units = text.map { Array($0.utf16) } ?? []
+    if !Self.isLearnableUnits(units) {
+      return -1
+    }
+    let clamped = max(1, min(Self.maxCount, count))
+    var keys = Self.glideKeyUnits(typedKeys.map { Array($0.utf16) } ?? [])
+    if keys.count < 2 || keys.count > Self.maxKeys {
+      keys = []
+    }
+    guard let e = entries[units] else {
+      if entries.count >= Self.maxWords {
+        evictEntries()
+      }
+      let added = Entry(units)
+      added.keys = keys
+      added.count = clamped
+      added.day = max(0, day)
+      entries[units] = added
+      learnDerivedFromWord(units, weight: 1, day: added.day)
+      version += 1
+      return 1
+    }
+    let nextCount = max(e.count, clamped)
+    let nextKeys = !keys.isEmpty ? keys : e.keys
+    if nextCount == e.count && nextKeys == e.keys {
+      return -2
+    }
+    e.count = nextCount
+    e.keys = nextKeys
+    if day > e.day {
+      e.day = day
     }
     version += 1
+    return 0
+  }
+
+  /// Replaces an existing learned word (or edits its keys in place), preserving its use count.
+  /// Returns `false` if `newText` is invalid.
+  @discardableResult
+  func replaceWord(_ oldText: String?, newText: String?, typedKeys: String?, day: Int) -> Bool {
+    let newUnits = newText.map { Array($0.utf16) } ?? []
+    if !Self.isLearnableUnits(newUnits) {
+      return false
+    }
+    let oldUnits = oldText.map { Array($0.utf16) }
+    let old = oldUnits.flatMap { entries[$0] }
+    let keepCount = old?.count ?? 1
+    var keys = Self.glideKeyUnits(typedKeys.map { Array($0.utf16) } ?? [])
+    if keys.count < 2 || keys.count > Self.maxKeys {
+      keys = []
+    }
+    if oldUnits == newUnits, let old = old {
+      if old.keys == keys {
+        return true
+      }
+      old.keys = keys
+      old.day = max(old.day, day)
+      version += 1
+      return true
+    }
+    if let oldText = oldText {
+      _ = forget(oldText)
+    }
+    let target: Entry
+    if let existing = entries[newUnits] {
+      target = existing
+    } else {
+      if entries.count >= Self.maxWords {
+        evictEntries()
+      }
+      target = Entry(newUnits)
+      entries[newUnits] = target
+      learnDerivedFromWord(newUnits, weight: 1, day: max(0, day))
+    }
+    target.count = min(Self.maxCount, max(target.count, keepCount))
+    target.keys = keys
+    target.day = max(target.day, max(0, day))
+    version += 1
+    return true
+  }
+
+  /// Removes `text` from learned words and prunes any bigram pair referencing it.
+  @discardableResult
+  func forget(_ text: String?) -> Bool {
+    guard let text, !text.isEmpty else {
+      return false
+    }
+    let units = Array(text.utf16)
+    var removed = entries.removeValue(forKey: units) != nil
+    if !bigrams.isEmpty {
+      var toRemove: [[UInt16]] = []
+      for key in bigrams.keys {
+        let sep = Self.indexOf(key, Self.pairSep, 0)
+        if sep > 0 {
+          let matchesLeft = sep == units.count && Self.matchesSlice(key, offset: 0, units: units)
+          let matchesRight =
+            (key.count - (sep + 1) == units.count)
+            && Self.matchesSlice(key, offset: sep + 1, units: units)
+          if matchesLeft || matchesRight {
+            toRemove.append(key)
+          }
+        }
+      }
+      for key in toRemove {
+        bigrams.removeValue(forKey: key)
+        removed = true
+      }
+    }
+    if removed {
+      version += 1
+    }
+    return removed
+  }
+
+  private static func matchesSlice(_ haystack: [UInt16], offset: Int, units: [UInt16]) -> Bool {
+    if offset < 0 || offset + units.count > haystack.count { return false }
+    for i in 0..<units.count {
+      if haystack[offset + i] != units[i] { return false }
+    }
     return true
   }
 

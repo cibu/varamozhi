@@ -9,8 +9,8 @@ settings:
   base:
     CLANG_CXX_LANGUAGE_STANDARD: c++17
     SWIFT_VERSION: "5.0"
-    MARKETING_VERSION: "1.9.0"
-    CURRENT_PROJECT_VERSION: "15"
+    MARKETING_VERSION: "2.0.0"
+    CURRENT_PROJECT_VERSION: "16"
     TARGETED_DEVICE_FAMILY: "1,2"
 
 targets:
@@ -20,6 +20,18 @@ targets:
     sources:
       - path: App
       - path: Shared
+        excludes:
+          - "Resources/**"
+      - path: Shared/Resources/Fonts/Sulekha-Regular.ttf
+        buildPhase: resources
+      - path: Shared/Resources/Fonts/Inconsolata-Regular.ttf
+        buildPhase: resources
+      - path: Shared/Resources/Fonts/Inconsolata-Bold.ttf
+        buildPhase: resources
+      - path: Shared/Resources/Fonts/NotoSans-Regular.ttf
+        buildPhase: resources
+      - path: Shared/Resources/Fonts/NotoSans-Bold.ttf
+        buildPhase: resources
     dependencies:
       - target: VaramozhiKeyboardExtension
         embed: true
@@ -59,6 +71,8 @@ targets:
     platform: iOS
     sources:
       - path: Tests
+      - path: Shared/Resources
+        buildPhase: resources
     dependencies:
       - target: VaramozhiKeyboardApp
     settings:

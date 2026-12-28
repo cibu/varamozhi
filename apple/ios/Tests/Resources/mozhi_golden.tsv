@@ -1,0 +1,10977 @@
+DIGEST	29bf301e0090237c	10976
+test	_	_	_
+test	-	-	-
+test	--a	—അ	—അ
+test	-a	-അ	-അ
+test	,	,	,
+test	;	;	;
+test	:	:	:
+test	!	!	!
+test	?	?	?
+test	.	.	.
+test	'	'	'
+test	"	"	"
+test	(	(	(
+test	)	)	)
+test	[	[	[
+test	]	]	]
+test	{	{	{
+test	}	}	}
+test	@	@	@
+test	*	*	*
+test	/	/	/
+test	\\	\\	\\
+test	\\$	$	$
+test	\\10	𝟎	𝟎
+test	\\11	𝟏	𝟏
+test	\\12	𝟐	𝟐
+test	\\13	𝟑	𝟑
+test	\\14	𝟒	𝟒
+test	\\15	𝟓	𝟓
+test	\\16	𝟔	𝟔
+test	\\17	𝟕	𝟕
+test	\\18	𝟖	𝟖
+test	\\19	𝟗	𝟗
+test	\\1A	𝒜	𝒜
+test	\\1a	𝒶	𝒶
+test	\\1A0	𝒜𝟎	𝒜𝟎
+test	\\1A1	𝒜𝟏	𝒜𝟏
+test	\\1A2	𝒜𝟐	𝒜𝟐
+test	\\1A3	𝒜𝟑	𝒜𝟑
+test	\\1A4	𝒜𝟒	𝒜𝟒
+test	\\1A5	𝒜𝟓	𝒜𝟓
+test	\\1A6	𝒜𝟔	𝒜𝟔
+test	\\1A7	𝒜𝟕	𝒜𝟕
+test	\\1A8	𝒜𝟖	𝒜𝟖
+test	\\1A9	𝒜𝟗	𝒜𝟗
+test	\\1AA	𝒜𝒜	𝒜𝒜
+test	\\1Aa	𝒜𝒶	𝒜𝒶
+test	\\1AB	𝒜ℬ	𝒜ℬ
+test	\\1Ab	𝒜𝒷	𝒜𝒷
+test	\\1AC	𝒜𝒞	𝒜𝒞
+test	\\1Ac	𝒜𝒸	𝒜𝒸
+test	\\1AD	𝒜𝒟	𝒜𝒟
+test	\\1Ad	𝒜𝒹	𝒜𝒹
+test	\\1AE	𝒜ℰ	𝒜ℰ
+test	\\1Ae	𝒜ℯ	𝒜ℯ
+test	\\1AF	𝒜ℱ	𝒜ℱ
+test	\\1Af	𝒜𝒻	𝒜𝒻
+test	\\1AG	𝒜𝒢	𝒜𝒢
+test	\\1Ag	𝒜ℊ	𝒜ℊ
+test	\\1AH	𝒜ℋ	𝒜ℋ
+test	\\1Ah	𝒜𝒽	𝒜𝒽
+test	\\1AI	𝒜ℐ	𝒜ℐ
+test	\\1Ai	𝒜𝒾	𝒜𝒾
+test	\\1AJ	𝒜𝒥	𝒜𝒥
+test	\\1Aj	𝒜𝒿	𝒜𝒿
+test	\\1AK	𝒜𝒦	𝒜𝒦
+test	\\1Ak	𝒜𝓀	𝒜𝓀
+test	\\1AL	𝒜ℒ	𝒜ℒ
+test	\\1Al	𝒜𝓁	𝒜𝓁
+test	\\1AM	𝒜ℳ	𝒜ℳ
+test	\\1Am	𝒜𝓂	𝒜𝓂
+test	\\1AN	𝒜𝒩	𝒜𝒩
+test	\\1An	𝒜𝓃	𝒜𝓃
+test	\\1AO	𝒜𝒪	𝒜𝒪
+test	\\1Ao	𝒜ℴ	𝒜ℴ
+test	\\1AP	𝒜𝒫	𝒜𝒫
+test	\\1Ap	𝒜𝓅	𝒜𝓅
+test	\\1AQ	𝒜𝒬	𝒜𝒬
+test	\\1Aq	𝒜𝓆	𝒜𝓆
+test	\\1AR	𝒜ℛ	𝒜ℛ
+test	\\1Ar	𝒜𝓇	𝒜𝓇
+test	\\1AS	𝒜𝒮	𝒜𝒮
+test	\\1As	𝒜𝓈	𝒜𝓈
+test	\\1AT	𝒜𝒯	𝒜𝒯
+test	\\1At	𝒜𝓉	𝒜𝓉
+test	\\1AU	𝒜𝒰	𝒜𝒰
+test	\\1Au	𝒜𝓊	𝒜𝓊
+test	\\1AV	𝒜𝒱	𝒜𝒱
+test	\\1Av	𝒜𝓋	𝒜𝓋
+test	\\1AW	𝒜𝒲	𝒜𝒲
+test	\\1Aw	𝒜𝓌	𝒜𝓌
+test	\\1AX	𝒜𝒳	𝒜𝒳
+test	\\1Ax	𝒜𝓍	𝒜𝓍
+test	\\1AY	𝒜𝒴	𝒜𝒴
+test	\\1Ay	𝒜𝓎	𝒜𝓎
+test	\\1AZ	𝒜𝒵	𝒜𝒵
+test	\\1Az	𝒜𝓏	𝒜𝓏
+test	\\1B	ℬ	ℬ
+test	\\1b	𝒷	𝒷
+test	\\1C	𝒞	𝒞
+test	\\1c	𝒸	𝒸
+test	\\1D	𝒟	𝒟
+test	\\1d	𝒹	𝒹
+test	\\1E	ℰ	ℰ
+test	\\1e	ℯ	ℯ
+test	\\1F	ℱ	ℱ
+test	\\1f	𝒻	𝒻
+test	\\1G	𝒢	𝒢
+test	\\1g	ℊ	ℊ
+test	\\1H	ℋ	ℋ
+test	\\1h	𝒽	𝒽
+test	\\1I	ℐ	ℐ
+test	\\1i	𝒾	𝒾
+test	\\1J	𝒥	𝒥
+test	\\1j	𝒿	𝒿
+test	\\1K	𝒦	𝒦
+test	\\1k	𝓀	𝓀
+test	\\1L	ℒ	ℒ
+test	\\1l	𝓁	𝓁
+test	\\1M	ℳ	ℳ
+test	\\1m	𝓂	𝓂
+test	\\1N	𝒩	𝒩
+test	\\1n	𝓃	𝓃
+test	\\1O	𝒪	𝒪
+test	\\1o	ℴ	ℴ
+test	\\1P	𝒫	𝒫
+test	\\1p	𝓅	𝓅
+test	\\1Q	𝒬	𝒬
+test	\\1q	𝓆	𝓆
+test	\\1R	ℛ	ℛ
+test	\\1r	𝓇	𝓇
+test	\\1S	𝒮	𝒮
+test	\\1s	𝓈	𝓈
+test	\\1T	𝒯	𝒯
+test	\\1t	𝓉	𝓉
+test	\\1U	𝒰	𝒰
+test	\\1u	𝓊	𝓊
+test	\\1V	𝒱	𝒱
+test	\\1v	𝓋	𝓋
+test	\\1W	𝒲	𝒲
+test	\\1w	𝓌	𝓌
+test	\\1X	𝒳	𝒳
+test	\\1x	𝓍	𝓍
+test	\\1Y	𝒴	𝒴
+test	\\1y	𝓎	𝓎
+test	\\1Z	𝒵	𝒵
+test	\\1z	𝓏	𝓏
+test	\\20	𝟘	𝟘
+test	\\21	𝟙	𝟙
+test	\\22	𝟚	𝟚
+test	\\23	𝟛	𝟛
+test	\\24	𝟜	𝟜
+test	\\25	𝟝	𝟝
+test	\\26	𝟞	𝟞
+test	\\27	𝟟	𝟟
+test	\\28	𝟠	𝟠
+test	\\29	𝟡	𝟡
+test	\\2A	𝔸	𝔸
+test	\\2a	𝕒	𝕒
+test	\\2A0	𝔸𝟘	𝔸𝟘
+test	\\2A1	𝔸𝟙	𝔸𝟙
+test	\\2A2	𝔸𝟚	𝔸𝟚
+test	\\2A3	𝔸𝟛	𝔸𝟛
+test	\\2A4	𝔸𝟜	𝔸𝟜
+test	\\2A5	𝔸𝟝	𝔸𝟝
+test	\\2A6	𝔸𝟞	𝔸𝟞
+test	\\2A7	𝔸𝟟	𝔸𝟟
+test	\\2A8	𝔸𝟠	𝔸𝟠
+test	\\2A9	𝔸𝟡	𝔸𝟡
+test	\\2AA	𝔸𝔸	𝔸𝔸
+test	\\2Aa	𝔸𝕒	𝔸𝕒
+test	\\2AB	𝔸𝔹	𝔸𝔹
+test	\\2Ab	𝔸𝕓	𝔸𝕓
+test	\\2AC	𝔸ℂ	𝔸ℂ
+test	\\2Ac	𝔸𝕔	𝔸𝕔
+test	\\2AD	𝔸𝔻	𝔸𝔻
+test	\\2Ad	𝔸𝕕	𝔸𝕕
+test	\\2AE	𝔸𝔼	𝔸𝔼
+test	\\2Ae	𝔸𝕖	𝔸𝕖
+test	\\2AF	𝔸𝔽	𝔸𝔽
+test	\\2Af	𝔸𝕗	𝔸𝕗
+test	\\2AG	𝔸𝔾	𝔸𝔾
+test	\\2Ag	𝔸𝕘	𝔸𝕘
+test	\\2AH	𝔸ℍ	𝔸ℍ
+test	\\2Ah	𝔸𝕙	𝔸𝕙
+test	\\2AI	𝔸𝕀	𝔸𝕀
+test	\\2Ai	𝔸𝕚	𝔸𝕚
+test	\\2AJ	𝔸𝕁	𝔸𝕁
+test	\\2Aj	𝔸𝕛	𝔸𝕛
+test	\\2AK	𝔸𝕂	𝔸𝕂
+test	\\2Ak	𝔸𝕜	𝔸𝕜
+test	\\2AL	𝔸𝕃	𝔸𝕃
+test	\\2Al	𝔸𝕝	𝔸𝕝
+test	\\2AM	𝔸𝕄	𝔸𝕄
+test	\\2Am	𝔸𝕞	𝔸𝕞
+test	\\2AN	𝔸ℕ	𝔸ℕ
+test	\\2An	𝔸𝕟	𝔸𝕟
+test	\\2AO	𝔸𝕆	𝔸𝕆
+test	\\2Ao	𝔸𝕠	𝔸𝕠
+test	\\2AP	𝔸ℙ	𝔸ℙ
+test	\\2Ap	𝔸𝕡	𝔸𝕡
+test	\\2AQ	𝔸ℚ	𝔸ℚ
+test	\\2Aq	𝔸𝕢	𝔸𝕢
+test	\\2AR	𝔸ℝ	𝔸ℝ
+test	\\2Ar	𝔸𝕣	𝔸𝕣
+test	\\2AS	𝔸𝕊	𝔸𝕊
+test	\\2As	𝔸𝕤	𝔸𝕤
+test	\\2AT	𝔸𝕋	𝔸𝕋
+test	\\2At	𝔸𝕥	𝔸𝕥
+test	\\2AU	𝔸𝕌	𝔸𝕌
+test	\\2Au	𝔸𝕦	𝔸𝕦
+test	\\2AV	𝔸𝕍	𝔸𝕍
+test	\\2Av	𝔸𝕧	𝔸𝕧
+test	\\2AW	𝔸𝕎	𝔸𝕎
+test	\\2Aw	𝔸𝕨	𝔸𝕨
+test	\\2AX	𝔸𝕏	𝔸𝕏
+test	\\2Ax	𝔸𝕩	𝔸𝕩
+test	\\2AY	𝔸𝕐	𝔸𝕐
+test	\\2Ay	𝔸𝕪	𝔸𝕪
+test	\\2AZ	𝔸ℤ	𝔸ℤ
+test	\\2Az	𝔸𝕫	𝔸𝕫
+test	\\2B	𝔹	𝔹
+test	\\2b	𝕓	𝕓
+test	\\2C	ℂ	ℂ
+test	\\2c	𝕔	𝕔
+test	\\2D	𝔻	𝔻
+test	\\2d	𝕕	𝕕
+test	\\2E	𝔼	𝔼
+test	\\2e	𝕖	𝕖
+test	\\2F	𝔽	𝔽
+test	\\2f	𝕗	𝕗
+test	\\2G	𝔾	𝔾
+test	\\2g	𝕘	𝕘
+test	\\2H	ℍ	ℍ
+test	\\2h	𝕙	𝕙
+test	\\2I	𝕀	𝕀
+test	\\2i	𝕚	𝕚
+test	\\2J	𝕁	𝕁
+test	\\2j	𝕛	𝕛
+test	\\2K	𝕂	𝕂
+test	\\2k	𝕜	𝕜
+test	\\2L	𝕃	𝕃
+test	\\2l	𝕝	𝕝
+test	\\2M	𝕄	𝕄
+test	\\2m	𝕞	𝕞
+test	\\2N	ℕ	ℕ
+test	\\2n	𝕟	𝕟
+test	\\2O	𝕆	𝕆
+test	\\2o	𝕠	𝕠
+test	\\2P	ℙ	ℙ
+test	\\2p	𝕡	𝕡
+test	\\2Q	ℚ	ℚ
+test	\\2q	𝕢	𝕢
+test	\\2R	ℝ	ℝ
+test	\\2r	𝕣	𝕣
+test	\\2S	𝕊	𝕊
+test	\\2s	𝕤	𝕤
+test	\\2T	𝕋	𝕋
+test	\\2t	𝕥	𝕥
+test	\\2U	𝕌	𝕌
+test	\\2u	𝕦	𝕦
+test	\\2V	𝕍	𝕍
+test	\\2v	𝕧	𝕧
+test	\\2W	𝕎	𝕎
+test	\\2w	𝕨	𝕨
+test	\\2X	𝕏	𝕏
+test	\\2x	𝕩	𝕩
+test	\\2Y	𝕐	𝕐
+test	\\2y	𝕪	𝕪
+test	\\2Z	ℤ	ℤ
+test	\\2z	𝕫	𝕫
+test	\\30	⓿	⓿
+test	\\31	❶	❶
+test	\\32	❷	❷
+test	\\33	❸	❸
+test	\\34	❹	❹
+test	\\35	❺	❺
+test	\\36	❻	❻
+test	\\37	❼	❼
+test	\\38	❽	❽
+test	\\39	❾	❾
+test	\\3A	𝔄	𝔄
+test	\\3a	𝔞	𝔞
+test	\\3A0	𝔄⓿	𝔄⓿
+test	\\3A1	𝔄❶	𝔄❶
+test	\\3A2	𝔄❷	𝔄❷
+test	\\3A3	𝔄❸	𝔄❸
+test	\\3A4	𝔄❹	𝔄❹
+test	\\3A5	𝔄❺	𝔄❺
+test	\\3A6	𝔄❻	𝔄❻
+test	\\3A7	𝔄❼	𝔄❼
+test	\\3A8	𝔄❽	𝔄❽
+test	\\3A9	𝔄❾	𝔄❾
+test	\\3AA	𝔄𝔄	𝔄𝔄
+test	\\3Aa	𝔄𝔞	𝔄𝔞
+test	\\3AB	𝔄𝔅	𝔄𝔅
+test	\\3Ab	𝔄𝔟	𝔄𝔟
+test	\\3AC	𝔄ℭ	𝔄ℭ
+test	\\3Ac	𝔄𝔠	𝔄𝔠
+test	\\3AD	𝔄𝔇	𝔄𝔇
+test	\\3Ad	𝔄𝔡	𝔄𝔡
+test	\\3AE	𝔄𝔈	𝔄𝔈
+test	\\3Ae	𝔄𝔢	𝔄𝔢
+test	\\3AF	𝔄𝔉	𝔄𝔉
+test	\\3Af	𝔄𝔣	𝔄𝔣
+test	\\3AG	𝔄𝔊	𝔄𝔊
+test	\\3Ag	𝔄𝔤	𝔄𝔤
+test	\\3AH	𝔄ℌ	𝔄ℌ
+test	\\3Ah	𝔄𝔥	𝔄𝔥
+test	\\3AI	𝔄ℑ	𝔄ℑ
+test	\\3Ai	𝔄𝔦	𝔄𝔦
+test	\\3AJ	𝔄𝔍	𝔄𝔍
+test	\\3Aj	𝔄𝔧	𝔄𝔧
+test	\\3AK	𝔄𝔎	𝔄𝔎
+test	\\3Ak	𝔄𝔨	𝔄𝔨
+test	\\3AL	𝔄𝔏	𝔄𝔏
+test	\\3Al	𝔄𝔩	𝔄𝔩
+test	\\3AM	𝔄𝔐	𝔄𝔐
+test	\\3Am	𝔄𝔪	𝔄𝔪
+test	\\3AN	𝔄𝔑	𝔄𝔑
+test	\\3An	𝔄𝔫	𝔄𝔫
+test	\\3AO	𝔄𝔒	𝔄𝔒
+test	\\3Ao	𝔄𝔬	𝔄𝔬
+test	\\3AP	𝔄𝔓	𝔄𝔓
+test	\\3Ap	𝔄𝔭	𝔄𝔭
+test	\\3AQ	𝔄𝔔	𝔄𝔔
+test	\\3Aq	𝔄𝔮	𝔄𝔮
+test	\\3AR	𝔄ℜ	𝔄ℜ
+test	\\3Ar	𝔄𝔯	𝔄𝔯
+test	\\3AS	𝔄𝔖	𝔄𝔖
+test	\\3As	𝔄𝔰	𝔄𝔰
+test	\\3AT	𝔄𝔗	𝔄𝔗
+test	\\3At	𝔄𝔱	𝔄𝔱
+test	\\3AU	𝔄𝔘	𝔄𝔘
+test	\\3Au	𝔄𝔲	𝔄𝔲
+test	\\3AV	𝔄𝔙	𝔄𝔙
+test	\\3Av	𝔄𝔳	𝔄𝔳
+test	\\3AW	𝔄𝔚	𝔄𝔚
+test	\\3Aw	𝔄𝔴	𝔄𝔴
+test	\\3AX	𝔄𝔛	𝔄𝔛
+test	\\3Ax	𝔄𝔵	𝔄𝔵
+test	\\3AY	𝔄𝔜	𝔄𝔜
+test	\\3Ay	𝔄𝔶	𝔄𝔶
+test	\\3AZ	𝔄ℨ	𝔄ℨ
+test	\\3Az	𝔄𝔷	𝔄𝔷
+test	\\3B	𝔅	𝔅
+test	\\3b	𝔟	𝔟
+test	\\3C	ℭ	ℭ
+test	\\3c	𝔠	𝔠
+test	\\3D	𝔇	𝔇
+test	\\3d	𝔡	𝔡
+test	\\3E	𝔈	𝔈
+test	\\3e	𝔢	𝔢
+test	\\3F	𝔉	𝔉
+test	\\3f	𝔣	𝔣
+test	\\3G	𝔊	𝔊
+test	\\3g	𝔤	𝔤
+test	\\3H	ℌ	ℌ
+test	\\3h	𝔥	𝔥
+test	\\3I	ℑ	ℑ
+test	\\3i	𝔦	𝔦
+test	\\3J	𝔍	𝔍
+test	\\3j	𝔧	𝔧
+test	\\3K	𝔎	𝔎
+test	\\3k	𝔨	𝔨
+test	\\3L	𝔏	𝔏
+test	\\3l	𝔩	𝔩
+test	\\3M	𝔐	𝔐
+test	\\3m	𝔪	𝔪
+test	\\3N	𝔑	𝔑
+test	\\3n	𝔫	𝔫
+test	\\3O	𝔒	𝔒
+test	\\3o	𝔬	𝔬
+test	\\3P	𝔓	𝔓
+test	\\3p	𝔭	𝔭
+test	\\3Q	𝔔	𝔔
+test	\\3q	𝔮	𝔮
+test	\\3R	ℜ	ℜ
+test	\\3r	𝔯	𝔯
+test	\\3S	𝔖	𝔖
+test	\\3s	𝔰	𝔰
+test	\\3T	𝔗	𝔗
+test	\\3t	𝔱	𝔱
+test	\\3U	𝔘	𝔘
+test	\\3u	𝔲	𝔲
+test	\\3V	𝔙	𝔙
+test	\\3v	𝔳	𝔳
+test	\\3W	𝔚	𝔚
+test	\\3w	𝔴	𝔴
+test	\\3X	𝔛	𝔛
+test	\\3x	𝔵	𝔵
+test	\\3Y	𝔜	𝔜
+test	\\3y	𝔶	𝔶
+test	\\3Z	ℨ	ℨ
+test	\\3z	𝔷	𝔷
+test	\\40	⓿	⓿
+test	\\41	❶	❶
+test	\\42	❷	❷
+test	\\43	❸	❸
+test	\\44	❹	❹
+test	\\45	❺	❺
+test	\\46	❻	❻
+test	\\47	❼	❼
+test	\\48	❽	❽
+test	\\49	❾	❾
+test	\\4A	🅰	🅰
+test	\\4a	🅰	🅰
+test	\\4A0	🅰⓿	🅰⓿
+test	\\4A1	🅰❶	🅰❶
+test	\\4A2	🅰❷	🅰❷
+test	\\4A3	🅰❸	🅰❸
+test	\\4A4	🅰❹	🅰❹
+test	\\4A5	🅰❺	🅰❺
+test	\\4A6	🅰❻	🅰❻
+test	\\4A7	🅰❼	🅰❼
+test	\\4A8	🅰❽	🅰❽
+test	\\4A9	🅰❾	🅰❾
+test	\\4AA	🅰🅰	🅰🅰
+test	\\4Aa	🅰🅰	🅰🅰
+test	\\4AB	🅰🅱	🅰🅱
+test	\\4Ab	🅰🅱	🅰🅱
+test	\\4AC	🅰🅲	🅰🅲
+test	\\4Ac	🅰🅲	🅰🅲
+test	\\4AD	🅰🅳	🅰🅳
+test	\\4Ad	🅰🅳	🅰🅳
+test	\\4AE	🅰🅴	🅰🅴
+test	\\4Ae	🅰🅴	🅰🅴
+test	\\4AF	🅰🅵	🅰🅵
+test	\\4Af	🅰🅵	🅰🅵
+test	\\4AG	🅰🅶	🅰🅶
+test	\\4Ag	🅰🅶	🅰🅶
+test	\\4AH	🅰🅷	🅰🅷
+test	\\4Ah	🅰🅷	🅰🅷
+test	\\4AI	🅰🅸	🅰🅸
+test	\\4Ai	🅰🅸	🅰🅸
+test	\\4AJ	🅰🅹	🅰🅹
+test	\\4Aj	🅰🅹	🅰🅹
+test	\\4AK	🅰🅺	🅰🅺
+test	\\4Ak	🅰🅺	🅰🅺
+test	\\4AL	🅰🅻	🅰🅻
+test	\\4Al	🅰🅻	🅰🅻
+test	\\4AM	🅰🅼	🅰🅼
+test	\\4Am	🅰🅼	🅰🅼
+test	\\4AN	🅰🅽	🅰🅽
+test	\\4An	🅰🅽	🅰🅽
+test	\\4AO	🅰🅾	🅰🅾
+test	\\4Ao	🅰🅾	🅰🅾
+test	\\4AP	🅰🅿	🅰🅿
+test	\\4Ap	🅰🅿	🅰🅿
+test	\\4AQ	🅰🆀	🅰🆀
+test	\\4Aq	🅰🆀	🅰🆀
+test	\\4AR	🅰🆁	🅰🆁
+test	\\4Ar	🅰🆁	🅰🆁
+test	\\4AS	🅰🆂	🅰🆂
+test	\\4As	🅰🆂	🅰🆂
+test	\\4AT	🅰🆃	🅰🆃
+test	\\4At	🅰🆃	🅰🆃
+test	\\4AU	🅰🆄	🅰🆄
+test	\\4Au	🅰🆄	🅰🆄
+test	\\4AV	🅰🆅	🅰🆅
+test	\\4Av	🅰🆅	🅰🆅
+test	\\4AW	🅰🆆	🅰🆆
+test	\\4Aw	🅰🆆	🅰🆆
+test	\\4AX	🅰🆇	🅰🆇
+test	\\4Ax	🅰🆇	🅰🆇
+test	\\4AY	🅰🆈	🅰🆈
+test	\\4Ay	🅰🆈	🅰🆈
+test	\\4AZ	🅰🆉	🅰🆉
+test	\\4Az	🅰🆉	🅰🆉
+test	\\4B	🅱	🅱
+test	\\4b	🅱	🅱
+test	\\4C	🅲	🅲
+test	\\4c	🅲	🅲
+test	\\4D	🅳	🅳
+test	\\4d	🅳	🅳
+test	\\4E	🅴	🅴
+test	\\4e	🅴	🅴
+test	\\4F	🅵	🅵
+test	\\4f	🅵	🅵
+test	\\4G	🅶	🅶
+test	\\4g	🅶	🅶
+test	\\4H	🅷	🅷
+test	\\4h	🅷	🅷
+test	\\4I	🅸	🅸
+test	\\4i	🅸	🅸
+test	\\4J	🅹	🅹
+test	\\4j	🅹	🅹
+test	\\4K	🅺	🅺
+test	\\4k	🅺	🅺
+test	\\4L	🅻	🅻
+test	\\4l	🅻	🅻
+test	\\4M	🅼	🅼
+test	\\4m	🅼	🅼
+test	\\4N	🅽	🅽
+test	\\4n	🅽	🅽
+test	\\4O	🅾	🅾
+test	\\4o	🅾	🅾
+test	\\4P	🅿	🅿
+test	\\4p	🅿	🅿
+test	\\4Q	🆀	🆀
+test	\\4q	🆀	🆀
+test	\\4R	🆁	🆁
+test	\\4r	🆁	🆁
+test	\\4S	🆂	🆂
+test	\\4s	🆂	🆂
+test	\\4T	🆃	🆃
+test	\\4t	🆃	🆃
+test	\\4U	🆄	🆄
+test	\\4u	🆄	🆄
+test	\\4V	🆅	🆅
+test	\\4v	🆅	🆅
+test	\\4W	🆆	🆆
+test	\\4w	🆆	🆆
+test	\\4X	🆇	🆇
+test	\\4x	🆇	🆇
+test	\\4Y	🆈	🆈
+test	\\4y	🆈	🆈
+test	\\4Z	🆉	🆉
+test	\\4z	🆉	🆉
+test	\\A	A	A
+test	\\AB	AB	AB
+test	\\chithram	chithram	chithram
+test	&	&	&
+test	#	#	#
+test	%	%	%
+test	`	്	്
+test	`-la	്ല	്ല
+test	`-ra	്‌ര	്‌ര
+test	`-va	്‌വ	്‌വ
+test	`-ya	്‌യ	്‌യ
+test	`a	്അ	്അ
+test	`aa	ാ	ാ
+test	`ai	ൈ	ൈ
+test	`au	ൗ	ൗ
+test	`ea	േ	േ
+test	`i	ി	ി
+test	`la	്ല	്ല
+test	`r	ൃ	ൃ
+test	`ra	്ര	്ര
+test	`u	ു	ു
+test	`va	്വ	്വ
+test	`ya	്യ	്യ
+test	^	^	^
+test	+	+	+
+test	<	<	<
+test	=	=	=
+test	>	>	>
+test	|	|	|
+test	$#100	₨100	₨100
+test	0#0	൦൦	൦൦
+test	1-#	1#	1#
+test	1-#1	1#1	1#1
+test	1#0	൧൦	൧൦
+test	1#1	൧൧	൧൧
+test	10#parra#	൰൏	൰൏
+test	2-nu#	2-൹	2-൹
+test	2#2	൨൨	൨൨
+test	3#0#	൩൰	൩൰
+test	3#10#	൩൰	൩൰
+test	3#3	൩൩	൩൩
+test	4#00#50#	൪൱൫൰	൪൱൫൰
+test	4#100#510#	൪൱൫൰	൪൱൫൰
+test	4#4	൪൪	൪൪
+test	5#5	൫൫	൫൫
+test	6#000#700#80#9	൬൲൭൱൮൰൯	൬൲൭൱൮൰൯
+test	6#1000#7100#810#9	൬൲൭൱൮൰൯	൬൲൭൱൮൰൯
+test	6#6	൬൬	൬൬
+test	7#7	൭൭	൭൭
+test	8#8	൮൮	൮൮
+test	9#9	൯൯	൯൯
+test	a-	അ-	അ-
+test	a--ba	അ-ബ	അ-ബ
+test	a--Ba	അ-ബ്ബ	അ-ബ്ബ
+test	a--Ca	അ-ച്ച	അ-ച്ച
+test	a--fa	അ-ഫ	അ-ഫ
+test	a--Fa	അ-ഭ	അ-ഭ
+test	a--Ga	അ-ഗ്ഗ	അ-ഗ്ഗ
+test	a--Ja	അ-ജ്ജ	അ-ജ്ജ
+test	a--Ka	അ-ക്ക	അ-ക്ക
+test	a--L	അ-ൾ	അ-ൾ
+test	a--Ma	അ-മ്മ	അ-മ്മ
+test	a--Pa	അ-പ്പ	അ-പ്പ
+test	a--Qa	അ-ഖ	അ-ഖ
+test	a--R	അ-ഋ	അ-ഋ
+test	a--r	അ-ർ	അ-ർ
+test	a--R`	അ-റ്	അ-റ്
+test	a--Ra	അ-റ	അ-റ
+test	a--RA	അ-റാ	അ-റാ
+test	a--RE	അ-റേ	അ-റേ
+test	a--RO	അ-റോ	അ-റോ
+test	a--rr	അ-ഋ	അ-ഋ
+test	a--RU	അ-റൂ	അ-റൂ
+test	a--Sa	അ-ശ	അ-ശ
+test	a--sa	അ-സ	അ-സ
+test	a--Va	അ-വ്വ	അ-വ്വ
+test	a--wa	അ-വ	അ-വ
+test	a--Wa	അ-വ്വ	അ-വ്വ
+test	a--Xa	അ-ക്സ	അ-ക്സ
+test	a--xa	അ-ക്സ	അ-ക്സ
+test	a--Ya	അ-യ്യ	അ-യ്യ
+test	a--za	അ-ശ	അ-ശ
+test	a--Za	അ-ഴ	അ-ഴ
+test	A-A	ആആ	ആആ
+test	a-aa	അആ	അആ
+test	a-ba	അബ	അബ
+test	a-Ba	അബ്ബ	അബ്ബ
+test	a-Ca	അച്ച	അച്ച
+test	a-e	അഎ	അഎ
+test	a-fa	അഫ	അഫ
+test	a-Fa	അഭ	അഭ
+test	a-Ga	അഗ്ഗ	അഗ്ഗ
+test	a-H	അഃ	അഃ
+test	a-i	അഇ	അഇ
+test	a-Ja	അജ്ജ	അജ്ജ
+test	a-Ka	അക്ക	അക്ക
+test	a-L	അൾ	അൾ
+test	a-Ma	അമ്മ	അമ്മ
+test	a-nja	അഞ	അഞ
+test	a-njnja	അഞ്ഞ	അഞ്ഞ
+test	a-Pa	അപ്പ	അപ്പ
+test	a-Qa	അഖ	അഖ
+test	a-R	അഋ	അഋ
+test	a-r	അർ	അർ
+test	a-R`	അറ്	അറ്
+test	a-Ra	അറ	അറ
+test	a-RA	അറാ	അറാ
+test	a-RE	അറേ	അറേ
+test	a-RO	അറോ	അറോ
+test	a-rr	അഋ	അഋ
+test	a-RU	അറൂ	അറൂ
+test	a-Sa	അശ	അശ
+test	a-sa	അസ	അസ
+test	a-tta	അട	അട
+test	a-u	അഉ	അഉ
+test	a-uu	അഊ	അഊ
+test	a-Va	അവ്വ	അവ്വ
+test	a-wa	അവ	അവ
+test	a-Wa	അവ്വ	അവ്വ
+test	a-Xa	അക്സ	അക്സ
+test	a-xa	അക്സ	അക്സ
+test	a-Ya	അയ്യ	അയ്യ
+test	a-za	അശ	അശ
+test	a-Za	അഴ	അഴ
+test	AA	ആാ	ആാ
+test	aa-i	ആഇ	ആഇ
+test	aaa	ആാ	ആാ
+test	aal-maav	ആൽമാവ്	ആൽമാവ്
+test	aalh`	ആള്	ആള്
+test	aalhe	ആളെ	ആളെ
+test	aaloru	ആലൊരു	ആലൊരു
+test	aaLoru	ആളൊരു	ആളൊരു
+test	aampik#	ആമ്പിൿ	ആമ്പിൿ
+test	aana	ആന	ആന
+test	aanh`	ആണ്	ആണ്
+test	aanhenn	ആണെന്ന്	ആണെന്ന്
+test	aaNO	ആണോ	ആണോ
+test	aaNoru	ആണൊരു	ആണൊരു
+test	aanrru	ആൻറു	ആൻറു
+test	aant#	ആൻറ്	ആൻറ്
+test	aant#O	ആൻേറാ	ആൻേറാ
+test	aar	ആർ	ആർ
+test	aar`	ആര്	ആര്
+test	aare	ആരെ	ആരെ
+test	aaroru	ആരൊരു	ആരൊരു
+test	aarr	ആറ്	ആറ്
+test	aartt	ആർട്ട്	ആർട്ട്
+test	aarya	ആര്യ	ആര്യ
+test	aathma	ആത്മ	ആത്മ
+test	aathmaav	ആത്മാവ്	ആത്മാവ്
+test	aatli	ആറ്റ്ലി	ആറ്റ്ലി
+test	aav-rea	ആവ്‌രേ	ആവ്‌രേ
+test	aayraajyam	ആയ്രാജ്യം	ആയ്രാജ്യം
+test	aBa	അബ്ബ	അബ്ബ
+test	acchan	അച്ഛൻ	അച്ഛൻ
+test	adtaltrri	അഡൽറ്റ്‌റി	അഡൽറ്റ്‌റി
+test	aeka	ഏക	ഏക
+test	ai-o	ഐഒ	ഐഒ
+test	ais	ഐസ്	ഐസ്
+test	aj--nja	അജ്-ഞ	അജ്-ഞ
+test	aj-nja	അജ്‌ഞ	അജ്‌ഞ
+test	aj`nja	അജ്ഞ	അജ്ഞ
+test	ajnj	അജ്ഞ്	അജ്ഞ്
+test	ajnjan	അജ്ഞൻ	അജ്ഞൻ
+test	akale	അകലെ	അകലെ
+test	al`a	അല്അ	അല്അ
+test	al`A	അല്ആ	അല്ആ
+test	aL`a	അള്അ	അള്അ
+test	al`e	അല്എ	അല്എ
+test	al`E	അല്ഏ	അല്ഏ
+test	aL`E	അള്ഏ	അള്ഏ
+test	al`ha	അല്ഹ	അല്ഹ
+test	al`i	അല്ഇ	അല്ഇ
+test	al`I	അല്ഈ	അല്ഈ
+test	aL`I	അള്ഈ	അള്ഈ
+test	al`l	അല‌്ല്	അല‌്ല്
+test	aL`l	അള‌്ല്	അള‌്ല്
+test	al`o	അല്ഒ	അല്ഒ
+test	al`O	അല്ഓ	അല്ഓ
+test	aL`o	അള്ഒ	അള്ഒ
+test	aL`O	അള്ഓ	അള്ഓ
+test	al`R	അലൃ	അലൃ
+test	al`r	അലൃ	അലൃ
+test	aL`R	അളൃ	അളൃ
+test	aL`r	അളൃ	അളൃ
+test	alh`A	അള്ആ	അള്ആ
+test	alh`e	അള്എ	അള്എ
+test	alh`i	അള്ഇ	അള്ഇ
+test	alpam	അല്പം	അല്പം
+test	alppam	അൽപ്പം	അൽപ്പം
+test	alr	അൽർ	അൽർ
+test	aLr	അൾർ	അൾർ
+test	alrr	അൽറ്	അൽറ്
+test	aLrr	അൾറ്	അൾറ്
+test	alrrah-maan	അൽറഹ്‌മാൻ	അൽറഹ്‌മാൻ
+test	am-a	അംഅ	അംഅ
+test	am-A	അംആ	അംആ
+test	am-e	അംഎ	അംഎ
+test	am-E	അംഏ	അംഏ
+test	am-i	അംഇ	അംഇ
+test	am-I	അംഈ	അംഈ
+test	am-l	അംൽ	അംൽ
+test	am-L	അംൾ	അംൾ
+test	am-m-m-m-m	അംംംംം	അംംംംം
+test	am-o	അംഒ	അംഒ
+test	am-O	അംഓ	അംഓ
+test	am-R	അംഋ	അംഋ
+test	am-u	അംഉ	അംഉ
+test	am-U	അംഊ	അംഊ
+test	am-v	അംവ്	അംവ്
+test	am`	അമ്	അമ്
+test	am`A	അമ്ആ	അമ്ആ
+test	am`a	അമ്അ	അമ്അ
+test	am`e	അമ്എ	അമ്എ
+test	am`E	അമ്ഏ	അമ്ഏ
+test	am`i	അമ്ഇ	അമ്ഇ
+test	am`I	അമ്ഈ	അമ്ഈ
+test	am`l	അമ‌്ല്	അമ‌്ല്
+test	am`L	അമ്ൾ	അമ്ൾ
+test	am`o	അമ്ഒ	അമ്ഒ
+test	am`O	അമ്ഓ	അമ്ഓ
+test	am`R	അമ‌ൃ	അമ‌ൃ
+test	am`r	അമ‌ൃ	അമ‌ൃ
+test	am`u	അമ‌ു	അമ‌ു
+test	am`U	അമ‌ൂ	അമ‌ൂ
+test	am`v	അമ്വ്	അമ്വ്
+test	aMa	അമ്മ	അമ്മ
+test	amLam	അമ്ളം	അമ്ളം
+test	an	അൻ	അൻ
+test	An-D	ആൻഡ്	ആൻഡ്
+test	an-ja	അൻജ	അൻജ
+test	an-jnja	അൻജ്ഞ	അൻജ്ഞ
+test	an#	അഩ്	അഩ്
+test	an`#	അന഼	അന഼
+test	aN`a	അണ്അ	അണ്അ
+test	aN`A	അണ്ആ	അണ്ആ
+test	an`a	അന്അ	അന്അ
+test	an`A	അന്ആ	അന്ആ
+test	aN`e	അണ്എ	അണ്എ
+test	aN`E	അണ്ഏ	അണ്ഏ
+test	an`e	അന്എ	അന്എ
+test	an`E	അന്ഏ	അന്ഏ
+test	an`ha	അന്ഹ	അന്ഹ
+test	aN`I	അണ്ഈ	അണ്ഈ
+test	an`i	അന്ഇ	അന്ഇ
+test	an`I	അന്ഈ	അന്ഈ
+test	an`ja	അന്ജ	അന്ജ
+test	an`jnja	അന്ജ്ഞ	അന്ജ്ഞ
+test	aN`l	അണ‌്ല്	അണ‌്ല്
+test	an`l	അന‌്ല്	അന‌്ല്
+test	aN`o	അണ്ഒ	അണ്ഒ
+test	aN`O	അണ്ഓ	അണ്ഓ
+test	an`o	അന്ഒ	അന്ഒ
+test	an`O	അന്ഓ	അന്ഓ
+test	aN`R	അണൃ	അണൃ
+test	aN`r	അണൃ	അണൃ
+test	an`R	അന‌ൃ	അന‌ൃ
+test	an`r	അന‌ൃ	അന‌ൃ
+test	Ana	ആന	ആന
+test	anc	അഞ്ച്	അഞ്ച്
+test	aNdam	അണ്ഡം	അണ്ഡം
+test	aNdtam	അണ്ഡം	അണ്ഡം
+test	aNG	അങ്ങ്	അങ്ങ്
+test	ang--nga	അങ്-ങ	അങ്-ങ
+test	ang-nga	അങ്‌ങ	അങ്‌ങ
+test	ang`nga	അങ്ങ	അങ്ങ
+test	angn	അങ്ങ്	അങ്ങ്
+test	anh`i	അണ്ഇ	അണ്ഇ
+test	anhdam	അണ്ഡം	അണ്ഡം
+test	anhdtam	അണ്ഡം	അണ്ഡം
+test	anhtarrrait	അണ്ടർറൈറ്റ്	അണ്ടർറൈറ്റ്
+test	anhu	അണു	അണു
+test	anj	അഞ്ഞ്	അഞ്ഞ്
+test	anj-nja	അഞ്ഞ്‌ഞ	അഞ്ഞ്‌ഞ
+test	anj`nja	അഞ്ഞ	അഞ്ഞ
+test	anjj	അഞ്ജ്	അഞ്ജ്
+test	anjju	അഞ്ജു	അഞ്ജു
+test	anjn	അഞ്ഞ്	അഞ്ഞ്
+test	anjn-ja	അഞ്ഞ്‌ജ	അഞ്ഞ്‌ജ
+test	anjn`ja	അഞ്ജ	അഞ്ജ
+test	anjnj	അഞ്ഞ്	അഞ്ഞ്
+test	ann--	അന്ന്—	അന്ന്—
+test	anng	അങ്ങ്	അങ്ങ്
+test	aNrr	അൺറ്	അൺറ്
+test	anu	അനു	അനു
+test	anvayam	അന്വയം	അന്വയം
+test	anyam	അന്യം	അന്യം
+test	ap-lOD	അപ്‌ലോഡ്	അപ്‌ലോഡ്
+test	ar`a	അര്അ	അര്അ
+test	ar`A	അര്ആ	അര്ആ
+test	ar`e	അര്എ	അര്എ
+test	ar`E	അര്ഏ	അര്ഏ
+test	ar`i	അര്ഇ	അര്ഇ
+test	ar`I	അര്ഈ	അര്ഈ
+test	ar`l	അര‌്ല്	അര‌്ല്
+test	ar`o	അര്ഒ	അര്ഒ
+test	ar`O	അര്ഓ	അര്ഓ
+test	ar`R	അര‌ൃ	അര‌ൃ
+test	ar`r	അര‌ൃ	അര‌ൃ
+test	ar`ya	അര‌്യ	അര‌്യ
+test	aRa	അറ	അറ
+test	ARATT	ആറാട്ട്	ആറാട്ട്
+test	arr`r	അറ‌ൃ	അറ‌ൃ
+test	arrra	അർറ	അർറ
+test	arrrA	അർറാ	അർറാ
+test	arrre	അർറെ	അർറെ
+test	arrrE	അർറേ	അർറേ
+test	arrri	അർറി	അർറി
+test	arrrI	അർറീ	അർറീ
+test	arrro	അർറൊ	അർറൊ
+test	arrrO	അർറോ	അർറോ
+test	arrru	അർറു	അർറു
+test	arrrU	അർറൂ	അർറൂ
+test	arththham	അർത്ഥം	അർത്ഥം
+test	ashRaf	അഷ്റഫ്	അഷ്റഫ്
+test	at-ta	അറ്റ്റ്റ	അറ്റ്റ്റ
+test	at-tha	അറ്റ്ത	അറ്റ്ത
+test	at`ta	അറ്റ്റ്റ	അറ്റ്റ്റ
+test	aTa	അട	അട
+test	ath`	അത്	അത്
+test	au-u	ഔഉ	ഔഉ
+test	auttt	ഔട്ട്	ഔട്ട്
+test	auu	ഔൗ	ഔൗ
+test	auuuuuu	ഔൗൗൗൗൗ	ഔൗൗൗൗൗ
+test	aval`	അവല്	അവല്
+test	avan`	അവന്	അവന്
+test	avar`	അവര്	അവര്
+test	b-b	ബ്‌ബ്	ബ്‌ബ്
+test	b-ba	ബ്‌ബ	ബ്‌ബ
+test	b-da	ബ്‌ദ	ബ്‌ദ
+test	b-dha	ബ്‌ധ	ബ്‌ധ
+test	b-ga	ബ്‌ഗ	ബ്‌ഗ
+test	b-ha	ബ്ഹ	ബ്ഹ
+test	b-j	ബ്‌ജ്	ബ്‌ജ്
+test	b-ja	ബ്‌ജ	ബ്‌ജ
+test	b-la	ബ്‌ല	ബ്‌ല
+test	b-na	ബ്‌ന	ബ്‌ന
+test	b-r	ബ്ർ	ബ്ർ
+test	b-ra	ബ്‌ര	ബ്‌ര
+test	b-u	ബ്ഉ	ബ്ഉ
+test	b-uu	ബ്ഊ	ബ്ഊ
+test	b-va	ബ്‌വ	ബ്‌വ
+test	b-ya	ബ്‌യ	ബ്‌യ
+test	b`ba	ബ്ബ	ബ്ബ
+test	b`da	ബ്ദ	ബ്ദ
+test	b`dha	ബ്ധ	ബ്ധ
+test	b`ga	ബ്ഗ	ബ്ഗ
+test	b`ha	ബ്ഹ	ബ്ഹ
+test	b`ja	ബ്ജ	ബ്ജ
+test	b`la	ബ‌്ല	ബ‌്ല
+test	b`na	ബ്ന	ബ്ന
+test	b`r	ബ‌ൃ	ബ‌ൃ
+test	b`ra	ബ‌്ര	ബ‌്ര
+test	b`u	ബ‌ു	ബ‌ു
+test	b`uu	ബ‌ൂ	ബ‌ൂ
+test	b`va	ബ‌്വ	ബ‌്വ
+test	b`ya	ബ‌്യ	ബ‌്യ
+test	baabrri	ബാബ്റി	ബാബ്റി
+test	baaththrrUm	ബാത്ത്റൂം	ബാത്ത്റൂം
+test	baG	ബഗ്ഗ്	ബഗ്ഗ്
+test	balam	ബലം	ബലം
+test	battlar	ബട്ലർ	ബട്ലർ
+test	bba	ബ്ബ	ബ്ബ
+test	bda	ബ്ദ	ബ്ദ
+test	bdha	ബ്ധ	ബ്ധ
+test	bedtrrest	ബെഡ്റെസ്റ്റ്	ബെഡ്റെസ്റ്റ്
+test	bem-l	ബെംൽ	ബെംൽ
+test	bem`l	ബെമ‌്ല്	ബെമ‌്ല്
+test	bet	ബെറ്റ്	ബെറ്റ്
+test	betrr	ബെറ്റ്‌റ്	ബെറ്റ്‌റ്
+test	beyli	ബെയ്‌ലി	ബെയ്‌ലി
+test	bga	ബ്ഗ	ബ്ഗ
+test	bh-r	ഭ്ർ	ഭ്ർ
+test	bh-ra	ഭ്‌ര	ഭ്‌ര
+test	bh-u	ഭ്ഉ	ഭ്ഉ
+test	bh-uu	ഭ്ഊ	ഭ്ഊ
+test	bh-ya	ഭ്‌യ	ഭ്‌യ
+test	bh`r	ഭ‌ൃ	ഭ‌ൃ
+test	bh`ra	ഭ‌്ര	ഭ‌്ര
+test	bh`u	ഭ‌ു	ഭ‌ു
+test	bh`uu	ഭ‌ൂ	ഭ‌ൂ
+test	bh`ya	ഭ‌്യ	ഭ‌്യ
+test	bhayam	ഭയം	ഭയം
+test	bhr	ഭൃ	ഭൃ
+test	bhra	ഭ്ര	ഭ്ര
+test	bhu	ഭു	ഭു
+test	bhuu	ഭൂ	ഭൂ
+test	bhya	ഭ്യ	ഭ്യ
+test	bitkoayin	ബിറ്റ്കോയിൻ	ബിറ്റ്കോയിൻ
+test	bja	ബ്ജ	ബ്ജ
+test	bla	ബ്ല	ബ്ല
+test	bna	ബ്ന	ബ്ന
+test	bnrr	ബ്ൻറ്	ബ്ൻറ്
+test	br	ബൃ	ബൃ
+test	bra	ബ്ര	ബ്ര
+test	brahmam	ബ്രഹ്മം	ബ്രഹ്മം
+test	breyin	ബ്രെയിൻ	ബ്രെയിൻ
+test	bu	ബു	ബു
+test	buk-shoap	ബുക്‌ഷോപ്	ബുക്‌ഷോപ്
+test	buk-staaL	ബുക്‌സ്റ്റാൾ	ബുക്‌സ്റ്റാൾ
+test	buk-staalh	ബുക്‌സ്റ്റാൾ	ബുക്‌സ്റ്റാൾ
+test	buu	ബൂ	ബൂ
+test	bva	ബ്വ	ബ്വ
+test	bya	ബ്യ	ബ്യ
+test	c-c	ച്‌ച്	ച്‌ച്
+test	c-ca	ച്‌ച	ച്‌ച
+test	c-cha	ച്‌ച	ച്‌ച
+test	C-ha	ച്ച്ഹ	ച്ച്ഹ
+test	c-ha	ച്ഹ	ച്ഹ
+test	c-hca	ച്ഹ്ച	ച്ഹ്ച
+test	c-hcha	ച്ഹ്ച	ച്ഹ്ച
+test	c-wa	ച്‌വ	ച്‌വ
+test	c`ca	ച്ച	ച്ച
+test	c`cha	ച്ച	ച്ച
+test	C`ha	ച്ച്ഹ	ച്ച്ഹ
+test	c`ha	ച്ഹ	ച്ഹ
+test	c`hca	ച്ഹ്ച	ച്ഹ്ച
+test	c`hcha	ച്ഹ്ച	ച്ഹ്ച
+test	c`wa	ച‌്വ	ച‌്വ
+test	cc-ha	ച്ച്ഹ	ച്ച്ഹ
+test	cc`ha	ച്ച്ഹ	ച്ച്ഹ
+test	ch--cha	ച്-ച	ച്-ച
+test	ch-ca	ച്‌ച	ച്‌ച
+test	ch-ch	ച്‌ച്	ച്‌ച്
+test	ch-cha	ച്‌ച	ച്‌ച
+test	ch-chha	ച്‌ഛ	ച്‌ഛ
+test	ch-ha	ച്ഹ	ച്ഹ
+test	ch-ta	ച്റ്റ	ച്റ്റ
+test	ch-u	ച്ഉ	ച്ഉ
+test	ch-uu	ച്ഊ	ച്ഊ
+test	ch-wa	ച്‌വ	ച്‌വ
+test	ch-ya	ച്‌യ	ച്‌യ
+test	ch`ca	ച്ച	ച്ച
+test	ch`cha	ച്ച	ച്ച
+test	ch`chha	ച്ഛ	ച്ഛ
+test	ch`ha	ച്ഹ	ച്ഹ
+test	ch`u	ച‌ു	ച‌ു
+test	ch`uu	ച‌ൂ	ച‌ൂ
+test	ch`wa	ച‌്വ	ച‌്വ
+test	ch`ya	ച‌്യ	ച‌്യ
+test	chaNa	ചണ	ചണ
+test	charkka	ചർക്ക	ചർക്ക
+test	chattnhi	ചട്ണി	ചട്ണി
+test	chc-ha	ച്ച്ഹ	ച്ച്ഹ
+test	chc`ha	ച്ച്ഹ	ച്ച്ഹ
+test	chcha	ച്ച	ച്ച
+test	chchha	ച്ഛ	ച്ഛ
+test	chEna	ചേന	ചേന
+test	cherryea	ചെറ്യേ	ചെറ്യേ
+test	chh-r	ഛ്ർ	ഛ്ർ
+test	chh-ra	ഛ്‌ര	ഛ്‌ര
+test	chh-u	ഛ്ഉ	ഛ്ഉ
+test	chh-uu	ഛ്ഊ	ഛ്ഊ
+test	chh-ya	ഛ്‌യ	ഛ്‌യ
+test	chh`r	ഛ‌ൃ	ഛ‌ൃ
+test	chh`ra	ഛ‌്ര	ഛ‌്ര
+test	chh`u	ഛ‌ു	ഛ‌ു
+test	chh`uu	ഛ‌ൂ	ഛ‌ൂ
+test	chh`ya	ഛ‌്യ	ഛ‌്യ
+test	chhaaya	ഛായ	ഛായ
+test	chhr	ഛൃ	ഛൃ
+test	chhra	ഛ്ര	ഛ്ര
+test	chhu	ഛു	ഛു
+test	chhuu	ഛൂ	ഛൂ
+test	chhya	ഛ്യ	ഛ്യ
+test	chilvaanam	ചില്വാനം	ചില്വാനം
+test	chit#OLam	ചിറേറാളം	ചിറേറാളം
+test	chu	ചു	ചു
+test	chuu	ചൂ	ചൂ
+test	chya	ച്യ	ച്യ
+test	cuma	ചുമ	ചുമ
+test	D-Da	ഡ്‌ഡ	ഡ്‌ഡ
+test	d-da	ദ്‌ദ	ദ്‌ദ
+test	d-dha	ദ്‌ധ	ദ്‌ധ
+test	D-ha	ഡ്ഹ	ഡ്ഹ
+test	d-ha	ദ്ഹ	ദ്ഹ
+test	d-r	ദ്ർ	ദ്ർ
+test	d-ra	ദ്‌ര	ദ്‌ര
+test	d-ta	ദ്റ്റ	ദ്റ്റ
+test	d-tha	ദ്ത	ദ്ത
+test	d-u	ദ്ഉ	ദ്ഉ
+test	d-uu	ദ്ഊ	ദ്ഊ
+test	d-va	ദ്‌വ	ദ്‌വ
+test	d-wa	ദ്‌വ	ദ്‌വ
+test	d-wha	ദ്‌വ്ഹ	ദ്‌വ്ഹ
+test	d-ya	ദ്‌യ	ദ്‌യ
+test	d`da	ദ്ദ	ദ്ദ
+test	d`dha	ദ്ധ	ദ്ധ
+test	D`ha	ഡ്ഹ	ഡ്ഹ
+test	d`ha	ദ്ഹ	ദ്ഹ
+test	d`r	ദ‌ൃ	ദ‌ൃ
+test	d`ra	ദ‌്ര	ദ‌്ര
+test	d`ta	ദ്റ്റ	ദ്റ്റ
+test	d`tha	ദ്ത	ദ്ത
+test	d`u	ദ‌ു	ദ‌ു
+test	d`uu	ദ‌ൂ	ദ‌ൂ
+test	d`va	ദ‌്വ	ദ‌്വ
+test	d`wa	ദ‌്വ	ദ‌്വ
+test	d`wha	ദ‌്വ്ഹ	ദ‌്വ്ഹ
+test	d`ya	ദ‌്യ	ദ‌്യ
+test	daaridryam	ദാരിദ്ര്യം	ദാരിദ്ര്യം
+test	Dal--hi	ഡൽ-ഹി	ഡൽ-ഹി
+test	Dal-hi	ഡൽഹി	ഡൽഹി
+test	daNDam	ദണ്ഡം	ദണ്ഡം
+test	daya	ദയ	ദയ
+test	dda	ദ്ദ	ദ്ദ
+test	ddha	ദ്ധ	ദ്ധ
+test	ddhya	ദ്ധ്യ	ദ്ധ്യ
+test	Debt	ഡെബ്റ്റ്	ഡെബ്റ്റ്
+test	Delta	ഡെൽറ്റ	ഡെൽറ്റ
+test	dh-ma	ധ്‌മ	ധ്‌മ
+test	dh-na	ധ്‌ന	ധ്‌ന
+test	dh-r	ധ്ർ	ധ്ർ
+test	dh-ra	ധ്‌ര	ധ്‌ര
+test	dh-u	ധ്ഉ	ധ്ഉ
+test	dh-uu	ധ്ഊ	ധ്ഊ
+test	dh-va	ധ്‌വ	ധ്‌വ
+test	dh-ya	ധ്‌യ	ധ്‌യ
+test	dh`ma	ധ്മ	ധ്മ
+test	dh`na	ധ്ന	ധ്ന
+test	dh`r	ധ‌ൃ	ധ‌ൃ
+test	dh`ra	ധ‌്ര	ധ‌്ര
+test	dh`u	ധ‌ു	ധ‌ു
+test	dh`uu	ധ‌ൂ	ധ‌ൂ
+test	dh`va	ധ‌്വ	ധ‌്വ
+test	dh`ya	ധ‌്യ	ധ‌്യ
+test	dhma	ധ്മ	ധ്മ
+test	dhna	ധ്ന	ധ്ന
+test	dhr	ധൃ	ധൃ
+test	dhra	ധ്ര	ധ്ര
+test	dhu	ധു	ധു
+test	dhuu	ധൂ	ധൂ
+test	dhva	ധ്വ	ധ്വ
+test	dhya	ധ്യ	ധ്യ
+test	Di-en-e	ഡിഎൻഎ	ഡിഎൻഎ
+test	dik-r	ദിക്ർ	ദിക്ർ
+test	DippO	ഡിപ്പോ	ഡിപ്പോ
+test	Dis-lokkEshan	ഡിസ്‌ലൊക്കേഷൻ	ഡിസ്‌ലൊക്കേഷൻ
+test	dr	ദൃ	ദൃ
+test	dra	ദ്ര	ദ്ര
+test	drdtham	ദൃഢം	ദൃഢം
+test	dt-dt	ഡ്‌ഡ്	ഡ്‌ഡ്
+test	dt-dta	ഡ്‌ഡ	ഡ്‌ഡ
+test	dt-dtha	ഡ്‌ഢ	ഡ്‌ഢ
+test	dt-ha	ഡ്ഹ	ഡ്ഹ
+test	dt-ma	ഡ്‌മ	ഡ്‌മ
+test	dt-r	ഡ്ർ	ഡ്ർ
+test	dt-ra	ഡ്‌ര	ഡ്‌ര
+test	dt-u	ഡ്ഉ	ഡ്ഉ
+test	dt-uu	ഡ്ഊ	ഡ്ഊ
+test	dt-va	ഡ്‌വ	ഡ്‌വ
+test	dt-ya	ഡ്‌യ	ഡ്‌യ
+test	dt`dta	ഡ്ഡ	ഡ്ഡ
+test	dt`dtha	ഡ്ഢ	ഡ്ഢ
+test	dt`ha	ഡ്ഹ	ഡ്ഹ
+test	dt`ma	ഡ്മ	ഡ്മ
+test	dt`r	ഡ‌ൃ	ഡ‌ൃ
+test	dt`ra	ഡ‌്ര	ഡ‌്ര
+test	dt`u	ഡ‌ു	ഡ‌ു
+test	dt`uu	ഡ‌ൂ	ഡ‌ൂ
+test	dt`va	ഡ‌്വ	ഡ‌്വ
+test	dt`ya	ഡ‌്യ	ഡ‌്യ
+test	dtayal	ഡയൽ	ഡയൽ
+test	dtdta	ഡ്ഡ	ഡ്ഡ
+test	dtdtha	ഡ്ഢ	ഡ്ഢ
+test	dth-r	ഢ്ർ	ഢ്ർ
+test	dth-ra	ഢ്‌ര	ഢ്‌ര
+test	dth-u	ഢ്ഉ	ഢ്ഉ
+test	dth-uu	ഢ്ഊ	ഢ്ഊ
+test	dth-ya	ഢ്‌യ	ഢ്‌യ
+test	dth`r	ഢ‌ൃ	ഢ‌ൃ
+test	dth`ra	ഢ‌്ര	ഢ‌്ര
+test	dth`u	ഢ‌ു	ഢ‌ു
+test	dth`uu	ഢ‌ൂ	ഢ‌ൂ
+test	dth`ya	ഢ‌്യ	ഢ‌്യ
+test	dthr	ഢൃ	ഢൃ
+test	dthra	ഢ്ര	ഢ്ര
+test	dthu	ഢു	ഢു
+test	dthuu	ഢൂ	ഢൂ
+test	dthya	ഢ്യ	ഢ്യ
+test	dtma	ഡ്മ	ഡ്മ
+test	dtr	ഡൃ	ഡൃ
+test	dtra	ഡ്ര	ഡ്ര
+test	dtu	ഡു	ഡു
+test	dtuu	ഡൂ	ഡൂ
+test	dtva	ഡ്വ	ഡ്വ
+test	dtya	ഡ്യ	ഡ്യ
+test	du	ദു	ദു
+test	du---a	ദു—അ	ദു—അ
+test	du--a	ദു-അ	ദു-അ
+test	du--A	ദു-ആ	ദു-ആ
+test	du-a	ദുഅ	ദുഅ
+test	du-A	ദുആ	ദുആ
+test	du-aa	ദുആ	ദുആ
+test	duhhkham	ദുഃഖം	ദുഃഖം
+test	duHkham	ദുഃഖം	ദുഃഖം
+test	dukRAna	ദുക്റാന	ദുക്റാന
+test	duu	ദൂ	ദൂ
+test	dva	ദ്വ	ദ്വ
+test	dya	ദ്യ	ദ്യ
+test	e-e	എഎ	എഎ
+test	E-E	ഏഏ	ഏഏ
+test	e-ea	എഏ	എഏ
+test	e-ee	എഈ	എഈ
+test	e-i	എഇ	എഇ
+test	e-w	എവ്	എവ്
+test	ea-ai	ഏഐ	ഏഐ
+test	eaa	ഏേ	ഏേ
+test	eaNi	ഏണി	ഏണി
+test	ee-e	ഈഎ	ഈഎ
+test	eee	ഈൗ	ഈൗ
+test	EEEE	ഏേേേ	ഏേേേ
+test	eeeeeee	ഈൗൗൗൗൗ	ഈൗൗൗൗൗ
+test	eersha	ഈർഷ	ഈർഷ
+test	eesi	ഈസി	ഈസി
+test	eksrrE	എക്സ്റേ	എക്സ്റേ
+test	em--pi	എം-പി	എം-പി
+test	em-pi	എംപി	എംപി
+test	en	എൻ	എൻ
+test	en-ji-o	എൻജിഒ	എൻജിഒ
+test	engngane	എങ്ങനെ	എങ്ങനെ
+test	enhnha	എണ്ണ	എണ്ണ
+test	ENi	ഏണി	ഏണി
+test	enrrOlh	എൻറോൾ	എൻറോൾ
+test	ent#e	എൻെറ	എൻെറ
+test	ent#Eth	എൻേറത്	എൻേറത്
+test	ent#oppam	എൻെറാപ്പം	എൻെറാപ്പം
+test	ent`r`	എൻ്റ‌്ര്	എൻ്റ‌്ര്
+test	ente	എൻ്റെ	എൻ്റെ
+test	entr`	എൻട്ര്	എൻട്ര്
+test	entrans	എൻട്രൻസ്	എൻട്രൻസ്
+test	entrees	എൻട്രീസ്	എൻട്രീസ്
+test	entri	എൻട്രി	എൻട്രി
+test	eatt	ഏട്	ഏട്
+test	eX	എക്സ്	എക്സ്
+test	faanta##m	ഫാൻററം	ഫാൻററം
+test	faanta#m	ഫാൻറം	ഫാൻറം
+test	fas-lu	ഫസ്‌ലു	ഫസ്‌ലു
+test	Fayam	ഭയം	ഭയം
+test	fith-r	ഫിത്ർ	ഫിത്ർ
+test	fram	ഫ്രം	ഫ്രം
+test	frI	ഫ്രീ	ഫ്രീ
+test	g-d	ഗ്‌ദ്	ഗ്‌ദ്
+test	g-da	ഗ്‌ദ	ഗ്‌ദ
+test	g-g	ഗ്‌ഗ്	ഗ്‌ഗ്
+test	g-ga	ഗ്‌ഗ	ഗ്‌ഗ
+test	g-gha	ഗ്‌ഘ	ഗ്‌ഘ
+test	g-ha	ഗ്ഹ	ഗ്ഹ
+test	g-la	ഗ്‌ല	ഗ്‌ല
+test	g-le	ഗ്‌ലെ	ഗ്‌ലെ
+test	g-ma	ഗ്‌മ	ഗ്‌മ
+test	g-n	ഗ്ൻ	ഗ്ൻ
+test	g-na	ഗ്‌ന	ഗ്‌ന
+test	g-r	ഗ്ർ	ഗ്ർ
+test	g-ra	ഗ്‌ര	ഗ്‌ര
+test	g-u	ഗ്ഉ	ഗ്ഉ
+test	g-uu	ഗ്ഊ	ഗ്ഊ
+test	g-va	ഗ്‌വ	ഗ്‌വ
+test	g-ya	ഗ്‌യ	ഗ്‌യ
+test	g`da	ഗ്ദ	ഗ്ദ
+test	g`ga	ഗ്ഗ	ഗ്ഗ
+test	g`gha	ഗ്ഘ	ഗ്ഘ
+test	g`ha	ഗ്ഹ	ഗ്ഹ
+test	g`la	ഗ‌്ല	ഗ‌്ല
+test	g`ma	ഗ്മ	ഗ്മ
+test	g`n	ഗ്ന്	ഗ്ന്
+test	g`na	ഗ്ന	ഗ്ന
+test	g`r	ഗ‌ൃ	ഗ‌ൃ
+test	g`ra	ഗ‌്ര	ഗ‌്ര
+test	g`u	ഗ‌ു	ഗ‌ു
+test	g`uu	ഗ‌ൂ	ഗ‌ൂ
+test	g`va	ഗ‌്വ	ഗ‌്വ
+test	g`ya	ഗ‌്യ	ഗ‌്യ
+test	gaNam	ഗണം	ഗണം
+test	gar	ഗർ	ഗർ
+test	garr	ഗറ്	ഗറ്
+test	gda	ഗ്ദ	ഗ്ദ
+test	gga	ഗ്ഗ	ഗ്ഗ
+test	ggha	ഗ്ഘ	ഗ്ഘ
+test	gh-na	ഘ്‌ന	ഘ്‌ന
+test	gh-r	ഘ്ർ	ഘ്ർ
+test	gh-ra	ഘ്‌ര	ഘ്‌ര
+test	gh-u	ഘ്ഉ	ഘ്ഉ
+test	gh-uu	ഘ്ഊ	ഘ്ഊ
+test	gh-ya	ഘ്‌യ	ഘ്‌യ
+test	gh`na	ഘ്ന	ഘ്ന
+test	gh`r	ഘ‌ൃ	ഘ‌ൃ
+test	gh`ra	ഘ‌്ര	ഘ‌്ര
+test	gh`u	ഘ‌ു	ഘ‌ു
+test	gh`uu	ഘ‌ൂ	ഘ‌ൂ
+test	gh`ya	ഘ‌്യ	ഘ‌്യ
+test	ghanam	ഘനം	ഘനം
+test	ghna	ഘ്ന	ഘ്ന
+test	ghnh	ഘ്ൺ	ഘ്ൺ
+test	ghr	ഘൃ	ഘൃ
+test	ghra	ഘ്ര	ഘ്ര
+test	ghu	ഘു	ഘു
+test	ghuu	ഘൂ	ഘൂ
+test	ghya	ഘ്യ	ഘ്യ
+test	gla	ഗ്ല	ഗ്ല
+test	gma	ഗ്മ	ഗ്മ
+test	gna	ഗ്ന	ഗ്ന
+test	goadrrej	ഗോദ്റെജ്	ഗോദ്റെജ്
+test	gr	ഗൃ	ഗൃ
+test	gra	ഗ്ര	ഗ്ര
+test	green--tee	ഗ്രീൻ-റ്റീ	ഗ്രീൻ-റ്റീ
+test	green-tee	ഗ്രീൻറ്റീ	ഗ്രീൻറ്റീ
+test	greenrrUm	ഗ്രീൻറൂം	ഗ്രീൻറൂം
+test	grr`	ഗ്റ്	ഗ്റ്
+test	gu	ഗു	ഗു
+test	guu	ഗൂ	ഗൂ
+test	gva	ഗ്വ	ഗ്വ
+test	gvayrI	ഗ്വയ്രീ	ഗ്വയ്രീ
+test	gya	ഗ്യ	ഗ്യ
+test	gyaas-mitttaayi	ഗ്യാസ്‌മിട്ടായി	ഗ്യാസ്‌മിട്ടായി
+test	h-la	ഹ്‌ല	ഹ്‌ല
+test	h-ma	ഹ്‌മ	ഹ്‌മ
+test	h-na	ഹ്‌ന	ഹ്‌ന
+test	h-r	ഹ്ർ	ഹ്ർ
+test	h-ra	ഹ്‌ര	ഹ്‌ര
+test	h-u	ഹ്ഉ	ഹ്ഉ
+test	h-uu	ഹ്ഊ	ഹ്ഊ
+test	h-va	ഹ്‌വ	ഹ്‌വ
+test	h-ya	ഹ്‌യ	ഹ്‌യ
+test	h`la	ഹ‌്ല	ഹ‌്ല
+test	h`ma	ഹ്മ	ഹ്മ
+test	h`na	ഹ്ന	ഹ്ന
+test	h`r	ഹ‌ൃ	ഹ‌ൃ
+test	h`ra	ഹ‌്ര	ഹ‌്ര
+test	h`u	ഹ‌ു	ഹ‌ു
+test	h`uu	ഹ‌ൂ	ഹ‌ൂ
+test	h`va	ഹ‌്വ	ഹ‌്വ
+test	h`ya	ഹ‌്യ	ഹ‌്യ
+test	haram	ഹരം	ഹരം
+test	henr	ഹെനൃ	ഹെനൃ
+test	henri	ഹെന്രി	ഹെന്രി
+test	henrr	ഹെൻറ്	ഹെൻറ്
+test	henrri	ഹെൻറി	ഹെൻറി
+test	hits	ഹിറ്റ്സ്	ഹിറ്റ്സ്
+test	hla	ഹ്ല	ഹ്ല
+test	hma	ഹ്മ	ഹ്മ
+test	hna	ഹ്ന	ഹ്ന
+test	hOLIDE	ഹോളീഡേ	ഹോളീഡേ
+test	hr	ഹൃ	ഹൃ
+test	hra	ഹ്ര	ഹ്ര
+test	hrd-rOgam	ഹൃദ്‌രോഗം	ഹൃദ്‌രോഗം
+test	hu	ഹു	ഹു
+test	huu	ഹൂ	ഹൂ
+test	hva	ഹ്വ	ഹ്വ
+test	hya	ഹ്യ	ഹ്യ
+test	I	ഈ	ഈ
+test	i--meyil	ഇ-മെയിൽ	ഇ-മെയിൽ
+test	i-i	ഇഇ	ഇഇ
+test	I-I	ഈഈ	ഈഈ
+test	i-ii	ഇഈ	ഇഈ
+test	iaa	ഈൗ	ഈൗ
+test	iaaa	ഈൗൗ	ഈൗൗ
+test	iaRa	ഈറ	ഈറ
+test	ibn	ഇബ്ൻ	ഇബ്ൻ
+test	ichchha	ഇച്ഛ	ഇച്ഛ
+test	idtdtali	ഇഡ്ഡലി	ഇഡ്ഡലി
+test	iest	ഈസ്റ്റ്	ഈസ്റ്റ്
+test	II	ഈൗ	ഈൗ
+test	ii-i	ഈഇ	ഈഇ
+test	ii-u	ഈഉ	ഈഉ
+test	III	ഈൗൗ	ഈൗൗ
+test	iiii	ഈൗൗ	ഈൗൗ
+test	iiiiiii	ഈൗൗൗൗൗ	ഈൗൗൗൗൗ
+test	iirra	ഈറ	ഈറ
+test	ilaktra	ഇലക്ട്ര	ഇലക്ട്ര
+test	intrO	ഇൻട്രോ	ഇൻട്രോ
+test	introDakshan	ഇൻട്രൊഡക്ഷൻ	ഇൻട്രൊഡക്ഷൻ
+test	iRitabL	ഇറിറ്റബ്ൾ	ഇറിറ്റബ്ൾ
+test	ishttam	ഇഷ്ടം	ഇഷ്ടം
+test	isrro	ഇസ്റൊ	ഇസ്റൊ
+test	iva	ഇവ	ഇവ
+test	j-ha	ജ്ഹ	ജ്ഹ
+test	j-ja	ജ്‌ജ	ജ്‌ജ
+test	j-nja	ജ്‌ഞ	ജ്‌ഞ
+test	j-r	ജ്ർ	ജ്ർ
+test	j-ra	ജ്‌ര	ജ്‌ര
+test	j-u	ജ്ഉ	ജ്ഉ
+test	j-uu	ജ്ഊ	ജ്ഊ
+test	j-va	ജ്‌വ	ജ്‌വ
+test	j-ya	ജ്‌യ	ജ്‌യ
+test	j`ha	ജ്ഹ	ജ്ഹ
+test	j`ja	ജ്ജ	ജ്ജ
+test	j`nja	ജ്ഞ	ജ്ഞ
+test	j`r	ജ‌ൃ	ജ‌ൃ
+test	j`ra	ജ‌്ര	ജ‌്ര
+test	j`u	ജ‌ു	ജ‌ു
+test	j`uu	ജ‌ൂ	ജ‌ൂ
+test	j`va	ജ‌്വ	ജ‌്വ
+test	j`ya	ജ‌്യ	ജ‌്യ
+test	jaalhyam	ജാള്യം	ജാള്യം
+test	janam	ജനം	ജനം
+test	jh-r	ഝ്ർ	ഝ്ർ
+test	jh-ra	ഝ്‌ര	ഝ്‌ര
+test	jh-u	ഝ്ഉ	ഝ്ഉ
+test	jh-uu	ഝ്ഊ	ഝ്ഊ
+test	jh-ya	ഝ്‌യ	ഝ്‌യ
+test	jh`r	ഝ‌ൃ	ഝ‌ൃ
+test	jh`ra	ഝ‌്ര	ഝ‌്ര
+test	jh`u	ഝ‌ു	ഝ‌ു
+test	jh`uu	ഝ‌ൂ	ഝ‌ൂ
+test	jh`ya	ഝ‌്യ	ഝ‌്യ
+test	jhaansi	ഝാൻസി	ഝാൻസി
+test	jhr	ഝൃ	ഝൃ
+test	jhra	ഝ്ര	ഝ്ര
+test	jhu	ഝു	ഝു
+test	jhuu	ഝൂ	ഝൂ
+test	jhya	ഝ്യ	ഝ്യ
+test	jiivan-raksha	ജീവൻരക്ഷ	ജീവൻരക്ഷ
+test	jja	ജ്ജ	ജ്ജ
+test	jn-ja	ജ്ൻജ	ജ്ൻജ
+test	jn`ja	ജ്ന്ജ	ജ്ന്ജ
+test	jnj	ജ്ഞ്	ജ്ഞ്
+test	jnja	ജ്ഞ	ജ്ഞ
+test	jr	ജൃ	ജൃ
+test	jra	ജ്ര	ജ്ര
+test	ju	ജു	ജു
+test	juu	ജൂ	ജൂ
+test	jva	ജ്വ	ജ്വ
+test	jya	ജ്യ	ജ്യ
+test	k--rya	ക്-ര്യ	ക്-ര്യ
+test	k-ar	ക്അർ	ക്അർ
+test	k-aR	ക്അറ്	ക്അറ്
+test	k-arrr	ക്അരൃ	ക്അരൃ
+test	k-arrra	ക്അർറ	ക്അർറ
+test	k-ha	ക്ഹ	ക്ഹ
+test	k-ka	ക്‌ക	ക്‌ക
+test	k-l	ക്ൽ	ക്ൽ
+test	k-l#	ക്ഌ	ക്ഌ
+test	k-la	ക്‌ല	ക്‌ല
+test	k-lE	ക്‌ലേ	ക്‌ലേ
+test	k-ma	ക്‌മ	ക്‌മ
+test	k-na	ക്‌ന	ക്‌ന
+test	k-nha	ക്‌ണ	ക്‌ണ
+test	k-R	ക്ഋ	ക്ഋ
+test	k-r	ക്ർ	ക്ർ
+test	k-ra	ക്‌ര	ക്‌ര
+test	k-rA	ക്‌രാ	ക്‌രാ
+test	k-Ra	ക്റ	ക്റ
+test	k-re	ക്‌രെ	ക്‌രെ
+test	k-rE	ക്‌രേ	ക്‌രേ
+test	k-Rga	ക്ഋഗ	ക്ഋഗ
+test	k-ri	ക്‌രി	ക്‌രി
+test	k-rI	ക്‌രീ	ക്‌രീ
+test	k-ro	ക്‌രൊ	ക്‌രൊ
+test	k-rO	ക്‌രോ	ക്‌രോ
+test	k-rr	ക്ഋ	ക്ഋ
+test	k-rr-	ക്ഋ-	ക്ഋ-
+test	k-rr`	ക്റ്	ക്റ്
+test	k-rra	ക്റ	ക്റ
+test	k-ru	ക്‌രു	ക്‌രു
+test	k-rU	ക്‌രൂ	ക്‌രൂ
+test	k-rya	ക്‌ര്യ	ക്‌ര്യ
+test	k-sa	ക്‌സ	ക്‌സ
+test	k-sha	ക്‌ഷ	ക്‌ഷ
+test	k-ta	ക്‌റ്റ	ക്‌റ്റ
+test	k-tha	ക്‌ത	ക്‌ത
+test	k-tta	ക്‌ട	ക്‌ട
+test	k-u	ക്ഉ	ക്ഉ
+test	k-uu	ക്ഊ	ക്ഊ
+test	k-va	ക്‌വ	ക്‌വ
+test	k-wa	ക്‌വ	ക്‌വ
+test	k-ya	ക്‌യ	ക്‌യ
+test	k#^	ക്‍	ക്‍
+test	k`a	ക്അ	ക്അ
+test	k`A	ക്ആ	ക്ആ
+test	k`aa	ക്ആ	ക്ആ
+test	k`ai	ക്ഐ	ക്ഐ
+test	k`ar	ക്അർ	ക്അർ
+test	k`aR	ക്അറ്	ക്അറ്
+test	k`arrr	ക്അരൃ	ക്അരൃ
+test	k`arrra	ക്അർറ	ക്അർറ
+test	k`au	ക്ഔ	ക്ഔ
+test	k`e	ക്എ	ക്എ
+test	k`E	ക്ഏ	ക്ഏ
+test	k`ha	ക്ഹ	ക്ഹ
+test	k`i	ക്ഇ	ക്ഇ
+test	k`I	ക്ഈ	ക്ഈ
+test	k`ka	ക്ക	ക്ക
+test	k`l#	കൢ	കൢ
+test	k`lA	ക‌്ലാ	ക‌്ലാ
+test	k`la	ക‌്ല	ക‌്ല
+test	k`lE	ക‌്ലേ	ക‌്ലേ
+test	k`lI	ക‌്ലീ	ക‌്ലീ
+test	k`ma	ക്മ	ക്മ
+test	k`na	ക്ന	ക്ന
+test	k`nha	ക്‌ണ	ക്‌ണ
+test	k`o	ക്ഒ	ക്ഒ
+test	k`O	ക്ഓ	ക്ഓ
+test	k`R	ക‌ൃ	ക‌ൃ
+test	k`r	ക‌ൃ	ക‌ൃ
+test	k`r`	ക‌്ര്	ക‌്ര്
+test	k`R`	ക‌്ര്	ക‌്ര്
+test	k`ra	ക‌്ര	ക‌്ര
+test	k`rA	ക‌്രാ	ക‌്രാ
+test	k`Ra	ക്റ	ക്റ
+test	k`RA	ക്റാ	ക്റാ
+test	k`re	ക‌്രെ	ക‌്രെ
+test	k`rE	ക‌്രേ	ക‌്രേ
+test	k`Re	ക്റെ	ക്റെ
+test	k`RE	ക്റേ	ക്റേ
+test	k`rga	ക‌ൃഗ	ക‌ൃഗ
+test	k`Rga	ക‌ൃഗ	ക‌ൃഗ
+test	k`ri	ക‌്രി	ക‌്രി
+test	k`rI	ക‌്രീ	ക‌്രീ
+test	k`Ri	ക്റി	ക്റി
+test	k`RI	ക്റീ	ക്റീ
+test	k`ro	ക‌്രൊ	ക‌്രൊ
+test	k`rO	ക‌്രോ	ക‌്രോ
+test	k`Ro	ക്റൊ	ക്റൊ
+test	k`RO	ക്റോ	ക്റോ
+test	k`rr	ക്റ്	ക്റ്
+test	k`rr`	ക്റ്	ക്റ്
+test	k`rra	ക്റ	ക്റ
+test	k`ru	ക‌്രു	ക‌്രു
+test	k`rU	ക‌്രൂ	ക‌്രൂ
+test	k`Ru	ക്റു	ക്റു
+test	k`RU	ക്റൂ	ക്റൂ
+test	k`Rya	ക‌ൃയ	ക‌ൃയ
+test	k`rya	ക‌ൃയ	ക‌ൃയ
+test	k`sa	ക്സ	ക്സ
+test	k`sha	ക്ഷ	ക്ഷ
+test	k`ta	ക്റ്റ	ക്റ്റ
+test	k`tha	ക്ത	ക്ത
+test	k`tta	ക്ട	ക്ട
+test	k`u	ക‌ു	ക‌ു
+test	k`U	ക‌ൂ	ക‌ൂ
+test	k`uu	ക‌ൂ	ക‌ൂ
+test	k`va	ക‌്വ	ക‌്വ
+test	k`ya	ക‌്യ	ക‌്യ
+test	ka_	ക_	ക_
+test	kA-A	കാആ	കാആ
+test	ka-aa	കആ	കആ
+test	ka-R	കഋ	കഋ
+test	ka-r	കർ	കർ
+test	ka-rrr	കരൃ	കരൃ
+test	ka-rrra	കർറ	കർറ
+test	ka-uu	കഊ	കഊ
+test	ka`aa	കാ	കാ
+test	ka`r	കൃ	കൃ
+test	ka`R	കൃ	കൃ
+test	ka`rrr	ക്രൃ	ക്രൃ
+test	ka`rrra	ക്ർറ	ക്ർറ
+test	ka`uu	കൂ	കൂ
+test	kaaa	കാാ	കാാ
+test	kaaNENTa	കാണേണ്ട	കാണേണ്ട
+test	kaarr	കാറ്	കാറ്
+test	kaastro	കാസ്ട്രൊ	കാസ്ട്രൊ
+test	kaat#	കാററ്	കാററ്
+test	kaatr	കാറ്റൃ	കാറ്റൃ
+test	kaes	കേസ്	കേസ്
+test	kai	കൈ	കൈ
+test	kai--njaramp	കൈ-ഞരമ്പ്	കൈ-ഞരമ്പ്
+test	kai-njaramp	കൈഞരമ്പ്	കൈഞരമ്പ്
+test	kaKa	കക്ക	കക്ക
+test	kakka	കക്ക	കക്ക
+test	kal-masham	കൽമഷം	കൽമഷം
+test	kal`masham	കല്മഷം	കല്മഷം
+test	kaLa	കള	കള
+test	kaLakttar	കളക്ടർ	കളക്ടർ
+test	kall	കല്ല്	കല്ല്
+test	kallh	കള്ള്	കള്ള്
+test	kaN-trOL	കൺറ്റ്രോൾ	കൺറ്റ്രോൾ
+test	kaN-ttrOL	കൺട്രോൾ	കൺട്രോൾ
+test	kanhr	കൺർ	കൺർ
+test	kanhrr	കൺറ്	കൺറ്
+test	kanhtham	കണ്ഠം	കണ്ഠം
+test	kanhttham	കണ്ഠം	കണ്ഠം
+test	kanmasham	കന്മഷം	കന്മഷം
+test	kanrrE	കൻറേ	കൻറേ
+test	kanrro	കൻറൊ	കൻറൊ
+test	kaNT	കണ്ട്	കണ്ട്
+test	kaNTha	കണ്ഠ	കണ്ഠ
+test	kaNtham	കണ്ഠം	കണ്ഠം
+test	kaNtrOL	കണ്ട്രോൾ	കണ്ട്രോൾ
+test	kaNvan	കണ്വൻ	കണ്വൻ
+test	kappa	കപ്പ	കപ്പ
+test	kar-rr	കർഋ	കർഋ
+test	kar-rra	കർറ	കർറ
+test	kar`rr	കര്റ്	കര്റ്
+test	kar`rra	കര്റ	കര്റ
+test	kaRakt	കറക്റ്റ്	കറക്റ്റ്
+test	karr-r	കറ്ർ	കറ്ർ
+test	karr-ra	കറ്‌ര	കറ്‌ര
+test	karr`r	കറ‌ൃ	കറ‌ൃ
+test	karr`ra	കറ‌്ര	കറ‌്ര
+test	karra	കറ	കറ
+test	kARs	കാറ്സ്	കാറ്സ്
+test	kashNam	കഷ്ണം	കഷ്ണം
+test	kashtam	കഷ്ടം	കഷ്ടം
+test	kAT	കാട്	കാട്
+test	kaTa	കട	കട
+test	kata	കറ്റ	കറ്റ
+test	kaTH	കത്ത്	കത്ത്
+test	katttan--caaya	കട്ടൻ-ചായ	കട്ടൻ-ചായ
+test	katttan-caaya	കട്ടൻചായ	കട്ടൻചായ
+test	kau	കൗ	കൗ
+test	kau-u	കൗഉ	കൗഉ
+test	kau#	കൌ	കൌ
+test	kauu	കൗൗ	കൗൗ
+test	kE-E	കേഏ	കേഏ
+test	ke-ee	കെഈ	കെഈ
+test	keaa	കേേ	കേേ
+test	keamam	കേമം	കേമം
+test	kee-e	കീഎ	കീഎ
+test	keee	കീീ	കീീ
+test	kEEE	കേേേ	കേേേ
+test	kej-riivaaL	കെജ്‌രീവാൾ	കെജ്‌രീവാൾ
+test	kej-rivaaL	കെജ്‌രിവാൾ	കെജ്‌രിവാൾ
+test	kej-rivaalh	കെജ്‌രിവാൾ	കെജ്‌രിവാൾ
+test	kEtt	കേട്	കേട്
+test	kh-r	ഖ്ർ	ഖ്ർ
+test	kh-ra	ഖ്‌ര	ഖ്‌ര
+test	kh-u	ഖ്ഉ	ഖ്ഉ
+test	kh-uu	ഖ്ഊ	ഖ്ഊ
+test	kh-ya	ഖ്‌യ	ഖ്‌യ
+test	kh`r	ഖ‌ൃ	ഖ‌ൃ
+test	kh`ra	ഖ‌്ര	ഖ‌്ര
+test	kh`u	ഖ‌ു	ഖ‌ു
+test	kh`uu	ഖ‌ൂ	ഖ‌ൂ
+test	kh`ya	ഖ‌്യ	ഖ‌്യ
+test	khaan	ഖാൻ	ഖാൻ
+test	khr	ഖൃ	ഖൃ
+test	khra	ഖ്ര	ഖ്ര
+test	khu	ഖു	ഖു
+test	khuu	ഖൂ	ഖൂ
+test	khya	ഖ്യ	ഖ്യ
+test	kI-I	കീഈ	കീഈ
+test	ki-ii	കിഈ	കിഈ
+test	kiaa	കീീ	കീീ
+test	kiari	കീരി	കീരി
+test	kII	കീീ	കീീ
+test	kii-i	കീഇ	കീഇ
+test	kiii	കീീ	കീീ
+test	kka	ക്ക	ക്ക
+test	kl#	കൢ	കൢ
+test	kl#l	കൣ	കൣ
+test	kla	ക്ല	ക്ല
+test	klaas-mEts	ക്ലാസ്‌മേറ്റ്സ്	ക്ലാസ്‌മേറ്റ്സ്
+test	klaas-murri	ക്ലാസ്‌മുറി	ക്ലാസ്‌മുറി
+test	klab-haus	ക്ലബ്ഹൗസ്	ക്ലബ്ഹൗസ്
+test	kma	ക്മ	ക്മ
+test	kna	ക്ന	ക്ന
+test	kNApp	ക്‌ണാപ്പ്	ക്‌ണാപ്പ്
+test	kng	ക്ങ്	ക്ങ്
+test	knh	ക്ൺ	ക്ൺ
+test	knha	ക്‌ണ	ക്‌ണ
+test	knhaappan	ക്‌ണാപ്പൻ	ക്‌ണാപ്പൻ
+test	kO-O	കോഓ	കോഓ
+test	ko-oo	കൊഊ	കൊഊ
+test	koaa	കോോ	കോോ
+test	koaTi	കോടി	കോടി
+test	koeD	കോഡ്	കോഡ്
+test	kola	കൊല	കൊല
+test	kOLEj	കോളേജ്	കോളേജ്
+test	kolhuthth	കൊളുത്ത്	കൊളുത്ത്
+test	kolus	കൊലുസ്	കൊലുസ്
+test	kONsentrEshan	കോൺസെൻട്രേഷൻ	കോൺസെൻട്രേഷൻ
+test	kOO	കോോ	കോോ
+test	koo-o	കൂഒ	കൂഒ
+test	kooN	കൂൺ	കൂൺ
+test	koona	കൂന	കൂന
+test	koonh	കൂൺ	കൂൺ
+test	kooo	കൂൂ	കൂൂ
+test	koy-raalha	കൊയ്‌രാള	കൊയ്‌രാള
+test	kr	കൃ	കൃ
+test	kr-ga	കൃഗ	കൃഗ
+test	kR-ga	കൃഗ	കൃഗ
+test	kr-ra	കൃര	കൃര
+test	kr-ya	കൃയ	കൃയ
+test	kr#	കൄ	കൄ
+test	kr`	ക്ര്	ക്ര്
+test	kr`ga	ക്ര്ഗ	ക്ര്ഗ
+test	kR`ga	ക്റ്ഗ	ക്റ്ഗ
+test	kr`r	ക്രൃ	ക്രൃ
+test	kr`ra	ക്ർറ	ക്ർറ
+test	kr`ya	ക്ര്യ	ക്ര്യ
+test	kra	ക്ര	ക്ര
+test	kramam	ക്രമം	ക്രമം
+test	kRe	ക്റെ	ക്റെ
+test	kris	ക്രിസ്	ക്രിസ്
+test	krOm	ക്രോം	ക്രോം
+test	kroyeashya	ക്രൊയേഷ്യ	ക്രൊയേഷ്യ
+test	krr`	ക്റ്	ക്റ്
+test	krra	ക്റ	ക്റ
+test	krro	ക്റൊ	ക്റൊ
+test	kRshNa	കൃഷ്ണ	കൃഷ്ണ
+test	krshNa	കൃഷ്ണ	കൃഷ്ണ
+test	krshnha	കൃഷ്ണ	കൃഷ്ണ
+test	kRthi	കൃതി	കൃതി
+test	kRU	ക്റൂ	ക്റൂ
+test	krUra	ക്രൂര	ക്രൂര
+test	krUram	ക്രൂരം	ക്രൂരം
+test	ksa	ക്സ	ക്സ
+test	ksha	ക്ഷ	ക്ഷ
+test	kta	ക്റ്റ	ക്റ്റ
+test	ktha	ക്ത	ക്ത
+test	ktta	ക്ട	ക്ട
+test	ku	കു	കു
+test	ku-u	കുഉ	കുഉ
+test	kU-U	കൂഊ	കൂഊ
+test	ku-uu	കുഊ	കുഊ
+test	kuaa	കൂൂ	കൂൂ
+test	kuaTi	കൂടി	കൂടി
+test	kUra	കൂര	കൂര
+test	kurre	കുറെ	കുറെ
+test	kUU	കൂൂ	കൂൂ
+test	kuu-u	കൂഉ	കൂഉ
+test	kuuu	കൂൂ	കൂൂ
+test	kva	ക്വ	ക്വ
+test	kya	ക്യ	ക്യ
+test	kyAptan	ക്യാപ്റ്റൻ	ക്യാപ്റ്റൻ
+test	l-a	ൽഅ	ൽഅ
+test	l-A	ൽആ	ൽആ
+test	L-a	ൾഅ	ൾഅ
+test	L-A	ൾആ	ൾആ
+test	l-e	ൽഎ	ൽഎ
+test	l-E	ൽഏ	ൽഏ
+test	L-e	ൾഎ	ൾഎ
+test	L-E	ൾഏ	ൾഏ
+test	l-h	ൽഹ്	ൽഹ്
+test	l-ha	ൽഹ	ൽഹ
+test	l-i	ൽഇ	ൽഇ
+test	l-I	ൽഈ	ൽഈ
+test	L-i	ൾഇ	ൾഇ
+test	L-I	ൾഈ	ൾഈ
+test	l-k	ൽക്	ൽക്
+test	l-ka	ൽക	ൽക
+test	l-L	ൽൾ	ൽൾ
+test	L-L	ൾൾ	ൾൾ
+test	l-la	ൽല	ൽല
+test	L-La	ൾള	ൾള
+test	L-LA	ൾളാ	ൾളാ
+test	L-LE	ൾളേ	ൾളേ
+test	l-lh	ൽൾ	ൽൾ
+test	l-lha	ൽള	ൽള
+test	L-LI	ൾളീ	ൾളീ
+test	L-LO	ൾളോ	ൾളോ
+test	L-LU	ൾളൂ	ൾളൂ
+test	l-ma	ൽമ	ൽമ
+test	l-o	ൽഒ	ൽഒ
+test	l-O	ൽഓ	ൽഓ
+test	L-o	ൾഒ	ൾഒ
+test	L-O	ൾഓ	ൾഓ
+test	l-p	ൽപ്	ൽപ്
+test	l-pa	ൽപ	ൽപ
+test	l-ppa	ൽപ്പ	ൽപ്പ
+test	l-R	ൽഋ	ൽഋ
+test	l-r	ൽർ	ൽർ
+test	L-R	ൾഋ	ൾഋ
+test	L-r	ൾർ	ൾർ
+test	l-ra	ൽര	ൽര
+test	l-u	ൽഉ	ൽഉ
+test	l-U	ൽഊ	ൽഊ
+test	L-U	ൾഊ	ൾഊ
+test	l-uu	ൽഊ	ൽഊ
+test	l-v	ൽവ്	ൽവ്
+test	l-va	ൽവ	ൽവ
+test	l-ya	ൽയ	ൽയ
+test	L-ya	ൾയ	ൾയ
+test	l#ltham	ൡതം	ൡതം
+test	l`a	ല്അ	ല്അ
+test	l`A	ല്ആ	ല്ആ
+test	L`a	ള്അ	ള്അ
+test	L`A	ള്ആ	ള്ആ
+test	l`aa	ല്ആ	ല്ആ
+test	l`ai	ല്ഐ	ല്ഐ
+test	l`au	ല്ഔ	ല്ഔ
+test	l`e	ല്എ	ല്എ
+test	l`E	ല്ഏ	ല്ഏ
+test	L`e	ള്എ	ള്എ
+test	L`E	ള്ഏ	ള്ഏ
+test	l`h	ല്ഹ്	ല്ഹ്
+test	l`ha	ല്ഹ	ല്ഹ
+test	l`i	ല്ഇ	ല്ഇ
+test	l`I	ല്ഈ	ല്ഈ
+test	L`i	ള്ഇ	ള്ഇ
+test	L`I	ള്ഈ	ള്ഈ
+test	l`k	ല്ക്	ല്ക്
+test	l`ka	ല്ക	ല്ക
+test	l`L	ല്ൾ	ല്ൾ
+test	L`L	ള്ള്	ള്ള്
+test	L`LA	ള്ളാ	ള്ളാ
+test	l`la	ല‌്ല	ല‌്ല
+test	L`La	ള്ള	ള്ള
+test	L`LE	ള്ളേ	ള്ളേ
+test	l`lh	ല്ള്	ല്ള്
+test	l`lha	ല്ള	ല്ള
+test	L`LI	ള്ളീ	ള്ളീ
+test	l`lO	ല‌്ലോ	ല‌്ലോ
+test	L`LO	ള്ളോ	ള്ളോ
+test	L`LU	ള്ളൂ	ള്ളൂ
+test	l`o	ല്ഒ	ല്ഒ
+test	l`O	ല്ഓ	ല്ഓ
+test	L`o	ള്ഒ	ള്ഒ
+test	L`O	ള്ഓ	ള്ഓ
+test	l`R	ലൃ	ലൃ
+test	l`r	ലൃ	ലൃ
+test	L`R	ളൃ	ളൃ
+test	L`r	ളൃ	ളൃ
+test	l`R`	ല്ര്	ല്ര്
+test	L`R`	ള്ര്	ള്ര്
+test	l`Ra	ല്റ	ല്റ
+test	l`RA	ല്റാ	ല്റാ
+test	L`Ra	ള്റ	ള്റ
+test	L`RA	ള്റാ	ള്റാ
+test	l`ra	ല്ര	ല്ര
+test	l`Re	ല്റെ	ല്റെ
+test	l`RE	ല്റേ	ല്റേ
+test	L`Re	ള്റെ	ള്റെ
+test	L`RE	ള്റേ	ള്റേ
+test	l`Ri	ല്റി	ല്റി
+test	l`RI	ല്റീ	ല്റീ
+test	L`Ri	ള്റി	ള്റി
+test	L`RI	ള്റീ	ള്റീ
+test	l`Ro	ല്റൊ	ല്റൊ
+test	l`RO	ല്റോ	ല്റോ
+test	L`Ro	ള്റൊ	ള്റൊ
+test	L`RO	ള്റോ	ള്റോ
+test	l`Ru	ല്റു	ല്റു
+test	l`RU	ല്റൂ	ല്റൂ
+test	L`Ru	ള്റു	ള്റു
+test	L`RU	ള്റൂ	ള്റൂ
+test	l`Rya	ലൃയ	ലൃയ
+test	L`Rya	ളൃയ	ളൃയ
+test	l`u	ല‌ു	ല‌ു
+test	l`U	ല‌ൂ	ല‌ൂ
+test	L`U	ള‌ൂ	ള‌ൂ
+test	l`uu	ല‌ൂ	ല‌ൂ
+test	l`v	ല്വ്	ല്വ്
+test	l`va	ല്വ	ല്വ
+test	l`w	ല്വ്	ല്വ്
+test	l`ya	ല‌്യ	ല‌്യ
+test	L`ya	ള‌്യ	ള‌്യ
+test	l^	ല്‍	ല്‍
+test	lAbham	ലാഭം	ലാഭം
+test	laghuSila	ലഘുശില	ലഘുശില
+test	laits	ലൈറ്റ്സ്	ലൈറ്റ്സ്
+test	left	ലെഫ്റ്റ്	ലെഫ്റ്റ്
+test	leila	ലൈല	ലൈല
+test	lEkhanam	ലേഖനം	ലേഖനം
+test	lemaN--Tee	ലെമൺ-ടീ	ലെമൺ-ടീ
+test	lemaN-Tee	ലെമൺടീ	ലെമൺടീ
+test	length	ലെങ്ത്	ലെങ്ത്
+test	lh-L	ൾൾ	ൾൾ
+test	lh-lha	ൾള	ൾള
+test	lh-lhe	ൾളെ	ൾളെ
+test	lh-lhi	ൾളി	ൾളി
+test	lh-lho	ൾളൊ	ൾളൊ
+test	lh-lhu	ൾളു	ൾളു
+test	lh-u	ൾഉ	ൾഉ
+test	lh-uu	ൾഊ	ൾഊ
+test	lh-y	ൾയ്	ൾയ്
+test	lh`aa	ള്ആ	ള്ആ
+test	lh`ai	ള്ഐ	ള്ഐ
+test	lh`au	ള്ഔ	ള്ഔ
+test	lh`L	ള്ള്	ള്ള്
+test	lh`lha	ള്ള	ള്ള
+test	lh`lhe	ള്ളെ	ള്ളെ
+test	lh`lhi	ള്ളി	ള്ളി
+test	lh`lho	ള്ളൊ	ള്ളൊ
+test	lh`lhu	ള്ളു	ള്ളു
+test	lh`u	ള‌ു	ള‌ു
+test	lh`uu	ള‌ൂ	ള‌ൂ
+test	lh`y	ള‌്യ്	ള‌്യ്
+test	lh`ya	ള‌്യ	ള‌്യ
+test	lh^	ള്‍	ള്‍
+test	lhaalam	ളാലം	ളാലം
+test	lhlha	ള്ള	ള്ള
+test	lhu	ളു	ളു
+test	lhuu	ളൂ	ളൂ
+test	lIla	ലീല	ലീല
+test	livar	ലിവർ	ലിവർ
+test	lka	ൽക	ൽക
+test	ll-ha	ല്ല്ഹ	ല്ല്ഹ
+test	ll`ha	ല്ല്ഹ	ല്ല്ഹ
+test	lla	ല്ല	ല്ല
+test	lmarr	ൽമറ്	ൽമറ്
+test	LOha	ളോഹ	ളോഹ
+test	lOlam	ലോലം	ലോലം
+test	lp-pa	ല്പ്‌പ	ല്പ്‌പ
+test	lp`pa	ൽപ്പ	ൽപ്പ
+test	lRya	ലൃയ	ലൃയ
+test	LRya	ളൃയ	ളൃയ
+test	lu	ലു	ലു
+test	lUs	ലൂസ്	ലൂസ്
+test	luu	ലൂ	ലൂ
+test	lya	ല്യ	ല്യ
+test	m`aa	മ്ആ	മ്ആ
+test	m`adani	മ്അദനി	മ്അദനി
+test	m`ai	മ്ഐ	മ്ഐ
+test	m`au	മ്ഔ	മ്ഔ
+test	m`l	മ‌്ല്	മ‌്ല്
+test	m`L	മ്ൾ	മ്ൾ
+test	m`la	മ‌്ല	മ‌്ല
+test	m`La	മ്ള	മ്ള
+test	m`r	മ‌ൃ	മ‌ൃ
+test	m`R`	മ‌്ര്	മ‌്ര്
+test	m`Ra	മ്റ	മ്റ
+test	m`RA	മ്റാ	മ്റാ
+test	m`ra	മ‌്ര	മ‌്ര
+test	m`rA	മ‌്രാ	മ‌്രാ
+test	m`Re	മ്റെ	മ്റെ
+test	m`RE	മ്റേ	മ്റേ
+test	m`re	മ‌്രെ	മ‌്രെ
+test	m`rE	മ‌്രേ	മ‌്രേ
+test	m`Ri	മ്റി	മ്റി
+test	m`RI	മ്റീ	മ്റീ
+test	m`ri	മ‌്രി	മ‌്രി
+test	m`rI	മ‌്രീ	മ‌്രീ
+test	m`Ro	മ്റൊ	മ്റൊ
+test	m`RO	മ്റോ	മ്റോ
+test	m`ro	മ‌്രൊ	മ‌്രൊ
+test	m`rO	മ‌്രോ	മ‌്രോ
+test	m`Ru	മ്റു	മ്റു
+test	m`RU	മ്റൂ	മ്റൂ
+test	m`ru	മ‌്രു	മ‌്രു
+test	m`rU	മ‌്രൂ	മ‌്രൂ
+test	m`Rya	മ‌ൃയ	മ‌ൃയ
+test	m`rya	മ‌ൃയ	മ‌ൃയ
+test	m`u	മ‌ു	മ‌ു
+test	m`U	മ‌ൂ	മ‌ൂ
+test	m`uu	മ‌ൂ	മ‌ൂ
+test	m`v	മ്വ്	മ്വ്
+test	m`va	മ്വ	മ്വ
+test	m`ya	മ‌്യ	മ‌്യ
+test	maagma	മാഗ്മ	മാഗ്മ
+test	maagna	മാഗ്ന	മാഗ്ന
+test	maan	മാൻ	മാൻ
+test	maangga	മാങ്ങ	മാങ്ങ
+test	maangna	മാങ്ങ	മാങ്ങ
+test	maangnga	മാങ്ങ	മാങ്ങ
+test	maanrre	മാൻറെ	മാൻറെ
+test	madhu	മധു	മധു
+test	mahrr`	മഹ്റ്	മഹ്റ്
+test	mahrrOn	മഹ്റോൻ	മഹ്റോൻ
+test	maJa	മജ്ജ	മജ്ജ
+test	mamgaL--yaan	മംഗൾ-യാൻ	മംഗൾ-യാൻ
+test	mamgaL-yaan	മംഗൾയാൻ	മംഗൾയാൻ
+test	mAngnga	മാങ്ങ	മാങ്ങ
+test	maNJ	മഞ്ഞ്	മഞ്ഞ്
+test	manj	മഞ്ഞ്	മഞ്ഞ്
+test	manjn	മഞ്ഞ്	മഞ്ഞ്
+test	manjnja	മഞ്ഞ	മഞ്ഞ
+test	manrr	മൻറ്	മൻറ്
+test	manrram	മൻറം	മൻറം
+test	mat#Eth	മറേറത്	മറേറത്
+test	mat#onn	മറെറാന്ന്	മറെറാന്ന്
+test	mazha	മഴ	മഴ
+test	mey	മെയ്	മെയ്
+test	mEy	മേയ്	മേയ്
+test	meyrUpam	മെയ്രൂപം	മെയ്രൂപം
+test	mi-a`rrAj	മിഅ്റാജ്	മിഅ്റാജ്
+test	miirrat#	മീറററ്	മീറററ്
+test	miita#r	മീററർ	മീററർ
+test	mIn	മീൻ	മീൻ
+test	mirsa	മിർസ	മിർസ
+test	mis-yoos	മിസ്‌യൂസ്	മിസ്‌യൂസ്
+test	mitham	മിതം	മിതം
+test	mla	മ്ല	മ്ല
+test	mlaav	മ്ലാവ്	മ്ലാവ്
+test	mma	മ്മ	മ്മ
+test	mna	മ്ന	മ്ന
+test	moahanrraay	മോഹൻറായ്	മോഹൻറായ്
+test	mOhan--ji	മോഹൻ-ജി	മോഹൻ-ജി
+test	mOhan-ji	മോഹൻജി	മോഹൻജി
+test	moyra	മൊയ്ര	മൊയ്ര
+test	mOzam	മോശം	മോശം
+test	mozhi	മൊഴി	മൊഴി
+test	mpa	മ്പ	മ്പ
+test	mr	മൃ	മൃ
+test	mra	മ്ര	മ്ര
+test	mrdu	മൃദു	മൃദു
+test	mRgam	മൃഗം	മൃഗം
+test	mRNam	മൃണം	മൃണം
+test	mrtham	മൃതം	മൃതം
+test	mRya	മൃയ	മൃയ
+test	mu	മു	മു
+test	muhrram	മുഹ്റം	മുഹ്റം
+test	mUla	മൂല	മൂല
+test	mulha	മുള	മുള
+test	mun--gaNana	മുൻ-ഗണന	മുൻ-ഗണന
+test	mun--koor	മുൻ-കൂർ	മുൻ-കൂർ
+test	mun-gaNana	മുൻഗണന	മുൻഗണന
+test	mun-koor	മുൻകൂർ	മുൻകൂർ
+test	mus-lim	മുസ്‌ലിം	മുസ്‌ലിം
+test	muu	മൂ	മൂ
+test	muuDhan	മൂഢൻ	മൂഢൻ
+test	mya	മ്യ	മ്യ
+test	n	ൻ	ൻ
+test	N--N	ൺ-ൺ	ൺ-ൺ
+test	n-a	ൻഅ	ൻഅ
+test	n-A	ൻആ	ൻആ
+test	n-c	ൻച്	ൻച്
+test	n-ca	ൻച	ൻച
+test	n-ch	ൻച്	ൻച്
+test	n-cha	ൻച	ൻച
+test	n-chha	ൻഛ	ൻഛ
+test	N-d	ൺദ്	ൺദ്
+test	N-Da	ൺഡ	ൺഡ
+test	n-da	ൻദ	ൻദ
+test	N-Dha	ൺഢ	ൺഢ
+test	n-dha	ൻധ	ൻധ
+test	N-Dya	ൺഡ്യ	ൺഡ്യ
+test	n-e	ൻഎ	ൻഎ
+test	n-E	ൻഏ	ൻഏ
+test	n-g	ൻഗ്	ൻഗ്
+test	N-Ga	ൺഗ്ഗ	ൺഗ്ഗ
+test	n-ga	ൻഗ	ൻഗ
+test	n-gga	ൻഗ്ഗ	ൻഗ്ഗ
+test	n-gnga	ൻഗ്ങ	ൻഗ്ങ
+test	n-h	ൻഹ്	ൻഹ്
+test	n-ha	ൻഹ	ൻഹ
+test	n-i	ൻഇ	ൻഇ
+test	n-I	ൻഈ	ൻഈ
+test	n-j	ൻജ്	ൻജ്
+test	N-Ja	ൺജ്ജ	ൺജ്ജ
+test	n-ja	ൻജ	ൻജ
+test	n-jja	ൻജ്ജ	ൻജ്ജ
+test	n-jnja	ൻജ്ഞ	ൻജ്ഞ
+test	n-jwa	ൻജ്വ	ൻജ്വ
+test	n-k	ൻക്	ൻക്
+test	n-ka	ൻക	ൻക
+test	N-ma	ൺമ	ൺമ
+test	n-ma	ൻമ	ൻമ
+test	N-N	ൺൺ	ൺൺ
+test	n-N	ൻൺ	ൻൺ
+test	N-Na	ൺണ	ൺണ
+test	n-na	ൻന	ൻന
+test	N-nh	ൺൺ	ൺൺ
+test	n-nh	ൻൺ	ൻൺ
+test	n-o	ൻഒ	ൻഒ
+test	n-O	ൻഓ	ൻഓ
+test	n-R	ൻഋ	ൻഋ
+test	n-r	ൻർ	ൻർ
+test	n-ra	ൻര	ൻര
+test	n-Ra	ൻറ	ൻറ
+test	n-rra	ൻറ	ൻറ
+test	n-T	ൻട്	ൻട്
+test	n-t	ൻറ്റ്	ൻറ്റ്
+test	N-ta	ൺറ്റ	ൺറ്റ
+test	n-ta	ൻറ്റ	ൻറ്റ
+test	n-th	ൻത്	ൻത്
+test	N-Tha	ൺഠ	ൺഠ
+test	n-tha	ൻത	ൻത
+test	n-thha	ൻഥ	ൻഥ
+test	n-thrya	ൻത്ര്യ	ൻത്ര്യ
+test	n-tta	ൻട	ൻട
+test	n-ttha	ൻഠ	ൻഠ
+test	n-u	ൻഉ	ൻഉ
+test	n-U	ൻഊ	ൻഊ
+test	n-uu	ൻഊ	ൻഊ
+test	N-va	ൺവ	ൺവ
+test	n-va	ൻവ	ൻവ
+test	n-wa	ൻവ	ൻവ
+test	n-xva	ൻക്സ്വ	ൻക്സ്വ
+test	N-y	ൺയ്	ൺയ്
+test	n-y	ൻയ്	ൻയ്
+test	N-ya	ൺയ	ൺയ
+test	n-ya	ൻയ	ൻയ
+test	n`	ന്	ന്
+test	n`a	ന്അ	ന്അ
+test	n`A	ന്ആ	ന്ആ
+test	n`aa	ന്ആ	ന്ആ
+test	n`ai	ന്ഐ	ന്ഐ
+test	n`au	ന്ഔ	ന്ഔ
+test	N`au	ണ്ഔ	ണ്ഔ
+test	n`c	ന്ച്	ന്ച്
+test	n`ca	ന്ച	ന്ച
+test	N`d	ണ്ദ്	ണ്ദ്
+test	n`e	ന്എ	ന്എ
+test	n`E	ന്ഏ	ന്ഏ
+test	n`g	ന്ഗ്	ന്ഗ്
+test	N`Ga	ണ്ഗ്ഗ	ണ്ഗ്ഗ
+test	n`ga	ന്ഗ	ന്ഗ
+test	n`gga	ന്ഗ്ഗ	ന്ഗ്ഗ
+test	n`gnga	ന്ഗ്ങ	ന്ഗ്ങ
+test	n`h	ന്ഹ്	ന്ഹ്
+test	n`ha	ന്ഹ	ന്ഹ
+test	n`i	ന്ഇ	ന്ഇ
+test	n`I	ന്ഈ	ന്ഈ
+test	n`j	ന്ജ്	ന്ജ്
+test	N`Ja	ണ്ജ്ജ	ണ്ജ്ജ
+test	n`ja	ന്ജ	ന്ജ
+test	n`jja	ന്ജ്ജ	ന്ജ്ജ
+test	n`jnja	ന്ജ്ഞ	ന്ജ്ഞ
+test	n`jwa	ന്ജ്വ	ന്ജ്വ
+test	n`k	ന്ക്	ന്ക്
+test	n`ka	ന്ക	ന്ക
+test	n`N	ന്ൺ	ന്ൺ
+test	N`Na	ണ്ണ	ണ്ണ
+test	N`nh	ണ്ൺ	ണ്ൺ
+test	n`nh	ന്ൺ	ന്ൺ
+test	n`o	ന്ഒ	ന്ഒ
+test	n`O	ന്ഓ	ന്ഓ
+test	n`r	ന‌ൃ	ന‌ൃ
+test	n`R	ന‌ൃ	ന‌ൃ
+test	N`R`	ണ്ര്	ണ്ര്
+test	n`R`	ന‌്ര്	ന‌്ര്
+test	N`Ra	ണ്റ	ണ്റ
+test	N`RA	ണ്റാ	ണ്റാ
+test	n`ra	ന‌്ര	ന‌്ര
+test	N`Re	ണ്റെ	ണ്റെ
+test	N`RE	ണ്റേ	ണ്റേ
+test	N`Ri	ണ്റി	ണ്റി
+test	N`RI	ണ്റീ	ണ്റീ
+test	N`Ro	ണ്റൊ	ണ്റൊ
+test	N`RO	ണ്റോ	ണ്റോ
+test	n`rra	ന്റ	ന്റ
+test	N`Ru	ണ്റു	ണ്റു
+test	N`RU	ണ്റൂ	ണ്റൂ
+test	N`Rya	ണൃയ	ണൃയ
+test	n`Rya	ന‌ൃയ	ന‌ൃയ
+test	n`T	ന്ട്	ന്ട്
+test	n`tta	ന്ട	ന്ട
+test	n`ttha	ന്ഠ	ന്ഠ
+test	N`U	ണ‌ൂ	ണ‌ൂ
+test	n`u	ന‌ു	ന‌ു
+test	n`U	ന‌ൂ	ന‌ൂ
+test	n`uu	ന‌ൂ	ന‌ൂ
+test	N`va	ണ‌്വ	ണ‌്വ
+test	n`va	ന‌്വ	ന‌്വ
+test	n`wa	ന‌്വ	ന‌്വ
+test	N`y	ണ‌്യ്	ണ‌്യ്
+test	n`y	ന‌്യ്	ന‌്യ്
+test	n`ya	ന‌്യ	ന‌്യ
+test	N`ya	ണ‌്യ	ണ‌്യ
+test	n^	ന്‍	ന്‍
+test	na->Na	ന→ണ	ന→ണ
+test	nal-ki	നൽകി	നൽകി
+test	nal`-ki	നല്‌കി	നല്‌കി
+test	nal`ki	നല്കി	നല്കി
+test	nalki	നൽകി	നൽകി
+test	namO-a#sthu	നമോഽസ്തു	നമോഽസ്തു
+test	nana	നന	നന
+test	nana#	നഩ	നഩ
+test	nandi	നന്ദി	നന്ദി
+test	nanma	നന്മ	നന്മ
+test	nasrrIn	നസ്റീൻ	നസ്റീൻ
+test	nAT	നാട്	നാട്
+test	nc-ha	ഞ്ച്ഹ	ഞ്ച്ഹ
+test	nc`ha	ഞ്ച്ഹ	ഞ്ച്ഹ
+test	nch-ha	ഞ്ച്ഹ	ഞ്ച്ഹ
+test	nch`ha	ഞ്ച്ഹ	ഞ്ച്ഹ
+test	ND-ha	ണ്ഡ്ഹ	ണ്ഡ്ഹ
+test	nd-ha	ന്ദ്ഹ	ന്ദ്ഹ
+test	ND-ya	ണ്ഡ്‌യ	ണ്ഡ്‌യ
+test	ND`ha	ണ്ഡ്ഹ	ണ്ഡ്ഹ
+test	nd`ha	ന്ദ്ഹ	ന്ദ്ഹ
+test	ND`ya	ണ്ഡ‌്യ	ണ്ഡ‌്യ
+test	nda	ന്ദ	ന്ദ
+test	ndha	ന്ധ	ന്ധ
+test	nehrru	നെഹ്റു	നെഹ്റു
+test	nEre	നേരെ	നേരെ
+test	nEthr-yOgam	നേതൃയോഗം	നേതൃയോഗം
+test	nEthRyOgam	നേതൃയോഗം	നേതൃയോഗം
+test	ng-ga	ങ്ഗ	ങ്ഗ
+test	ng-ka	ങ്‌ക	ങ്‌ക
+test	ng-nga	ങ്‌ങ	ങ്‌ങ
+test	ng-u	ങ്ഉ	ങ്ഉ
+test	ng-uu	ങ്ഊ	ങ്ഊ
+test	ng`ga	ങ്ഗ	ങ്ഗ
+test	ng`ka	ങ്ക	ങ്ക
+test	ng`nga	ങ്ങ	ങ്ങ
+test	ng`u	ങ‌ു	ങ‌ു
+test	ng`uu	ങ‌ൂ	ങ‌ൂ
+test	ngka	ങ്ക	ങ്ക
+test	ngn-ga	ങ്ങ്ഗ	ങ്ങ്ഗ
+test	ngn`ga	ങ്ങ്ഗ	ങ്ങ്ഗ
+test	ngng	ങ്ങ്	ങ്ങ്
+test	ngnga	ങ്ങ	ങ്ങ
+test	ngu	ങു	ങു
+test	nguu	ങൂ	ങൂ
+test	ngyaavoo	ങ്യാവൂ	ങ്യാവൂ
+test	nh-a	ൺഅ	ൺഅ
+test	nh-A	ൺആ	ൺആ
+test	nh-D	ൺഡ്	ൺഡ്
+test	nh-d	ൺദ്	ൺദ്
+test	nh-dt	ൺഡ്	ൺഡ്
+test	nh-dta	ൺഡ	ൺഡ
+test	nh-dtha	ൺഢ	ൺഢ
+test	nh-e	ൺഎ	ൺഎ
+test	nh-E	ൺഏ	ൺഏ
+test	nh-i	ൺഇ	ൺഇ
+test	nh-I	ൺഈ	ൺഈ
+test	nh-ma	ൺമ	ൺമ
+test	nh-N	ൺൺ	ൺൺ
+test	nh-n	ൺൻ	ൺൻ
+test	nh-nh	ൺൺ	ൺൺ
+test	nh-nha	ൺണ	ൺണ
+test	nh-o	ൺഒ	ൺഒ
+test	nh-O	ൺഓ	ൺഓ
+test	nh-R	ൺഋ	ൺഋ
+test	nh-r	ൺർ	ൺർ
+test	nh-T	ൺട്	ൺട്
+test	nh-t	ൺറ്റ്	ൺറ്റ്
+test	nh-tta	ൺട	ൺട
+test	nh-ttha	ൺഠ	ൺഠ
+test	nh-u	ൺഉ	ൺഉ
+test	nh-U	ൺഊ	ൺഊ
+test	nh-uu	ൺഊ	ൺഊ
+test	nh-va	ൺവ	ൺവ
+test	nh-y	ൺയ്	ൺയ്
+test	nh-ya	ൺയ	ൺയ
+test	nh`a	ണ്അ	ണ്അ
+test	nh`A	ണ്ആ	ണ്ആ
+test	nh`aa	ണ്ആ	ണ്ആ
+test	nh`ai	ണ്ഐ	ണ്ഐ
+test	nh`au	ണ്ഔ	ണ്ഔ
+test	nh`d	ണ്ദ്	ണ്ദ്
+test	nh`e	ണ്എ	ണ്എ
+test	nh`E	ണ്ഏ	ണ്ഏ
+test	nh`i	ണ്ഇ	ണ്ഇ
+test	nh`I	ണ്ഈ	ണ്ഈ
+test	nh`N	ണ്ണ്	ണ്ണ്
+test	nh`n	ണ്ൻ	ണ്ൻ
+test	nh`nh	ണ്ൺ	ണ്ൺ
+test	nh`nha	ണ്‌ണ	ണ്‌ണ
+test	nh`o	ണ്ഒ	ണ്ഒ
+test	nh`O	ണ്ഓ	ണ്ഓ
+test	nh`R	ണൃ	ണൃ
+test	nh`r	ണൃ	ണൃ
+test	nh`u	ണ‌ു	ണ‌ു
+test	nh`U	ണ‌ൂ	ണ‌ൂ
+test	nh`uu	ണ‌ൂ	ണ‌ൂ
+test	nh`va	ണ‌്വ	ണ‌്വ
+test	nh`wa	ണ‌്വ	ണ‌്വ
+test	nh`y	ണ‌്യ്	ണ‌്യ്
+test	nh`ya	ണ‌്യ	ണ‌്യ
+test	nh^	ണ്‍	ണ്‍
+test	nhdha	ണ്ഢ	ണ്ഢ
+test	nhdta	ണ്ഡ	ണ്ഡ
+test	nhdtha	ണ്ഢ	ണ്ഢ
+test	nhh	ണ്ണ്	ണ്ണ്
+test	nhma	ണ്മ	ണ്മ
+test	nhnh	ണ്ണ്	ണ്ണ്
+test	nhnha	ണ്ണ	ണ്ണ
+test	nhtta	ണ്ട	ണ്ട
+test	nhttha	ണ്ഠ	ണ്ഠ
+test	nhu	ണു	ണു
+test	nhuu	ണൂ	ണൂ
+test	nhva	ണ്വ	ണ്വ
+test	nhya	ണ്യ	ണ്യ
+test	nI	നീ	നീ
+test	nila	നില	നില
+test	NIm	ണീം	ണീം
+test	nimnam	നിമ്നം	നിമ്നം
+test	nirrrthi	നിരൃതി	നിരൃതി
+test	nirRthi	നിരൃതി	നിരൃതി
+test	nj	ഞ്	ഞ്
+test	nj-cha	ഞ്‌ച	ഞ്‌ച
+test	nj-chha	ഞ്‌ഛ	ഞ്‌ഛ
+test	nj-ja	ഞ്‌ജ	ഞ്‌ജ
+test	nj-nja	ഞ്‌ഞ	ഞ്‌ഞ
+test	nj-u	ഞ്ഉ	ഞ്ഉ
+test	nj-uu	ഞ്ഊ	ഞ്ഊ
+test	nj-wa	ഞ്‌വ	ഞ്‌വ
+test	nj`cha	ഞ്ച	ഞ്ച
+test	nj`chha	ഞ്ഛ	ഞ്ഛ
+test	nj`ja	ഞ്ജ	ഞ്ജ
+test	nj`nja	ഞ്ഞ	ഞ്ഞ
+test	nj`u	ഞ‌ു	ഞ‌ു
+test	nj`uu	ഞ‌ൂ	ഞ‌ൂ
+test	nj`wa	ഞ‌്വ	ഞ‌്വ
+test	njaan	ഞാൻ	ഞാൻ
+test	njaanoru	ഞാനൊരു	ഞാനൊരു
+test	njcha	ഞ്ച	ഞ്ച
+test	njchha	ഞ്ഛ	ഞ്ഛ
+test	njj	ഞ്ജ്	ഞ്ജ്
+test	njja	ഞ്ജ	ഞ്ജ
+test	njn	ഞ്ഞ്	ഞ്ഞ്
+test	njn-ja	ഞ്ഞ്‌ജ	ഞ്ഞ്‌ജ
+test	njn`ja	ഞ്ജ	ഞ്ജ
+test	njnj	ഞ്ഞ്	ഞ്ഞ്
+test	njnja	ഞ്ഞ	ഞ്ഞ
+test	nju	ഞു	ഞു
+test	njuu	ഞൂ	ഞൂ
+test	nma	ന്മ	ന്മ
+test	NN-N	ണ്ണ്ൺ	ണ്ണ്ൺ
+test	nna	ന്ന	ന്ന
+test	nOkk	നോക്ക്	നോക്ക്
+test	nr	നൃ	നൃ
+test	nr-ra	നൃര	നൃര
+test	nr`r	ന്രൃ	ന്രൃ
+test	nr`ra	ന്ർറ	ന്ർറ
+test	nra	ന്ര	ന്ര
+test	nRpan	നൃപൻ	നൃപൻ
+test	nrththam	നൃത്തം	നൃത്തം
+test	NRya	ണൃയ	ണൃയ
+test	nRya	നൃയ	നൃയ
+test	NT-ha	ണ്ട്ഹ	ണ്ട്ഹ
+test	nt-ha	ൻ്റ്ഹ	ൻ്റ്ഹ
+test	nt-hrya	ൻ്റ്ഹ്ര്യ	ൻ്റ്ഹ്ര്യ
+test	nt-ta	ൻ്റ്റ്റ	ൻ്റ്റ്റ
+test	nt-tha	ൻ്റ്ത	ൻ്റ്ത
+test	nt#ai	ൻൈറ	ൻൈറ
+test	nt#au#	ൻെറൗ	ൻെറൗ
+test	nt#ea	ൻേറ	ൻേറ
+test	NT`ha	ണ്ട്ഹ	ണ്ട്ഹ
+test	nt`ha	ൻ്റ്ഹ	ൻ്റ്ഹ
+test	nt`hrya	ൻ്റ്ഹ്ര്യ	ൻ്റ്ഹ്ര്യ
+test	nt`ta	ൻ്റ്റ്റ	ൻ്റ്റ്റ
+test	nt`tha	ൻ്റ്ത	ൻ്റ്ത
+test	nt^	ന്റ്	ന്റ്
+test	nt^^	ന്‍റ്	ന്‍റ്
+test	nta##	ൻററ	ൻററ
+test	nta^	ന്റ	ന്റ
+test	nta^^	ന്‍റ	ന്‍റ
+test	nth-ha	ന്ത്ഹ	ന്ത്ഹ
+test	nth-rya	ന്ത്‌ര്യ	ന്ത്‌ര്യ
+test	nth`ha	ന്ത്ഹ	ന്ത്ഹ
+test	nth`rya	ന്ത‌ൃയ	ന്ത‌ൃയ
+test	ntha	ന്ത	ന്ത
+test	nthha	ന്ഥ	ന്ഥ
+test	nthr-ya	ന്തൃയ	ന്തൃയ
+test	nthr`ya	ന്ത്ര്യ	ന്ത്ര്യ
+test	ntt-ha	ണ്ട്ഹ	ണ്ട്ഹ
+test	ntt`ha	ണ്ട്ഹ	ണ്ട്ഹ
+test	nu	നു	നു
+test	nu`	നു്	നു്
+test	nUR	നൂറ്	നൂറ്
+test	nuu	നൂ	നൂ
+test	nva	ന്വ	ന്വ
+test	nya	ന്യ	ന്യ
+test	O-O	ഓഓ	ഓഓ
+test	o-oa	ഒഓ	ഒഓ
+test	o-oo	ഒഊ	ഒഊ
+test	o-u	ഒഉ	ഒഉ
+test	o-w	ഒവ്	ഒവ്
+test	oa-au	ഓഔ	ഓഔ
+test	oaa	ഓാ	ഓാ
+test	oala	ഓല	ഓല
+test	oaTam	ഓടം	ഓടം
+test	ObrrOy	ഓബ്റോയ്	ഓബ്റോയ്
+test	oC	ഒച്ച്	ഒച്ച്
+test	oes	ഓസ്	ഓസ്
+test	Ola	ഓല	ഓല
+test	OO	ഓാ	ഓാ
+test	oo-o	ഊഒ	ഊഒ
+test	ooo	ഊൗ	ഊൗ
+test	ooooooo	ഊൗൗൗൗൗ	ഊൗൗൗൗൗ
+test	ooTTi	ഊട്ടി	ഊട്ടി
+test	OppaN--Ofiis	ഓപ്പൺ-ഓഫീസ്	ഓപ്പൺ-ഓഫീസ്
+test	OppaN-Ofiis	ഓപ്പൺഓഫീസ്	ഓപ്പൺഓഫീസ്
+test	orila	ഒരില	ഒരില
+test	oru	ഒരു	ഒരു
+test	outtt	ഔട്ട്	ഔട്ട്
+test	oatt	ഓട്	ഓട്
+test	p-ha	പ്ഹ	പ്ഹ
+test	p-la	പ്‌ല	പ്‌ല
+test	p-lA	പ്‌ലാ	പ്‌ലാ
+test	p-lI	പ്‌ലീ	പ്‌ലീ
+test	p-lu	പ്‌ലു	പ്‌ലു
+test	p-lU	പ്‌ലൂ	പ്‌ലൂ
+test	p-na	പ്‌ന	പ്‌ന
+test	p-pa	പ്‌പ	പ്‌പ
+test	p-pha	പ്‌ഫ	പ്‌ഫ
+test	p-r	പ്ർ	പ്ർ
+test	p-rA	പ്‌രാ	പ്‌രാ
+test	p-ra	പ്‌ര	പ്‌ര
+test	p-rE	പ്‌രേ	പ്‌രേ
+test	p-rI	പ്‌രീ	പ്‌രീ
+test	p-sa	പ്‌സ	പ്‌സ
+test	p-ta	പ്‌റ്റ	പ്‌റ്റ
+test	p-tha	പ്‌ത	പ്‌ത
+test	p-tta	പ്‌ട	പ്‌ട
+test	p-u	പ്ഉ	പ്ഉ
+test	p-uu	പ്ഊ	പ്ഊ
+test	p-va	പ്‌വ	പ്‌വ
+test	p-ya	പ്‌യ	പ്‌യ
+test	p`ha	പ്ഹ	പ്ഹ
+test	p`la	പ‌്ല	പ‌്ല
+test	p`na	പ്ന	പ്ന
+test	p`pa	പ്പ	പ്പ
+test	p`pha	പ്ഫ	പ്ഫ
+test	p`r	പ‌ൃ	പ‌ൃ
+test	p`ra	പ‌്ര	പ‌്ര
+test	p`sa	പ്സ	പ്സ
+test	p`ta	പ്റ്റ	പ്റ്റ
+test	p`tha	പ്ത	പ്ത
+test	p`tta	പ്ട	പ്ട
+test	p`u	പ‌ു	പ‌ു
+test	p`uu	പ‌ൂ	പ‌ൂ
+test	p`va	പ‌്വ	പ‌്വ
+test	p`ya	പ‌്യ	പ‌്യ
+test	paanhdtu	പാണ്ഡു	പാണ്ഡു
+test	paaTham	പാഠം	പാഠം
+test	paatna	പാറ്റ്ന	പാറ്റ്ന
+test	paattham	പാഠം	പാഠം
+test	paazh-nilam	പാഴ്‌നിലം	പാഴ്‌നിലം
+test	pacca	പച്ച	പച്ച
+test	paka	പക	പക
+test	pakru	പക്രു	പക്രു
+test	pampa	പമ്പ	പമ്പ
+test	panhdtitji	പണ്ഡിറ്റ്ജി	പണ്ഡിറ്റ്ജി
+test	panhtt	പണ്ട്	പണ്ട്
+test	panka	പങ്ക	പങ്ക
+test	paNt	പണ്ട്	പണ്ട്
+test	panth	പന്ത്	പന്ത്
+test	pantham	പന്തം	പന്തം
+test	paru	പരു	പരു
+test	pashthu	പഷ്തു	പഷ്തു
+test	pat#e	പറെറ	പറെറ
+test	patha	പത	പത
+test	pathham	പഥം	പഥം
+test	patna	പറ്റ്ന	പറ്റ്ന
+test	patta	പട	പട
+test	patthanam	പഠനം	പഠനം
+test	pattna	പട്ന	പട്ന
+test	pattt	പട്ട്	പട്ട്
+test	patttt	പട്ട്	പട്ട്
+test	perru	പെറു	പെറു
+test	peRu	പെറു	പെറു
+test	petshoapp	പെറ്റ്ഷോപ്പ്	പെറ്റ്ഷോപ്പ്
+test	peatt	പേട്	പേട്
+test	ph-ka	ഫ്‌ക	ഫ്‌ക
+test	ph-la	ഫ്‌ല	ഫ്‌ല
+test	ph-ma	ഫ്‌മ	ഫ്‌മ
+test	ph-na	ഫ്‌ന	ഫ്‌ന
+test	ph-pa	ഫ്‌പ	ഫ്‌പ
+test	ph-ra	ഫ്‌ര	ഫ്‌ര
+test	ph-sa	ഫ്‌സ	ഫ്‌സ
+test	ph-ta	ഫ്‌റ്റ	ഫ്‌റ്റ
+test	ph-tha	ഫ്‌ത	ഫ്‌ത
+test	ph-tta	ഫ്‌ട	ഫ്‌ട
+test	ph-u	ഫ്ഉ	ഫ്ഉ
+test	ph-uu	ഫ്ഊ	ഫ്ഊ
+test	ph-va	ഫ്‌വ	ഫ്‌വ
+test	ph-ya	ഫ്‌യ	ഫ്‌യ
+test	ph`ka	ഫ്ക	ഫ്ക
+test	ph`la	ഫ‌്ല	ഫ‌്ല
+test	ph`lU	ഫ‌്ലൂ	ഫ‌്ലൂ
+test	ph`ma	ഫ്മ	ഫ്മ
+test	ph`na	ഫ്ന	ഫ്ന
+test	ph`pa	ഫ്പ	ഫ്പ
+test	ph`ra	ഫ‌്ര	ഫ‌്ര
+test	ph`sa	ഫ്സ	ഫ്സ
+test	ph`ta	ഫ്റ്റ	ഫ്റ്റ
+test	ph`tha	ഫ്ത	ഫ്ത
+test	ph`tta	ഫ്ട	ഫ്ട
+test	ph`u	ഫ‌ു	ഫ‌ു
+test	ph`uu	ഫ‌ൂ	ഫ‌ൂ
+test	ph`va	ഫ‌്വ	ഫ‌്വ
+test	ph`ya	ഫ‌്യ	ഫ‌്യ
+test	phalam	ഫലം	ഫലം
+test	phka	ഫ്ക	ഫ്ക
+test	phla	ഫ്ല	ഫ്ല
+test	phma	ഫ്മ	ഫ്മ
+test	phna	ഫ്ന	ഫ്ന
+test	phpa	ഫ്പ	ഫ്പ
+test	phra	ഫ്ര	ഫ്ര
+test	phsa	ഫ്സ	ഫ്സ
+test	phta	ഫ്റ്റ	ഫ്റ്റ
+test	phtha	ഫ്ത	ഫ്ത
+test	phtta	ഫ്ട	ഫ്ട
+test	phu	ഫു	ഫു
+test	phuu	ഫൂ	ഫൂ
+test	phva	ഫ്വ	ഫ്വ
+test	phya	ഫ്യ	ഫ്യ
+test	piiii	പീീീ	പീീീ
+test	pin	പിൻ	പിൻ
+test	pitsa	പിറ്റ്സ	പിറ്റ്സ
+test	pla	പ്ല	പ്ല
+test	plaav	പ്ലാവ്	പ്ലാവ്
+test	plhaav	പ്ളാവ്	പ്ളാവ്
+test	pna	പ്ന	പ്ന
+test	poakr`	പോക്ര്	പോക്ര്
+test	pOkkrr	പോക്ക്റ്	പോക്ക്റ്
+test	polies	പൊലീസ്	പൊലീസ്
+test	pONU	പോണൂ	പോണൂ
+test	poatt	പോട്	പോട്
+test	pOy-varoo	പോയ്‌വരൂ	പോയ്‌വരൂ
+test	ppa	പ്പ	പ്പ
+test	ppha	പ്ഫ	പ്ഫ
+test	pr	പൃ	പൃ
+test	pra	പ്ര	പ്ര
+test	pragal-bharaaya	പ്രഗൽഭരായ	പ്രഗൽഭരായ
+test	pragal`bharaaya	പ്രഗല്ഭരായ	പ്രഗല്ഭരായ
+test	pragalbharaaya	പ്രഗൽഭരായ	പ്രഗൽഭരായ
+test	pragathbharaaya	പ്രഗത്ഭരായ	പ്രഗത്ഭരായ
+test	prathishttha	പ്രതിഷ്ഠ	പ്രതിഷ്ഠ
+test	prAyam	പ്രായം	പ്രായം
+test	prEmam	പ്രേമം	പ്രേമം
+test	priya	പ്രിയ	പ്രിയ
+test	profail	പ്രൊഫൈൽ	പ്രൊഫൈൽ
+test	prthhvi	പൃഥ്വി	പൃഥ്വി
+test	psa	പ്സ	പ്സ
+test	pta	പ്റ്റ	പ്റ്റ
+test	ptha	പ്ത	പ്ത
+test	ptta	പ്ട	പ്ട
+test	pu	പു	പു
+test	punhyam	പുണ്യം	പുണ്യം
+test	punjcha	പുഞ്ച	പുഞ്ച
+test	puththan--chirra	പുത്തൻ-ചിറ	പുത്തൻ-ചിറ
+test	puththan-chirra	പുത്തൻചിറ	പുത്തൻചിറ
+test	puthu	പുതു	പുതു
+test	puu	പൂ	പൂ
+test	pva	പ്വ	പ്വ
+test	pya	പ്യ	പ്യ
+test	r	ർ	ർ
+test	r-a	ർഅ	ർഅ
+test	r-A	ർആ	ർആ
+test	r-e	ർഎ	ർഎ
+test	r-E	ർഏ	ർഏ
+test	r-i	ർഇ	ർഇ
+test	r-I	ർഈ	ർഈ
+test	R-k	ഋക്	ഋക്
+test	r-k	ർക്	ർക്
+test	r-ka	ർക	ർക
+test	r-o	ർഒ	ർഒ
+test	r-O	ർഓ	ർഓ
+test	r-R	ർഋ	ർഋ
+test	r-r	ർർ	ർർ
+test	r-r-r	ർർർ	ർർർ
+test	r-ra	ർര	ർര
+test	r-rk	ർർക്	ർർക്
+test	r-rra	ർറ	ർറ
+test	r-ta	ർറ്റ	ർറ്റ
+test	r-u	ർഉ	ർഉ
+test	r-U	ർഊ	ർഊ
+test	r-uu	ർഊ	ർഊ
+test	r-va	ർവ	ർവ
+test	r-ya	ർയ	ർയ
+test	R#nn	ൠന്ന്	ൠന്ന്
+test	R`	റ്	റ്
+test	r`-va	ര്‌വ	ര്‌വ
+test	R`-vaantta	റ്‌വാണ്ട	റ്‌വാണ്ട
+test	r`a	ര്അ	ര്അ
+test	r`A	ര്ആ	ര്ആ
+test	r`aa	ര്ആ	ര്ആ
+test	r`ai	ര്ഐ	ര്ഐ
+test	r`au	ര്ഔ	ര്ഔ
+test	r`e	ര്എ	ര്എ
+test	r`E	ര്ഏ	ര്ഏ
+test	r`i	ര്ഇ	ര്ഇ
+test	r`I	ര്ഈ	ര്ഈ
+test	r`k	ര്ക്	ര്ക്
+test	R`k	റ്ക്	റ്ക്
+test	r`ka	ര്ക	ര്ക
+test	r`o	ര്ഒ	ര്ഒ
+test	r`O	ര്ഓ	ര്ഓ
+test	r`R	ര‌ൃ	ര‌ൃ
+test	r`r	ര‌ൃ	ര‌ൃ
+test	R`R`	റ‌്ര്	റ‌്ര്
+test	r`R`	ര‌്ര്	ര‌്ര്
+test	r`Ra	ര്റ	ര്റ
+test	r`RA	ര്റാ	ര്റാ
+test	r`ra	ര്ര	ര്ര
+test	r`Re	ര്റെ	ര്റെ
+test	r`RE	ര്റേ	ര്റേ
+test	r`Ri	ര്റി	ര്റി
+test	r`RI	ര്റീ	ര്റീ
+test	r`rk	ര‌ൃക്	ര‌ൃക്
+test	r`Ro	ര്റൊ	ര്റൊ
+test	r`RO	ര്റോ	ര്റോ
+test	r`rra	ര്റ	ര്റ
+test	r`Ru	ര്റു	ര്റു
+test	r`RU	ര്റൂ	ര്റൂ
+test	r`Rya	ര‌ൃയ	ര‌ൃയ
+test	r`ta	ര്റ്റ	ര്റ്റ
+test	R`U	റ‌ൂ	റ‌ൂ
+test	r`u	ര‌ു	ര‌ു
+test	r`U	ര‌ൂ	ര‌ൂ
+test	r`uu	ര‌ൂ	ര‌ൂ
+test	r`va	ര്വ	ര്വ
+test	r^	ര്‍	ര്‍
+test	Rabee--ul	റബീ-ഉൽ	റബീ-ഉൽ
+test	Rabee--Ul	റബീ-ഊൽ	റബീ-ഊൽ
+test	Rabee-ul	റബീഉൽ	റബീഉൽ
+test	Rabee-Ul	റബീഊൽ	റബീഊൽ
+test	Radd	റദ്ദ്	റദ്ദ്
+test	Raddaayi	റദ്ദായി	റദ്ദായി
+test	Rah-maan	റഹ്‌മാൻ	റഹ്‌മാൻ
+test	Rah-mAn	റഹ്‌മാൻ	റഹ്‌മാൻ
+test	RAki	റാകി	റാകി
+test	raNTara	രണ്ടര	രണ്ടര
+test	rAthri	രാത്രി	രാത്രി
+test	Rava	റവ	റവ
+test	ReDdi	റെഡ്ഡി	റെഡ്ഡി
+test	Rent	റെൻ്റ്	റെൻ്റ്
+test	REshan	റേഷൻ	റേഷൻ
+test	REtimg	റേറ്റിംഗ്	റേറ്റിംഗ്
+test	Retina	റെറ്റിന	റെറ്റിന
+test	Reyidt	റെയിഡ്	റെയിഡ്
+test	Reyil	റെയിൽ	റെയിൽ
+test	rgvEdam	ഋഗ്വേദം	ഋഗ്വേദം
+test	Riidt	റീഡ്	റീഡ്
+test	RIl	റീൽ	റീൽ
+test	RIma	റീമ	റീമ
+test	Risarv	റിസർവ്	റിസർവ്
+test	Risk	റിസ്ക്	റിസ്ക്
+test	rIthi	രീതി	രീതി
+test	Rivar	റിവർ	റിവർ
+test	rju	ഋജു	ഋജു
+test	rkk	ഋക്ക്	ഋക്ക്
+test	rNam	ഋണം	ഋണം
+test	ROD	റോഡ്	റോഡ്
+test	rOgam	രോഗം	രോഗം
+test	RoTTi	റൊട്ടി	റൊട്ടി
+test	rr	ഋ	ഋ
+test	rR	രൃ	രൃ
+test	Rr	റൃ	റൃ
+test	rr-e	ഋഎ	ഋഎ
+test	rr-k	ഋക്	ഋക്
+test	rr-r	ഋർ	ഋർ
+test	rr-rr	ഋഋ	ഋഋ
+test	rr-rr-	ഋഋ-	ഋഋ-
+test	rr-rra	ഋറ	ഋറ
+test	rr-rrA	ഋറാ	ഋറാ
+test	rr-rre	ഋറെ	ഋറെ
+test	rr-rrE	ഋറേ	ഋറേ
+test	rr-rri	ഋറി	ഋറി
+test	rr-rrI	ഋറീ	ഋറീ
+test	rr-rro	ഋറൊ	ഋറൊ
+test	rr-rrO	ഋറോ	ഋറോ
+test	rr-rrra	ഋർറ	ഋർറ
+test	rr-rru	ഋറു	ഋറു
+test	rr-rrU	ഋറൂ	ഋറൂ
+test	rr-u	ഋഉ	ഋഉ
+test	rr-U	ഋഊ	ഋഊ
+test	rr-uu	ഋഊ	ഋഊ
+test	rr-va	ഋവ	ഋവ
+test	rr-ya	ഋയ	ഋയ
+test	rr`	റ്	റ്
+test	rr`-u	റ്ഉ	റ്ഉ
+test	rr`-va	റ്‌വ	റ്‌വ
+test	rr`-ya	റ്‌യ	റ്‌യ
+test	rr`k	റ്ക്	റ്ക്
+test	rr`r	റ‌ൃ	റ‌ൃ
+test	rr`ra	റ‌്ര	റ‌്ര
+test	rr`u	റ‌ു	റ‌ു
+test	rr`U	റ‌ൂ	റ‌ൂ
+test	rr`uu	റ‌ൂ	റ‌ൂ
+test	rr`va	റ‌്വ	റ‌്വ
+test	rr`ya	റ‌്യ	റ‌്യ
+test	Rra	റ്ര	റ്ര
+test	rrabar	റബർ	റബർ
+test	rrAnni	റാന്നി	റാന്നി
+test	rrAnthal	റാന്തൽ	റാന്തൽ
+test	rrEshan	റേഷൻ	റേഷൻ
+test	rrgveadam	ഋഗ്വേദം	ഋഗ്വേദം
+test	rriksha	റിക്ഷ	റിക്ഷ
+test	rringtoanh	റിങ്റ്റോൺ	റിങ്റ്റോൺ
+test	rringtON	റിങ്റ്റോൺ	റിങ്റ്റോൺ
+test	rringttON	റിങ്ടോൺ	റിങ്ടോൺ
+test	rrIthth	റീത്ത്	റീത്ത്
+test	rrju	ഋജു	ഋജു
+test	rrkk	ഋക്ക്	ഋക്ക്
+test	rrNam	ഋണം	ഋണം
+test	rrnham	ഋണം	ഋണം
+test	rrOD	റോഡ്	റോഡ്
+test	rroobi	റൂബി	റൂബി
+test	rrOs	റോസ്	റോസ്
+test	rroTTi	റൊട്ടി	റൊട്ടി
+test	rrottti	റൊട്ടി	റൊട്ടി
+test	rrr	രൃ	രൃ
+test	rrra	ർറ	ർറ
+test	rrrA	ർറാ	ർറാ
+test	rrri	ർറി	ർറി
+test	rrrI	ർറീ	ർറീ
+test	rrro	ർറൊ	ർറൊ
+test	rrrO	ർറോ	ർറോ
+test	rrru	ർറു	ർറു
+test	rrrU	ർറൂ	ർറൂ
+test	rrshabham	ഋഷഭം	ഋഷഭം
+test	rrshi	ഋഷി	ഋഷി
+test	rrthu	ഋതു	ഋതു
+test	rrU	റൂ	റൂ
+test	rru	റു	റു
+test	rruu	റൂ	റൂ
+test	rRya	രൃയ	രൃയ
+test	rsham	ഋഷം	ഋഷം
+test	rshi	ഋഷി	ഋഷി
+test	Rshi	ഋഷി	ഋഷി
+test	rthu	ഋതു	ഋതു
+test	ru	രു	രു
+test	RUbiL	റൂബിൾ	റൂബിൾ
+test	RUm	റൂം	റൂം
+test	Rumaal	റുമാൽ	റുമാൽ
+test	rUpa	രൂപ	രൂപ
+test	RuPi	റുപ്പി	റുപ്പി
+test	RUTT	റൂട്ട്	റൂട്ട്
+test	ruu	രൂ	രൂ
+test	rva	ർവ	ർവ
+test	rya	ര്യ	ര്യ
+test	s-a	സ്അ	സ്അ
+test	s-A	സ്ആ	സ്ആ
+test	s-am	സ്അം	സ്അം
+test	s-amya	സ്അമ്യ	സ്അമ്യ
+test	s-e	സ്എ	സ്എ
+test	s-E	സ്ഏ	സ്ഏ
+test	s-ha	സ്ഹ	സ്ഹ
+test	s-hna	സ്ഹ്ന	സ്ഹ്ന
+test	s-hta	സ്ഹ്റ്റ	സ്ഹ്റ്റ
+test	s-i	സ്ഇ	സ്ഇ
+test	s-I	സ്ഈ	സ്ഈ
+test	s-ka	സ്‌ക	സ്‌ക
+test	s-kha	സ്‌ഖ	സ്‌ഖ
+test	s-kkoolh	സ്‌ക്കൂൾ	സ്‌ക്കൂൾ
+test	s-la	സ്‌ല	സ്‌ല
+test	s-La	സ്ള	സ്ള
+test	s-ma	സ്‌മ	സ്‌മ
+test	s-na	സ്‌ന	സ്‌ന
+test	s-o	സ്ഒ	സ്ഒ
+test	s-O	സ്ഓ	സ്ഓ
+test	s-pa	സ്‌പ	സ്‌പ
+test	s-pha	സ്‌ഫ	സ്‌ഫ
+test	s-R	സ്ഋ	സ്ഋ
+test	s-r	സ്ർ	സ്ർ
+test	s-ra	സ്‌ര	സ്‌ര
+test	s-sa	സ്‌സ	സ്‌സ
+test	s-ta	സ്‌റ്റ	സ്‌റ്റ
+test	s-tha	സ്‌ത	സ്‌ത
+test	s-thha	സ്‌ഥ	സ്‌ഥ
+test	s-treet	സ്‌റ്റ്രീറ്റ്	സ്‌റ്റ്രീറ്റ്
+test	s-tta	സ്‌ട	സ്‌ട
+test	s-u	സ്ഉ	സ്ഉ
+test	s-U	സ്ഊ	സ്ഊ
+test	s-uu	സ്ഊ	സ്ഊ
+test	s-va	സ്‌വ	സ്‌വ
+test	s-ya	സ്‌യ	സ്‌യ
+test	s`a	സ്അ	സ്അ
+test	s`A	സ്ആ	സ്ആ
+test	s`am	സ്അം	സ്അം
+test	s`amya	സ്അമ്യ	സ്അമ്യ
+test	s`e	സ്എ	സ്എ
+test	s`E	സ്ഏ	സ്ഏ
+test	s`ha	സ്ഹ	സ്ഹ
+test	s`hna	സ്ഹ്ന	സ്ഹ്ന
+test	s`hta	സ്ഹ്റ്റ	സ്ഹ്റ്റ
+test	s`i	സ്ഇ	സ്ഇ
+test	s`I	സ്ഈ	സ്ഈ
+test	s`ka	സ്ക	സ്ക
+test	s`kha	സ്ഖ	സ്ഖ
+test	s`kkoolh	സ്ക്കൂൾ	സ്ക്കൂൾ
+test	s`la	സ‌്ല	സ‌്ല
+test	s`La	സ്ള	സ്ള
+test	s`lE	സ‌്ലേ	സ‌്ലേ
+test	s`ma	സ്മ	സ്മ
+test	s`na	സ്ന	സ്ന
+test	s`o	സ്ഒ	സ്ഒ
+test	s`O	സ്ഓ	സ്ഓ
+test	s`pa	സ്പ	സ്പ
+test	s`pha	സ്ഫ	സ്ഫ
+test	s`r	സ‌ൃ	സ‌ൃ
+test	s`R	സ‌ൃ	സ‌ൃ
+test	s`ra	സ‌്ര	സ‌്ര
+test	s`sa	സ്സ	സ്സ
+test	s`ta	സ്റ്റ	സ്റ്റ
+test	s`tha	സ്ത	സ്ത
+test	s`thha	സ്ഥ	സ്ഥ
+test	s`treet	സ്ട്രീറ്റ്	സ്ട്രീറ്റ്
+test	s`tta	സ്ട	സ്ട
+test	s`u	സ‌ു	സ‌ു
+test	s`U	സ‌ൂ	സ‌ൂ
+test	s`uu	സ‌ൂ	സ‌ൂ
+test	s`va	സ‌്വ	സ‌്വ
+test	s`ya	സ‌്യ	സ‌്യ
+test	sa-mbhavam	സംഭവം	സംഭവം
+test	sa`mra	സ്മ്ര	സ്മ്ര
+test	sa`mya	സ്മ്യ	സ്മ്യ
+test	saamyam	സാമ്യം	സാമ്യം
+test	Saarng-gapakshi	ശാർങ്ഗപക്ഷി	ശാർങ്ഗപക്ഷി
+test	Saarng`gapakshi	ശാർങ്ഗപക്ഷി	ശാർങ്ഗപക്ഷി
+test	sain-auTT	സൈൻഔട്ട്	സൈൻഔട്ട്
+test	sam-ra	സംര	സംര
+test	sam-raksha	സംരക്ഷ	സംരക്ഷ
+test	sam-ya	സംയ	സംയ
+test	sam-ye	സംയെ	സംയെ
+test	sam`ra	സമ്ര	സമ്ര
+test	sam`ya	സമ്യ	സമ്യ
+test	samjnja	സംജ്ഞ	സംജ്ഞ
+test	samraaTT	സമ്രാട്ട്	സമ്രാട്ട്
+test	samrambham	സംരംഭം	സംരംഭം
+test	samrATT	സമ്രാട്ട്	സമ്രാട്ട്
+test	samrddhi	സമൃദ്ധി	സമൃദ്ധി
+test	samvvidhaanam	സംവ്വിധാനം	സംവ്വിധാനം
+test	samyak	സമ്യക്	സമ്യക്
+test	samyamanam	സംയമനം	സംയമനം
+test	samyoajana	സംയോജന	സംയോജന
+test	samyOgam	സംയോഗം	സംയോഗം
+test	samyOjana	സംയോജന	സംയോജന
+test	samyuktham	സംയുക്തം	സംയുക്തം
+test	saN--DE	സൺ-ഡേ	സൺ-ഡേ
+test	saN-DE	സൺഡേ	സൺഡേ
+test	SaSi	ശശി	ശശി
+test	sathyajithrrE	സത്യജിത്റേ	സത്യജിത്റേ
+test	sentrel	സെൻട്രെൽ	സെൻട്രെൽ
+test	seyrEn	സെയ്രേൻ	സെയ്രേൻ
+test	sh--ta	ഷ്-റ്റ	ഷ്-റ്റ
+test	sh-ka	ഷ്‌ക	ഷ്‌ക
+test	sh-ma	ഷ്‌മ	ഷ്‌മ
+test	sh-NA	ഷ്‌ണാ	ഷ്‌ണാ
+test	sh-na	ഷ്‌ന	ഷ്‌ന
+test	sh-NE	ഷ്‌ണേ	ഷ്‌ണേ
+test	sh-nha	ഷ്‌ണ	ഷ്‌ണ
+test	sh-nhe	ഷ്‌ണെ	ഷ്‌ണെ
+test	sh-nhi	ഷ്‌ണി	ഷ്‌ണി
+test	sh-nho	ഷ്‌ണൊ	ഷ്‌ണൊ
+test	sh-nhu	ഷ്‌ണു	ഷ്‌ണു
+test	sh-NI	ഷ്‌ണീ	ഷ്‌ണീ
+test	sh-NO	ഷ്‌ണോ	ഷ്‌ണോ
+test	sh-NU	ഷ്‌ണൂ	ഷ്‌ണൂ
+test	sh-Nu	ഷ്‌ണു	ഷ്‌ണു
+test	sh-pa	ഷ്‌പ	ഷ്‌പ
+test	sh-pha	ഷ്‌ഫ	ഷ്‌ഫ
+test	sh-ra	ഷ്‌ര	ഷ്‌ര
+test	sh-ta	ഷ്‌റ്റ	ഷ്‌റ്റ
+test	sh-tta	ഷ്‌ട	ഷ്‌ട
+test	sh-ttha	ഷ്‌ഠ	ഷ്‌ഠ
+test	sh-u	ഷ്ഉ	ഷ്ഉ
+test	sh-uu	ഷ്ഊ	ഷ്ഊ
+test	sh-va	ഷ്‌വ	ഷ്‌വ
+test	sh-ya	ഷ്‌യ	ഷ്‌യ
+test	sh`ka	ഷ്ക	ഷ്ക
+test	sh`ma	ഷ്മ	ഷ്മ
+test	sh`na	ഷ്ന	ഷ്ന
+test	sh`nha	ഷ്ണ	ഷ്ണ
+test	sh`pa	ഷ്പ	ഷ്പ
+test	sh`pha	ഷ്ഫ	ഷ്ഫ
+test	sh`ra	ഷ‌്ര	ഷ‌്ര
+test	sh`ta	ഷ്റ്റ	ഷ്റ്റ
+test	sh`tta	ഷ്ട	ഷ്ട
+test	sh`ttha	ഷ്ഠ	ഷ്ഠ
+test	sh`u	ഷ‌ു	ഷ‌ു
+test	sh`uu	ഷ‌ൂ	ഷ‌ൂ
+test	sh`va	ഷ‌്വ	ഷ‌്വ
+test	sh`ya	ഷ‌്യ	ഷ‌്യ
+test	shaaram	ഷാരം	ഷാരം
+test	sheyn	ഷെയ്ൻ	ഷെയ്ൻ
+test	sheyri	ഷെയ്രി	ഷെയ്രി
+test	shka	ഷ്ക	ഷ്ക
+test	shma	ഷ്മ	ഷ്മ
+test	shnha	ഷ്ണ	ഷ്ണ
+test	shpa	ഷ്പ	ഷ്പ
+test	shpha	ഷ്ഫ	ഷ്ഫ
+test	shra	ഷ്ര	ഷ്ര
+test	shtta	ഷ്ട	ഷ്ട
+test	shttha	ഷ്ഠ	ഷ്ഠ
+test	shu	ഷു	ഷു
+test	shuu	ഷൂ	ഷൂ
+test	shva	ഷ്വ	ഷ്വ
+test	shya	ഷ്യ	ഷ്യ
+test	si--i--o	സി-ഇ-ഒ	സി-ഇ-ഒ
+test	si--I--o	സി-ഈ-ഒ	സി-ഈ-ഒ
+test	si--o	സി-ഒ	സി-ഒ
+test	si-i-o	സിഇഒ	സിഇഒ
+test	si-I-o	സിഈഒ	സിഈഒ
+test	si-o	സിഒ	സിഒ
+test	siin	സീൻ	സീൻ
+test	sIl	സീൽ	സീൽ
+test	silvar	സിൽവർ	സിൽവർ
+test	simgilh--laif	സിംഗിൾ-ലൈഫ്	സിംഗിൾ-ലൈഫ്
+test	simgilh-laif	സിംഗിൾലൈഫ്	സിംഗിൾലൈഫ്
+test	siRinch	സിറിഞ്ച്	സിറിഞ്ച്
+test	sitkoam	സിറ്റ്കോം	സിറ്റ്കോം
+test	ska	സ്ക	സ്ക
+test	skha	സ്ഖ	സ്ഖ
+test	sla	സ്ല	സ്ല
+test	sma	സ്മ	സ്മ
+test	sna	സ്ന	സ്ന
+test	soaftnes	സോഫ്റ്റ്നെസ്	സോഫ്റ്റ്നെസ്
+test	sOft-veyar	സോഫ്റ്റ്‌വെയർ	സോഫ്റ്റ്‌വെയർ
+test	sOLAr	സോളാർ	സോളാർ
+test	spa	സ്പ	സ്പ
+test	spha	സ്ഫ	സ്ഫ
+test	spoarts	സ്പോർട്സ്	സ്പോർട്സ്
+test	spOrts	സ്പോർട്സ്	സ്പോർട്സ്
+test	sr	സൃ	സൃ
+test	sra	സ്ര	സ്ര
+test	srAv	സ്രാവ്	സ്രാവ്
+test	ssa	സ്സ	സ്സ
+test	sta	സ്റ്റ	സ്റ്റ
+test	steem	സ്റ്റീം	സ്റ്റീം
+test	stha	സ്ത	സ്ത
+test	sthha	സ്ഥ	സ്ഥ
+test	sthree	സ്ത്രീ	സ്ത്രീ
+test	street	സ്ട്രീറ്റ്	സ്ട്രീറ്റ്
+test	stres	സ്ട്രെസ്	സ്ട്രെസ്
+test	strimg	സ്ട്രിംഗ്	സ്ട്രിംഗ്
+test	strO	സ്ട്രോ	സ്ട്രോ
+test	stta	സ്ട	സ്ട
+test	sttreet	സ്ട്രീറ്റ്	സ്ട്രീറ്റ്
+test	su	സു	സു
+test	sub-hi	സുബ്ഹി	സുബ്ഹി
+test	surEsh	സുരേഷ്	സുരേഷ്
+test	suu	സൂ	സൂ
+test	sva	സ്വ	സ്വ
+test	svaathanthrya	സ്വാതന്ത്ര്യ	സ്വാതന്ത്ര്യ
+test	svam	സ്വം	സ്വം
+test	svaram	സ്വരം	സ്വരം
+test	sya	സ്യ	സ്യ
+test	T-ha	ട്ഹ	ട്ഹ
+test	t-ha	റ്റ്ഹ	റ്റ്ഹ
+test	t-hta	റ്റ്ഹ്റ്റ	റ്റ്ഹ്റ്റ
+test	t-htha	റ്റ്ഹ്ത	റ്റ്ഹ്ത
+test	t-hwa	റ്റ്ഹ്വ	റ്റ്ഹ്വ
+test	t-tha	റ്റ്ത	റ്റ്ത
+test	t-tta	റ്റ്ട	റ്റ്ട
+test	t#ai	റൈറ	റൈറ
+test	t#au#	റെറൗ	റെറൗ
+test	T`ha	ട്ഹ	ട്ഹ
+test	t`ha	റ്റ്ഹ	റ്റ്ഹ
+test	t`hta	റ്റ്ഹ്റ്റ	റ്റ്ഹ്റ്റ
+test	t`htha	റ്റ്ഹ്ത	റ്റ്ഹ്ത
+test	t`hwa	റ്റ്ഹ്വ	റ്റ്ഹ്വ
+test	t`R`	റ്റ‌്ര്	റ്റ‌്ര്
+test	t`rr	റ്റ്റ്	റ്റ്റ്
+test	t`rrO	റ്റ്റോ	റ്റ്റോ
+test	t`tha	റ്റ്ത	റ്റ്ത
+test	t`tta	റ്റ്ട	റ്റ്ട
+test	TENimng	ടേണിംങ്	ടേണിംങ്
+test	th-bh	ത്‌ഭ്	ത്‌ഭ്
+test	th-bha	ത്‌ഭ	ത്‌ഭ
+test	th-ha	ത്ഹ	ത്ഹ
+test	th-hwa	ത്ഹ്വ	ത്ഹ്വ
+test	th-la	ത്‌ല	ത്‌ല
+test	th-lo	ത്‌ലൊ	ത്‌ലൊ
+test	th-ma	ത്‌മ	ത്‌മ
+test	th-mI	ത്‌മീ	ത്‌മീ
+test	th-mU	ത്‌മൂ	ത്‌മൂ
+test	th-na	ത്‌ന	ത്‌ന
+test	th-ne	ത്‌നെ	ത്‌നെ
+test	th-nE	ത്‌നേ	ത്‌നേ
+test	th-nI	ത്‌നീ	ത്‌നീ
+test	th-no	ത്‌നൊ	ത്‌നൊ
+test	th-nO	ത്‌നോ	ത്‌നോ
+test	th-nu	ത്‌നു	ത്‌നു
+test	th-nU	ത്‌നൂ	ത്‌നൂ
+test	th-r	ത്ർ	ത്ർ
+test	th-ra	ത്‌ര	ത്‌ര
+test	th-sa	ത്‌സ	ത്‌സ
+test	th-ta	ത്റ്റ	ത്റ്റ
+test	th-tha	ത്‌ത	ത്‌ത
+test	th-thha	ത്‌ഥ	ത്‌ഥ
+test	th-u	ത്ഉ	ത്ഉ
+test	th-uu	ത്ഊ	ത്ഊ
+test	th-va	ത്‌വ	ത്‌വ
+test	th-wa	ത്‌വ	ത്‌വ
+test	th-ya	ത്‌യ	ത്‌യ
+test	th`	ത്	ത്
+test	th`bha	ത്ഭ	ത്ഭ
+test	th`ha	ത്ഹ	ത്ഹ
+test	th`hwa	ത്ഹ്വ	ത്ഹ്വ
+test	th`la	ത‌്ല	ത‌്ല
+test	th`ma	ത്മ	ത്മ
+test	th`na	ത്ന	ത്ന
+test	th`r	ത‌ൃ	ത‌ൃ
+test	th`ra	ത‌്ര	ത‌്ര
+test	th`sa	ത്സ	ത്സ
+test	th`ta	ത്റ്റ	ത്റ്റ
+test	th`tha	ത്ത	ത്ത
+test	th`thha	ത്ഥ	ത്ഥ
+test	th`u	ത‌ു	ത‌ു
+test	th`uu	ത‌ൂ	ത‌ൂ
+test	th`va	ത‌്വ	ത‌്വ
+test	th`wa	ത‌്വ	ത‌്വ
+test	th`ya	ത‌്യ	ത‌്യ
+test	thaayruchi	തായ്രുചി	തായ്രുചി
+test	thaazh-vaaram	താഴ്‌വാരം	താഴ്‌വാരം
+test	thaazh-voa	താഴ്‌വോ	താഴ്‌വോ
+test	thaazh`voa	താഴ‌്വോ	താഴ‌്വോ
+test	thaazhvaaram	താഴ്വാരം	താഴ്വാരം
+test	thah-liya	തഹ്‌ലിയ	തഹ്‌ലിയ
+test	thamizh-naaT	തമിഴ്‌നാട്	തമിഴ്‌നാട്
+test	thamizh-nAT	തമിഴ്‌നാട്	തമിഴ്‌നാട്
+test	thamizh`naaT	തമിഴ്നാട്	തമിഴ്നാട്
+test	thant#eattam	തൻേറടം	തൻേറടം
+test	thathta	തത്ത	തത്ത
+test	thaththa	തത്ത	തത്ത
+test	thbha	ത്ഭ	ത്ഭ
+test	thh-la	ഥ്ല	ഥ്ല
+test	thh-ma	ഥ്‌മ	ഥ്‌മ
+test	thh-na	ഥ്‌ന	ഥ്‌ന
+test	thh-ra	ഥ്‌ര	ഥ്‌ര
+test	thh-u	ഥ്ഉ	ഥ്ഉ
+test	thh-uu	ഥ്ഊ	ഥ്ഊ
+test	thh-wa	ഥ്‌വ	ഥ്‌വ
+test	thh-ya	ഥ്‌യ	ഥ്‌യ
+test	thh`la	ഥ‌്ല	ഥ‌്ല
+test	thh`ma	ഥ്മ	ഥ്മ
+test	thh`na	ഥ്ന	ഥ്ന
+test	thh`ra	ഥ‌്ര	ഥ‌്ര
+test	thh`u	ഥ‌ു	ഥ‌ു
+test	thh`uu	ഥ‌ൂ	ഥ‌ൂ
+test	thh`wa	ഥ‌്വ	ഥ‌്വ
+test	thh`ya	ഥ‌്യ	ഥ‌്യ
+test	thhla	ഥ്ല	ഥ്ല
+test	thhma	ഥ്മ	ഥ്മ
+test	thhna	ഥ്ന	ഥ്ന
+test	thhra	ഥ്ര	ഥ്ര
+test	thhu	ഥു	ഥു
+test	thhuu	ഥൂ	ഥൂ
+test	thhya	ഥ്യ	ഥ്യ
+test	thiv-re	തിവ്‌രെ	തിവ്‌രെ
+test	thla	ത്ല	ത്ല
+test	thma	ത്മ	ത്മ
+test	thna	ത്ന	ത്ന
+test	thnya	ത്ന്യ	ത്ന്യ
+test	thOLUr	തോളൂർ	തോളൂർ
+test	thOlvi	തോൽവി	തോൽവി
+test	thr	തൃ	തൃ
+test	thra	ത്ര	ത്ര
+test	thrI	ത്രീ	ത്രീ
+test	thrshnha	തൃഷ്ണ	തൃഷ്ണ
+test	thsa	ത്സ	ത്സ
+test	tht-ha	ത്ത്ഹ	ത്ത്ഹ
+test	tht`ha	ത്ത്ഹ	ത്ത്ഹ
+test	ththa	ത്ത	ത്ത
+test	ththha	ത്ഥ	ത്ഥ
+test	thu	തു	തു
+test	thuttangngi	തുടങ്ങി	തുടങ്ങി
+test	thuu	തൂ	തൂ
+test	thva	ത്വ	ത്വ
+test	thya	ത്യ	ത്യ
+test	ti	റ്റി	റ്റി
+test	TlA	ട്ലാ	ട്ലാ
+test	Tle	ട്ലെ	ട്ലെ
+test	TlE	ട്ലേ	ട്ലേ
+test	Tli	ട്ലി	ട്ലി
+test	TlI	ട്ലീ	ട്ലീ
+test	Tlo	ട്ലൊ	ട്ലൊ
+test	TlO	ട്ലോ	ട്ലോ
+test	Tlu	ട്ലു	ട്ലു
+test	TlU	ട്ലൂ	ട്ലൂ
+test	TOL	ടോൾ	ടോൾ
+test	tr	റ്റൃ	റ്റൃ
+test	tR	റ്റൃ	റ്റൃ
+test	tra	റ്റ്ര	റ്റ്ര
+test	traam	റ്റ്രാം	റ്റ്രാം
+test	TrOL	ട്രോൾ	ട്രോൾ
+test	trr	റ്റ്‌റ്	റ്റ്‌റ്
+test	tt-ha	ട്ഹ	ട്ഹ
+test	tt-r	ട്ർ	ട്ർ
+test	tt-ra	ട്‌ര	ട്‌ര
+test	tt-ta	ട്റ്റ	ട്റ്റ
+test	tt-tta	ട്‌ട	ട്‌ട
+test	tt-u	ട്ഉ	ട്ഉ
+test	tt-uu	ട്ഊ	ട്ഊ
+test	tt-va	ട്‌വ	ട്‌വ
+test	tt-ya	ട്‌യ	ട്‌യ
+test	tt`ha	ട്ഹ	ട്ഹ
+test	tt`r	ട‌ൃ	ട‌ൃ
+test	tt`ra	ട‌്ര	ട‌്ര
+test	tt`ta	ട്റ്റ	ട്റ്റ
+test	tt`tta	ട്ട	ട്ട
+test	tt`u	ട‌ു	ട‌ു
+test	tt`uu	ട‌ൂ	ട‌ൂ
+test	tt`va	ട‌്വ	ട‌്വ
+test	tt`ya	ട‌്യ	ട‌്യ
+test	ttaab-let	ടാബ്‌ലെറ്റ്	ടാബ്‌ലെറ്റ്
+test	tth-u	ഠ്ഉ	ഠ്ഉ
+test	tth-uu	ഠ്ഊ	ഠ്ഊ
+test	tth-ya	ഠ്‌യ	ഠ്‌യ
+test	tth`u	ഠ‌ു	ഠ‌ു
+test	tth`uu	ഠ‌ൂ	ഠ‌ൂ
+test	tth`ya	ഠ‌്യ	ഠ‌്യ
+test	tthu	ഠു	ഠു
+test	tthuu	ഠൂ	ഠൂ
+test	tthya	ഠ്യ	ഠ്യ
+test	ttoak-shoa	ടോക്‌ഷോ	ടോക്‌ഷോ
+test	ttr	ടൃ	ടൃ
+test	ttra	ട്ര	ട്ര
+test	ttraans-leat	ട്രാൻസ്‌ലേറ്റ്	ട്രാൻസ്‌ലേറ്റ്
+test	ttrE	ട്രേ	ട്രേ
+test	ttrip	ട്രിപ്	ട്രിപ്
+test	tttta	ട്ട	ട്ട
+test	ttu	ടു	ടു
+test	ttuu	ടൂ	ടൂ
+test	ttva	ട്വ	ട്വ
+test	ttvitar	ട്വിറ്റർ	ട്വിറ്റർ
+test	ttya	ട്യ	ട്യ
+test	u-u	ഉഉ	ഉഉ
+test	U-U	ഊഊ	ഊഊ
+test	u-uu	ഉഊ	ഉഊ
+test	uaa	ഊൗ	ഊൗ
+test	uaTTi	ഊട്ടി	ഊട്ടി
+test	ul-kka	ഉൽക്ക	ഉൽക്ക
+test	ul`-kka	ഉല്‌ക്ക	ഉല്‌ക്ക
+test	ul`kka	ഉല്ക്ക	ഉല്ക്ക
+test	ula	ഉല	ഉല
+test	ulhlha	ഉള്ള	ഉള്ള
+test	ulkka	ഉൽക്ക	ഉൽക്ക
+test	uLla	ഉള്ള	ഉള്ള
+test	uLLa	ഉള്ള	ഉള്ള
+test	ullh	ഉള്ള്	ഉള്ള്
+test	um-m	ഉംം	ഉംം
+test	um-m-m	ഉംംം	ഉംംം
+test	umma	ഉമ്മ	ഉമ്മ
+test	unhma	ഉണ്മ	ഉണ്മ
+test	unhta	ഉണ്ട	ഉണ്ട
+test	unnam	ഉന്നം	ഉന്നം
+test	untta	ഉണ്ട	ഉണ്ട
+test	Ura	ഊര	ഊര
+test	ushNam	ഉഷ്ണം	ഉഷ്ണം
+test	UU	ഊൗ	ഊൗ
+test	uu-rr	ഊഋ	ഊഋ
+test	uu-u	ഊഉ	ഊഉ
+test	uurjam	ഊർജം	ഊർജം
+test	uurvvaram	ഊർവ്വരം	ഊർവ്വരം
+test	uuttt	ഊട്ട്	ഊട്ട്
+test	uuu	ഊൗ	ഊൗ
+test	uuuuuuu	ഊൗൗൗൗൗ	ഊൗൗൗൗൗ
+test	uv-voa	ഉവ്‌വോ	ഉവ്‌വോ
+test	uv`voa	ഉവ‌്വോ	ഉവ‌്വോ
+test	uVa	ഉവ്വ	ഉവ്വ
+test	uW	ഉവ്വ്	ഉവ്വ്
+test	v-la	വ്‌ല	വ്‌ല
+test	v-r	വ്ർ	വ്ർ
+test	v-ra	വ്‌ര	വ്‌ര
+test	v-u	വ്ഉ	വ്ഉ
+test	v-uu	വ്ഊ	വ്ഊ
+test	v-va	വ്‌വ	വ്‌വ
+test	v-ya	വ്‌യ	വ്‌യ
+test	v`la	വ‌്ല	വ‌്ല
+test	v`r	വ‌ൃ	വ‌ൃ
+test	v`ra	വ‌്ര	വ‌്ര
+test	v`u	വ‌ു	വ‌ു
+test	v`uu	വ‌ൂ	വ‌ൂ
+test	v`va	വ‌്വ	വ‌്വ
+test	v`wa	വ‌്വ	വ‌്വ
+test	v`ya	വ‌്യ	വ‌്യ
+test	va-n	വൻ	വൻ
+test	vAA	വാാ	വാാ
+test	vaaa	വാാ	വാാ
+test	vaaL	വാൾ	വാൾ
+test	vaal-miiki	വാൽമീകി	വാൽമീകി
+test	vaal`-miiki	വാല്‌മീകി	വാല്‌മീകി
+test	vaal`miiki	വാല്മീകി	വാല്മീകി
+test	vaalh	വാൾ	വാൾ
+test	vaalmiiki	വാൽമീകി	വാൽമീകി
+test	vaangmayam	വാങ്മയം	വാങ്മയം
+test	vaanrrIdt	വാൻറീഡ്	വാൻറീഡ്
+test	vaarththa	വാർത്ത	വാർത്ത
+test	vaathth	വാത്ത്	വാത്ത്
+test	vaayrOgam	വായ്രോഗം	വായ്രോഗം
+test	vaaZ	വാഴ്	വാഴ്
+test	vais-mens	വൈസ്‌മെൻസ്	വൈസ്‌മെൻസ്
+test	vala	വല	വല
+test	van--durantham	വൻ-ദുരന്തം	വൻ-ദുരന്തം
+test	van-durantham	വൻദുരന്തം	വൻദുരന്തം
+test	van-yavanika	വൻയവനിക	വൻയവനിക
+test	vaNNam	വണ്ണം	വണ്ണം
+test	vaNnam	വണ്ണം	വണ്ണം
+test	varaN-NtO	വരൺണ്ടോ	വരൺണ്ടോ
+test	varaN`NtO	വരണ്ണ്ടോ	വരണ്ണ്ടോ
+test	varaN~NTO	വരണ്ണ്ടോ	വരണ്ണ്ടോ
+test	varanh-nhtoa	വരൺണ്ടോ	വരൺണ്ടോ
+test	varanh`nhtoa	വരണ്‌ണ്ടോ	വരണ്‌ണ്ടോ
+test	vargam	വർഗം	വർഗം
+test	varNam	വർണം	വർണം
+test	varumlloa	വരുംല്ലോ	വരുംല്ലോ
+test	varuu	വരൂ	വരൂ
+test	vay-yea	വയ്‌യേ	വയ്‌യേ
+test	vay`yea	വയ‌്യേ	വയ‌്യേ
+test	vaYa	വയ്യ	വയ്യ
+test	vayarrkatti	വയറ്കടി	വയറ്കടി
+test	vayy#E	വയ‌്യേ	വയ‌്യേ
+test	vayy#ea	വയ‌്യേ	വയ‌്യേ
+test	vayya#	വയ‌്യ	വയ‌്യ
+test	vazam	വശം	വശം
+test	ve-LLam	വെള്ളം	വെള്ളം
+test	veLLam	വെള്ളം	വെള്ളം
+test	veanhta	വേണ്ട	വേണ്ട
+test	vENamnn	വേണംന്ന്	വേണംന്ന്
+test	vENta	വേണ്ട	വേണ്ട
+test	vERshan	വേറ്ഷൻ	വേറ്ഷൻ
+test	veyl	വെയ്ൽ	വെയ്ൽ
+test	veyt	വെയ്റ്റ്	വെയ്റ്റ്
+test	vidtdthi	വിഡ്ഢി	വിഡ്ഢി
+test	vil--vaTTam	വിൽ-വട്ടം	വിൽ-വട്ടം
+test	vil-mar	വിൽമർ	വിൽമർ
+test	vil-vaTTam	വിൽവട്ടം	വിൽവട്ടം
+test	viLi	വിളി	വിളി
+test	vilvaadri	വില്വാദ്രി	വില്വാദ്രി
+test	vilyam	വില്യം	വില്യം
+test	vla	വ്ല	വ്ല
+test	vr	വൃ	വൃ
+test	vra	വ്ര	വ്ര
+test	vu	വു	വു
+test	vuu	വൂ	വൂ
+test	vva	വ്വ	വ്വ
+test	vya	വ്യ	വ്യ
+test	w-wa	വ്‌വ	വ്‌വ
+test	w`wa	വ‌്വ	വ‌്വ
+test	waashimgtaN	വാഷിംഗ്റ്റൺ	വാഷിംഗ്റ്റൺ
+test	waashimgttaN	വാഷിംഗ്ടൺ	വാഷിംഗ്ടൺ
+test	waaTs-aapp	വാട്സ്ആപ്പ്	വാട്സ്ആപ്പ്
+test	waatsaap	വാറ്റ്സാപ്	വാറ്റ്സാപ്
+test	wala	വല	വല
+test	xa	ക്സ	ക്സ
+test	xrr`	ക്സ്റ്	ക്സ്റ്
+test	y-cha	യ്‌ച	യ്‌ച
+test	y-ka	യ്‌ക	യ്‌ക
+test	y-ma	യ്‌മ	യ്‌മ
+test	y-n	യ്‌ൻ	യ്‌ൻ
+test	y-na	യ്‌ന	യ്‌ന
+test	y-pa	യ്‌പ	യ്‌പ
+test	y-ra	യ്‌ര	യ്‌ര
+test	y-Ra	യ്റ	യ്റ
+test	y-tha	യ്‌ത	യ്‌ത
+test	y-u	യ്ഉ	യ്ഉ
+test	y-uu	യ്ഊ	യ്ഊ
+test	y-va	യ്‌വ	യ്‌വ
+test	y-ya	യ്‌യ	യ്‌യ
+test	y`cha	യ്ച	യ്ച
+test	y`ka	യ്ക	യ്ക
+test	y`ma	യ്മ	യ്മ
+test	y`n	യ്ൻ	യ്ൻ
+test	y`na	യ്ന	യ്ന
+test	y`pa	യ്പ	യ്പ
+test	y`ra	യ‌്ര	യ‌്ര
+test	y`Ra	യ്റ	യ്റ
+test	y`tha	യ്ത	യ്ത
+test	y`u	യ‌ു	യ‌ു
+test	y`uu	യ‌ൂ	യ‌ൂ
+test	y`va	യ‌്വ	യ‌്വ
+test	y`ya	യ‌്യ	യ‌്യ
+test	yadu	യദു	യദു
+test	ycha	യ്ച	യ്ച
+test	yka	യ്ക	യ്ക
+test	yl	യ്ൽ	യ്ൽ
+test	yma	യ്മ	യ്മ
+test	yn`	യ്ന്	യ്ന്
+test	yna	യ്ന	യ്ന
+test	ypa	യ്പ	യ്പ
+test	yra	യ്ര	യ്ര
+test	ytha	യ്ത	യ്ത
+test	yu	യു	യു
+test	yu--e--i	യു-എ-ഇ	യു-എ-ഇ
+test	yu--E--i	യു-ഏ-ഇ	യു-ഏ-ഇ
+test	yu-e-i	യുഎഇ	യുഎഇ
+test	yu-E-i	യുഏഇ	യുഏഇ
+test	yuu	യൂ	യൂ
+test	yva	യ്വ	യ്വ
+test	yy#a	യ‌്യ	യ‌്യ
+test	yya	യ്യ	യ്യ
+test	yya#	യ‌്യ	യ‌്യ
+test	z-cha	ശ്‌ച	ശ്‌ച
+test	z-chha	ശ്‌ഛ	ശ്‌ഛ
+test	z-ha	ശ്ഹ	ശ്ഹ
+test	z-hva	ശ്ഹ്വ	ശ്ഹ്വ
+test	z-la	ശ്‌ല	ശ്‌ല
+test	z-ma	ശ്‌മ	ശ്‌മ
+test	z-na	ശ്‌ന	ശ്‌ന
+test	z-r	ശ്ർ	ശ്ർ
+test	z-ra	ശ്‌ര	ശ്‌ര
+test	z-u	ശ്ഉ	ശ്ഉ
+test	z-uu	ശ്ഊ	ശ്ഊ
+test	z-va	ശ്‌വ	ശ്‌വ
+test	z-ya	ശ്‌യ	ശ്‌യ
+test	z-za	ശ്‌ശ	ശ്‌ശ
+test	z`cha	ശ്ച	ശ്ച
+test	z`chha	ശ്ഛ	ശ്ഛ
+test	z`ha	ശ്ഹ	ശ്ഹ
+test	z`hva	ശ്ഹ്വ	ശ്ഹ്വ
+test	z`la	ശ‌്ല	ശ‌്ല
+test	z`ma	ശ്മ	ശ്മ
+test	z`na	ശ്ന	ശ്ന
+test	z`r	ശ‌ൃ	ശ‌ൃ
+test	z`ra	ശ‌്ര	ശ‌്ര
+test	z`u	ശ‌ു	ശ‌ു
+test	z`uu	ശ‌ൂ	ശ‌ൂ
+test	z`va	ശ‌്വ	ശ‌്വ
+test	z`ya	ശ‌്യ	ശ‌്യ
+test	z`za	ശ്ശ	ശ്ശ
+test	zaarng-ga	ശാർങ്ഗ	ശാർങ്ഗ
+test	zaarng`ga	ശാർങ്ഗ	ശാർങ്ഗ
+test	zcha	ശ്ച	ശ്ച
+test	zchha	ശ്ഛ	ശ്ഛ
+test	zh-cha	ഴ്‌ച	ഴ്‌ച
+test	zh-ka	ഴ്‌ക	ഴ്‌ക
+test	zh-ma	ഴ്‌മ	ഴ്‌മ
+test	zh-na	ഴ്‌ന	ഴ്‌ന
+test	zh-pa	ഴ്‌പ	ഴ്‌പ
+test	zh-sa	ഴ്‌സ	ഴ്‌സ
+test	zh-tha	ഴ്‌ത	ഴ്‌ത
+test	zh-u	ഴ്ഉ	ഴ്ഉ
+test	zh-uu	ഴ്ഊ	ഴ്ഊ
+test	zh-va	ഴ്‌വ	ഴ്‌വ
+test	zh`cha	ഴ്ച	ഴ്ച
+test	zh`ka	ഴ്ക	ഴ്ക
+test	zh`ma	ഴ്മ	ഴ്മ
+test	zh`na	ഴ്ന	ഴ്ന
+test	zh`pa	ഴ്പ	ഴ്പ
+test	zh`sa	ഴ്സ	ഴ്സ
+test	zh`tha	ഴ്ത	ഴ്ത
+test	zh`u	ഴ‌ു	ഴ‌ു
+test	zh`uu	ഴ‌ൂ	ഴ‌ൂ
+test	zh`va	ഴ‌്വ	ഴ‌്വ
+test	zhcha	ഴ്ച	ഴ്ച
+test	zhka	ഴ്ക	ഴ്ക
+test	zhma	ഴ്മ	ഴ്മ
+test	zhna	ഴ്ന	ഴ്ന
+test	zhpa	ഴ്പ	ഴ്പ
+test	zhsa	ഴ്സ	ഴ്സ
+test	zhtha	ഴ്ത	ഴ്ത
+test	zhu	ഴു	ഴു
+test	zhuu	ഴൂ	ഴൂ
+test	zhva	ഴ്വ	ഴ്വ
+test	zla	ശ്ല	ശ്ല
+test	zma	ശ്മ	ശ്മ
+test	zna	ശ്ന	ശ്ന
+test	zr	ശൃ	ശൃ
+test	zra	ശ്ര	ശ്ര
+test	zu	ശു	ശു
+test	zuu	ശൂ	ശൂ
+test	zva	ശ്വ	ശ്വ
+test	zya	ശ്യ	ശ്യ
+test	zza	ശ്ശ	ശ്ശ
+test	3#1#	൩൧#	൩൧#
+test	k~mo	ക്മൊ	ക്മൊ
+test	k~mO	ക്മോ	ക്മോ
+test	klaas-mOn	ക്ലാസ്‌മോൻ	ക്ലാസ്‌മോൻ
+test	k-Re	ക്റെ	ക്റെ
+test	k--Re	ക്-റെ	ക്-റെ
+test	a-Re	അറെ	അറെ
+test	a--Re	അ-റെ	അ-റെ
+test	k-Rr	ക്റൃ	ക്റൃ
+test	k--Rr	ക്-റൃ	ക്-റൃ
+test	k~R~	ക‌്ര്	ക‌്ര്
+test	k~Rq	ക‌്ര്	ക‌്ര്
+test	n~R~	ന‌്ര്	ന‌്ര്
+test	R~R~	റ‌്ര്	റ‌്ര്
+test	\\41a	❶🅰	❶🅰
+test	\\4A1a	🅰❶🅰	🅰❶🅰
+test	\\40A	⓿🅰	⓿🅰
+test	\\31a	❶𝔞	❶𝔞
+test	\\3A1a	𝔄❶𝔞	𝔄❶𝔞
+test	\\30A	⓿𝔄	⓿𝔄
+test	\\1chat	𝒸𝒽𝒶𝓉	𝒸𝒽𝒶𝓉
+test	\\2Math	𝕄𝕒𝕥𝕙	𝕄𝕒𝕥𝕙
+test	\\3that	𝔱𝔥𝔞𝔱	𝔱𝔥𝔞𝔱
+test	\\4chat	🅲🅷🅰🆃	🅲🅷🅰🆃
+test	n-ccha	ൻച്ഛ	ൻച്ഛ
+test	n--ccha	ൻ-ച്ഛ	ൻ-ച്ഛ
+test	k~ae	ക്ഏ	ക്ഏ
+test	p#	പ഼	പ഼
+test	p##	പ഻	പ഻
+test	p###	പ്	പ്
+test	m#	ൔ	ൔ
+test	m#####	ം	ം
+test	:heart	❤️	❤️
+test	:heart?	🧡	🧡
+test	:sunf	🌻	🌻
+test	n`#	ന഼	ന഼
+test	n`##	ന഻	ന഻
+test	n`###	ന്	ന്
+test	n`####	ന഼	ന഼
+test	n`#####	ന഻	ന഻
+test	n`######	ന്	ന്
+test	n~#	ന഼	ന഼
+test	n~##	ന഻	ന഻
+test	n~###	ന്	ന്
+test	nq#	ന഼	ന഼
+test	n#	ഩ്	ഩ്
+test	n##	ഩ഼	ഩ഼
+test	n###	ഩ഻	ഩ഻
+test	n####	ഩ്	ഩ്
+test	n#####	ഩ഼	ഩ഼
+test	n######	ഩ഻	ഩ഻
+test	n#######	ഩ്	ഩ്
+test	an##	അഩ഼	അഩ഼
+test	an###	അഩ഻	അഩ഻
+test	n#a	ഩ	ഩ
+test	ky	കൈ	കൈ
+test	pythrkam	പൈതൃകം	പൈതൃകം
+test	dyvam	ദൈവം	ദൈവം
+test	vydyan	വൈദ്യൻ	വൈദ്യൻ
+test	kylaasam	കൈലാസം	കൈലാസം
+test	thylam	തൈലം	തൈലം
+test	nyr	നൈർ	നൈർ
+test	fry	ഫ്രൈ	ഫ്രൈ
+test	Dry	ഡ്രൈ	ഡ്രൈ
+test	Try	ട്രൈ	ട്രൈ
+test	fly	ഫ്ലൈ	ഫ്ലൈ
+test	styl	സ്റ്റൈൽ	സ്റ്റൈൽ
+test	ky~	ക്യ്	ക്യ്
+test	ky~a	ക്യ്അ	ക്യ്അ
+test	ky~aa	ക്യ്ആ	ക്യ്ആ
+test	k_ya	ക‍്യ	ക‍്യ
+test	k_~ya	ക‌്യ	ക‌്യ
+test	kai-opp	കൈഒപ്പ്	കൈഒപ്പ്
+test	kyyil	കൈയിൽ	കൈയിൽ
+test	k-rga	ക്ർഗ	ക്ർഗ
+test	R~a	റ്അ	റ്അ
+test	R`a	റ്അ	റ്അ
+test	Rqa	റ്അ	റ്അ
+test	R~aa	റ്ആ	റ്ആ
+test	R~ai	റ്ഐ	റ്ഐ
+test	R~au	റ്ഔ	റ്ഔ
+test	h~h	ഹ്ഹ്	ഹ്ഹ്
+test	h~ha	ഹ്ഹ	ഹ്ഹ
+test	k~u	ക‌ു	ക‌ു
+test	k~U	ക‌ൂ	ക‌ൂ
+test	k~r	ക‌ൃ	ക‌ൃ
+test	avanq	അവന്	അവന്
+test	qya	്യ	്യ
+test	qra	്ര	്ര
+test	++~ya	‍്യ	‍്യ
+test	++~ra	‍്ര	‍്ര
+test	rqva	ര്വ	ര്വ
+test	r~va	ര്വ	ര്വ
+test	kqra	ക‌്ര	ക‌്ര
+test	thqla	ത‌്ല	ത‌്ല
+test	yqya	യ‌്യ	യ‌്യ
+test	kqya	ക‌്യ	ക‌്യ
+test	l_ma	ല‍്മ	ല‍്മ
+test	th_pa	ത‍്പ	ത‍്പ
+test	N_pa	ണ‍്പ	ണ‍്പ
+test	pp_pa	പ്പ‍്പ	പ്പ‍്പ
+test	y_ra	യ‍്ര	യ‍്ര
+test	k_qra	ക‌്ര	ക‌്ര
+test	k_~ra	ക‌്ര	ക‌്ര
+test	k_qya	ക‌്യ	ക‌്യ
+test	k_qva	ക‌്വ	ക‌്വ
+test	th_qla	ത‌്ല	ത‌്ല
+test	pOy-varU	പോയ്‌വരൂ	പോയ്‌വരൂ
+test	pon-thaaram	പൊൻതാരം	പൊൻതാരം
+test	oun-_sa	ഔൻ‍്സ	ഔൻ‍്സ
+test	n-_ra	ൻ‍്ര	ൻ‍്ര
+test	vaal~-miiki	വാല്‌മീകി	വാല്‌മീകി
+test	r#va	ൎവ	ൎവ
+test	t#qra	റ‍റ്ര	റ‍റ്ര
+test	t#_ra	ററ‍്ര	ററ‍്ര
+test	ka++~ra	ക‍്ര	ക‍്ര
+test	ka||~ra	ക‌്ര	ക‌്ര
+test	n++~sa	ൻ‍്സ	ൻ‍്സ
+test	TaXi	ടക്സി	ടക്സി
+test	maX	മക്സ്	മക്സ്
+test	boX	ബൊക്സ്	ബൊക്സ്
+test	foX	ഫൊക്സ്	ഫൊക്സ്
+test	paXhE	പക്ഷേ	പക്ഷേ
+test	O_o	🤨	🤨
+test	mahaa--rgvEdam	മഹാ-ഋഗ്വേദം	മഹാ-ഋഗ്വേദം
+test	mahaa--rshi	മഹാ-ഋഷി	മഹാ-ഋഷി
+test	padm	പദ്മ്	പദ്മ്
+test	pad-mam	പദ്മം	പദ്മം
+test	R~i	റ്ഇ	റ്ഇ
+test	R~e	റ്എ	റ്എ
+test	n~Ra	ന്റ	ന്റ
+test	k-oa	ക്ഓ	ക്ഓ
+test	1/2#	൴	൴
+test	1/4#	൳	൳
+test	3/4#	൵	൵
+test	1/8#	൷	൷
+test	1/16#	൶	൶
+test	3/16#	൸	൸
+test	1/5#	൞	൞
+test	1/10#	൜	൜
+test	1/20#	൛	൛
+test	3/20#	൝	൝
+test	1/40#	൙	൙
+test	1/80#	മ	മ
+test	3/80#	൚	൚
+test	1/160#	൘	൘
+test	1/320#	പ്ത	പ്ത
+test	100#	൱	൱
+test	1000#	൲	൲
+test	I#	ൟ	ൟ
+test	I#So	ൟശൊ	ൟശൊ
+test	y#	ൕ	ൕ
+test	Z#	ൖ	ൖ
+test	t##	ഺ്	ഺ്
+test	ta##	ഺ	ഺ
+test	$100	₹100	₹100
+test	<-	←	←
+test	<->	↔	↔
+test	<=	⇐	⇐
+test	=>	⇒	⇒
+test	<=>	⇔	⇔
+test	/\\	🙏	🙏
+test	:'(	😢	😢
+test	:')	😂	😂
+test	:(	🙁	🙁
+test	:)	😊	😊
+test	:*	😘	😘
+test	:/	🤔	🤔
+test	:D	😃	😃
+test	:O	😳	😳
+test	:P	😛	😛
+test	:S	😟	😟
+test	:\\	😕	😕
+test	;)	😉	😉
+test	<3	❤️	❤️
+test	>:(	😡	😡
+test	>:)	😈	😈
+test	^,	👍	👍
+test	|O	🤦	🤦
+test	\\o/	👏	👏
+test	o/	ഒ/	ഒ/
+test	\\foo/	foo/	foo/
+test	\\go/link	go/link	go/link
+test	xD	😆	😆
+test	B)	😎	😎
+test	k_~u	ക‌ു	ക‌ു
+test	k_~U	ക‌ൂ	ക‌ൂ
+test	k_~r	ക‌ൃ	ക‌ൃ
+test	k_~R	ക‌ൃ	ക‌ൃ
+test	k~r#	ക‌ൄ	ക‌ൄ
+test	k_~r#	ക‌ൄ	ക‌ൄ
+test	k_~l#	കൢ	കൢ
+test	N-_Ta	ൺ‍്ട	ൺ‍്ട
+test	r-_ka	ർ‍്ക	ർ‍്ക
+test	l-_pa	ൽ‍്പ	ൽ‍്പ
+test	L-_ka	ൾ‍്ക	ൾ‍്ക
+test	k#-_sa	ൿ‍്സ	ൿ‍്സ
+test	th-pa	ത്പ	ത്പ
+test	k-pa	ക്പ	ക്പ
+test	k-Ta	ക്‌ട	ക്‌ട
+test	T-Ta	ട്‌ട	ട്‌ട
+test	S-Sa	ശ്‌ശ	ശ്‌ശ
+test	N~-Ta	ണ്‌ട	ണ്‌ട
+test	N~-Da	ണ്‌ഡ	ണ്‌ഡ
+test	n~-da	ന്‌ദ	ന്‌ദ
+test	n~-Ra	ന്‌റ	ന്‌റ
+test	n~-R	ന്‌റ്	ന്‌റ്
+test	l~-pa	ല്‌പ	ല്‌പ
+test	d-ga	ദ്ഗ	ദ്ഗ
+test	kmla	ക്മ്ല	ക്മ്ല
+test	k~cha	ക്ച	ക്ച
+test	n~cha	ന്ച	ന്ച
+test	k~chha	ക്ഛ	ക്ഛ
+test	k~ccha	ക്ച്ഛ	ക്ച്ഛ
+test	k_n	ക‍്ന്	ക‍്ന്
+test	k_nja	ക‍്ഞ	ക‍്ഞ
+test	k_lka	ക‍്ല്ക	ക‍്ല്ക
+test	k_Lka	ക‍്ള്ക	ക‍്ള്ക
+test	k_Nta	ക‍്ണ്ട	ക‍്ണ്ട
+test	N_ta	ണ‍്ട	ണ‍്ട
+test	k_r_ya	ക‍്ര‍്യ	ക‍്ര‍്യ
+test	n-_r	ൻ‍്ര്	ൻ‍്ര്
+test	n-_lka	ൻ‍്ല്ക	ൻ‍്ല്ക
+test	k~r~a	ക‌്ര്അ	ക‌്ര്അ
+test	k~r~aa	ക‌്ര്ആ	ക‌്ര്ആ
+test	k_~r~a	ക‌്ര്അ	ക‌്ര്അ
+test	kr~a	ക്ര്അ	ക്ര്അ
+test	k#~	ക്	ക്
+test	n~||tt	ന്‌ട്	ന്‌ട്
+test	n~||ttha	ന്‌ഠ	ന്‌ഠ
+test	kRi	ക്റി	ക്റി
+test	kRI	ക്റീ	ക്റീ
+test	kRu	ക്റു	ക്റു
+test	kRo	ക്റൊ	ക്റൊ
+test	kRE	ക്റേ	ക്റേ
+test	aN~ha	അണ്ഹ	അണ്ഹ
+test	\\4OK1A	🅾🅺❶🅰	🅾🅺❶🅰
+test	praar#ththhana	പ്രാൎത്ഥന	പ്രാൎത്ഥന
+test	sankIr#ththanam	സങ്കീൎത്തനം	സങ്കീൎത്തനം
+test	mOkshamaar#ggam	മോക്ഷമാൎഗ്ഗം	മോക്ഷമാൎഗ്ഗം
+test	pEru~	പേരു്	പേരു്
+test	koNTu~	കൊണ്ടു്	കൊണ്ടു്
+test	chErnnathu~	ചേർന്നതു്	ചേർന്നതു്
+test	mak#millan	മൿമില്ലൻ	മൿമില്ലൻ
+test	pau#lOs	പൌലോസ്	പൌലോസ്
+test	1#903	൧൯൦൩	൧൯൦൩
+test	1956-l	1956-ൽ	1956-ൽ
+test	20-~aam	20-ാം	20-ാം
+test	2#0-~aam	൨൦-ാം	൨൦-ാം
+test	vaalantain	വാലൻ്റൈൻ	വാലൻ്റൈൻ
+test	enthaaaa	എന്താാാ	എന്താാാ
+test	ayyOOO	അയ്യോോോ	അയ്യോോോ
+test	mOnEEE	മോനേേേ	മോനേേേ
+test	skuuL	സ്കൂൾ	സ്കൂൾ
+test	DOkTar	ഡോക്ടർ	ഡോക്ടർ
+test	kampyuuTTar	കമ്പ്യൂട്ടർ	കമ്പ്യൂട്ടർ
+test	Taaksi	ടാക്സി	ടാക്സി
+test	\\WhatsApp-il	WhatsApp-ഇൽ	WhatsApp-ഇൽ
+test	\\Linux-inte	Linux-ഇൻ്റെ	Linux-ഇൻ്റെ
+test	**malayaaLam**	**മലയാളം**	**മലയാളം**
+test	namaskaaram! :namaste	നമസ്കാരം! 🙏	നമസ്കാരം! 🙏
+test	\\Mozhi 2	Mozhi 2	Mozhi 2
+test	kavATam:theeram	കവാടം:തീരം	കവാടം:തീരം
+test	:heart????	💙	💙
+test	k`r`a	ക‌്ര്അ	ക‌്ര്അ
+test	k`r#	ക‌ൄ	ക‌ൄ
+test	k_`u	ക‌ു	ക‌ു
+test	k_`U	ക‌ൂ	ക‌ൂ
+test	k_`r	ക‌ൃ	ക‌ൃ
+test	axa	അക്സ	അക്സ
+test	duxa	ദുക്സ	ദുക്സ
+test	n`-va	ന്‌വ	ന്‌വ
+test	lq-miiki	ല്‌മീകി	ല്‌മീകി
+test	l`-miiki	ല്‌മീകി	ല്‌മീകി
+test	ky`	ക്യ്	ക്യ്
+test	ky`a	ക്യ്അ	ക്യ്അ
+test	ky`aa	ക്യ്ആ	ക്യ്ആ
+test	kanttham	കണ്ഠം	കണ്ഠം
+test	nttha	ണ്ഠ	ണ്ഠ
+test	souTH	സൗത്ത്	സൗത്ത്
+test	hou	ഹൗ	ഹൗ
+test	mounam	മൗനം	മൗനം
+test	CHa	ച്ച	ച്ച
+test	koCHi	കൊച്ചി	കൊച്ചി
+test	aCH	അച്ച്	അച്ച്
+test	lwma	ൽവ്മ	ൽവ്മ
+test	dwyarththham	ദ്വ്യർത്ഥം	ദ്വ്യർത്ഥം
+test	vilwam	വില്വം	വില്വം
+test	uwwa	ഉവ്വ	ഉവ്വ
+test	sewa	സെവ	സെവ
+test	k_`ra	ക‌്ര	ക‌്ര
+test	k_qu	ക‌ു	ക‌ു
+test	th_la	ത‍്ല	ത‍്ല
+test	th_`la	ത‌്ല	ത‌്ല
+test	pon-wila	പൊൻവില	പൊൻവില
+test	dhwani	ധ്വനി	ധ്വനി
+test	thwam	ത്വം	ത്വം
+test	dwandwa	ദ്വന്ദ്വ	ദ്വന്ദ്വ
+test	swantham	സ്വന്തം	സ്വന്തം
+test	sarwam	സർവം	സർവം
+test	samwaadam	സംവാദം	സംവാദം
+test	alwa	അൽവ	അൽവ
+test	kaNwan	കണ്വൻ	കണ്വൻ
+test	anwEshaNam	അന്വേഷണം	അന്വേഷണം
+test	Rwa	ഋവ	ഋവ
+test	k_`uu	ക‌ൂ	ക‌ൂ
+test	k_quu	ക‌ൂ	ക‌ൂ
+test	k_qU	ക‌ൂ	ക‌ൂ
+test	k_qr	ക‌ൃ	ക‌ൃ
+test	k_`r#	ക‌ൄ	ക‌ൄ
+test	k_qr#	ക‌ൄ	ക‌ൄ
+test	k_`ya	ക‌്യ	ക‌്യ
+test	k_`va	ക‌്വ	ക‌്വ
+test	l_`u	ല‌ു	ല‌ു
+test	kqr	ക‌ൃ	ക‌ൃ
+test	kqu	ക‌ു	ക‌ു
+test	kquu	ക‌ൂ	ക‌ൂ
+test	kqr#	ക‌ൄ	ക‌ൄ
+test	pqpa	പ്പ	പ്പ
+test	mqpa	മ്പ	മ്പ
+test	jqja	ജ്ജ	ജ്ജ
+test	kqcha	ക്ച	ക്ച
+test	LqLa	ള്ള	ള്ള
+test	NqNa	ണ്ണ	ണ്ണ
+test	vaal_miiki	വാല‍്മീകി	വാല‍്മീകി
+test	y_`ya	യ‌്യ	യ‌്യ
+test	r_`va	ര‌്വ	ര‌്വ
+test	k-cha	ക്ച	ക്ച
+test	k-ccha	ക്ച്ഛ	ക്ച്ഛ
+test	k-chha	ക്ഛ	ക്ഛ
+test	k-mo	ക്‌മൊ	ക്‌മൊ
+test	k-mO	ക്‌മോ	ക്‌മോ
+test	L`-La	ള്‌ള	ള്‌ള
+test	Lq-La	ള്‌ള	ള്‌ള
+test	N`-Na	ണ്‌ണ	ണ്‌ണ
+test	Nq-Na	ണ്‌ണ	ണ്‌ണ
+test	varaN`-NtO	വരണ്‌ണ്ടോ	വരണ്‌ണ്ടോ
+test	kr`-ya	ക്ര്‌യ	ക്ര്‌യ
+test	pon-naaT	പൊൻനാട്	പൊൻനാട്
+test	++qya	‍്യ	‍്യ
+test	ew	എവ്	എവ്
+test	ow	ഒവ്	ഒവ്
+test	kew	കെവ്	കെവ്
+test	kow	കൊവ്	കൊവ്
+test	box	ബൊക്സ്	ബൊക്സ്
+test	taxi	റ്റക്സി	റ്റക്സി
+test	maarxist	മാർക്സിസ്റ്റ്	മാർക്സിസ്റ്റ്
+test	ponxthaaram	പൊൻക്സ്താരം	പൊൻക്സ്താരം
+test	next	നെക്സ്റ്റ്	നെക്സ്റ്റ്
+test	exam	എക്സം	എക്സം
+test	paxhi	പക്ഷി	പക്ഷി
+test	maarx	മാർക്സ്	മാർക്സ്
+test	maarxisam	മാർക്സിസം	മാർക്സിസം
+test	a-a	അഅ	അഅ
+test	khur-aan	ഖുർആൻ	ഖുർആൻ
+test	avan-njaan	അവൻഞാൻ	അവൻഞാൻ
+test	nq-Ra	ന്‌റ	ന്‌റ
+test	3c	3ച്	3ച്
+test	kocci	കൊച്ചി	കൊച്ചി
+test	rcva	ർച്വ	ർച്വ
+test	3chakram	3ചക്രം	3ചക്രം
+test	bhaar#yya	ഭാൎയ്യ	ഭാൎയ്യ
+test	sUr#yan	സൂൎയൻ	സൂൎയൻ
+test	dur#balam	ദുൎബലം	ദുൎബലം
+test	gar#bham	ഗൎഭം	ഗൎഭം
+test	dhar#mmam	ധൎമ്മം	ധൎമ്മം
+test	m##	ഀ	ഀ
+test	m###	ഁ	ഁ
+test	m####	ഄ	ഄ
+test	carcca	ചർച്ച	ചർച്ച
+test	arcana	അർചന	അർചന
+test	aazhca	ആഴ്ച	ആഴ്ച
+test	accan	അച്ചൻ	അച്ചൻ
+test	acyuthan	അച്യുതൻ	അച്യുതൻ
+test	Icca	ഈച്ച	ഈച്ച
+test	paRaccil	പറച്ചിൽ	പറച്ചിൽ
+test	anucitham	അനുചിതം	അനുചിതം
+test	kaalamceythu	കാലംചെയ്തു	കാലംചെയ്തു
+test	pc	പ്ച്	പ്ച്
+test	maarc	മാർച്	മാർച്
+test	tOrc	റ്റോർച്	റ്റോർച്
+test	nqra	ന‌്ര	ന‌്ര
+test	n_ra	ന‍്ര	ന‍്ര
+test	n_`ra	ന‌്ര	ന‌്ര
+test	n_qra	ന‌്ര	ന‌്ര
+test	n`-ra	ന്‌ര	ന്‌ര
+test	nq-ra	ന്‌ര	ന്‌ര
+test	n-`ra	ൻ‌്ര	ൻ‌്ര
+test	n-qra	ൻ‌്ര	ൻ‌്ര
+test	n-_`ra	ൻ‌്ര	ൻ‌്ര
+test	n-`ya	ൻ‌്യ	ൻ‌്യ
+test	n-`va	ൻ‌്വ	ൻ‌്വ
+test	n-`la	ൻ‌്ല	ൻ‌്ല
+test	n_`u	ന‌ു	ന‌ു
+test	n_`r	ന‌ൃ	ന‌ൃ
+test	ath`lat	അത‌്ലറ്റ്	അത‌്ലറ്റ്
+test	L`la	ള‌്ല	ള‌്ല
+test	r`la	ര‌്ല	ര‌്ല
+test	sar`vam	സര്വം	സര്വം
+test	l-_ma	ൽ‍്മ	ൽ‍്മ
+test	vaal-_miiki	വാൽ‍്മീകി	വാൽ‍്മീകി
+test	l_ka	ല‍്ക	ല‍്ക
+test	l_ga	ല‍്ഗ	ല‍്ഗ
+test	l_ca	ല‍്ച	ല‍്ച
+test	l_cha	ല‍്ച	ല‍്ച
+test	l_tha	ല‍്ത	ല‍്ത
+test	l_pa	ല‍്പ	ല‍്പ
+test	l_fa	ല‍്ഫ	ല‍്ഫ
+test	l_ba	ല‍്ബ	ല‍്ബ
+test	h-ha	ഹ്ഹ	ഹ്ഹ
+test	h-ka	ഹ്ക	ഹ്ക
+test	k-Ka	ക്‌ക്ക	ക്‌ക്ക
+test	k-xa	ക്‌ക്സ	ക്‌ക്സ
+test	s-Qa	സ്‌ഖ	സ്‌ഖ
+test	g-Ga	ഗ്‌ഗ്ഗ	ഗ്‌ഗ്ഗ
+test	c-Ca	ച്‌ച്ച	ച്‌ച്ച
+test	ch-ccha	ച്‌ച്ഛ	ച്‌ച്ഛ
+test	j-Ja	ജ്‌ജ്ജ	ജ്‌ജ്ജ
+test	p-Pa	പ്‌പ്പ	പ്‌പ്പ
+test	p-fa	പ്‌ഫ	പ്‌ഫ
+test	b-Ba	ബ്‌ബ്ബ	ബ്‌ബ്ബ
+test	th-Fa	ത്‌ഭ	ത്‌ഭ
+test	sh-sha	ഷ്‌ഷ	ഷ്‌ഷ
+test	k-Va	ക്‌വ്വ	ക്‌വ്വ
+test	k-Ya	ക്‌യ്യ	ക്‌യ്യ
+test	k-Ma	ക്‌മ്മ	ക്‌മ്മ
+test	sambhavam	സംഭവം	സംഭവം
+test	TAxi	ടാക്സി	ടാക്സി
+test	bOx	ബോക്സ്	ബോക്സ്
+test	pon-`aam	പൊൻ-ാം	പൊൻ-ാം
+test	k_rra	ക്റ	ക്റ
+test	k_`rra	ക്റ	ക്റ
+test	nal_ki	നല‍്കി	നല‍്കി
+test	zul_kam	ശുല‍്കം	ശുല‍്കം
+test	zul`kam	ശുല്കം	ശുല്കം
+test	l`ma	ല്മ	ല്മ
+test	t#`ra	റ‍റ്ര	റ‍റ്ര
+test	at#`ra	അറ‍റ്ര	അറ‍റ്ര
+test	L_la	ള‍്ല	ള‍്ല
+test	r_la	ര‍്ല	ര‍്ല
+test	r_va	ര‍്വ	ര‍്വ
+test	n_va	ന‍്വ	ന‍്വ
+test	zh_va	ഴ‍്വ	ഴ‍്വ
+test	l_va	ല‍്വ	ല‍്വ
+test	v_va	വ‍്വ	വ‍്വ
+test	y_va	യ‍്വ	യ‍്വ
+test	y_ya	യ‍്യ	യ‍്യ
+test	L`va	ള്വ	ള്വ
+test	N`ra	ണ്ര	ണ്ര
+test	L`ra	ള്ര	ള്ര
+test	r_`ra	ര‌്ര	ര‌്ര
+test	ndt	ൻഡ്	ൻഡ്
+test	ndta	ൻഡ	ൻഡ
+test	ndth	ൻഢ്	ൻഢ്
+test	ndtha	ൻഢ	ൻഢ
+test	landtan	ലൻഡൻ	ലൻഡൻ
+test	frandt	ഫ്രൻഡ്	ഫ്രൻഡ്
+extra			
+extra	 	 	
+extra	malayaaLam	മലയാളം	
+extra	namaskaaram! :namaste	നമസ്കാരം! 🙏	
+extra	\\English word \\1Script \\2Double \\3Gothic \\4OK	English വൊർദ് 𝒮𝒸𝓇𝒾𝓅𝓉 𝔻𝕠𝕦𝕓𝕝𝕖 𝔊𝔬𝔱𝔥𝔦𝔠 🅾🅺	
+extra	\\test@example.com/path$1	test@example.com/path$1	
+extra	foo:heart	ഫൂ:ഹേർട്	
+extra	:heart	❤️	
+extra	:heart?	🧡	
+extra	:heart??	💛	
+extra	:heart???	💚	
+extra	:hea	♥️	
+extra	:100	:100	
+extra	💛?	💛?	
+extra	💛??	💛??	
+extra	lka l_ka k`ra k_ra k-ra na# 1# 1/2# a++ b||	ൽക ല‍്ക ക‌്ര ക‍്ര ക്‌ര ഩ ൧ ൴ അ‍ ബ്‌	
+extra	avan avanq avaL avaLq kaN kaNq	അവൻ അവന് അവൾ അവള് കൺ കണ്	
+extra	ente naaTu kEraLam	എൻ്റെ നാടു കേരളം	
+extra	kari kaRi chaRRa taRRa	കരി കറി ചറ്റ റ്ററ്റ	
+sc	:draw	〰️	
+sc_pre	:dra	〰️	
+sc	:line	〰️	
+sc_pre	:lin	〰️	
+sc	:wavydash	〰️	
+sc_pre	:wav	〰️	
+sc	:bangbang	‼️	
+sc_pre	:ban	‼️	
+sc	:double	‼️	
+sc_pre	:dou	‼️	
+sc	:interrobang	⁉️	
+sc_pre	:int	⁉️	
+sc	:graph	〽️	
+sc_pre	:gra	〽️	
+sc	:stats	〽️	
+sc_pre	:sta	〽️	
+sc	:c	©️	
+sc	:copyright	©️	
+sc_pre	:cop	👮	
+sc	:r	®️	
+sc	:registered	®️	
+sc_pre	:reg	®️	
+sc	:direction	↔️	
+sc_pre	:dir	↔️	
+sc	:horizontal	↔️	
+sc_pre	:hor	↔️	
+sc	:way	↕️	
+sc_pre	:way	↕️	
+sc	:point	↖️	
+sc_pre	:poi	↖️	
+sc	:diagonal	↘️	
+sc_pre	:dia	↘️	
+sc	:back	↩️	
+sc_pre	:bac	↩️	
+sc	:return	↩️	
+sc_pre	:ret	↩️	
+sc	:rotate	↪️	
+sc_pre	:rot	↪️	
+sc	:clock	⌚	
+sc_pre	:clo	⌚	
+sc	:watch	⌚	
+sc_pre	:wat	⌚	
+sc	:hourglass	⌛	
+sc_pre	:hou	⌛	
+sc	:time	⌛	
+sc_pre	:tim	⌛	
+sc	:keyboard	⌨️	
+sc_pre	:key	🔑	
+sc	:symbol	⏏️	
+sc_pre	:sym	⏏️	
+sc	:play	⏩	
+sc_pre	:pla	⏩	
+sc	:speed	⏩	
+sc_pre	:spe	⏩	
+sc	:arrow	⏪	
+sc_pre	:arr	⏪	
+sc	:top	⏫	
+sc_pre	:top	⏫	
+sc	:bottom	⏬	
+sc_pre	:bot	🤖	
+sc	:forward	⏭️	
+sc_pre	:for	⏭️	
+sc	:next	⏭️	
+sc_pre	:nex	⏭️	
+sc	:backward	⏮️	
+sc_pre	:bac	↩️	
+sc	:pause	⏯️	
+sc_pre	:pau	⏯️	
+sc	:alarm	⏰	
+sc_pre	:ala	⏰	
+sc	:stopwatch	⏱️	
+sc_pre	:sto	⏱️	
+sc	:timer	⏲️	
+sc_pre	:tim	⌛	
+sc	:countdown	⏳	
+sc_pre	:cou	⏳	
+sc	:stopbutton	⏹️	
+sc_pre	:sto	⏱️	
+sc	:circle	⏺️	
+sc_pre	:cir	⏺️	
+sc	:playbutton	▶️	
+sc_pre	:pla	⏩	
+sc	:right	▶️	
+sc_pre	:rig	▶️	
+sc	:left	◀️	
+sc_pre	:lef	◀️	
+sc	:bright	☀️	
+sc_pre	:bri	☀️	
+sc	:rays	☀️	
+sc_pre	:ray	🩻	
+sc	:sun	☀️	
+sc_pre	:sun	☀️	
+sc	:cloud	☁️	
+sc_pre	:clo	⌚	
+sc	:weather	☁️	
+sc_pre	:wea	☁️	
+sc	:openumbrella	☂️	
+sc_pre	:ope	☂️	
+sc	:umbrella	☂️	
+sc_pre	:umb	☂️	
+sc	:season	☃️	
+sc_pre	:sea	⛵	
+sc	:snowman	☃️	
+sc_pre	:sno	☃️	
+sc	:winter	☃️	
+sc_pre	:win	🏁	
+sc	:comet	☄️	
+sc_pre	:com	☄️	
+sc	:meteor	☄️	
+sc_pre	:met	☄️	
+sc	:landline	☎️	
+sc_pre	:lan	☎️	
+sc	:phone	☎️	
+sc_pre	:pho	🍜	
+sc	:telephone	☎️	
+sc_pre	:tel	☎️	
+sc	:agree	☑️	
+sc_pre	:agr	☑️	
+sc	:confirm	☑️	
+sc_pre	:con	☑️	
+sc	:ok	☑️	
+sc	:rainy	☔	
+sc_pre	:rai	☔	
+sc	:coffee	☕	
+sc_pre	:cof	☕	
+sc	:shamrock	☘️	
+sc_pre	:sha	☘️	
+sc	:fingers	☝️	
+sc_pre	:fin	☝️	
+sc	:dead	☠️	
+sc_pre	:dea	☠️	
+sc	:death	☠️	
+sc_pre	:dea	☠️	
+sc	:biohazard	☣️	
+sc_pre	:bio	☣️	
+sc	:sign	☣️	
+sc_pre	:sig	☣️	
+sc	:christian	☦️	
+sc_pre	:chr	☦️	
+sc	:religion	☦️	
+sc_pre	:rel	☦️	
+sc	:islam	☪️	
+sc_pre	:isl	☪️	
+sc	:muslim	☪️	
+sc_pre	:mus	☪️	
+sc	:peace	☮️	
+sc_pre	:pea	☮️	
+sc	:peaceful	☮️	
+sc_pre	:pea	☮️	
+sc	:tao	☯️	
+sc_pre	:tao	☯️	
+sc	:yin	☯️	
+sc_pre	:yin	☯️	
+sc	:yinyang	☯️	
+sc_pre	:yin	☯️	
+sc	:buddhism	☸️	
+sc_pre	:bud	☸️	
+sc	:frown	☹️	
+sc_pre	:fro	☹️	
+sc	:sad	☹️	
+sc_pre	:sad	☹️	
+sc	:blush	☺️	
+sc_pre	:blu	☺️	
+sc	:face	☺️	
+sc_pre	:fac	☺️	
+sc	:femalesign	♀️	
+sc_pre	:fem	♀️	
+sc	:woman	♀️	
+sc_pre	:wom	♀️	
+sc	:women	♀️	
+sc_pre	:wom	♀️	
+sc	:boy	♂️	
+sc_pre	:boy	♂️	
+sc	:malesign	♂️	
+sc_pre	:mal	♂️	
+sc	:man	♂️	
+sc_pre	:man	♂️	
+sc	:aries	♈	
+sc_pre	:ari	♈	
+sc	:horoscope	♈	
+sc_pre	:hor	↔️	
+sc	:ram	♈	
+sc_pre	:ram	♈	
+sc	:ox	♉	
+sc	:taurus	♉	
+sc_pre	:tau	♉	
+sc	:gemini	♊	
+sc_pre	:gem	💎	
+sc	:twins	♊	
+sc_pre	:twi	♊	
+sc	:cancer	♋	
+sc_pre	:can	🗑️	
+sc	:leo	♌	
+sc_pre	:leo	♌	
+sc	:virgo	♍	
+sc_pre	:vir	♍	
+sc	:balance	♎	
+sc_pre	:bal	♎	
+sc	:justice	♎	
+sc_pre	:jus	♎	
+sc	:libra	♎	
+sc_pre	:lib	♎	
+sc	:scorpio	♏	
+sc_pre	:sco	♏	
+sc	:scorpius	♏	
+sc_pre	:sco	♏	
+sc	:sagittarius	♐	
+sc_pre	:sag	♐	
+sc	:capricorn	♑	
+sc_pre	:cap	🧢	
+sc	:aquarius	♒	
+sc_pre	:aqu	♒	
+sc	:zodiac	♒	
+sc_pre	:zod	♒	
+sc	:pisces	♓	
+sc_pre	:pis	♓	
+sc	:chess	♟️	
+sc_pre	:che	♟️	
+sc	:pawn	♟️	
+sc_pre	:paw	🐾	
+sc	:spade	♠️	
+sc_pre	:spa	🧖	
+sc	:card	♣️	
+sc_pre	:car	🏎️	
+sc	:club	♣️	
+sc_pre	:clu	♣️	
+sc	:hearts	♥️	
+sc_pre	:hea	♥️	
+sc	:diamonds	♦️	
+sc_pre	:dia	↘️	
+sc	:hotsprings	♨️	
+sc_pre	:hot	🐪	
+sc	:warm	♨️	
+sc_pre	:war	🥷	
+sc	:environment	♻️	
+sc_pre	:env	♻️	
+sc	:recycle	♻️	
+sc_pre	:rec	♻️	
+sc	:recycling	♻️	
+sc_pre	:rec	♻️	
+sc	:forever	♾️	
+sc_pre	:for	⏭️	
+sc	:infinity	♾️	
+sc_pre	:inf	♾️	
+sc	:access	♿	
+sc_pre	:acc	♿	
+sc	:handicap	♿	
+sc_pre	:han	♿	
+sc	:wheelchair	♿	
+sc_pre	:whe	♿	
+sc	:build	⚒️	
+sc_pre	:bui	⚒️	
+sc	:create	⚒️	
+sc_pre	:cre	⚒️	
+sc	:tools	⚒️	
+sc_pre	:too	⚒️	
+sc	:anchor	⚓	
+sc_pre	:anc	⚓	
+sc	:crossed	⚔️	
+sc_pre	:cro	⚔️	
+sc	:sword	⚔️	
+sc_pre	:swo	⚔️	
+sc	:aesculapius	⚕️	
+sc_pre	:aes	⚕️	
+sc	:medical	⚕️	
+sc_pre	:med	⚕️	
+sc	:scale	⚖️	
+sc_pre	:sca	⚖️	
+sc	:scales	⚖️	
+sc_pre	:sca	⚖️	
+sc	:weight	⚖️	
+sc_pre	:wei	⚖️	
+sc	:alembic	⚗️	
+sc_pre	:ale	🍺	
+sc	:distilling	⚗️	
+sc_pre	:dis	⚗️	
+sc	:cog	⚙️	
+sc_pre	:cog	⚙️	
+sc	:gear	⚙️	
+sc_pre	:gea	⚙️	
+sc	:atom	⚛️	
+sc_pre	:ato	⚛️	
+sc	:fleurdelis	⚜️	
+sc_pre	:fle	⚜️	
+sc	:scout	⚜️	
+sc_pre	:sco	♏	
+sc	:caution	⚠️	
+sc_pre	:cau	⚠️	
+sc	:warning	⚠️	
+sc_pre	:war	🥷	
+sc	:current	⚡	
+sc_pre	:cur	⚡	
+sc	:lightning	⚡	
+sc_pre	:lig	⚡	
+sc	:shock	⚡	
+sc_pre	:sho	⚡	
+sc	:zap	⚡	
+sc_pre	:zap	⚡	
+sc	:female	⚧️	
+sc_pre	:fem	♀️	
+sc	:lgbt	⚧️	
+sc_pre	:lgb	⚧️	
+sc	:lgbtq	⚧️	
+sc_pre	:lgb	⚧️	
+sc	:whitecircle	⚪	
+sc_pre	:whi	⚪	
+sc	:black	⚫	
+sc_pre	:bla	⚫	
+sc	:blackcircle	⚫	
+sc_pre	:bla	⚫	
+sc	:coffin	⚰️	
+sc_pre	:cof	☕	
+sc	:vampire	⚰️	
+sc_pre	:vam	⚰️	
+sc	:die	⚱️	
+sc_pre	:die	⚱️	
+sc	:funeralurn	⚱️	
+sc_pre	:fun	🎳	
+sc	:ball	⚽	
+sc_pre	:bal	♎	
+sc	:futbol	⚽	
+sc_pre	:fut	⚽	
+sc	:soccer	⚽	
+sc_pre	:soc	⚽	
+sc	:baseball	⚾	
+sc_pre	:bas	⚾	
+sc	:sport	⚾	
+sc_pre	:spo	⚾	
+sc	:snow	⛄	
+sc_pre	:sno	☃️	
+sc	:cloudy	⛅	
+sc_pre	:clo	⌚	
+sc	:rain	⛈️	
+sc_pre	:rai	☔	
+sc	:thunder	⛈️	
+sc_pre	:thu	⛈️	
+sc	:astrology	⛎	
+sc_pre	:ast	⛎	
+sc	:ophiuchus	⛎	
+sc_pre	:oph	⛎	
+sc	:dig	⛏️	
+sc_pre	:dig	⛏️	
+sc	:pick	⛏️	
+sc_pre	:pic	⛏️	
+sc	:aid	⛑️	
+sc_pre	:aid	⛑️	
+sc	:helmet	⛑️	
+sc_pre	:hel	⛑️	
+sc	:rescue	⛑️	
+sc_pre	:res	⛑️	
+sc	:chain	⛓️	
+sc_pre	:cha	⛓️	
+sc	:limit	⛔	
+sc_pre	:lim	⛔	
+sc	:no	⛔	
+sc	:noentry	⛔	
+sc_pre	:noe	⛔	
+sc	:stop	⛔	
+sc_pre	:sto	⏱️	
+sc	:japan	⛩️	
+sc_pre	:jap	⛩️	
+sc	:kyoto	⛩️	
+sc_pre	:kyo	⛩️	
+sc	:temple	⛩️	
+sc_pre	:tem	⛩️	
+sc	:chapel	⛪	
+sc_pre	:cha	⛓️	
+sc	:church	⛪	
+sc_pre	:chu	⛪	
+sc	:mountain	⛰️	
+sc_pre	:mou	⛰️	
+sc	:peak	⛰️	
+sc_pre	:pea	☮️	
+sc	:beach	⛱️	
+sc_pre	:bea	⛱️	
+sc	:summer	⛱️	
+sc_pre	:sum	⛱️	
+sc	:fountain	⛲	
+sc_pre	:fou	⛲	
+sc	:waterfountain	⛲	
+sc_pre	:wat	⌚	
+sc	:golf	⛳	
+sc_pre	:gol	⛳	
+sc	:hole	⛳	
+sc_pre	:hol	⛳	
+sc	:inhole	⛳	
+sc_pre	:inh	⛳	
+sc	:boat	⛴️	
+sc_pre	:boa	⛴️	
+sc	:ferry	⛴️	
+sc_pre	:fer	⛴️	
+sc	:ship	⛴️	
+sc_pre	:shi	⛴️	
+sc	:sailboat	⛵	
+sc_pre	:sai	⛵	
+sc	:sea	⛵	
+sc_pre	:sea	⛵	
+sc	:yacht	⛵	
+sc_pre	:yac	⛵	
+sc	:ski	⛷️	
+sc_pre	:ski	⛷️	
+sc	:skiing	⛷️	
+sc_pre	:ski	⛷️	
+sc	:iceskate	⛸️	
+sc_pre	:ice	🧊	
+sc	:skating	⛸️	
+sc_pre	:ska	⛸️	
+sc	:sports	⛸️	
+sc_pre	:spo	⚾	
+sc	:basketball	⛹️	
+sc_pre	:bas	⚾	
+sc	:human	⛹️	
+sc_pre	:hum	⛹️	
+sc	:tent	⛺	
+sc_pre	:ten	⛺	
+sc	:fuel	⛽	
+sc_pre	:fue	⛽	
+sc	:gas	⛽	
+sc_pre	:gas	⛽	
+sc	:pump	⛽	
+sc_pre	:pum	⛽	
+sc	:ascensionisland	🇦🇨	
+sc_pre	:asc	🇦🇨	
+sc	:andorra	🇦🇩	
+sc_pre	:and	🇦🇩	
+sc	:nation	🇦🇩	
+sc_pre	:nat	🇦🇩	
+sc	:arab	🇦🇪	
+sc_pre	:ara	🇦🇪	
+sc	:uae	🇦🇪	
+sc_pre	:uae	🇦🇪	
+sc	:united	🇦🇪	
+sc_pre	:uni	🇦🇪	
+sc	:country	🇦🇫	
+sc_pre	:cou	⏳	
+sc	:antigua	🇦🇬	
+sc_pre	:ant	🐜	
+sc	:barbuda	🇦🇬	
+sc_pre	:bar	🇦🇬	
+sc	:anguilla	🇦🇮	
+sc_pre	:ang	🇦🇮	
+sc	:albania	🇦🇱	
+sc_pre	:alb	🇦🇱	
+sc	:armenia	🇦🇲	
+sc_pre	:arm	💪	
+sc	:angola	🇦🇴	
+sc_pre	:ang	🇦🇮	
+sc	:antarctica	🇦🇶	
+sc_pre	:ant	🐜	
+sc	:argentina	🇦🇷	
+sc_pre	:arg	🇦🇷	
+sc	:american	🇦🇸	
+sc_pre	:ame	🇦🇸	
+sc	:austria	🇦🇹	
+sc_pre	:aus	🇦🇹	
+sc	:australia	🇦🇺	
+sc_pre	:aus	🇦🇹	
+sc	:aruba	🇦🇼	
+sc_pre	:aru	🇦🇼	
+sc	:åland	🇦🇽	
+sc_pre	:åla	🇦🇽	
+sc	:islands	🇦🇽	
+sc_pre	:isl	☪️	
+sc	:azerbaijan	🇦🇿	
+sc_pre	:aze	🇦🇿	
+sc	:bosnia	🇧🇦	
+sc_pre	:bos	🇧🇦	
+sc	:barbados	🇧🇧	
+sc_pre	:bar	🇦🇬	
+sc	:bangladesh	🇧🇩	
+sc_pre	:ban	‼️	
+sc	:belgium	🇧🇪	
+sc_pre	:bel	🇧🇪	
+sc	:burkina	🇧🇫	
+sc_pre	:bur	🇧🇫	
+sc	:faso	🇧🇫	
+sc_pre	:fas	🇧🇫	
+sc	:bulgaria	🇧🇬	
+sc_pre	:bul	🇧🇬	
+sc	:bahrain	🇧🇭	
+sc_pre	:bah	🇧🇭	
+sc	:burundi	🇧🇮	
+sc_pre	:bur	🇧🇫	
+sc	:benin	🇧🇯	
+sc_pre	:ben	🇧🇯	
+sc	:barthélemy	🇧🇱	
+sc_pre	:bar	🇦🇬	
+sc	:saint	🇧🇱	
+sc_pre	:sai	⛵	
+sc	:bermuda	🇧🇲	
+sc_pre	:ber	🇧🇲	
+sc	:brunei	🇧🇳	
+sc_pre	:bru	🇧🇳	
+sc	:darussalam	🇧🇳	
+sc_pre	:dar	🇧🇳	
+sc	:bolivia	🇧🇴	
+sc_pre	:bol	🇧🇴	
+sc	:bonaire	🇧🇶	
+sc_pre	:bon	🇧🇶	
+sc	:brazil	🇧🇷	
+sc_pre	:bra	🇧🇷	
+sc	:bahamas	🇧🇸	
+sc_pre	:bah	🇧🇭	
+sc	:bhutan	🇧🇹	
+sc_pre	:bhu	🇧🇹	
+sc	:norway	🇧🇻	
+sc_pre	:nor	🇧🇻	
+sc	:botswana	🇧🇼	
+sc_pre	:bot	🤖	
+sc	:belarus	🇧🇾	
+sc_pre	:bel	🇧🇪	
+sc	:belize	🇧🇿	
+sc_pre	:bel	🇧🇪	
+sc	:canada	🇨🇦	
+sc_pre	:can	🗑️	
+sc	:cocos	🇨🇨	
+sc_pre	:coc	🇨🇨	
+sc	:keeling	🇨🇨	
+sc_pre	:kee	🇨🇨	
+sc	:congo	🇨🇩	
+sc_pre	:con	☑️	
+sc	:democratic	🇨🇩	
+sc_pre	:dem	🇨🇩	
+sc	:republic	🇨🇩	
+sc_pre	:rep	🇨🇩	
+sc	:african	🇨🇫	
+sc_pre	:afr	🇨🇫	
+sc	:central	🇨🇫	
+sc_pre	:cen	🇨🇫	
+sc	:switzerland	🇨🇭	
+sc_pre	:swi	🇨🇭	
+sc	:coast	🇨🇮	
+sc_pre	:coa	🇨🇮	
+sc	:ivory	🇨🇮	
+sc_pre	:ivo	🇨🇮	
+sc	:cook	🇨🇰	
+sc_pre	:coo	🇨🇰	
+sc	:chile	🇨🇱	
+sc_pre	:chi	🇨🇱	
+sc	:cameroon	🇨🇲	
+sc_pre	:cam	🇨🇲	
+sc	:china	🇨🇳	
+sc_pre	:chi	🇨🇱	
+sc	:colombia	🇨🇴	
+sc_pre	:col	🇨🇴	
+sc	:clippertonisland	🇨🇵	
+sc_pre	:cli	🇨🇵	
+sc	:sark	🇨🇶	
+sc_pre	:sar	🇨🇶	
+sc	:costa	🇨🇷	
+sc_pre	:cos	🇨🇷	
+sc	:costarica	🇨🇷	
+sc_pre	:cos	🇨🇷	
+sc	:rica	🇨🇷	
+sc_pre	:ric	🇨🇷	
+sc	:cuba	🇨🇺	
+sc_pre	:cub	🇨🇺	
+sc	:cabo	🇨🇻	
+sc_pre	:cab	🚕	
+sc	:capeverde	🇨🇻	
+sc_pre	:cap	🧢	
+sc	:verde	🇨🇻	
+sc_pre	:ver	🇨🇻	
+sc	:curacao	🇨🇼	
+sc_pre	:cur	⚡	
+sc	:curaçao	🇨🇼	
+sc_pre	:cur	⚡	
+sc	:christmas	🇨🇽	
+sc_pre	:chr	☦️	
+sc	:island	🇨🇽	
+sc_pre	:isl	☪️	
+sc	:cyprus	🇨🇾	
+sc_pre	:cyp	🇨🇾	
+sc	:czechia	🇨🇿	
+sc_pre	:cze	🇨🇿	
+sc	:germany	🇩🇪	
+sc_pre	:ger	🇩🇪	
+sc	:diegogarcia	🇩🇬	
+sc_pre	:die	⚱️	
+sc	:djibouti	🇩🇯	
+sc_pre	:dji	🇩🇯	
+sc	:denmark	🇩🇰	
+sc_pre	:den	🇩🇰	
+sc	:dominica	🇩🇲	
+sc_pre	:dom	🇩🇲	
+sc	:dominican	🇩🇴	
+sc_pre	:dom	🇩🇲	
+sc	:algeria	🇩🇿	
+sc_pre	:alg	🇩🇿	
+sc	:ceutamelilla	🇪🇦	
+sc_pre	:ceu	🇪🇦	
+sc	:ecuador	🇪🇨	
+sc_pre	:ecu	🇪🇨	
+sc	:estonia	🇪🇪	
+sc_pre	:est	🇪🇪	
+sc	:egypt	🇪🇬	
+sc_pre	:egy	🇪🇬	
+sc	:sahara	🇪🇭	
+sc_pre	:sah	🇪🇭	
+sc	:western	🇪🇭	
+sc_pre	:wes	🇪🇭	
+sc	:eritrea	🇪🇷	
+sc_pre	:eri	🇪🇷	
+sc	:spain	🇪🇸	
+sc_pre	:spa	🧖	
+sc	:ethiopia	🇪🇹	
+sc_pre	:eth	🇪🇹	
+sc	:union	🇪🇺	
+sc_pre	:uni	🇦🇪	
+sc	:finland	🇫🇮	
+sc_pre	:fin	☝️	
+sc	:fiji	🇫🇯	
+sc_pre	:fij	🇫🇯	
+sc	:falkland	🇫🇰	
+sc_pre	:fal	🇫🇰	
+sc	:malvinas	🇫🇰	
+sc_pre	:mal	♂️	
+sc	:federated	🇫🇲	
+sc_pre	:fed	🇫🇲	
+sc	:micronesia	🇫🇲	
+sc_pre	:mic	🎤	
+sc	:states	🇫🇲	
+sc_pre	:sta	〽️	
+sc	:faroe	🇫🇴	
+sc_pre	:far	🇫🇴	
+sc	:france	🇫🇷	
+sc_pre	:fra	🇫🇷	
+sc	:gabon	🇬🇦	
+sc_pre	:gab	🇬🇦	
+sc	:british	🇬🇧	
+sc_pre	:bri	☀️	
+sc	:grenada	🇬🇩	
+sc_pre	:gre	🇬🇩	
+sc	:georgia	🇬🇪	
+sc_pre	:geo	🇬🇪	
+sc	:french	🇬🇫	
+sc_pre	:fre	🇬🇫	
+sc	:guiana	🇬🇫	
+sc_pre	:gui	🇬🇫	
+sc	:guernsey	🇬🇬	
+sc_pre	:gue	🇬🇬	
+sc	:ghana	🇬🇭	
+sc_pre	:gha	🇬🇭	
+sc	:gibraltar	🇬🇮	
+sc_pre	:gib	🇬🇮	
+sc	:greenland	🇬🇱	
+sc_pre	:gre	🇬🇩	
+sc	:gambia	🇬🇲	
+sc_pre	:gam	🇬🇲	
+sc	:guinea	🇬🇳	
+sc_pre	:gui	🇬🇫	
+sc	:guadeloupe	🇬🇵	
+sc_pre	:gua	🇬🇵	
+sc	:equatorial	🇬🇶	
+sc_pre	:equ	🇬🇶	
+sc	:greece	🇬🇷	
+sc_pre	:gre	🇬🇩	
+sc	:sandwich	🇬🇸	
+sc_pre	:san	🇸🇲	
+sc	:south	🇬🇸	
+sc_pre	:sou	🇬🇸	
+sc	:guatemala	🇬🇹	
+sc_pre	:gua	🇬🇵	
+sc	:guam	🇬🇺	
+sc_pre	:gua	🇬🇵	
+sc	:bissau	🇬🇼	
+sc_pre	:bis	🇬🇼	
+sc	:guyana	🇬🇾	
+sc_pre	:guy	🇬🇾	
+sc	:hong	🇭🇰	
+sc_pre	:hon	🇭🇰	
+sc	:kong	🇭🇰	
+sc_pre	:kon	🇭🇰	
+sc	:heardmcdonaldislands	🇭🇲	
+sc_pre	:hea	♥️	
+sc	:honduras	🇭🇳	
+sc_pre	:hon	🇭🇰	
+sc	:croatia	🇭🇷	
+sc_pre	:cro	⚔️	
+sc	:haiti	🇭🇹	
+sc_pre	:hai	🇭🇹	
+sc	:hungary	🇭🇺	
+sc_pre	:hun	🇭🇺	
+sc	:canary	🇮🇨	
+sc_pre	:can	🗑️	
+sc	:indonesia	🇮🇩	
+sc_pre	:ind	🇮🇩	
+sc	:ireland	🇮🇪	
+sc_pre	:ire	🇮🇪	
+sc	:israel	🇮🇱	
+sc_pre	:isr	🇮🇱	
+sc	:isle	🇮🇲	
+sc_pre	:isl	☪️	
+sc	:isleofman	🇮🇲	
+sc_pre	:isl	☪️	
+sc	:india	🇮🇳	
+sc_pre	:ind	🇮🇩	
+sc	:indian	🇮🇴	
+sc_pre	:ind	🇮🇩	
+sc	:ocean	🇮🇴	
+sc_pre	:oce	🇮🇴	
+sc	:iraq	🇮🇶	
+sc_pre	:ira	🇮🇶	
+sc	:iran	🇮🇷	
+sc_pre	:ira	🇮🇶	
+sc	:islamic	🇮🇷	
+sc_pre	:isl	☪️	
+sc	:iceland	🇮🇸	
+sc_pre	:ice	🧊	
+sc	:italy	🇮🇹	
+sc_pre	:ita	🇮🇹	
+sc	:jersey	🇯🇪	
+sc_pre	:jer	🇯🇪	
+sc	:jamaica	🇯🇲	
+sc_pre	:jam	🇯🇲	
+sc	:jordan	🇯🇴	
+sc_pre	:jor	🇯🇴	
+sc	:kenya	🇰🇪	
+sc_pre	:ken	🇰🇪	
+sc	:kyrgyzstan	🇰🇬	
+sc_pre	:kyr	🇰🇬	
+sc	:cambodia	🇰🇭	
+sc_pre	:cam	🇨🇲	
+sc	:kiribati	🇰🇮	
+sc_pre	:kir	🇰🇮	
+sc	:comoros	🇰🇲	
+sc_pre	:com	☄️	
+sc	:kitts	🇰🇳	
+sc_pre	:kit	🇰🇳	
+sc	:nevis	🇰🇳	
+sc_pre	:nev	🇰🇳	
+sc	:korea	🇰🇵	
+sc_pre	:kor	🇰🇵	
+sc	:north	🇰🇵	
+sc_pre	:nor	🇧🇻	
+sc	:northkorea	🇰🇵	
+sc_pre	:nor	🇧🇻	
+sc	:kuwait	🇰🇼	
+sc_pre	:kuw	🇰🇼	
+sc	:cayman	🇰🇾	
+sc_pre	:cay	🇰🇾	
+sc	:kazakhstan	🇰🇿	
+sc_pre	:kaz	🇰🇿	
+sc	:lao	🇱🇦	
+sc_pre	:lao	🇱🇦	
+sc	:laos	🇱🇦	
+sc_pre	:lao	🇱🇦	
+sc	:lebanon	🇱🇧	
+sc_pre	:leb	🇱🇧	
+sc	:lucia	🇱🇨	
+sc_pre	:luc	🇱🇨	
+sc	:stlucia	🇱🇨	
+sc_pre	:stl	🇱🇨	
+sc	:lanka	🇱🇰	
+sc_pre	:lan	☎️	
+sc	:sri	🇱🇰	
+sc_pre	:sri	🇱🇰	
+sc	:srilanka	🇱🇰	
+sc_pre	:sri	🇱🇰	
+sc	:liberia	🇱🇷	
+sc_pre	:lib	♎	
+sc	:lesotho	🇱🇸	
+sc_pre	:les	🇱🇸	
+sc	:lithuania	🇱🇹	
+sc_pre	:lit	🔥	
+sc	:luxembourg	🇱🇺	
+sc_pre	:lux	🇱🇺	
+sc	:latvia	🇱🇻	
+sc_pre	:lat	🇱🇻	
+sc	:libya	🇱🇾	
+sc_pre	:lib	♎	
+sc	:morocco	🇲🇦	
+sc_pre	:mor	🇲🇦	
+sc	:monaco	🇲🇨	
+sc_pre	:mon	🇲🇨	
+sc	:moldova	🇲🇩	
+sc_pre	:mol	🇲🇩	
+sc	:montenegro	🇲🇪	
+sc_pre	:mon	🇲🇨	
+sc	:stmartin	🇲🇫	
+sc_pre	:stm	🇲🇫	
+sc	:madagascar	🇲🇬	
+sc_pre	:mad	💢	
+sc	:marshall	🇲🇭	
+sc_pre	:mar	🇲🇭	
+sc	:macedonia	🇲🇰	
+sc_pre	:mac	🇲🇰	
+sc	:mali	🇲🇱	
+sc_pre	:mal	♂️	
+sc	:myanmar	🇲🇲	
+sc_pre	:mya	🇲🇲	
+sc	:mongolia	🇲🇳	
+sc_pre	:mon	🇲🇨	
+sc	:macao	🇲🇴	
+sc_pre	:mac	🇲🇰	
+sc	:mariana	🇲🇵	
+sc_pre	:mar	🇲🇭	
+sc	:northern	🇲🇵	
+sc_pre	:nor	🇧🇻	
+sc	:martinique	🇲🇶	
+sc_pre	:mar	🇲🇭	
+sc	:mauritania	🇲🇷	
+sc_pre	:mau	🇲🇷	
+sc	:montserrat	🇲🇸	
+sc_pre	:mon	🇲🇨	
+sc	:malta	🇲🇹	
+sc_pre	:mal	♂️	
+sc	:mauritius	🇲🇺	
+sc_pre	:mau	🇲🇷	
+sc	:maldives	🇲🇻	
+sc_pre	:mal	♂️	
+sc	:malawi	🇲🇼	
+sc_pre	:mal	♂️	
+sc	:mexico	🇲🇽	
+sc_pre	:mex	🇲🇽	
+sc	:malaysia	🇲🇾	
+sc_pre	:mal	♂️	
+sc	:mozambique	🇲🇿	
+sc_pre	:moz	🇲🇿	
+sc	:namibia	🇳🇦	
+sc_pre	:nam	🇳🇦	
+sc	:caledonia	🇳🇨	
+sc_pre	:cal	🇳🇨	
+sc	:new	🇳🇨	
+sc_pre	:new	🇳🇨	
+sc	:niger	🇳🇪	
+sc_pre	:nig	🇳🇪	
+sc	:norfolk	🇳🇫	
+sc_pre	:nor	🇧🇻	
+sc	:nigeria	🇳🇬	
+sc_pre	:nig	🇳🇪	
+sc	:nicaragua	🇳🇮	
+sc_pre	:nic	🇳🇮	
+sc	:netherlands	🇳🇱	
+sc_pre	:net	🥅	
+sc	:nepal	🇳🇵	
+sc_pre	:nep	🇳🇵	
+sc	:nauru	🇳🇷	
+sc_pre	:nau	🇳🇷	
+sc	:niue	🇳🇺	
+sc_pre	:niu	🇳🇺	
+sc	:newzealand	🇳🇿	
+sc_pre	:new	🇳🇨	
+sc	:zealand	🇳🇿	
+sc_pre	:zea	🇳🇿	
+sc	:oman	🇴🇲	
+sc_pre	:oma	🇴🇲	
+sc	:omsymbol	🇴🇲	
+sc_pre	:oms	🇴🇲	
+sc	:panama	🇵🇦	
+sc_pre	:pan	🇵🇦	
+sc	:peru	🇵🇪	
+sc_pre	:per	🇵🇪	
+sc	:polynesia	🇵🇫	
+sc_pre	:pol	🇵🇫	
+sc	:papua	🇵🇬	
+sc_pre	:pap	🇵🇬	
+sc	:philippines	🇵🇭	
+sc_pre	:phi	🇵🇭	
+sc	:pakistan	🇵🇰	
+sc_pre	:pak	🇵🇰	
+sc	:poland	🇵🇱	
+sc_pre	:pol	🇵🇫	
+sc	:miquelon	🇵🇲	
+sc_pre	:miq	🇵🇲	
+sc	:pierre	🇵🇲	
+sc_pre	:pie	🥧	
+sc	:pitcairn	🇵🇳	
+sc_pre	:pit	🇵🇳	
+sc	:puerto	🇵🇷	
+sc_pre	:pue	🇵🇷	
+sc	:puertorico	🇵🇷	
+sc_pre	:pue	🇵🇷	
+sc	:rico	🇵🇷	
+sc_pre	:ric	🇨🇷	
+sc	:palestine	🇵🇸	
+sc_pre	:pal	🇵🇸	
+sc	:portugal	🇵🇹	
+sc_pre	:por	🇵🇹	
+sc	:palau	🇵🇼	
+sc_pre	:pal	🇵🇸	
+sc	:paraguay	🇵🇾	
+sc_pre	:par	🇵🇾	
+sc	:qatar	🇶🇦	
+sc_pre	:qat	🇶🇦	
+sc	:reunion	🇷🇪	
+sc_pre	:reu	🇷🇪	
+sc	:réunion	🇷🇪	
+sc_pre	:réu	🇷🇪	
+sc	:romania	🇷🇴	
+sc_pre	:rom	🇷🇴	
+sc	:serbia	🇷🇸	
+sc_pre	:ser	🇷🇸	
+sc	:russia	🇷🇺	
+sc_pre	:rus	🇷🇺	
+sc	:rwanda	🇷🇼	
+sc_pre	:rwa	🇷🇼	
+sc	:arabia	🇸🇦	
+sc_pre	:ara	🇦🇪	
+sc	:saudi	🇸🇦	
+sc_pre	:sau	🇸🇦	
+sc	:solomon	🇸🇧	
+sc_pre	:sol	🇸🇧	
+sc	:seychelles	🇸🇨	
+sc_pre	:sey	🇸🇨	
+sc	:sudan	🇸🇩	
+sc_pre	:sud	🇸🇩	
+sc	:sweden	🇸🇪	
+sc_pre	:swe	🇸🇪	
+sc	:singapore	🇸🇬	
+sc_pre	:sin	🇸🇬	
+sc	:helena	🇸🇭	
+sc_pre	:hel	⛑️	
+sc	:sthelena	🇸🇭	
+sc_pre	:sth	🇸🇭	
+sc	:slovenia	🇸🇮	
+sc_pre	:slo	🇸🇮	
+sc	:svalbardjanmayen	🇸🇯	
+sc_pre	:sva	🇸🇯	
+sc	:slovakia	🇸🇰	
+sc_pre	:slo	🇸🇮	
+sc	:leone	🇸🇱	
+sc_pre	:leo	♌	
+sc	:sierra	🇸🇱	
+sc_pre	:sie	🇸🇱	
+sc	:marino	🇸🇲	
+sc_pre	:mar	🇲🇭	
+sc	:san	🇸🇲	
+sc_pre	:san	🇸🇲	
+sc	:sanmarino	🇸🇲	
+sc_pre	:san	🇸🇲	
+sc	:senegal	🇸🇳	
+sc_pre	:sen	🇸🇳	
+sc	:somalia	🇸🇴	
+sc_pre	:som	🇸🇴	
+sc	:suriname	🇸🇷	
+sc_pre	:sur	🇸🇷	
+sc	:southsudan	🇸🇸	
+sc_pre	:sou	🇬🇸	
+sc	:principe	🇸🇹	
+sc_pre	:pri	🇸🇹	
+sc	:sao	🇸🇹	
+sc_pre	:sao	🇸🇹	
+sc	:tome	🇸🇹	
+sc_pre	:tom	🇸🇹	
+sc	:elsalvador	🇸🇻	
+sc_pre	:els	🇸🇻	
+sc	:salvador	🇸🇻	
+sc_pre	:sal	🇸🇻	
+sc	:dutch	🇸🇽	
+sc_pre	:dut	🇸🇽	
+sc	:maarten	🇸🇽	
+sc_pre	:maa	🇸🇽	
+sc	:sint	🇸🇽	
+sc_pre	:sin	🇸🇬	
+sc	:syria	🇸🇾	
+sc_pre	:syr	🇸🇾	
+sc	:syrian	🇸🇾	
+sc_pre	:syr	🇸🇾	
+sc	:eswatini	🇸🇿	
+sc_pre	:esw	🇸🇿	
+sc	:tristandacunha	🇹🇦	
+sc_pre	:tri	🇹🇦	
+sc	:caicos	🇹🇨	
+sc_pre	:cai	🇹🇨	
+sc	:turks	🇹🇨	
+sc_pre	:tur	🇹🇨	
+sc	:chad	🇹🇩	
+sc_pre	:cha	⛓️	
+sc	:southern	🇹🇫	
+sc_pre	:sou	🇬🇸	
+sc	:togo	🇹🇬	
+sc_pre	:tog	🇹🇬	
+sc	:thailand	🇹🇭	
+sc_pre	:tha	🇹🇭	
+sc	:tajikistan	🇹🇯	
+sc_pre	:taj	🇹🇯	
+sc	:tokelau	🇹🇰	
+sc_pre	:tok	🇹🇰	
+sc	:leste	🇹🇱	
+sc_pre	:les	🇱🇸	
+sc	:timor	🇹🇱	
+sc_pre	:tim	⌛	
+sc	:timorleste	🇹🇱	
+sc_pre	:tim	⌛	
+sc	:tunisia	🇹🇳	
+sc_pre	:tun	🇹🇳	
+sc	:tonga	🇹🇴	
+sc_pre	:ton	🇹🇴	
+sc	:turkey	🇹🇷	
+sc_pre	:tur	🇹🇨	
+sc	:turkiye	🇹🇷	
+sc_pre	:tur	🇹🇨	
+sc	:tobago	🇹🇹	
+sc_pre	:tob	🇹🇹	
+sc	:trinidad	🇹🇹	
+sc_pre	:tri	🇹🇦	
+sc	:tuvalu	🇹🇻	
+sc_pre	:tuv	🇹🇻	
+sc	:taiwan	🇹🇼	
+sc_pre	:tai	🍹	
+sc	:tanzania	🇹🇿	
+sc_pre	:tan	🇹🇿	
+sc	:ukraine	🇺🇦	
+sc_pre	:ukr	🇺🇦	
+sc	:uganda	🇺🇬	
+sc_pre	:uga	🇺🇬	
+sc	:usa	🇺🇸	
+sc_pre	:usa	🇺🇸	
+sc	:uruguay	🇺🇾	
+sc_pre	:uru	🇺🇾	
+sc	:uzbekistan	🇺🇿	
+sc_pre	:uzb	🇺🇿	
+sc	:city	🇻🇦	
+sc_pre	:cit	🇻🇦	
+sc	:vatican	🇻🇦	
+sc_pre	:vat	🪣	
+sc	:grenadines	🇻🇨	
+sc_pre	:gre	🇬🇩	
+sc	:vincent	🇻🇨	
+sc_pre	:vin	🇻🇨	
+sc	:bolivarian	🇻🇪	
+sc_pre	:bol	🇧🇴	
+sc	:venezuela	🇻🇪	
+sc_pre	:ven	🇻🇪	
+sc	:virgin	🇻🇬	
+sc_pre	:vir	♍	
+sc	:vietnam	🇻🇳	
+sc_pre	:vie	🇻🇳	
+sc	:vanuatu	🇻🇺	
+sc_pre	:van	🇻🇺	
+sc	:futuna	🇼🇫	
+sc_pre	:fut	⚽	
+sc	:wallis	🇼🇫	
+sc_pre	:wal	🇼🇫	
+sc	:samoa	🇼🇸	
+sc_pre	:sam	🇼🇸	
+sc	:kosovo	🇽🇰	
+sc_pre	:kos	🇽🇰	
+sc	:yemen	🇾🇪	
+sc_pre	:yem	🇾🇪	
+sc	:mayotte	🇾🇹	
+sc_pre	:may	🇾🇹	
+sc	:southafrica	🇿🇦	
+sc_pre	:sou	🇬🇸	
+sc	:zambia	🇿🇲	
+sc_pre	:zam	🇿🇲	
+sc	:zimbabwe	🇿🇼	
+sc_pre	:zim	🇿🇼	
+sc	:cutting	✂️	
+sc_pre	:cut	🔪	
+sc	:scissors	✂️	
+sc_pre	:sci	✂️	
+sc	:check	✅	
+sc_pre	:che	♟️	
+sc	:done	✅	
+sc_pre	:don	✅	
+sc	:tick	✅	
+sc_pre	:tic	✅	
+sc	:yes	✅	
+sc_pre	:yes	✅	
+sc	:airplane	✈️	
+sc_pre	:air	🪟	
+sc	:fly	✈️	
+sc_pre	:fly	✈️	
+sc	:jet	✈️	
+sc_pre	:jet	✈️	
+sc	:plane	✈️	
+sc_pre	:pla	⏩	
+sc	:envelope	✉️	
+sc_pre	:env	♻️	
+sc	:mail	✉️	
+sc_pre	:mai	🍹	
+sc	:clenched	✊	
+sc_pre	:cle	✊	
+sc	:fist	✊	
+sc_pre	:fis	✊	
+sc	:raised	✊	
+sc_pre	:rai	☔	
+sc	:five	✋	
+sc_pre	:fiv	✋	
+sc	:hihand	✋	
+sc_pre	:hih	✋	
+sc	:v	✌️	
+sc	:victory	✌️	
+sc_pre	:vic	✌️	
+sc	:write	✍️	
+sc_pre	:wri	✍️	
+sc	:writing	✍️	
+sc_pre	:wri	✍️	
+sc	:pencil	✏️	
+sc_pre	:pen	✒️	
+sc	:blacknib	✒️	
+sc_pre	:bla	⚫	
+sc	:pen	✒️	
+sc_pre	:pen	✒️	
+sc	:stationery	✒️	
+sc_pre	:sta	〽️	
+sc	:checked	✔️	
+sc_pre	:che	♟️	
+sc	:checkmark	✔️	
+sc_pre	:che	♟️	
+sc	:heavy	✔️	
+sc_pre	:hea	♥️	
+sc	:multiply	✖️	
+sc_pre	:mul	✖️	
+sc	:christ	✝️	
+sc_pre	:chr	☦️	
+sc	:latincross	✝️	
+sc_pre	:lat	🇱🇻	
+sc	:david	✡️	
+sc_pre	:dav	✡️	
+sc	:jew	✡️	
+sc_pre	:jew	✡️	
+sc	:starofdavid	✡️	
+sc_pre	:sta	〽️	
+sc	:sparkles	✨	
+sc_pre	:spa	🧖	
+sc	:star	✨	
+sc_pre	:sta	〽️	
+sc	:sparkle	✳️	
+sc_pre	:spa	🧖	
+sc	:polygon	✴️	
+sc_pre	:pol	🇵🇫	
+sc	:cancel	❌	
+sc_pre	:can	🗑️	
+sc	:cross	❌	
+sc_pre	:cro	⚔️	
+sc	:multiplication	❌	
+sc_pre	:mul	✖️	
+sc	:x	❌	
+sc	:deny	❎	
+sc_pre	:den	🇩🇰	
+sc	:question	❓	
+sc_pre	:que	❓	
+sc	:redquestionmark	❓	
+sc_pre	:red	🎴	
+sc	:doubts	❔	
+sc_pre	:dou	‼️	
+sc	:gray	❔	
+sc_pre	:gra	〽️	
+sc	:huh	❔	
+sc_pre	:huh	❔	
+sc	:surprise	❕	
+sc_pre	:sur	🇸🇷	
+sc	:wow	❕	
+sc_pre	:wow	❕	
+sc	:bang	❗	
+sc_pre	:ban	‼️	
+sc	:exclamation	❗	
+sc_pre	:exc	❗	
+sc	:punctuation	❗	
+sc_pre	:pun	❗	
+sc	:decoration	❣️	
+sc_pre	:dec	❣️	
+sc	:love	❣️	
+sc_pre	:lov	❣️	
+sc	:heart	❤️	
+sc_pre	:hea	♥️	
+sc	:loveheart	❤️	
+sc_pre	:lov	❣️	
+sc	:redheart	❤️	
+sc_pre	:red	🎴	
+sc	:heavyplussign	➕	
+sc_pre	:hea	♥️	
+sc	:plus	➕	
+sc_pre	:plu	➕	
+sc	:heavyminussign	➖	
+sc_pre	:hea	♥️	
+sc	:minus	➖	
+sc_pre	:min	➖	
+sc	:divide	➗	
+sc_pre	:div	➗	
+sc	:division	➗	
+sc_pre	:div	➗	
+sc	:math	➗	
+sc_pre	:mat	➗	
+sc	:arrowright	➡️	
+sc_pre	:arr	⏪	
+sc	:east	➡️	
+sc_pre	:eas	➡️	
+sc	:curlyloop	➰	
+sc_pre	:cur	⚡	
+sc	:scribble	➰	
+sc_pre	:scr	➰	
+sc	:cassette	➿	
+sc_pre	:cas	➿	
+sc	:curl	➿	
+sc_pre	:cur	⚡	
+sc	:tape	➿	
+sc_pre	:tap	🚰	
+sc	:arrowleft	⬅️	
+sc_pre	:arr	⏪	
+sc	:west	⬅️	
+sc_pre	:wes	🇪🇭	
+sc	:arrowup	⬆️	
+sc_pre	:arr	⏪	
+sc	:up	⬆️	
+sc	:arrowdown	⬇️	
+sc_pre	:arr	⏪	
+sc	:down	⬇️	
+sc_pre	:dow	⬇️	
+sc	:round	⭕	
+sc_pre	:rou	⭕	
+sc	:chinese	🀄	
+sc_pre	:chi	🇨🇱	
+sc	:game	🀄	
+sc_pre	:gam	🇬🇲	
+sc	:cards	🃏	
+sc_pre	:car	🏎️	
+sc	:joker	🃏	
+sc_pre	:jok	🃏	
+sc	:poker	🃏	
+sc_pre	:pok	🃏	
+sc	:cyclone	🌀	
+sc_pre	:cyc	🌀	
+sc	:swirl	🌀	
+sc_pre	:swi	🇨🇭	
+sc	:twister	🌀	
+sc_pre	:twi	♊	
+sc	:foggy	🌁	
+sc_pre	:fog	🌫️	
+sc	:downtown	🌃	
+sc_pre	:dow	⬇️	
+sc	:photo	🌄	
+sc_pre	:pho	🍜	
+sc	:vacation	🌄	
+sc_pre	:vac	🌄	
+sc	:view	🌄	
+sc_pre	:vie	🇻🇳	
+sc	:dawn	🌅	
+sc_pre	:daw	🌅	
+sc	:sunrise	🌅	
+sc_pre	:sun	☀️	
+sc	:evening	🌆	
+sc_pre	:eve	🌆	
+sc	:citysunrise	🌇	
+sc_pre	:cit	🇻🇦	
+sc	:dusk	🌇	
+sc_pre	:dus	🌇	
+sc	:sunset	🌇	
+sc_pre	:sun	☀️	
+sc	:glbtq	🌈	
+sc_pre	:glb	🌈	
+sc	:rainbow	🌈	
+sc_pre	:rai	☔	
+sc	:bridgenight	🌉	
+sc_pre	:bri	☀️	
+sc	:night	🌉	
+sc_pre	:nig	🇳🇪	
+sc	:surf	🌊	
+sc_pre	:sur	🇸🇷	
+sc	:waterwave	🌊	
+sc_pre	:wat	⌚	
+sc	:eruption	🌋	
+sc_pre	:eru	🌋	
+sc	:volcano	🌋	
+sc_pre	:vol	🌋	
+sc	:milky	🌌	
+sc_pre	:mil	🌌	
+sc	:milkyway	🌌	
+sc_pre	:mil	🌌	
+sc	:africa	🌍	
+sc_pre	:afr	🇨🇫	
+sc	:earth	🌍	
+sc_pre	:ear	👂	
+sc	:world	🌍	
+sc_pre	:wor	🌍	
+sc	:americas	🌎	
+sc_pre	:ame	🇦🇸	
+sc	:globe	🌎	
+sc_pre	:glo	🌎	
+sc	:showing	🌎	
+sc_pre	:sho	⚡	
+sc	:internet	🌐	
+sc_pre	:int	⁉️	
+sc	:darkmoon	🌑	
+sc_pre	:dar	🇧🇳	
+sc	:lunar	🌑	
+sc_pre	:lun	🌑	
+sc	:moon	🌑	
+sc_pre	:moo	🐮	
+sc	:newmoon	🌑	
+sc_pre	:new	🇳🇨	
+sc	:twilight	🌒	
+sc_pre	:twi	♊	
+sc	:planet	🌓	
+sc_pre	:pla	⏩	
+sc	:full	🌕	
+sc_pre	:ful	🌕	
+sc	:fullmoon	🌕	
+sc_pre	:ful	🌕	
+sc	:crescentmoon	🌙	
+sc_pre	:cre	⚒️	
+sc	:ramadan	🌙	
+sc_pre	:ram	♈	
+sc	:morning	🌞	
+sc_pre	:mor	🇲🇦	
+sc	:glow	🌟	
+sc_pre	:glo	🌎	
+sc	:glowstar	🌟	
+sc_pre	:glo	🌎	
+sc	:shooting	🌠	
+sc_pre	:sho	⚡	
+sc	:shootingstar	🌠	
+sc_pre	:sho	⚡	
+sc	:temp	🌡️	
+sc_pre	:tem	⛩️	
+sc	:thermometer	🌡️	
+sc_pre	:the	🫵	
+sc	:cloudwithrain	🌧️	
+sc_pre	:clo	⌚	
+sc	:cold	🌨️	
+sc_pre	:col	🇨🇴	
+sc	:storm	🌪️	
+sc_pre	:sto	⏱️	
+sc	:tornado	🌪️	
+sc_pre	:tor	🌪️	
+sc	:whirlwind	🌪️	
+sc_pre	:whi	⚪	
+sc	:fog	🌫️	
+sc_pre	:fog	🌫️	
+sc	:wind	🌬️	
+sc_pre	:win	🏁	
+sc	:frankfurter	🌭	
+sc_pre	:fra	🇫🇷	
+sc	:hotdog	🌭	
+sc_pre	:hot	🐪	
+sc	:sausage	🌭	
+sc_pre	:sau	🇸🇦	
+sc	:taco	🌮	
+sc_pre	:tac	🌮	
+sc	:burrito	🌯	
+sc_pre	:bur	🇧🇫	
+sc	:wrap	🌯	
+sc_pre	:wra	🌯	
+sc	:chestnut	🌰	
+sc_pre	:che	♟️	
+sc	:food	🌰	
+sc_pre	:foo	🌰	
+sc	:squirrel	🌰	
+sc_pre	:squ	🌰	
+sc	:sapling	🌱	
+sc_pre	:sap	🌱	
+sc	:seedling	🌱	
+sc_pre	:see	👀	
+sc	:sprout	🌱	
+sc_pre	:spr	🌱	
+sc	:pine	🌲	
+sc_pre	:pin	📌	
+sc	:tree	🌲	
+sc_pre	:tre	🌲	
+sc	:wood	🌲	
+sc_pre	:woo	🌲	
+sc	:nature	🌳	
+sc_pre	:nat	🇦🇩	
+sc	:plant	🌳	
+sc_pre	:pla	⏩	
+sc	:rounded	🌳	
+sc_pre	:rou	⭕	
+sc	:coconuttree	🌴	
+sc_pre	:coc	🇨🇨	
+sc	:palm	🌴	
+sc_pre	:pal	🇵🇸	
+sc	:cactus	🌵	
+sc_pre	:cac	🌵	
+sc	:drought	🌵	
+sc_pre	:dro	🌵	
+sc	:chilli	🌶️	
+sc_pre	:chi	🇨🇱	
+sc	:pepper	🌶️	
+sc_pre	:pep	🌶️	
+sc	:spicy	🌶️	
+sc_pre	:spi	🌶️	
+sc	:flower	🌷	
+sc_pre	:flo	🌷	
+sc	:tulip	🌷	
+sc_pre	:tul	🌷	
+sc	:cherryblossom	🌸	
+sc_pre	:che	♟️	
+sc	:spring	🌸	
+sc_pre	:spr	🌱	
+sc	:loveflower	🌹	
+sc_pre	:lov	❣️	
+sc	:rose	🌹	
+sc_pre	:ros	🌹	
+sc	:chembarathi	🌺	
+sc_pre	:che	♟️	
+sc	:hibiscus	🌺	
+sc_pre	:hib	🌺	
+sc	:outdoors	🌻	
+sc_pre	:out	😵	
+sc	:sunflower	🌻	
+sc_pre	:sun	☀️	
+sc	:blossom	🌼	
+sc_pre	:blo	🌼	
+sc	:corn	🌽	
+sc_pre	:cor	🌽	
+sc	:farm	🌽	
+sc_pre	:far	🇫🇴	
+sc	:maze	🌽	
+sc_pre	:maz	🌽	
+sc	:crop	🌾	
+sc_pre	:cro	⚔️	
+sc	:herb	🌿	
+sc_pre	:her	🌿	
+sc	:clover	🍀	
+sc_pre	:clo	⌚	
+sc	:four	🍀	
+sc_pre	:fou	⛲	
+sc	:falling	🍁	
+sc_pre	:fal	🇫🇰	
+sc	:maple	🍁	
+sc_pre	:map	📍	
+sc	:autumn	🍂	
+sc_pre	:aut	🍂	
+sc	:deadleaf	🍂	
+sc_pre	:dea	☠️	
+sc	:fall	🍂	
+sc_pre	:fal	🇫🇰	
+sc	:blow	🍃	
+sc_pre	:blo	🌼	
+sc	:leaf	🍃	
+sc_pre	:lea	🍃	
+sc	:leaves	🍃	
+sc_pre	:lea	🍃	
+sc	:fungus	🍄	
+sc_pre	:fun	🎳	
+sc	:mushroom	🍄	
+sc_pre	:mus	☪️	
+sc	:toadstool	🍄	
+sc_pre	:toa	🍄	
+sc	:thakali	🍅	
+sc_pre	:tha	🇹🇭	
+sc	:tomato	🍅	
+sc_pre	:tom	🇸🇹	
+sc	:aubergine	🍆	
+sc_pre	:aub	🍆	
+sc	:eggplant	🍆	
+sc_pre	:egg	🍳	
+sc	:dionysus	🍇	
+sc_pre	:dio	🍇	
+sc	:grape	🍇	
+sc_pre	:gra	〽️	
+sc	:grapes	🍇	
+sc_pre	:gra	〽️	
+sc	:fruit	🍈	
+sc_pre	:fru	🍈	
+sc	:melon	🍈	
+sc_pre	:mel	🍈	
+sc	:watermelon	🍉	
+sc_pre	:wat	⌚	
+sc	:mandarin	🍊	
+sc_pre	:man	♂️	
+sc	:orange	🍊	
+sc_pre	:ora	🍊	
+sc	:citrus	🍋	
+sc_pre	:cit	🇻🇦	
+sc	:lemon	🍋	
+sc_pre	:lem	🍋	
+sc	:sour	🍋	
+sc_pre	:sou	🇬🇸	
+sc	:banana	🍌	
+sc_pre	:ban	‼️	
+sc	:pina	🍍	
+sc_pre	:pin	📌	
+sc	:pineapple	🍍	
+sc_pre	:pin	📌	
+sc	:apple	🍎	
+sc_pre	:app	🍎	
+sc	:diet	🍎	
+sc_pre	:die	⚱️	
+sc	:green	🍏	
+sc_pre	:gre	🇬🇩	
+sc	:greenapple	🍏	
+sc_pre	:gre	🇬🇩	
+sc	:greenfruit	🍐	
+sc_pre	:gre	🇬🇩	
+sc	:pear	🍐	
+sc_pre	:pea	☮️	
+sc	:juicy	🍑	
+sc_pre	:jui	🍑	
+sc	:peach	🍑	
+sc_pre	:pea	☮️	
+sc	:cherries	🍒	
+sc_pre	:che	♟️	
+sc	:cherry	🍒	
+sc_pre	:che	♟️	
+sc	:strawberry	🍓	
+sc_pre	:str	🍓	
+sc	:burger	🍔	
+sc_pre	:bur	🇧🇫	
+sc	:eat	🍔	
+sc_pre	:eat	🍔	
+sc	:fast	🍔	
+sc_pre	:fas	🇧🇫	
+sc	:hamburger	🍔	
+sc_pre	:ham	🍔	
+sc	:pepperoni	🍕	
+sc_pre	:pep	🌶️	
+sc	:pizza	🍕	
+sc_pre	:piz	🍕	
+sc	:meatonbone	🍖	
+sc_pre	:mea	🍖	
+sc	:drumstick	🍗	
+sc_pre	:dru	🍗	
+sc	:hungry	🍗	
+sc_pre	:hun	🇭🇺	
+sc	:poultry	🍗	
+sc_pre	:pou	🍗	
+sc	:japanese	🍘	
+sc_pre	:jap	⛩️	
+sc	:snack	🍘	
+sc_pre	:sna	🍘	
+sc	:riceball	🍙	
+sc_pre	:ric	🇨🇷	
+sc	:rice	🍚	
+sc_pre	:ric	🇨🇷	
+sc	:curry	🍛	
+sc_pre	:cur	⚡	
+sc	:pho	🍜	
+sc_pre	:pho	🍜	
+sc	:ramen	🍜	
+sc_pre	:ram	♈	
+sc	:soup	🍜	
+sc_pre	:sou	🇬🇸	
+sc	:meatballs	🍝	
+sc_pre	:mea	🍖	
+sc	:noodles	🍝	
+sc_pre	:noo	🍝	
+sc	:pasta	🍝	
+sc_pre	:pas	🍝	
+sc	:spaghetti	🍝	
+sc_pre	:spa	🧖	
+sc	:bread	🍞	
+sc_pre	:bre	🍞	
+sc	:loaf	🍞	
+sc_pre	:loa	🍞	
+sc	:chips	🍟	
+sc_pre	:chi	🇨🇱	
+sc	:frenchfries	🍟	
+sc_pre	:fre	🇬🇫	
+sc	:fries	🍟	
+sc_pre	:fri	🍟	
+sc	:dango	🍡	
+sc_pre	:dan	🍡	
+sc	:dessert	🍡	
+sc_pre	:des	🍡	
+sc	:oden	🍢	
+sc_pre	:ode	🍢	
+sc	:skewer	🍢	
+sc_pre	:ske	🍢	
+sc	:sushi	🍣	
+sc_pre	:sus	🍣	
+sc	:appetizer	🍤	
+sc_pre	:app	🍎	
+sc	:cream	🍦	
+sc_pre	:cre	⚒️	
+sc	:icecream	🍦	
+sc_pre	:ice	🧊	
+sc	:shavedice	🍧	
+sc_pre	:sha	☘️	
+sc	:sundae	🍨	
+sc_pre	:sun	☀️	
+sc	:donut	🍩	
+sc_pre	:don	✅	
+sc	:doughnut	🍩	
+sc_pre	:dou	‼️	
+sc	:chip	🍪	
+sc_pre	:chi	🇨🇱	
+sc	:cookie	🍪	
+sc_pre	:coo	🇨🇰	
+sc	:chocolate	🍫	
+sc_pre	:cho	🍫	
+sc	:halloween	🍫	
+sc_pre	:hal	🍫	
+sc	:candy	🍬	
+sc_pre	:can	🗑️	
+sc	:mittai	🍬	
+sc_pre	:mit	🍬	
+sc	:lollipop	🍭	
+sc_pre	:lol	😄	
+sc	:lolly	🍭	
+sc_pre	:lol	😄	
+sc	:sweetcandy	🍭	
+sc_pre	:swe	🇸🇪	
+sc	:custard	🍮	
+sc_pre	:cus	🍮	
+sc	:honey	🍯	
+sc_pre	:hon	🇭🇰	
+sc	:jar	🍯	
+sc_pre	:jar	🍯	
+sc	:pot	🍯	
+sc_pre	:pot	🍯	
+sc	:shortcake	🍰	
+sc_pre	:sho	⚡	
+sc	:bento	🍱	
+sc_pre	:ben	🇧🇯	
+sc	:box	🍱	
+sc_pre	:box	🍱	
+sc	:meat	🍲	
+sc_pre	:mea	🍖	
+sc	:potoffood	🍲	
+sc_pre	:pot	🍯	
+sc	:egg	🍳	
+sc_pre	:egg	🍳	
+sc	:fry	🍳	
+sc_pre	:fry	🍳	
+sc	:omelette	🍳	
+sc_pre	:ome	🍳	
+sc	:feed	🍴	
+sc_pre	:fee	🍴	
+sc	:fork	🍴	
+sc_pre	:for	⏭️	
+sc	:lunch	🍴	
+sc_pre	:lun	🌑	
+sc	:handle	🍵	
+sc_pre	:han	♿	
+sc	:oolong	🍵	
+sc_pre	:ool	🍵	
+sc	:tea	🍵	
+sc_pre	:tea	🍵	
+sc	:bottle	🍶	
+sc_pre	:bot	🤖	
+sc	:cup	🍶	
+sc_pre	:cup	🍶	
+sc	:sake	🍶	
+sc_pre	:sak	🍶	
+sc	:alcohol	🍷	
+sc_pre	:alc	🍷	
+sc	:drinking	🍷	
+sc_pre	:dri	🍷	
+sc	:wine	🍷	
+sc_pre	:win	🏁	
+sc	:cocktail	🍸	
+sc_pre	:coc	🇨🇨	
+sc	:drinks	🍸	
+sc_pre	:dri	🍷	
+sc	:men	🍸	
+sc_pre	:men	🍸	
+sc	:mai	🍹	
+sc_pre	:mai	🍹	
+sc	:tai	🍹	
+sc_pre	:tai	🍹	
+sc	:tikidrink	🍹	
+sc_pre	:tik	🍹	
+sc	:ale	🍺	
+sc_pre	:ale	🍺	
+sc	:beer	🍺	
+sc_pre	:bee	🐝	
+sc	:mug	🍺	
+sc_pre	:mug	🍺	
+sc	:beers	🍻	
+sc_pre	:bee	🐝	
+sc	:booze	🍻	
+sc_pre	:boo	👻	
+sc	:mugs	🍻	
+sc_pre	:mug	🍺	
+sc	:babybottle	🍼	
+sc_pre	:bab	🍼	
+sc	:feedingbottle	🍼	
+sc_pre	:fee	🍴	
+sc	:meal	🍽️	
+sc_pre	:mea	🍖	
+sc	:champagne	🍾	
+sc_pre	:cha	⛓️	
+sc	:cork	🍾	
+sc_pre	:cor	🌽	
+sc	:drink	🍾	
+sc_pre	:dri	🍷	
+sc	:popcorn	🍿	
+sc_pre	:pop	🧨	
+sc	:ribbon	🎀	
+sc_pre	:rib	🎀	
+sc	:gift	🎁	
+sc_pre	:gif	🎁	
+sc	:present	🎁	
+sc_pre	:pre	🎁	
+sc	:wrapped	🎁	
+sc_pre	:wra	🌯	
+sc	:bday	🎂	
+sc_pre	:bda	🎂	
+sc	:cake	🎂	
+sc_pre	:cak	🎂	
+sc	:sweet	🎂	
+sc_pre	:swe	🇸🇪	
+sc	:jack	🎃	
+sc_pre	:jac	🎃	
+sc	:jackolantern	🎃	
+sc_pre	:jac	🎃	
+sc	:pumpkin	🎃	
+sc_pre	:pum	⛽	
+sc	:celebration	🎄	
+sc_pre	:cel	🎄	
+sc	:christmastree	🎄	
+sc_pre	:chr	☦️	
+sc	:xmastree	🎄	
+sc_pre	:xma	🎄	
+sc	:claus	🎅	
+sc_pre	:cla	🎅	
+sc	:santa	🎅	
+sc_pre	:san	🇸🇲	
+sc	:xmas	🎅	
+sc_pre	:xma	🎄	
+sc	:festival	🎆	
+sc_pre	:fes	🎆	
+sc	:firework	🎆	
+sc_pre	:fir	🎆	
+sc	:yolo	🎆	
+sc_pre	:yol	🎆	
+sc	:fireworks	🎇	
+sc_pre	:fir	🎆	
+sc	:sparkler	🎇	
+sc_pre	:spa	🧖	
+sc	:balloon	🎈	
+sc_pre	:bal	♎	
+sc	:birthday	🎈	
+sc_pre	:bir	🎈	
+sc	:celebrate	🎈	
+sc_pre	:cel	🎄	
+sc	:awesome	🎉	
+sc_pre	:awe	🎉	
+sc	:popper	🎉	
+sc_pre	:pop	🧨	
+sc	:tada	🎉	
+sc_pre	:tad	🎉	
+sc	:confetti	🎊	
+sc_pre	:con	☑️	
+sc	:woohoo	🎊	
+sc_pre	:woo	🌲	
+sc	:branch	🎋	
+sc_pre	:bra	🇧🇷	
+sc	:kimono	🎎	
+sc_pre	:kim	🎎	
+sc	:toy	🎎	
+sc_pre	:toy	🎎	
+sc	:fish	🎏	
+sc_pre	:fis	✊	
+sc	:koinobori	🎏	
+sc_pre	:koi	🎏	
+sc	:ding	🎐	
+sc_pre	:din	🎐	
+sc	:windchime	🎐	
+sc_pre	:win	🏁	
+sc	:asia	🎑	
+sc_pre	:asi	🎑	
+sc	:backpack	🎒	
+sc_pre	:bac	↩️	
+sc	:bag	🎒	
+sc_pre	:bag	🎒	
+sc	:schoolbag	🎒	
+sc_pre	:sch	🎒	
+sc	:college	🎓	
+sc_pre	:col	🇨🇴	
+sc	:graduationcap	🎓	
+sc_pre	:gra	〽️	
+sc	:scholar	🎓	
+sc_pre	:sch	🎒	
+sc	:army	🎖️	
+sc_pre	:arm	💪	
+sc	:award	🎖️	
+sc_pre	:awa	🎖️	
+sc	:winning	🎖️	
+sc_pre	:win	🏁	
+sc	:cause	🎗️	
+sc_pre	:cau	⚠️	
+sc	:support	🎗️	
+sc_pre	:sup	🎗️	
+sc	:artist	🎙️	
+sc_pre	:art	🎨	
+sc	:recording	🎙️	
+sc_pre	:rec	♻️	
+sc	:sing	🎙️	
+sc_pre	:sin	🇸🇬	
+sc	:music	🎚️	
+sc_pre	:mus	☪️	
+sc	:dial	🎛️	
+sc_pre	:dia	↘️	
+sc	:cinema	🎞️	
+sc_pre	:cin	🎞️	
+sc	:filmframes	🎞️	
+sc_pre	:fil	🎞️	
+sc	:movie	🎞️	
+sc_pre	:mov	🎞️	
+sc	:passes	🎟️	
+sc_pre	:pas	🍝	
+sc	:tickets	🎟️	
+sc_pre	:tic	✅	
+sc	:activity	🎠	
+sc_pre	:act	🎠	
+sc	:carnival	🎠	
+sc_pre	:car	🏎️	
+sc	:amusement	🎡	
+sc_pre	:amu	🎡	
+sc	:ferris	🎡	
+sc_pre	:fer	⛴️	
+sc	:ferriswheel	🎡	
+sc_pre	:fer	⛴️	
+sc	:coaster	🎢	
+sc_pre	:coa	🇨🇮	
+sc	:park	🎢	
+sc_pre	:par	🇵🇾	
+sc	:theme	🎢	
+sc_pre	:the	🫵	
+sc	:entertainment	🎣	
+sc_pre	:ent	🎣	
+sc	:fishing	🎣	
+sc_pre	:fis	✊	
+sc	:pole	🎣	
+sc_pre	:pol	🇵🇫	
+sc	:karaoke	🎤	
+sc_pre	:kar	🎤	
+sc	:mic	🎤	
+sc_pre	:mic	🎤	
+sc	:film	🎥	
+sc_pre	:fil	🎞️	
+sc	:moviecamera	🎥	
+sc_pre	:mov	🎞️	
+sc	:video	🎥	
+sc_pre	:vid	🎥	
+sc	:videocamera	🎥	
+sc_pre	:vid	🎥	
+sc	:cinemasign	🎦	
+sc_pre	:cin	🎞️	
+sc	:movies	🎦	
+sc_pre	:mov	🎞️	
+sc	:earbud	🎧	
+sc_pre	:ear	👂	
+sc	:earphones	🎧	
+sc_pre	:ear	👂	
+sc	:headphones	🎧	
+sc_pre	:hea	♥️	
+sc	:art	🎨	
+sc_pre	:art	🎨	
+sc	:design	🎨	
+sc_pre	:des	🍡	
+sc	:paint	🎨	
+sc_pre	:pai	🎨	
+sc	:palette	🎨	
+sc_pre	:pal	🇵🇸	
+sc	:classy	🎩	
+sc_pre	:cla	🎅	
+sc	:hat	🎩	
+sc_pre	:hat	🎩	
+sc	:tophat	🎩	
+sc_pre	:top	⏫	
+sc	:circustent	🎪	
+sc_pre	:cir	⏺️	
+sc	:admission	🎫	
+sc_pre	:adm	🎫	
+sc	:pass	🎫	
+sc_pre	:pas	🍝	
+sc	:stub	🎫	
+sc_pre	:stu	🎫	
+sc	:ticket	🎫	
+sc_pre	:tic	✅	
+sc	:action	🎬	
+sc_pre	:act	🎠	
+sc	:board	🎬	
+sc_pre	:boa	⛴️	
+sc	:actor	🎭	
+sc_pre	:act	🎠	
+sc	:drama	🎭	
+sc_pre	:dra	〰️	
+sc	:masks	🎭	
+sc_pre	:mas	🎭	
+sc	:console	🎮	
+sc_pre	:con	☑️	
+sc	:gamepad	🎮	
+sc_pre	:gam	🇬🇲	
+sc	:bullseye	🎯	
+sc_pre	:bul	🇧🇬	
+sc	:hit	🎯	
+sc_pre	:hit	🎯	
+sc	:gamble	🎰	
+sc_pre	:gam	🇬🇲	
+sc	:vegas	🎰	
+sc_pre	:veg	🎰	
+sc	:billiards	🎱	
+sc_pre	:bil	🎱	
+sc	:eight	🎱	
+sc_pre	:eig	🎱	
+sc	:eightball	🎱	
+sc_pre	:eig	🎱	
+sc	:dice	🎲	
+sc_pre	:dic	🎲	
+sc	:gamedie	🎲	
+sc_pre	:gam	🇬🇲	
+sc	:bowling	🎳	
+sc_pre	:bow	🏹	
+sc	:fun	🎳	
+sc_pre	:fun	🎳	
+sc	:red	🎴	
+sc_pre	:red	🎴	
+sc	:musical	🎶	
+sc_pre	:mus	☪️	
+sc	:notes	🎶	
+sc_pre	:not	🙉	
+sc	:sax	🎷	
+sc_pre	:sax	🎷	
+sc	:saxophone	🎷	
+sc_pre	:sax	🎷	
+sc	:guitar	🎸	
+sc_pre	:gui	🇬🇫	
+sc	:instrument	🎸	
+sc_pre	:ins	🎸	
+sc	:strat	🎸	
+sc_pre	:str	🍓	
+sc	:musicalkeyboard	🎹	
+sc_pre	:mus	☪️	
+sc	:piano	🎹	
+sc_pre	:pia	🥥	
+sc	:trumpet	🎺	
+sc_pre	:tru	🎺	
+sc	:fiddle	🎻	
+sc_pre	:fid	🎻	
+sc	:violin	🎻	
+sc_pre	:vio	🎻	
+sc	:clef	🎼	
+sc_pre	:cle	✊	
+sc	:compose	🎼	
+sc_pre	:com	☄️	
+sc	:treble	🎼	
+sc_pre	:tre	🌲	
+sc	:athletics	🎽	
+sc_pre	:ath	🎽	
+sc	:pageant	🎽	
+sc_pre	:pag	🎽	
+sc	:racquet	🎾	
+sc_pre	:rac	🎾	
+sc	:tennis	🎾	
+sc_pre	:ten	⛺	
+sc	:skis	🎿	
+sc_pre	:ski	⛷️	
+sc	:hoop	🏀	
+sc_pre	:hoo	🏀	
+sc	:checkered	🏁	
+sc_pre	:che	♟️	
+sc	:race	🏁	
+sc_pre	:rac	🎾	
+sc	:win	🏁	
+sc_pre	:win	🏁	
+sc	:snowboard	🏂	
+sc_pre	:sno	☃️	
+sc	:move	🏃	
+sc_pre	:mov	🎞️	
+sc	:run	🏃	
+sc_pre	:run	🏃	
+sc	:running	🏃	
+sc_pre	:run	🏃	
+sc	:surfing	🏄	
+sc_pre	:sur	🇸🇷	
+sc	:swell	🏄	
+sc_pre	:swe	🇸🇪	
+sc	:waves	🏄	
+sc_pre	:wav	〰️	
+sc	:medal	🏅	
+sc_pre	:med	⚕️	
+sc	:winner	🏅	
+sc_pre	:win	🏁	
+sc	:prize	🏆	
+sc_pre	:pri	🇸🇹	
+sc	:slay	🏆	
+sc_pre	:sla	🏆	
+sc	:trophy	🏆	
+sc_pre	:tro	🏆	
+sc	:horseracing	🏇	
+sc_pre	:hor	↔️	
+sc	:jockey	🏇	
+sc_pre	:joc	🏇	
+sc	:riding	🏇	
+sc_pre	:rid	🏇	
+sc	:bowl	🏈	
+sc_pre	:bow	🏹	
+sc	:football	🏈	
+sc_pre	:foo	🌰	
+sc	:super	🏈	
+sc_pre	:sup	🎗️	
+sc	:rugby	🏉	
+sc_pre	:rug	🏉	
+sc	:person	🏊	
+sc_pre	:per	🇵🇪	
+sc	:swim	🏊	
+sc_pre	:swi	🇨🇭	
+sc	:swimming	🏊	
+sc_pre	:swi	🇨🇭	
+sc	:barbell	🏋️	
+sc_pre	:bar	🇦🇬	
+sc	:lifter	🏋️	
+sc_pre	:lif	🏋️	
+sc	:weightlifting	🏋️	
+sc_pre	:wei	⚖️	
+sc	:moto	🏍️	
+sc_pre	:mot	🏍️	
+sc	:motorcycle	🏍️	
+sc_pre	:mot	🏍️	
+sc	:car	🏎️	
+sc_pre	:car	🏎️	
+sc	:racecar	🏎️	
+sc_pre	:rac	🎾	
+sc	:racingcar	🏎️	
+sc_pre	:rac	🎾	
+sc	:zoom	🏎️	
+sc_pre	:zoo	🐊	
+sc	:cricket	🏏	
+sc_pre	:cri	🏏	
+sc	:volleyball	🏐	
+sc_pre	:vol	🌋	
+sc	:hockey	🏒	
+sc_pre	:hoc	🏒	
+sc	:puck	🏒	
+sc_pre	:puc	🏒	
+sc	:stick	🏒	
+sc_pre	:sti	🏒	
+sc	:ping	🏓	
+sc_pre	:pin	📌	
+sc	:pingpong	🏓	
+sc_pre	:pin	📌	
+sc	:pong	🏓	
+sc_pre	:pon	🏓	
+sc	:camp	🏕️	
+sc_pre	:cam	🇨🇲	
+sc	:camping	🏕️	
+sc_pre	:cam	🇨🇲	
+sc	:outdoor	🏕️	
+sc_pre	:out	😵	
+sc	:progress	🏗️	
+sc_pre	:pro	🏗️	
+sc	:wip	🏗️	
+sc_pre	:wip	🏗️	
+sc	:working	🏗️	
+sc_pre	:wor	🌍	
+sc	:buildings	🏘️	
+sc_pre	:bui	⚒️	
+sc	:houses	🏘️	
+sc_pre	:hou	⌛	
+sc	:cityscape	🏙️	
+sc_pre	:cit	🇻🇦	
+sc	:skyline	🏙️	
+sc_pre	:sky	🏙️	
+sc	:abandon	🏚️	
+sc_pre	:aba	🏚️	
+sc	:evict	🏚️	
+sc_pre	:evi	🏚️	
+sc	:culture	🏛️	
+sc_pre	:cul	🏛️	
+sc	:history	🏛️	
+sc_pre	:his	🏛️	
+sc	:desert	🏜️	
+sc_pre	:des	🍡	
+sc	:sand	🏜️	
+sc_pre	:san	🇸🇲	
+sc	:desertisland	🏝️	
+sc_pre	:des	🍡	
+sc	:place	🏟️	
+sc_pre	:pla	⏩	
+sc	:stadium	🏟️	
+sc_pre	:sta	〽️	
+sc	:home	🏠	
+sc_pre	:hom	🏠	
+sc	:house	🏠	
+sc_pre	:hou	⌛	
+sc	:settle	🏠	
+sc_pre	:set	🏠	
+sc	:simple	🏠	
+sc_pre	:sim	🏠	
+sc	:gardenhouse	🏡	
+sc_pre	:gar	🏡	
+sc	:housewithgarden	🏡	
+sc_pre	:hou	⌛	
+sc	:ranch	🏡	
+sc_pre	:ran	🏡	
+sc	:where	🏡	
+sc_pre	:whe	♿	
+sc	:cubical	🏢	
+sc_pre	:cub	🇨🇺	
+sc	:office	🏢	
+sc_pre	:off	🏢	
+sc	:building	🏣	
+sc_pre	:bui	⚒️	
+sc	:email	🏤	
+sc_pre	:ema	🏤	
+sc	:postoffice	🏤	
+sc_pre	:pos	🏤	
+sc	:doctor	🏥	
+sc_pre	:doc	🏥	
+sc	:hospital	🏥	
+sc_pre	:hos	🏥	
+sc	:medicine	🏥	
+sc_pre	:med	⚕️	
+sc	:bank	🏦	
+sc_pre	:ban	‼️	
+sc	:money	🏦	
+sc_pre	:mon	🇲🇨	
+sc	:atmsign	🏧	
+sc_pre	:atm	🏧	
+sc	:atm	🏧	
+sc_pre	:atm	🏧	
+sc	:hotel	🏨	
+sc_pre	:hot	🐪	
+sc	:inn	🏨	
+sc_pre	:inn	🏨	
+sc	:lodge	🏨	
+sc_pre	:lod	🏨	
+sc	:lovehotel	🏩	
+sc_pre	:lov	❣️	
+sc	:lovemotel	🏩	
+sc_pre	:lov	❣️	
+sc	:motel	🏩	
+sc_pre	:mot	🏍️	
+sc	:groceries	🏪	
+sc_pre	:gro	🏪	
+sc	:shopping	🏪	
+sc_pre	:sho	⚡	
+sc	:academy	🏫	
+sc_pre	:aca	🏫	
+sc	:school	🏫	
+sc_pre	:sch	🎒	
+sc	:mall	🏬	
+sc_pre	:mal	♂️	
+sc	:factory	🏭	
+sc_pre	:fac	☺️	
+sc	:industry	🏭	
+sc_pre	:ind	🇮🇩	
+sc	:mill	🏭	
+sc_pre	:mil	🌌	
+sc	:lantern	🏮	
+sc_pre	:lan	☎️	
+sc	:paper	🏮	
+sc_pre	:pap	🇵🇬	
+sc	:fortress	🏯	
+sc_pre	:for	⏭️	
+sc	:castle	🏰	
+sc_pre	:cas	➿	
+sc	:european	🏰	
+sc_pre	:eur	🏰	
+sc	:surrender	🏳️	
+sc_pre	:sur	🇸🇷	
+sc	:white	🏳️	
+sc_pre	:whi	⚪	
+sc	:waving	🏴	
+sc_pre	:wav	〰️	
+sc	:rosette	🏵️	
+sc_pre	:ros	🌹	
+sc	:label	🏷️	
+sc_pre	:lab	🔍	
+sc	:badminton	🏸	
+sc_pre	:bad	🏸	
+sc	:birdie	🏸	
+sc_pre	:bir	🎈	
+sc	:archer	🏹	
+sc_pre	:arc	🏹	
+sc	:bow	🏹	
+sc_pre	:bow	🏹	
+sc	:weapon	🏹	
+sc_pre	:wea	☁️	
+sc	:amphora	🏺	
+sc_pre	:amp	🏺	
+sc	:vase	🏺	
+sc_pre	:vas	🏺	
+sc	:light	🏻	
+sc_pre	:lig	⚡	
+sc	:tone	🏻	
+sc_pre	:ton	🇹🇴	
+sc	:mediumlight	🏼	
+sc_pre	:med	⚕️	
+sc	:medium	🏽	
+sc_pre	:med	⚕️	
+sc	:type	🏽	
+sc_pre	:typ	🏽	
+sc	:mediumdark	🏾	
+sc_pre	:med	⚕️	
+sc	:dark	🏿	
+sc_pre	:dar	🇧🇳	
+sc	:skin	🏿	
+sc_pre	:ski	⛷️	
+sc	:rat	🐀	
+sc_pre	:rat	🐀	
+sc	:animal	🐁	
+sc_pre	:ani	🐁	
+sc	:mouse	🐁	
+sc_pre	:mou	⛰️	
+sc	:cow	🐂	
+sc_pre	:cow	🐂	
+sc	:beef	🐄	
+sc_pre	:bee	🐝	
+sc	:tiger	🐅	
+sc_pre	:tig	🐅	
+sc	:leopard	🐆	
+sc_pre	:leo	♌	
+sc	:predator	🐆	
+sc_pre	:pre	🎁	
+sc	:rabbit	🐇	
+sc_pre	:rab	🐇	
+sc	:cat	🐈	
+sc_pre	:cat	🐈	
+sc	:cats	🐈	
+sc_pre	:cat	🐈	
+sc	:fullcat	🐈	
+sc_pre	:ful	🌕	
+sc	:kitty	🐈	
+sc_pre	:kit	🇰🇳	
+sc	:poocha	🐈	
+sc_pre	:poo	🐈	
+sc	:dragon	🐉	
+sc_pre	:dra	〰️	
+sc	:fairytale	🐉	
+sc_pre	:fai	🐉	
+sc	:knights	🐉	
+sc_pre	:kni	🐉	
+sc	:crocodile	🐊	
+sc_pre	:cro	⚔️	
+sc	:zoo	🐊	
+sc_pre	:zoo	🐊	
+sc	:whale	🐋	
+sc_pre	:wha	🐋	
+sc	:escargot	🐌	
+sc_pre	:esc	🐌	
+sc	:slug	🐌	
+sc_pre	:slu	🐌	
+sc	:snail	🐌	
+sc_pre	:sna	🍘	
+sc	:serpent	🐍	
+sc_pre	:ser	🇷🇸	
+sc	:snake	🐍	
+sc_pre	:sna	🍘	
+sc	:equestrian	🐎	
+sc_pre	:equ	🇬🇶	
+sc	:gallop	🐎	
+sc_pre	:gal	🐎	
+sc	:racehorse	🐎	
+sc_pre	:rac	🎾	
+sc	:racing	🐎	
+sc_pre	:rac	🎾	
+sc	:runhorse	🐎	
+sc_pre	:run	🏃	
+sc	:sheep	🐏	
+sc_pre	:she	🐏	
+sc	:billygoat	🐐	
+sc_pre	:bil	🎱	
+sc	:farmanimal	🐐	
+sc_pre	:far	🇫🇴	
+sc	:goat	🐐	
+sc_pre	:goa	🐐	
+sc	:baa	🐑	
+sc_pre	:baa	🐑	
+sc	:ewe	🐑	
+sc_pre	:ewe	🐑	
+sc	:monkey	🐒	
+sc_pre	:mon	🇲🇨	
+sc	:cock	🐓	
+sc_pre	:coc	🇨🇨	
+sc	:rooster	🐓	
+sc_pre	:roo	🐓	
+sc	:chicken	🐔	
+sc_pre	:chi	🇨🇱	
+sc	:fowl	🐔	
+sc_pre	:fow	🐔	
+sc	:hen	🐔	
+sc_pre	:hen	🐔	
+sc	:dog	🐕	
+sc_pre	:dog	🐕	
+sc	:dogs	🐕	
+sc_pre	:dog	🐕	
+sc	:fulldog	🐕	
+sc_pre	:ful	🌕	
+sc	:hound	🐕	
+sc_pre	:hou	⌛	
+sc	:patti	🐕	
+sc_pre	:pat	🐕	
+sc	:pig	🐖	
+sc_pre	:pig	🐖	
+sc	:boar	🐗	
+sc_pre	:boa	⛴️	
+sc	:aana	🐘	
+sc_pre	:aan	🐘	
+sc	:elephant	🐘	
+sc_pre	:ele	🐘	
+sc	:octo	🐙	
+sc_pre	:oct	🐙	
+sc	:octopus	🐙	
+sc_pre	:oct	🐙	
+sc	:seacreature	🐙	
+sc_pre	:sea	⛵	
+sc	:conch	🐚	
+sc_pre	:con	☑️	
+sc	:shell	🐚	
+sc_pre	:she	🐏	
+sc	:spiral	🐚	
+sc_pre	:spi	🌶️	
+sc	:bug	🐛	
+sc_pre	:bug	🐛	
+sc	:ant	🐜	
+sc_pre	:ant	🐜	
+sc	:garden	🐜	
+sc_pre	:gar	🏡	
+sc	:bee	🐝	
+sc_pre	:bee	🐝	
+sc	:insect	🐝	
+sc_pre	:ins	🎸	
+sc	:beetle	🐞	
+sc_pre	:bee	🐝	
+sc	:ladybird	🐞	
+sc_pre	:lad	🐞	
+sc	:ladybug	🐞	
+sc_pre	:lad	🐞	
+sc	:dinner	🐟	
+sc_pre	:din	🎐	
+sc	:fishes	🐠	
+sc_pre	:fis	✊	
+sc	:nemo	🐠	
+sc_pre	:nem	🐠	
+sc	:tropicalfish	🐠	
+sc_pre	:tro	🏆	
+sc	:blowfish	🐡	
+sc_pre	:blo	🌼	
+sc	:puffer	🐡	
+sc_pre	:puf	🐡	
+sc	:pufferfish	🐡	
+sc_pre	:puf	🐡	
+sc	:terrapin	🐢	
+sc_pre	:ter	🐢	
+sc	:tortoise	🐢	
+sc_pre	:tor	🌪️	
+sc	:turtle	🐢	
+sc_pre	:tur	🇹🇨	
+sc	:chick	🐣	
+sc_pre	:chi	🇨🇱	
+sc	:hatching	🐣	
+sc_pre	:hat	🎩	
+sc	:babychick	🐤	
+sc_pre	:bab	🍼	
+sc	:baby	🐥	
+sc_pre	:bab	🍼	
+sc	:bird	🐦	
+sc_pre	:bir	🎈	
+sc	:ornithology	🐦	
+sc_pre	:orn	🐦	
+sc	:penguin	🐧	
+sc_pre	:pen	✒️	
+sc	:koala	🐨	
+sc_pre	:koa	🐨	
+sc	:marsupial	🐨	
+sc_pre	:mar	🇲🇭	
+sc	:under	🐨	
+sc_pre	:und	🐨	
+sc	:fluffy	🐩	
+sc_pre	:flu	🤧	
+sc	:poodle	🐩	
+sc_pre	:poo	🐈	
+sc	:camel	🐪	
+sc_pre	:cam	🇨🇲	
+sc	:hot	🐪	
+sc_pre	:hot	🐪	
+sc	:hump	🐫	
+sc_pre	:hum	⛹️	
+sc	:two	🐫	
+sc_pre	:two	🐫	
+sc	:dolphin	🐬	
+sc_pre	:dol	🐬	
+sc	:flipper	🐬	
+sc_pre	:fli	🐬	
+sc	:moo	🐮	
+sc_pre	:moo	🐮	
+sc	:bunny	🐰	
+sc_pre	:bun	🐰	
+sc	:pet	🐰	
+sc_pre	:pet	🐰	
+sc	:kitten	🐱	
+sc_pre	:kit	🇰🇳	
+sc	:dragonface	🐲	
+sc_pre	:dra	〰️	
+sc	:myth	🐲	
+sc_pre	:myt	🐲	
+sc	:dressage	🐴	
+sc_pre	:dre	🐴	
+sc	:equine	🐴	
+sc_pre	:equ	🇬🇶	
+sc	:horse	🐴	
+sc_pre	:hor	↔️	
+sc	:puppies	🐶	
+sc_pre	:pup	🐶	
+sc	:puppy	🐶	
+sc_pre	:pup	🐶	
+sc	:pork	🐷	
+sc_pre	:por	🇵🇹	
+sc	:amphibian	🐸	
+sc_pre	:amp	🏺	
+sc	:frog	🐸	
+sc_pre	:fro	☹️	
+sc	:toad	🐸	
+sc_pre	:toa	🍄	
+sc	:guineapig	🐹	
+sc_pre	:gui	🇬🇫	
+sc	:hamster	🐹	
+sc_pre	:ham	🍔	
+sc	:rodent	🐹	
+sc_pre	:rod	🐹	
+sc	:canine	🐺	
+sc_pre	:can	🗑️	
+sc	:wilddog	🐺	
+sc_pre	:wil	🐺	
+sc	:wolf	🐺	
+sc_pre	:wol	🐺	
+sc	:bear	🐻	
+sc_pre	:bea	⛱️	
+sc	:grizzly	🐻	
+sc_pre	:gri	🐻	
+sc	:growl	🐻	
+sc_pre	:gro	🏪	
+sc	:panda	🐼	
+sc_pre	:pan	🇵🇦	
+sc	:oink	🐽	
+sc_pre	:oin	🐽	
+sc	:pignose	🐽	
+sc_pre	:pig	🐖	
+sc	:paw	🐾	
+sc_pre	:paw	🐾	
+sc	:pawprints	🐾	
+sc_pre	:paw	🐾	
+sc	:print	🐾	
+sc_pre	:pri	🇸🇹	
+sc	:chipmunk	🐿️	
+sc_pre	:chi	🇨🇱	
+sc	:eyes	👀	
+sc_pre	:eye	👁️	
+sc	:look	👀	
+sc_pre	:loo	👀	
+sc	:see	👀	
+sc_pre	:see	👀	
+sc	:eye	👁️	
+sc_pre	:eye	👁️	
+sc	:one	👁️	
+sc_pre	:one	👁️	
+sc	:ear	👂	
+sc_pre	:ear	👂	
+sc	:hear	👂	
+sc_pre	:hea	♥️	
+sc	:nose	👃	
+sc_pre	:nos	👃	
+sc	:odor	👃	
+sc_pre	:odo	👃	
+sc	:smell	👃	
+sc_pre	:sme	👃	
+sc	:beauty	👄	
+sc_pre	:bea	⛱️	
+sc	:kissing	👄	
+sc_pre	:kis	👄	
+sc	:lips	👄	
+sc_pre	:lip	🫦	
+sc	:mouth	👅	
+sc_pre	:mou	⛰️	
+sc	:playful	👅	
+sc_pre	:pla	⏩	
+sc	:tongue	👅	
+sc_pre	:ton	🇹🇴	
+sc	:pointup	👆	
+sc_pre	:poi	↖️	
+sc	:index	👇	
+sc_pre	:ind	🇮🇩	
+sc	:pointdown	👇	
+sc_pre	:poi	↖️	
+sc	:pointing	👈	
+sc_pre	:poi	↖️	
+sc	:pointleft	👈	
+sc_pre	:poi	↖️	
+sc	:pointright	👉	
+sc_pre	:poi	↖️	
+sc	:bump	👊	
+sc_pre	:bum	👊	
+sc	:punch	👊	
+sc_pre	:pun	❗	
+sc	:hi	👋	
+sc	:wave	👋	
+sc_pre	:wav	〰️	
+sc	:yo	👋	
+sc	:got	👌	
+sc_pre	:got	👌	
+sc	:approve	👍	
+sc_pre	:app	🍎	
+sc	:thumb	👍	
+sc_pre	:thu	⛈️	
+sc	:thumbsup	👍	
+sc_pre	:thu	⛈️	
+sc	:bury	👎	
+sc_pre	:bur	🇧🇫	
+sc	:nope	👎	
+sc_pre	:nop	👎	
+sc	:thumbsdown	👎	
+sc_pre	:thu	⛈️	
+sc	:clap	👏	
+sc_pre	:cla	🎅	
+sc	:job	👏	
+sc_pre	:job	👏	
+sc	:yay	👏	
+sc_pre	:yay	👏	
+sc	:jazz	👐	
+sc_pre	:jaz	👐	
+sc	:openhands	👐	
+sc_pre	:ope	☂️	
+sc	:swerve	👐	
+sc_pre	:swe	🇸🇪	
+sc	:crown	👑	
+sc_pre	:cro	⚔️	
+sc	:king	👑	
+sc_pre	:kin	👑	
+sc	:queen	👑	
+sc_pre	:que	❓	
+sc	:fashion	👒	
+sc_pre	:fas	🇧🇫	
+sc	:womanshat	👒	
+sc_pre	:wom	♀️	
+sc	:eyeglasses	👓	
+sc_pre	:eye	👁️	
+sc	:eyewear	👓	
+sc_pre	:eye	👁️	
+sc	:glasses	👓	
+sc_pre	:gla	👓	
+sc	:necktie	👔	
+sc_pre	:nec	👔	
+sc	:shirt	👔	
+sc_pre	:shi	⛴️	
+sc	:tie	👔	
+sc_pre	:tie	👔	
+sc	:casual	👕	
+sc_pre	:cas	➿	
+sc	:collar	👕	
+sc_pre	:col	🇨🇴	
+sc	:tshirt	👕	
+sc_pre	:tsh	👕	
+sc	:denim	👖	
+sc_pre	:den	🇩🇰	
+sc	:jeans	👖	
+sc_pre	:jea	👖	
+sc	:pants	👖	
+sc_pre	:pan	🇵🇦	
+sc	:dress	👗	
+sc_pre	:dre	🐴	
+sc	:fancy	👗	
+sc_pre	:fan	👗	
+sc	:frock	👗	
+sc_pre	:fro	☹️	
+sc	:bikini	👙	
+sc_pre	:bik	👙	
+sc	:pool	👙	
+sc_pre	:poo	🐈	
+sc	:suit	👙	
+sc_pre	:sui	👙	
+sc	:blouse	👚	
+sc_pre	:blo	🌼	
+sc	:clothing	👛	
+sc_pre	:clo	⌚	
+sc	:coin	👛	
+sc_pre	:coi	👛	
+sc	:purse	👛	
+sc_pre	:pur	👛	
+sc	:clothes	👜	
+sc_pre	:clo	⌚	
+sc	:handbag	👜	
+sc_pre	:han	♿	
+sc	:lady	👜	
+sc_pre	:lad	🐞	
+sc	:clutchbag	👝	
+sc_pre	:clu	♣️	
+sc	:male	👞	
+sc_pre	:mal	♂️	
+sc	:mansshoe	👞	
+sc_pre	:man	♂️	
+sc	:athletic	👟	
+sc_pre	:ath	🎽	
+sc	:shoe	👟	
+sc_pre	:sho	⚡	
+sc	:sneaker	👟	
+sc_pre	:sne	👟	
+sc	:heel	👠	
+sc_pre	:hee	👠	
+sc	:heels	👠	
+sc_pre	:hee	👠	
+sc	:high	👠	
+sc_pre	:hig	👠	
+sc	:sandal	👡	
+sc_pre	:san	🇸🇲	
+sc	:womanssandal	👡	
+sc_pre	:wom	♀️	
+sc	:boot	👢	
+sc_pre	:boo	👻	
+sc	:shoes	👢	
+sc_pre	:sho	⚡	
+sc	:womans	👢	
+sc_pre	:wom	♀️	
+sc	:footprint	👣	
+sc_pre	:foo	🌰	
+sc	:footprints	👣	
+sc_pre	:foo	🌰	
+sc	:omw	👣	
+sc_pre	:omw	👣	
+sc	:user	👤	
+sc_pre	:use	👤	
+sc	:kid	👦	
+sc_pre	:kid	👦	
+sc	:son	👦	
+sc_pre	:son	👦	
+sc	:daughter	👧	
+sc_pre	:dau	👧	
+sc	:girl	👧	
+sc_pre	:gir	👧	
+sc	:young	👧	
+sc_pre	:you	🫶	
+sc	:adult	👨	
+sc_pre	:adu	👨	
+sc	:father	👨	
+sc_pre	:fat	👨	
+sc	:girls	👩	
+sc_pre	:gir	👧	
+sc	:family	👪	
+sc_pre	:fam	👪	
+sc	:parents	👪	
+sc_pre	:par	🇵🇾	
+sc	:bff	👫	
+sc_pre	:bff	👫	
+sc	:couple	👫	
+sc_pre	:cou	⏳	
+sc	:pair	👬	
+sc_pre	:pai	🎨	
+sc	:friendship	👭	
+sc_pre	:fri	🍟	
+sc	:cop	👮	
+sc_pre	:cop	👮	
+sc	:law	👮	
+sc_pre	:law	👮	
+sc	:policeman	👮	
+sc_pre	:pol	🇵🇫	
+sc	:costume	👯	
+sc_pre	:cos	🇨🇷	
+sc	:dancer	👯	
+sc_pre	:dan	🍡	
+sc	:perform	👯	
+sc_pre	:per	🇵🇪	
+sc	:marriage	👰	
+sc_pre	:mar	🇲🇭	
+sc	:wedding	👰	
+sc_pre	:wed	👰	
+sc	:blonde	👱	
+sc_pre	:blo	🌼	
+sc	:haired	👱	
+sc_pre	:hai	🇭🇹	
+sc	:hairstyle	👱	
+sc_pre	:hai	🇭🇹	
+sc	:headdress	👳	
+sc_pre	:hea	♥️	
+sc	:bald	👴	
+sc_pre	:bal	♎	
+sc	:old	👴	
+sc_pre	:old	👴	
+sc	:oldman	👴	
+sc_pre	:old	👴	
+sc	:granny	👵	
+sc_pre	:gra	〽️	
+sc	:oldwoman	👵	
+sc_pre	:old	👴	
+sc	:wise	👵	
+sc_pre	:wis	👵	
+sc	:child	👶	
+sc_pre	:chi	🇨🇱	
+sc	:goo	👶	
+sc_pre	:goo	👶	
+sc	:builder	👷	
+sc_pre	:bui	⚒️	
+sc	:labor	👷	
+sc_pre	:lab	🔍	
+sc	:princess	👸	
+sc_pre	:pri	🇸🇹	
+sc	:royalty	👸	
+sc_pre	:roy	👸	
+sc	:japaneseogre	👹	
+sc_pre	:jap	⛩️	
+sc	:monster	👹	
+sc_pre	:mon	🇲🇨	
+sc	:ogre	👹	
+sc_pre	:ogr	👹	
+sc	:evil	👺	
+sc_pre	:evi	🏚️	
+sc	:goblin	👺	
+sc_pre	:gob	👺	
+sc	:boo	👻	
+sc_pre	:boo	👻	
+sc	:ghost	👻	
+sc_pre	:gho	👻	
+sc	:scary	👻	
+sc_pre	:sca	⚖️	
+sc	:babyangel	👼	
+sc_pre	:bab	🍼	
+sc	:heaven	👼	
+sc_pre	:hea	♥️	
+sc	:wings	👼	
+sc_pre	:win	🏁	
+sc	:alien	👽	
+sc_pre	:ali	👽	
+sc	:ufo	👽	
+sc_pre	:ufo	👽	
+sc	:gamer	👾	
+sc_pre	:gam	🇬🇲	
+sc	:games	👾	
+sc_pre	:gam	🇬🇲	
+sc	:spaceinvader	👾	
+sc_pre	:spa	🧖	
+sc	:imp	👿	
+sc_pre	:imp	👿	
+sc	:purple	👿	
+sc_pre	:pur	👛	
+sc	:shade	👿	
+sc_pre	:sha	☘️	
+sc	:danger	💀	
+sc_pre	:dan	🍡	
+sc	:im	💀	
+sc	:skull	💀	
+sc_pre	:sku	💀	
+sc	:attendant	💁	
+sc_pre	:att	💁	
+sc	:bellhop	💁	
+sc_pre	:bel	🇧🇪	
+sc	:concierge	💁	
+sc_pre	:con	☑️	
+sc	:guard	💂	
+sc_pre	:gua	🇬🇵	
+sc	:protect	💂	
+sc_pre	:pro	🏗️	
+sc	:dance	💃	
+sc_pre	:dan	🍡	
+sc	:lets	💃	
+sc_pre	:let	💃	
+sc	:lipstick	💄	
+sc_pre	:lip	🫦	
+sc	:care	💅	
+sc_pre	:car	🏎️	
+sc	:nail	💅	
+sc_pre	:nai	💅	
+sc	:nailpolish	💅	
+sc_pre	:nai	💅	
+sc	:head	💆	
+sc_pre	:hea	♥️	
+sc	:relax	💆	
+sc_pre	:rel	☦️	
+sc	:barber	💇	
+sc_pre	:bar	🇦🇬	
+sc	:barberpole	💈	
+sc_pre	:bar	🇦🇬	
+sc	:hair	💈	
+sc_pre	:hai	🇭🇹	
+sc	:salon	💈	
+sc_pre	:sal	🇸🇻	
+sc	:needle	💉	
+sc_pre	:nee	💉	
+sc	:shot	💉	
+sc_pre	:sho	⚡	
+sc	:syringe	💉	
+sc_pre	:syr	🇸🇾	
+sc	:drugs	💊	
+sc_pre	:dru	🍗	
+sc	:health	💊	
+sc_pre	:hea	♥️	
+sc	:pill	💊	
+sc_pre	:pil	💊	
+sc	:kiss	💋	
+sc_pre	:kis	👄	
+sc	:loveletter	💌	
+sc_pre	:lov	❣️	
+sc	:lovemail	💌	
+sc_pre	:lov	❣️	
+sc	:valentine	💌	
+sc_pre	:val	💌	
+sc	:engaged	💍	
+sc_pre	:eng	💍	
+sc	:ring	💍	
+sc_pre	:rin	💍	
+sc	:shiny	💍	
+sc_pre	:shi	⛴️	
+sc	:diamond	💎	
+sc_pre	:dia	↘️	
+sc	:gem	💎	
+sc_pre	:gem	💎	
+sc	:jewel	💎	
+sc_pre	:jew	✡️	
+sc	:valentines	💏	
+sc_pre	:val	💌	
+sc	:bouquet	💐	
+sc_pre	:bou	💐	
+sc	:date	💐	
+sc_pre	:dat	💐	
+sc	:flowers	💐	
+sc_pre	:flo	🌷	
+sc	:like	💑	
+sc_pre	:lik	💑	
+sc	:beating	💓	
+sc_pre	:bea	⛱️	
+sc	:cardio	💓	
+sc_pre	:car	🏎️	
+sc	:heartbeat	💓	
+sc_pre	:hea	♥️	
+sc	:broken	💔	
+sc_pre	:bro	😎	
+sc	:brokenheart	💔	
+sc_pre	:bro	😎	
+sc	:lonely	💔	
+sc_pre	:lon	💔	
+sc	:dating	💕	
+sc_pre	:dat	💐	
+sc	:loving	💕	
+sc_pre	:lov	❣️	
+sc	:twohearts	💕	
+sc_pre	:two	🐫	
+sc	:sparkling	💖	
+sc_pre	:spa	🧖	
+sc	:growingheart	💗	
+sc_pre	:gro	🏪	
+sc	:muah	💗	
+sc_pre	:mua	💗	
+sc	:pulse	💗	
+sc_pre	:pul	💗	
+sc	:adorbs	💘	
+sc_pre	:ado	💘	
+sc	:cupid	💘	
+sc_pre	:cup	🍶	
+sc	:emotion	💘	
+sc_pre	:emo	💘	
+sc	:blueheart	💙	
+sc_pre	:blu	☺️	
+sc	:ily	💙	
+sc_pre	:ily	💙	
+sc	:greenheart	💚	
+sc_pre	:gre	🇬🇩	
+sc	:greenlove	💚	
+sc_pre	:gre	🇬🇩	
+sc	:romantic	💚	
+sc_pre	:rom	🇷🇴	
+sc	:cardiac	💛	
+sc_pre	:car	🏎️	
+sc	:yellowheart	💛	
+sc_pre	:yel	💛	
+sc	:yellowlove	💛	
+sc_pre	:yel	💛	
+sc	:purpleheart	💜	
+sc_pre	:pur	👛	
+sc	:purplelove	💜	
+sc_pre	:pur	👛	
+sc	:giftheart	💝	
+sc_pre	:gif	🎁	
+sc	:kisses	💝	
+sc_pre	:kis	👄	
+sc	:xoxo	💝	
+sc_pre	:xox	💝	
+sc	:affection	💞	
+sc_pre	:aff	💞	
+sc	:blue	💠	
+sc_pre	:blu	☺️	
+sc	:bulb	💡	
+sc_pre	:bul	🇧🇬	
+sc	:electric	💡	
+sc_pre	:ele	🐘	
+sc	:idea	💡	
+sc_pre	:ide	💡	
+sc	:anger	💢	
+sc_pre	:ang	🇦🇮	
+sc	:comic	💢	
+sc_pre	:com	☄️	
+sc	:mad	💢	
+sc_pre	:mad	💢	
+sc	:bomb	💣	
+sc_pre	:bom	💣	
+sc	:dangerous	💣	
+sc_pre	:dan	🍡	
+sc	:explosion	💣	
+sc_pre	:exp	💣	
+sc	:goodnight	💤	
+sc_pre	:goo	👶	
+sc	:snore	💤	
+sc_pre	:sno	☃️	
+sc	:zzz	💤	
+sc_pre	:zzz	💤	
+sc	:boom	💥	
+sc_pre	:boo	👻	
+sc	:collide	💥	
+sc_pre	:col	🇨🇴	
+sc	:explode	💥	
+sc_pre	:exp	💣	
+sc	:drip	💦	
+sc_pre	:dri	🍷	
+sc	:sweat	💦	
+sc_pre	:swe	🇸🇪	
+sc	:wet	💦	
+sc_pre	:wet	💦	
+sc	:droplet	💧	
+sc_pre	:dro	🌵	
+sc	:water	💧	
+sc_pre	:wat	⌚	
+sc	:dash	💨	
+sc_pre	:das	💨	
+sc	:go	💨	
+sc	:bs	💩	
+sc	:doo	💩	
+sc_pre	:doo	💩	
+sc	:poop	💩	
+sc_pre	:poo	🐈	
+sc	:arm	💪	
+sc_pre	:arm	💪	
+sc	:flex	💪	
+sc_pre	:fle	⚜️	
+sc	:gym	💪	
+sc_pre	:gym	💪	
+sc	:muscle	💪	
+sc_pre	:mus	☪️	
+sc	:dizzy	💫	
+sc_pre	:diz	💫	
+sc	:sms	💬	
+sc_pre	:sms	💬	
+sc	:speech	💬	
+sc_pre	:spe	⏩	
+sc	:text	💬	
+sc_pre	:tex	💬	
+sc	:dream	💭	
+sc_pre	:dre	🐴	
+sc	:think	💭	
+sc_pre	:thi	💭	
+sc	:thought	💭	
+sc_pre	:tho	💭	
+sc	:hundred	💯	
+sc_pre	:hun	🇭🇺	
+sc	:a	💯	
+sc	:yup	💯	
+sc_pre	:yup	💯	
+sc	:dollar	💰	
+sc_pre	:dol	🐬	
+sc	:moneybag	💰	
+sc_pre	:mon	🇲🇨	
+sc	:payment	💰	
+sc_pre	:pay	💸	
+sc	:creditcard	💳	
+sc_pre	:cre	⚒️	
+sc	:bill	💵	
+sc_pre	:bil	🎱	
+sc	:sterling	💷	
+sc_pre	:ste	💷	
+sc	:cash	💸	
+sc_pre	:cas	➿	
+sc	:flyingmoney	💸	
+sc_pre	:fly	✈️	
+sc	:pay	💸	
+sc_pre	:pay	💸	
+sc	:rich	💸	
+sc_pre	:ric	🇨🇷	
+sc	:seat	💺	
+sc_pre	:sea	⛵	
+sc	:sit	💺	
+sc_pre	:sit	💺	
+sc	:laptop	💻	
+sc_pre	:lap	💻	
+sc	:pc	💻	
+sc	:screen	💻	
+sc_pre	:scr	➰	
+sc	:briefcase	💼	
+sc_pre	:bri	☀️	
+sc	:business	💼	
+sc_pre	:bus	🚌	
+sc	:officebag	💼	
+sc_pre	:off	🏢	
+sc	:data	💽	
+sc_pre	:dat	💐	
+sc	:record	💽	
+sc_pre	:rec	♻️	
+sc	:technology	💽	
+sc_pre	:tec	💽	
+sc	:floppy	💾	
+sc_pre	:flo	🌷	
+sc	:save	💾	
+sc_pre	:sav	💾	
+sc	:bluray	💿	
+sc_pre	:blu	☺️	
+sc	:cd	💿	
+sc	:disk	💿	
+sc_pre	:dis	⚗️	
+sc	:dvd	📀	
+sc_pre	:dvd	📀	
+sc	:optical	📀	
+sc_pre	:opt	📀	
+sc	:directory	📁	
+sc_pre	:dir	↔️	
+sc	:file	📁	
+sc_pre	:fil	🎞️	
+sc	:folder	📁	
+sc_pre	:fol	📁	
+sc	:documents	📂	
+sc_pre	:doc	🏥	
+sc	:load	📂	
+sc_pre	:loa	🍞	
+sc	:calendar	📅	
+sc_pre	:cal	🇳🇨	
+sc	:schedule	📅	
+sc_pre	:sch	🎒	
+sc	:planning	📆	
+sc_pre	:pla	⏩	
+sc	:cardindex	📇	
+sc_pre	:car	🏎️	
+sc	:chartup	📈	
+sc_pre	:cha	⛓️	
+sc	:growth	📈	
+sc_pre	:gro	🏪	
+sc	:trend	📈	
+sc_pre	:tre	🌲	
+sc	:chart	📉	
+sc_pre	:cha	⛓️	
+sc	:chartdown	📉	
+sc_pre	:cha	⛓️	
+sc	:barchart	📊	
+sc_pre	:bar	🇦🇬	
+sc	:clipboard	📋	
+sc_pre	:cli	🇨🇵	
+sc	:do	📋	
+sc	:list	📋	
+sc_pre	:lis	📋	
+sc	:collage	📌	
+sc_pre	:col	🇨🇴	
+sc	:pin	📌	
+sc_pre	:pin	📌	
+sc	:pushpin	📌	
+sc_pre	:pus	📌	
+sc	:location	📍	
+sc_pre	:loc	📍	
+sc	:map	📍	
+sc_pre	:map	📍	
+sc	:clip	📎	
+sc_pre	:cli	🇨🇵	
+sc	:fastener	📎	
+sc_pre	:fas	🇧🇫	
+sc	:paperclip	📎	
+sc_pre	:pap	🇵🇬	
+sc	:angle	📏	
+sc_pre	:ang	🇦🇮	
+sc	:edge	📏	
+sc_pre	:edg	📏	
+sc	:ruler	📏	
+sc_pre	:rul	📏	
+sc	:architect	📐	
+sc_pre	:arc	🏹	
+sc	:favorite	📑	
+sc_pre	:fav	📑	
+sc	:order	📑	
+sc_pre	:ord	📑	
+sc	:ledger	📒	
+sc_pre	:led	📒	
+sc	:diary	📓	
+sc_pre	:dia	↘️	
+sc	:journal	📓	
+sc_pre	:jou	📓	
+sc	:notebook	📓	
+sc_pre	:not	🙉	
+sc	:classroom	📔	
+sc_pre	:cla	🎅	
+sc	:closedbook	📕	
+sc_pre	:clo	⌚	
+sc	:library	📕	
+sc_pre	:lib	♎	
+sc	:read	📕	
+sc_pre	:rea	📕	
+sc	:book	📖	
+sc_pre	:boo	👻	
+sc	:novels	📖	
+sc_pre	:nov	📖	
+sc	:open	📖	
+sc_pre	:ope	☂️	
+sc	:greenbook	📗	
+sc_pre	:gre	🇬🇩	
+sc	:bluebook	📘	
+sc_pre	:blu	☺️	
+sc	:orangebook	📙	
+sc_pre	:ora	🍊	
+sc	:books	📚	
+sc_pre	:boo	👻	
+sc	:fantasy	📚	
+sc_pre	:fan	👗	
+sc	:study	📚	
+sc_pre	:stu	🎫	
+sc	:fire	📛	
+sc_pre	:fir	🎆	
+sc	:forbid	📛	
+sc_pre	:for	⏭️	
+sc	:namebadge	📛	
+sc_pre	:nam	🇳🇦	
+sc	:document	📜	
+sc_pre	:doc	🏥	
+sc	:parchment	📜	
+sc_pre	:par	🇵🇾	
+sc	:scroll	📜	
+sc_pre	:scr	➰	
+sc	:media	📝	
+sc_pre	:med	⚕️	
+sc	:memo	📝	
+sc_pre	:mem	📝	
+sc	:note	📝	
+sc_pre	:not	🙉	
+sc	:receiver	📞	
+sc_pre	:rec	♻️	
+sc	:voip	📞	
+sc_pre	:voi	📞	
+sc	:oldschool	📟	
+sc_pre	:old	👴	
+sc	:pager	📟	
+sc_pre	:pag	🎽	
+sc	:facsimile	📠	
+sc_pre	:fac	☺️	
+sc	:faxmachine	📠	
+sc_pre	:fax	📠	
+sc	:antenna	📡	
+sc_pre	:ant	🐜	
+sc	:satellite	📡	
+sc_pre	:sat	📡	
+sc	:signal	📡	
+sc_pre	:sig	☣️	
+sc	:address	📢	
+sc_pre	:add	📢	
+sc	:sound	📢	
+sc_pre	:sou	🇬🇸	
+sc	:volume	📢	
+sc_pre	:vol	🌋	
+sc	:cheering	📣	
+sc_pre	:che	♟️	
+sc	:mega	📣	
+sc_pre	:meg	📣	
+sc	:megaphone	📣	
+sc_pre	:meg	📣	
+sc	:outbox	📤	
+sc_pre	:out	😵	
+sc	:sent	📤	
+sc_pre	:sen	🇸🇳	
+sc	:inbox	📥	
+sc_pre	:inb	📥	
+sc	:tray	📥	
+sc_pre	:tra	📥	
+sc	:zero	📥	
+sc_pre	:zer	📥	
+sc	:delivery	📦	
+sc_pre	:del	📦	
+sc	:package	📦	
+sc_pre	:pac	📦	
+sc	:parcel	📦	
+sc_pre	:par	🇵🇾	
+sc	:letter	📧	
+sc_pre	:let	💃	
+sc	:above	📩	
+sc_pre	:abo	📩	
+sc	:communication	📫	
+sc_pre	:com	☄️	
+sc	:mailbox	📫	
+sc_pre	:mai	🍹	
+sc	:postbox	📫	
+sc_pre	:pos	🏤	
+sc	:postalhorn	📯	
+sc_pre	:pos	🏤	
+sc	:news	📰	
+sc_pre	:new	🇳🇨	
+sc	:newspaper	📰	
+sc_pre	:new	🇳🇨	
+sc	:press	📰	
+sc_pre	:pre	🎁	
+sc	:cell	📱	
+sc_pre	:cel	🎄	
+sc	:mobile	📱	
+sc_pre	:mob	📱	
+sc	:call	📲	
+sc_pre	:cal	🇳🇨	
+sc	:incoming	📲	
+sc_pre	:inc	📲	
+sc	:iphone	📲	
+sc_pre	:iph	📲	
+sc	:mute	📴	
+sc_pre	:mut	📴	
+sc	:quiet	📴	
+sc_pre	:qui	📴	
+sc	:silence	📴	
+sc_pre	:sil	📴	
+sc	:reception	📶	
+sc_pre	:rec	♻️	
+sc	:camera	📷	
+sc_pre	:cam	🇨🇲	
+sc	:snap	📷	
+sc_pre	:sna	🍘	
+sc	:tbt	📷	
+sc_pre	:tbt	📷	
+sc	:cameraflash	📸	
+sc_pre	:cam	🇨🇲	
+sc	:flash	📸	
+sc_pre	:fla	📸	
+sc	:camcorder	📹	
+sc_pre	:cam	🇨🇲	
+sc	:videocam	📹	
+sc_pre	:vid	🎥	
+sc	:television	📺	
+sc_pre	:tel	☎️	
+sc	:tv	📺	
+sc	:podcast	📻	
+sc_pre	:pod	📻	
+sc	:radio	📻	
+sc_pre	:rad	📻	
+sc	:dhikr	📿	
+sc_pre	:dhi	📿	
+sc	:religious	📿	
+sc_pre	:rel	☦️	
+sc	:shuffle	🔀	
+sc_pre	:shu	🔀	
+sc	:loop	🔁	
+sc_pre	:loo	👀	
+sc	:cycle	🔃	
+sc_pre	:cyc	🌀	
+sc	:sync	🔃	
+sc_pre	:syn	🔃	
+sc	:deja	🔄	
+sc_pre	:dej	🔄	
+sc	:refresh	🔄	
+sc_pre	:ref	🔄	
+sc	:vu	🔄	
+sc	:afternoon	🔅	
+sc_pre	:aft	🔅	
+sc	:dimbutton	🔅	
+sc_pre	:dim	🔅	
+sc	:brightness	🔆	
+sc_pre	:bri	☀️	
+sc	:silent	🔇	
+sc_pre	:sil	📴	
+sc	:speaker	🔇	
+sc_pre	:spe	⏩	
+sc	:broadcast	🔉	
+sc_pre	:bro	😎	
+sc	:loud	🔊	
+sc_pre	:lou	🔊	
+sc	:loudspeaker	🔊	
+sc_pre	:lou	🔊	
+sc	:battery	🔋	
+sc_pre	:bat	🦇	
+sc	:power	🔋	
+sc_pre	:pow	🔋	
+sc	:electricity	🔌	
+sc_pre	:ele	🐘	
+sc	:electricplug	🔌	
+sc_pre	:ele	🐘	
+sc	:plug	🔌	
+sc_pre	:plu	➕	
+sc	:lab	🔍	
+sc_pre	:lab	🔍	
+sc	:mag	🔍	
+sc_pre	:mag	🔍	
+sc	:magnify	🔍	
+sc_pre	:mag	🔍	
+sc	:find	🔎	
+sc_pre	:fin	☝️	
+sc	:search	🔎	
+sc_pre	:sea	⛵	
+sc	:secret	🔏	
+sc_pre	:sec	🔏	
+sc	:security	🔏	
+sc_pre	:sec	🔏	
+sc	:closed	🔐	
+sc_pre	:clo	⌚	
+sc	:privacy	🔐	
+sc_pre	:pri	🇸🇹	
+sc	:key	🔑	
+sc_pre	:key	🔑	
+sc	:lock	🔑	
+sc_pre	:loc	📍	
+sc	:major	🔑	
+sc_pre	:maj	🔑	
+sc	:password	🔑	
+sc_pre	:pas	🍝	
+sc	:private	🔒	
+sc_pre	:pri	🇸🇹	
+sc	:cracked	🔓	
+sc_pre	:cra	🔓	
+sc	:unlock	🔓	
+sc_pre	:unl	🔓	
+sc	:bell	🔔	
+sc_pre	:bel	🇧🇪	
+sc	:bookmark	🔖	
+sc_pre	:boo	👻	
+sc	:tag	🔖	
+sc_pre	:tag	🔖	
+sc	:link	🔗	
+sc_pre	:lin	〰️	
+sc	:endarrow	🔚	
+sc_pre	:end	🔚	
+sc	:onarrow	🔛	
+sc_pre	:ona	🔛	
+sc	:soonarrow	🔜	
+sc_pre	:soo	🔜	
+sc	:toparrow	🔝	
+sc_pre	:top	⏫	
+sc	:pub	🔞	
+sc_pre	:pub	🔞	
+sc	:keycap10	🔟	
+sc_pre	:key	🔑	
+sc	:numbers	🔟	
+sc_pre	:num	🔟	
+sc	:alphabet	🔠	
+sc_pre	:alp	🔠	
+sc	:letters	🔠	
+sc_pre	:let	💃	
+sc	:abc	🔤	
+sc_pre	:abc	🔤	
+sc	:latin	🔤	
+sc_pre	:lat	🇱🇻	
+sc	:flame	🔥	
+sc_pre	:fla	📸	
+sc	:lit	🔥	
+sc_pre	:lit	🔥	
+sc	:flashlight	🔦	
+sc_pre	:fla	📸	
+sc	:torch	🔦	
+sc_pre	:tor	🌪️	
+sc	:spanner	🔧	
+sc_pre	:spa	🧖	
+sc	:wrench	🔧	
+sc_pre	:wre	🔧	
+sc	:hammer	🔨	
+sc_pre	:ham	🍔	
+sc	:repairs	🔨	
+sc_pre	:rep	🇨🇩	
+sc	:handy	🔩	
+sc_pre	:han	♿	
+sc	:nutandbolt	🔩	
+sc_pre	:nut	🔩	
+sc	:chef	🔪	
+sc_pre	:che	♟️	
+sc	:cut	🔪	
+sc_pre	:cut	🔪	
+sc	:knife	🔪	
+sc_pre	:kni	🐉	
+sc	:gun	🔫	
+sc_pre	:gun	🔫	
+sc	:pistol	🔫	
+sc_pre	:pis	♓	
+sc	:shoot	🔫	
+sc_pre	:sho	⚡	
+sc	:experiment	🔬	
+sc_pre	:exp	💣	
+sc	:microscope	🔬	
+sc_pre	:mic	🎤	
+sc	:science	🔬	
+sc_pre	:sci	✂️	
+sc	:contact	🔭	
+sc_pre	:con	☑️	
+sc	:telescope	🔭	
+sc_pre	:tel	☎️	
+sc	:crystalball	🔮	
+sc_pre	:cry	🥺	
+sc	:future	🔮	
+sc_pre	:fut	⚽	
+sc	:magic	🔮	
+sc_pre	:mag	🔍	
+sc	:hexagram	🔯	
+sc_pre	:hex	🔯	
+sc	:jewish	🔯	
+sc_pre	:jew	✡️	
+sc	:badge	🔰	
+sc_pre	:bad	🏸	
+sc	:chevron	🔰	
+sc_pre	:che	♟️	
+sc	:shield	🔰	
+sc_pre	:shi	⛴️	
+sc	:emblem	🔱	
+sc_pre	:emb	🔱	
+sc	:poseidon	🔱	
+sc_pre	:pos	🏤	
+sc	:trident	🔱	
+sc_pre	:tri	🇹🇦	
+sc	:frame	🔲	
+sc_pre	:fra	🇫🇷	
+sc	:redball	🔴	
+sc_pre	:red	🎴	
+sc	:redcircle	🔴	
+sc_pre	:red	🎴	
+sc	:reddot	🔴	
+sc_pre	:red	🎴	
+sc	:blueball	🔵	
+sc_pre	:blu	☺️	
+sc	:bluecircle	🔵	
+sc_pre	:blu	☺️	
+sc	:bluedot	🔵	
+sc_pre	:blu	☺️	
+sc	:triangle	🔼	
+sc_pre	:tri	🇹🇦	
+sc	:hindu	🕉️	
+sc_pre	:hin	🕉️	
+sc	:om	🕉️	
+sc	:dove	🕊️	
+sc_pre	:dov	🕊️	
+sc	:pigeon	🕊️	
+sc_pre	:pig	🐖	
+sc	:kaaba	🕋	
+sc_pre	:kaa	🕋	
+sc	:mecca	🕋	
+sc_pre	:mec	🕋	
+sc	:mosque	🕋	
+sc_pre	:mos	🕋	
+sc	:masjid	🕌	
+sc_pre	:mas	🎭	
+sc	:judaism	🕍	
+sc_pre	:jud	🕍	
+sc	:synagogue	🕍	
+sc_pre	:syn	🔃	
+sc	:worship	🕍	
+sc_pre	:wor	🌍	
+sc	:candles	🕎	
+sc_pre	:can	🗑️	
+sc	:hanukkah	🕎	
+sc_pre	:han	♿	
+sc	:menorah	🕎	
+sc_pre	:men	🍸	
+sc	:oneoclock	🕐	
+sc_pre	:one	👁️	
+sc	:twooclock	🕑	
+sc_pre	:two	🐫	
+sc	:fouroclock	🕓	
+sc_pre	:fou	⛲	
+sc	:fiveoclock	🕔	
+sc_pre	:fiv	✋	
+sc	:sixoclock	🕕	
+sc_pre	:six	🕕	
+sc	:nineoclock	🕘	
+sc_pre	:nin	🕘	
+sc	:tenoclock	🕙	
+sc_pre	:ten	⛺	
+sc	:early	🕚	
+sc_pre	:ear	👂	
+sc	:midnight	🕛	
+sc_pre	:mid	🕛	
+sc	:noon	🕛	
+sc_pre	:noo	🍝	
+sc	:candle	🕯️	
+sc_pre	:can	🗑️	
+sc	:wax	🕯️	
+sc_pre	:wax	🕯️	
+sc	:levitate	🕴️	
+sc_pre	:lev	🕴️	
+sc	:detective	🕵️	
+sc_pre	:det	🕵️	
+sc	:sleuth	🕵️	
+sc_pre	:sle	🕵️	
+sc	:spy	🕵️	
+sc_pre	:spy	🕵️	
+sc	:cool	🕶️	
+sc_pre	:coo	🇨🇰	
+sc	:sunglasses	🕶️	
+sc_pre	:sun	☀️	
+sc	:spider	🕷️	
+sc_pre	:spi	🌶️	
+sc	:spiderweb	🕸️	
+sc_pre	:spi	🌶️	
+sc	:web	🕸️	
+sc_pre	:web	🕸️	
+sc	:controller	🕹️	
+sc_pre	:con	☑️	
+sc	:joystick	🕹️	
+sc_pre	:joy	😂	
+sc	:videogame	🕹️	
+sc_pre	:vid	🎥	
+sc	:disco	🕺	
+sc_pre	:dis	⚗️	
+sc	:flair	🕺	
+sc_pre	:fla	📸	
+sc	:salsa	🕺	
+sc_pre	:sal	🇸🇻	
+sc	:creativity	🖌️	
+sc_pre	:cre	⚒️	
+sc	:drawing	🖌️	
+sc_pre	:dra	〰️	
+sc	:paintbrush	🖌️	
+sc_pre	:pai	🎨	
+sc	:color	🖍️	
+sc_pre	:col	🇨🇴	
+sc	:colorpen	🖍️	
+sc_pre	:col	🇨🇴	
+sc	:crayon	🖍️	
+sc_pre	:cra	🔓	
+sc	:hand	🖐️	
+sc_pre	:han	♿	
+sc	:finger	🖕	
+sc_pre	:fin	☝️	
+sc	:flippoff	🖕	
+sc_pre	:fli	🐬	
+sc	:fu	🖕	
+sc	:middlefinger	🖕	
+sc_pre	:mid	🕛	
+sc	:prosper	🖖	
+sc_pre	:pro	🏗️	
+sc	:spock	🖖	
+sc_pre	:spo	⚾	
+sc	:vulcan	🖖	
+sc_pre	:vul	🖖	
+sc	:blackheart	🖤	
+sc_pre	:bla	⚫	
+sc	:wicked	🖤	
+sc_pre	:wic	🖤	
+sc	:computer	🖥️	
+sc_pre	:com	☄️	
+sc	:desktop	🖥️	
+sc_pre	:des	🍡	
+sc	:monitor	🖥️	
+sc_pre	:mon	🇲🇨	
+sc	:copier	🖨️	
+sc_pre	:cop	👮	
+sc	:printer	🖨️	
+sc_pre	:pri	🇸🇹	
+sc	:printmachine	🖨️	
+sc_pre	:pri	🇸🇹	
+sc	:click	🖱️	
+sc_pre	:cli	🇨🇵	
+sc	:three	🖱️	
+sc_pre	:thr	🖱️	
+sc	:trackball	🖲️	
+sc_pre	:tra	📥	
+sc	:trackpad	🖲️	
+sc_pre	:tra	📥	
+sc	:museum	🖼️	
+sc_pre	:mus	☪️	
+sc	:picture	🖼️	
+sc_pre	:pic	⛏️	
+sc	:organizing	🗂️	
+sc_pre	:org	🗂️	
+sc	:database	🗃️	
+sc_pre	:dat	💐	
+sc	:filing	🗄️	
+sc_pre	:fil	🎞️	
+sc	:can	🗑️	
+sc_pre	:can	🗑️	
+sc	:trash	🗑️	
+sc_pre	:tra	📥	
+sc	:wastebasket	🗑️	
+sc_pre	:was	🗑️	
+sc	:clamp	🗜️	
+sc_pre	:cla	🎅	
+sc	:compress	🗜️	
+sc_pre	:com	☄️	
+sc	:tool	🗜️	
+sc_pre	:too	⚒️	
+sc	:door	🗝️	
+sc_pre	:doo	💩	
+sc	:oldkey	🗝️	
+sc_pre	:old	👴	
+sc	:headline	🗞️	
+sc_pre	:hea	♥️	
+sc	:dagger	🗡️	
+sc_pre	:dag	🗡️	
+sc	:message	🗨️	
+sc_pre	:mes	🗨️	
+sc	:talk	🗨️	
+sc_pre	:tal	🗨️	
+sc	:caption	🗯️	
+sc_pre	:cap	🧢	
+sc	:thinking	🗯️	
+sc_pre	:thi	💭	
+sc	:election	🗳️	
+sc_pre	:ele	🐘	
+sc	:vote	🗳️	
+sc_pre	:vot	🗳️	
+sc	:voting	🗳️	
+sc_pre	:vot	🗳️	
+sc	:worldmap	🗺️	
+sc_pre	:wor	🌍	
+sc	:mountfuji	🗻	
+sc_pre	:mou	⛰️	
+sc	:tokyo	🗼	
+sc_pre	:tok	🇹🇰	
+sc	:tower	🗼	
+sc_pre	:tow	🗼	
+sc	:ny	🗽	
+sc	:statue	🗽	
+sc_pre	:sta	〽️	
+sc	:york	🗽	
+sc_pre	:yor	🗽	
+sc	:mapofjapan	🗾	
+sc_pre	:map	📍	
+sc	:carving	🗿	
+sc_pre	:car	🏎️	
+sc	:moai	🗿	
+sc_pre	:moa	🗿	
+sc	:rock	🗿	
+sc_pre	:roc	🗿	
+sc	:pinched	🤌	
+sc_pre	:pin	📌	
+sc	:ugh	🤌	
+sc_pre	:ugh	🤌	
+sc	:whiteheart	🤍	
+sc_pre	:whi	⚪	
+sc	:whitelove	🤍	
+sc_pre	:whi	⚪	
+sc	:brownheart	🤎	
+sc_pre	:bro	😎	
+sc	:bit	🤏	
+sc_pre	:bit	🤏	
+sc	:pinch	🤏	
+sc_pre	:pin	📌	
+sc	:sort	🤏	
+sc_pre	:sor	🤏	
+sc	:keep	🤐	
+sc_pre	:kee	🇨🇨	
+sc	:zip	🤐	
+sc_pre	:zip	🤐	
+sc	:zipper	🤐	
+sc_pre	:zip	🤐	
+sc	:moneymouth	🤑	
+sc_pre	:mon	🇲🇨	
+sc	:paid	🤑	
+sc_pre	:pai	🎨	
+sc	:fever	🤒	
+sc_pre	:fev	🤒	
+sc	:sick	🤒	
+sc_pre	:sic	🤒	
+sc	:brainy	🤓	
+sc_pre	:bra	🇧🇷	
+sc	:geek	🤓	
+sc_pre	:gee	🤓	
+sc	:nerd	🤓	
+sc_pre	:ner	🤓	
+sc	:chin	🤔	
+sc_pre	:chi	🇨🇱	
+sc	:ponder	🤔	
+sc_pre	:pon	🏓	
+sc	:bandage	🤕	
+sc_pre	:ban	‼️	
+sc	:clumsy	🤕	
+sc_pre	:clu	♣️	
+sc	:injured	🤕	
+sc_pre	:inj	🤕	
+sc	:bot	🤖	
+sc_pre	:bot	🤖	
+sc	:droid	🤖	
+sc_pre	:dro	🌵	
+sc	:robot	🤖	
+sc_pre	:rob	🤖	
+sc	:hug	🤗	
+sc_pre	:hug	🤗	
+sc	:metal	🤘	
+sc_pre	:met	☄️	
+sc	:signofthehorns	🤘	
+sc_pre	:sig	☣️	
+sc	:callme	🤙	
+sc_pre	:cal	🇳🇨	
+sc	:me	🤙	
+sc	:fistbump	🤛	
+sc_pre	:fis	✊	
+sc	:deal	🤝	
+sc_pre	:dea	☠️	
+sc	:handshake	🤝	
+sc_pre	:han	♿	
+sc	:shakehand	🤝	
+sc_pre	:sha	☘️	
+sc	:crossedfingers	🤞	
+sc_pre	:cro	⚔️	
+sc	:luck	🤞	
+sc_pre	:luc	🇱🇨	
+sc	:loveyou	🤟	
+sc_pre	:lov	❣️	
+sc	:cowboy	🤠	
+sc_pre	:cow	🐂	
+sc	:cowgirl	🤠	
+sc_pre	:cow	🐂	
+sc	:clown	🤡	
+sc_pre	:clo	⌚	
+sc	:barf	🤢	
+sc_pre	:bar	🇦🇬	
+sc	:gross	🤢	
+sc_pre	:gro	🏪	
+sc	:floor	🤣	
+sc_pre	:flo	🌷	
+sc	:laugh	🤣	
+sc_pre	:lau	🤣	
+sc	:lmao	🤣	
+sc_pre	:lma	🤣	
+sc	:rofl	🤣	
+sc_pre	:rof	🤣	
+sc	:drool	🤤	
+sc_pre	:dro	🌵	
+sc	:liar	🤥	
+sc_pre	:lia	🤥	
+sc	:lie	🤥	
+sc_pre	:lie	🤥	
+sc	:lying	🤥	
+sc_pre	:lyi	🤥	
+sc	:disbelief	🤦	
+sc_pre	:dis	⚗️	
+sc	:facepalm	🤦	
+sc_pre	:fac	☺️	
+sc	:achoo	🤧	
+sc_pre	:ach	🤧	
+sc	:flu	🤧	
+sc_pre	:flu	🤧	
+sc	:sneeze	🤧	
+sc_pre	:sne	👟	
+sc	:hmm	🤨	
+sc_pre	:hmm	🤨	
+sc	:mild	🤨	
+sc_pre	:mil	🌌	
+sc	:raisedeyebrow	🤨	
+sc_pre	:rai	☔	
+sc	:starryeyed	🤩	
+sc_pre	:sta	〽️	
+sc	:starstruck	🤩	
+sc_pre	:sta	〽️	
+sc	:struck	🤩	
+sc_pre	:str	🍓	
+sc	:crazy	🤪	
+sc_pre	:cra	🔓	
+sc	:goofy	🤪	
+sc_pre	:goo	👶	
+sc	:large	🤪	
+sc_pre	:lar	🤪	
+sc	:zany	🤪	
+sc_pre	:zan	🤪	
+sc	:shush	🤫	
+sc_pre	:shu	🔀	
+sc	:angry	🤬	
+sc_pre	:ang	🇦🇮	
+sc	:cursing	🤬	
+sc_pre	:cur	⚡	
+sc	:foul	🤬	
+sc_pre	:fou	⛲	
+sc	:rage	🤬	
+sc_pre	:rag	🤬	
+sc	:giggle	🤭	
+sc_pre	:gig	🤭	
+sc	:over	🤭	
+sc_pre	:ove	🤭	
+sc	:ew	🤮	
+sc	:puke	🤮	
+sc_pre	:puk	🤮	
+sc	:vomit	🤮	
+sc_pre	:vom	🤮	
+sc	:explodinghead	🤯	
+sc_pre	:exp	💣	
+sc	:mind	🤯	
+sc_pre	:min	➖	
+sc	:pregnant	🤰	
+sc_pre	:pre	🎁	
+sc	:nursing	🤱	
+sc_pre	:nur	🤱	
+sc	:pray	🤲	
+sc_pre	:pra	🤲	
+sc	:selfie	🤳	
+sc_pre	:sel	🤳	
+sc	:prince	🤴	
+sc_pre	:pri	🇸🇹	
+sc	:royal	🤴	
+sc_pre	:roy	👸	
+sc	:mrsclaus	🤶	
+sc_pre	:mrs	🤶	
+sc	:doubt	🤷	
+sc_pre	:dou	‼️	
+sc	:ignorance	🤷	
+sc_pre	:ign	🤷	
+sc	:regardless	🤷	
+sc_pre	:reg	®️	
+sc	:cartwheel	🤸	
+sc_pre	:car	🏎️	
+sc	:gymnastic	🤸	
+sc_pre	:gym	💪	
+sc	:juggle	🤹	
+sc_pre	:jug	🤹	
+sc	:juggler	🤹	
+sc_pre	:jug	🤹	
+sc	:fencing	🤺	
+sc_pre	:fen	🤺	
+sc	:combat	🤼	
+sc_pre	:com	☄️	
+sc	:duel	🤼	
+sc_pre	:due	🤼	
+sc	:wrestling	🤼	
+sc_pre	:wre	🔧	
+sc	:diving	🤿	
+sc_pre	:div	➗	
+sc	:scuba	🤿	
+sc_pre	:scu	🤿	
+sc	:snorkeling	🤿	
+sc_pre	:sno	☃️	
+sc	:wilted	🥀	
+sc_pre	:wil	🐺	
+sc	:drum	🥁	
+sc_pre	:dru	🍗	
+sc	:cheers	🥂	
+sc_pre	:che	♟️	
+sc	:clink	🥂	
+sc_pre	:cli	🇨🇵	
+sc	:glass	🥂	
+sc_pre	:gla	👓	
+sc	:toast	🥂	
+sc_pre	:toa	🍄	
+sc	:liquor	🥃	
+sc_pre	:liq	🥃	
+sc	:scotch	🥃	
+sc_pre	:sco	♏	
+sc	:whisky	🥃	
+sc_pre	:whi	⚪	
+sc	:spoon	🥄	
+sc_pre	:spo	⚾	
+sc	:tableware	🥄	
+sc_pre	:tab	🥄	
+sc	:goal	🥅	
+sc_pre	:goa	🐐	
+sc	:net	🥅	
+sc_pre	:net	🥅	
+sc	:first	🥇	
+sc_pre	:fir	🎆	
+sc	:gold	🥇	
+sc_pre	:gol	⛳	
+sc	:second	🥈	
+sc_pre	:sec	🔏	
+sc	:silver	🥈	
+sc_pre	:sil	📴	
+sc	:third	🥉	
+sc_pre	:thi	💭	
+sc	:bronze	🥉	
+sc_pre	:bro	😎	
+sc	:boxing	🥊	
+sc_pre	:box	🍱	
+sc	:glove	🥊	
+sc_pre	:glo	🌎	
+sc	:arts	🥋	
+sc_pre	:art	🎨	
+sc	:judo	🥋	
+sc_pre	:jud	🕍	
+sc	:martial	🥋	
+sc_pre	:mar	🇲🇭	
+sc	:lacrosse	🥍	
+sc_pre	:lac	🥍	
+sc	:softball	🥎	
+sc_pre	:sof	🥎	
+sc	:flyingdisc	🥏	
+sc_pre	:fly	✈️	
+sc	:frisbee	🥏	
+sc_pre	:fri	🍟	
+sc	:crescent	🥐	
+sc_pre	:cre	⚒️	
+sc	:croissant	🥐	
+sc_pre	:cro	⚔️	
+sc	:roll	🥐	
+sc_pre	:rol	🥐	
+sc	:avocado	🥑	
+sc_pre	:avo	🥑	
+sc	:cucumber	🥒	
+sc_pre	:cuc	🥒	
+sc	:pickle	🥒	
+sc_pre	:pic	⛏️	
+sc	:bacon	🥓	
+sc_pre	:bac	↩️	
+sc	:potato	🥔	
+sc_pre	:pot	🍯	
+sc	:veggie	🥔	
+sc_pre	:veg	🎰	
+sc	:carrot	🥕	
+sc_pre	:car	🏎️	
+sc	:vegetable	🥕	
+sc_pre	:veg	🎰	
+sc	:baguette	🥖	
+sc_pre	:bag	🎒	
+sc	:greensalad	🥗	
+sc_pre	:gre	🇬🇩	
+sc	:salad	🥗	
+sc_pre	:sal	🇸🇻	
+sc	:casserole	🥘	
+sc_pre	:cas	➿	
+sc	:cooking	🥘	
+sc_pre	:coo	🇨🇰	
+sc	:flatbread	🥙	
+sc_pre	:fla	📸	
+sc	:stuffed	🥙	
+sc_pre	:stu	🎫	
+sc	:glassofmilk	🥛	
+sc_pre	:gla	👓	
+sc	:milk	🥛	
+sc_pre	:mil	🌌	
+sc	:kadalai	🥜	
+sc_pre	:kad	🥜	
+sc	:peanut	🥜	
+sc_pre	:pea	☮️	
+sc	:peanuts	🥜	
+sc_pre	:pea	☮️	
+sc	:kiwi	🥝	
+sc_pre	:kiw	🥝	
+sc	:crpe	🥞	
+sc_pre	:crp	🥞	
+sc	:hotcake	🥞	
+sc_pre	:hot	🐪	
+sc	:pancakes	🥞	
+sc_pre	:pan	🇵🇦	
+sc	:dumpling	🥟	
+sc_pre	:dum	🥟	
+sc	:gyza	🥟	
+sc_pre	:gyz	🥟	
+sc	:jiaozi	🥟	
+sc_pre	:jia	🥟	
+sc	:prophecy	🥠	
+sc_pre	:pro	🏗️	
+sc	:leftovers	🥡	
+sc_pre	:lef	◀️	
+sc	:takeoutbox	🥡	
+sc_pre	:tak	🥡	
+sc	:chopsticks	🥢	
+sc_pre	:cho	🍫	
+sc	:hashi	🥢	
+sc_pre	:has	🥢	
+sc	:kuaizi	🥢	
+sc_pre	:kua	🥢	
+sc	:cereal	🥣	
+sc_pre	:cer	🥣	
+sc	:cupwithstraw	🥤	
+sc_pre	:cup	🍶	
+sc	:malt	🥤	
+sc_pre	:mal	♂️	
+sc	:soda	🥤	
+sc_pre	:sod	🥤	
+sc	:coconut	🥥	
+sc_pre	:coc	🇨🇨	
+sc	:colada	🥥	
+sc_pre	:col	🇨🇴	
+sc	:pia	🥥	
+sc_pre	:pia	🥥	
+sc	:broccoli	🥦	
+sc_pre	:bro	😎	
+sc	:cabbage	🥦	
+sc_pre	:cab	🚕	
+sc	:wild	🥦	
+sc_pre	:wil	🐺	
+sc	:pastry	🥧	
+sc_pre	:pas	🍝	
+sc	:pie	🥧	
+sc_pre	:pie	🥧	
+sc	:slice	🥧	
+sc_pre	:sli	🥧	
+sc	:convoluted	🥨	
+sc_pre	:con	☑️	
+sc	:pretzel	🥨	
+sc_pre	:pre	🎁	
+sc	:twisted	🥨	
+sc_pre	:twi	♊	
+sc	:lambchop	🥩	
+sc_pre	:lam	🥩	
+sc	:porkchop	🥩	
+sc_pre	:por	🇵🇹	
+sc	:steak	🥩	
+sc_pre	:ste	💷	
+sc	:breadfood	🥪	
+sc_pre	:bre	🍞	
+sc	:cannedfood	🥫	
+sc_pre	:can	🗑️	
+sc	:leafygreen	🥬	
+sc_pre	:lea	🍃	
+sc	:manga	🥭	
+sc_pre	:man	♂️	
+sc	:mango	🥭	
+sc_pre	:man	♂️	
+sc	:mooncake	🥮	
+sc_pre	:moo	🐮	
+sc	:bagel	🥯	
+sc_pre	:bag	🎒	
+sc	:bakery	🥯	
+sc_pre	:bak	🥯	
+sc	:schmear	🥯	
+sc_pre	:sch	🎒	
+sc	:adore	🥰	
+sc_pre	:ado	💘	
+sc	:crush	🥰	
+sc_pre	:cru	🥰	
+sc	:bored	🥱	
+sc_pre	:bor	🥱	
+sc	:whatever	🥱	
+sc_pre	:wha	🐋	
+sc	:yawn	🥱	
+sc_pre	:yaw	🥱	
+sc	:pain	🥲	
+sc_pre	:pai	🎨	
+sc	:smiley	🥲	
+sc_pre	:smi	🥲	
+sc	:tearsmile	🥲	
+sc_pre	:tea	🍵	
+sc	:excited	🥳	
+sc_pre	:exc	❗	
+sc	:horn	🥳	
+sc_pre	:hor	↔️	
+sc	:party	🥳	
+sc_pre	:par	🇵🇾	
+sc	:drunk	🥴	
+sc_pre	:dru	🍗	
+sc	:wavy	🥴	
+sc_pre	:wav	〰️	
+sc	:woozy	🥴	
+sc_pre	:woo	🌲	
+sc	:dying	🥵	
+sc_pre	:dyi	🥵	
+sc	:heat	🥵	
+sc_pre	:hea	♥️	
+sc	:icicles	🥶	
+sc_pre	:ici	🥶	
+sc	:subzero	🥶	
+sc_pre	:sub	🥶	
+sc	:ninja	🥷	
+sc_pre	:nin	🕘	
+sc	:sly	🥷	
+sc_pre	:sly	🥷	
+sc	:war	🥷	
+sc_pre	:war	🥷	
+sc	:disguise	🥸	
+sc_pre	:dis	⚗️	
+sc	:tache	🥸	
+sc_pre	:tac	🌮	
+sc	:tash	🥸	
+sc_pre	:tas	🥸	
+sc	:aww	🥹	
+sc_pre	:aww	🥹	
+sc	:holdback	🥹	
+sc_pre	:hol	⛳	
+sc	:tears	🥹	
+sc_pre	:tea	🍵	
+sc	:cry	🥺	
+sc_pre	:cry	🥺	
+sc	:mercy	🥺	
+sc_pre	:mer	🥺	
+sc	:pleading	🥺	
+sc_pre	:ple	🥺	
+sc	:why	🥺	
+sc_pre	:why	🥺	
+sc	:sari	🥻	
+sc_pre	:sar	🇨🇶	
+sc	:labcoat	🥼	
+sc_pre	:lab	🔍	
+sc	:dive	🥽	
+sc_pre	:div	➗	
+sc	:goggles	🥽	
+sc_pre	:gog	🥽	
+sc	:welding	🥽	
+sc_pre	:wel	🥽	
+sc	:hiking	🥾	
+sc_pre	:hik	🥾	
+sc	:hikingboot	🥾	
+sc_pre	:hik	🥾	
+sc	:flatshoe	🥿	
+sc_pre	:fla	📸	
+sc	:slipon	🥿	
+sc_pre	:sli	🥧	
+sc	:crab	🦀	
+sc_pre	:cra	🔓	
+sc	:seafood	🦀	
+sc_pre	:sea	⛵	
+sc	:shellfish	🦀	
+sc_pre	:she	🐏	
+sc	:lion	🦁	
+sc_pre	:lio	🦁	
+sc	:mane	🦁	
+sc_pre	:man	♂️	
+sc	:rawr	🦁	
+sc_pre	:raw	🦁	
+sc	:poisonous	🦂	
+sc_pre	:poi	↖️	
+sc	:scorpion	🦂	
+sc_pre	:sco	♏	
+sc	:gobble	🦃	
+sc_pre	:gob	👺	
+sc	:thanksgiving	🦃	
+sc_pre	:tha	🇹🇭	
+sc	:pegasus	🦄	
+sc_pre	:peg	🦄	
+sc	:unicorn	🦄	
+sc_pre	:uni	🇦🇪	
+sc	:eagle	🦅	
+sc_pre	:eag	🦅	
+sc	:falcon	🦅	
+sc_pre	:fal	🇫🇰	
+sc	:hawk	🦅	
+sc_pre	:haw	🦅	
+sc	:duck	🦆	
+sc_pre	:duc	🦆	
+sc	:mallard	🦆	
+sc_pre	:mal	♂️	
+sc	:waterfowl	🦆	
+sc_pre	:wat	⌚	
+sc	:bat	🦇	
+sc_pre	:bat	🦇	
+sc	:mammal	🦇	
+sc_pre	:mam	🦇	
+sc	:shark	🦈	
+sc_pre	:sha	☘️	
+sc	:owl	🦉	
+sc_pre	:owl	🦉	
+sc	:fox	🦊	
+sc_pre	:fox	🦊	
+sc	:butterfly	🦋	
+sc_pre	:but	🦋	
+sc	:pretty	🦋	
+sc_pre	:pre	🎁	
+sc	:buck	🦌	
+sc_pre	:buc	🦌	
+sc	:deer	🦌	
+sc_pre	:dee	🦌	
+sc	:stag	🦌	
+sc_pre	:sta	〽️	
+sc	:ape	🦍	
+sc_pre	:ape	🦍	
+sc	:chimpanzee	🦍	
+sc_pre	:chi	🇨🇱	
+sc	:gorilla	🦍	
+sc_pre	:gor	🦍	
+sc	:lizard	🦎	
+sc_pre	:liz	🦎	
+sc	:reptile	🦎	
+sc_pre	:rep	🇨🇩	
+sc	:rhino	🦏	
+sc_pre	:rhi	🦏	
+sc	:chemmeen	🦐	
+sc_pre	:che	♟️	
+sc	:prawn	🦐	
+sc_pre	:pra	🤲	
+sc	:shrimp	🦐	
+sc_pre	:shr	🦐	
+sc	:mollusk	🦑	
+sc_pre	:mol	🇲🇩	
+sc	:squid	🦑	
+sc_pre	:squ	🌰	
+sc	:giraffe	🦒	
+sc_pre	:gir	👧	
+sc	:spots	🦒	
+sc_pre	:spo	⚾	
+sc	:stripe	🦓	
+sc_pre	:str	🍓	
+sc	:zebra	🦓	
+sc_pre	:zeb	🦓	
+sc	:hedgehog	🦔	
+sc_pre	:hed	🦔	
+sc	:spiny	🦔	
+sc_pre	:spi	🌶️	
+sc	:dinosaur	🦕	
+sc_pre	:din	🎐	
+sc	:diplodocus	🦕	
+sc_pre	:dip	🦕	
+sc	:sauropod	🦕	
+sc_pre	:sau	🇸🇦	
+sc	:rex	🦖	
+sc_pre	:rex	🦖	
+sc	:t	🦖	
+sc	:trex	🦖	
+sc_pre	:tre	🌲	
+sc	:chirp	🦗	
+sc_pre	:chi	🇨🇱	
+sc	:joey	🦘	
+sc_pre	:joe	🦘	
+sc	:jump	🦘	
+sc_pre	:jum	🦘	
+sc	:kangaroo	🦘	
+sc_pre	:kan	🦘	
+sc	:llama	🦙	
+sc_pre	:lla	🦙	
+sc	:vicua	🦙	
+sc_pre	:vic	✌️	
+sc	:wool	🦙	
+sc_pre	:woo	🌲	
+sc	:colorful	🦚	
+sc_pre	:col	🇨🇴	
+sc	:peacock	🦚	
+sc_pre	:pea	☮️	
+sc	:peahen	🦚	
+sc_pre	:pea	☮️	
+sc	:hippo	🦛	
+sc_pre	:hip	🦛	
+sc	:parrot	🦜	
+sc_pre	:par	🇵🇾	
+sc	:raccoon	🦝	
+sc_pre	:rac	🎾	
+sc	:bisque	🦞	
+sc_pre	:bis	🇬🇼	
+sc	:claws	🦞	
+sc_pre	:cla	🎅	
+sc	:lobster	🦞	
+sc_pre	:lob	🦞	
+sc	:mosquito	🦟	
+sc_pre	:mos	🕋	
+sc	:pest	🦟	
+sc_pre	:pes	🦟	
+sc	:germ	🦠	
+sc_pre	:ger	🇩🇪	
+sc	:microbe	🦠	
+sc_pre	:mic	🎤	
+sc	:virus	🦠	
+sc_pre	:vir	♍	
+sc	:badger	🦡	
+sc_pre	:bad	🏸	
+sc	:cygnet	🦢	
+sc_pre	:cyg	🦢	
+sc	:swan	🦢	
+sc_pre	:swa	🦢	
+sc	:ugly	🦢	
+sc_pre	:ugl	🦢	
+sc	:mammoth	🦣	
+sc_pre	:mam	🦇	
+sc	:tusk	🦣	
+sc_pre	:tus	🦣	
+sc	:wooly	🦣	
+sc_pre	:woo	🌲	
+sc	:dodo	🦤	
+sc_pre	:dod	🦤	
+sc	:lazy	🦥	
+sc_pre	:laz	🦥	
+sc	:sloth	🦥	
+sc_pre	:slo	🇸🇮	
+sc	:slow	🦥	
+sc_pre	:slo	🇸🇮	
+sc	:otter	🦦	
+sc_pre	:ott	🦦	
+sc	:orangutan	🦧	
+sc_pre	:ora	🍊	
+sc	:skunk	🦨	
+sc_pre	:sku	💀	
+sc	:stink	🦨	
+sc_pre	:sti	🏒	
+sc	:flamboyant	🦩	
+sc_pre	:fla	📸	
+sc	:flamingo	🦩	
+sc_pre	:fla	📸	
+sc	:tropical	🦩	
+sc_pre	:tro	🏆	
+sc	:oyster	🦪	
+sc_pre	:oys	🦪	
+sc	:beaver	🦫	
+sc_pre	:bea	⛱️	
+sc	:dam	🦫	
+sc_pre	:dam	🦫	
+sc	:bison	🦬	
+sc_pre	:bis	🇬🇼	
+sc	:buffalo	🦬	
+sc_pre	:buf	🦬	
+sc	:seal	🦭	
+sc_pre	:sea	⛵	
+sc	:guidedog	🦮	
+sc_pre	:gui	🇬🇫	
+sc	:blind	🦯	
+sc_pre	:bli	🦯	
+sc	:whitecane	🦯	
+sc_pre	:whi	⚪	
+sc	:bone	🦴	
+sc_pre	:bon	🇧🇶	
+sc	:skeleton	🦴	
+sc_pre	:ske	🍢	
+sc	:wishbone	🦴	
+sc_pre	:wis	👵	
+sc	:knee	🦵	
+sc_pre	:kne	🦵	
+sc	:leg	🦵	
+sc_pre	:leg	🦵	
+sc	:limb	🦵	
+sc_pre	:lim	⛔	
+sc	:feet	🦶	
+sc_pre	:fee	🍴	
+sc	:foot	🦶	
+sc_pre	:foo	🌰	
+sc	:kick	🦶	
+sc_pre	:kic	🦶	
+sc	:pearly	🦷	
+sc_pre	:pea	☮️	
+sc	:tooth	🦷	
+sc_pre	:too	⚒️	
+sc	:hero	🦸	
+sc_pre	:her	🌿	
+sc	:superhero	🦸	
+sc_pre	:sup	🎗️	
+sc	:superpower	🦸	
+sc_pre	:sup	🎗️	
+sc	:supervillain	🦹	
+sc_pre	:sup	🎗️	
+sc	:villain	🦹	
+sc_pre	:vil	🦹	
+sc	:emergency	🦺	
+sc_pre	:eme	🦺	
+sc	:protection	🦺	
+sc_pre	:pro	🏗️	
+sc	:safetyvest	🦺	
+sc_pre	:saf	🦺	
+sc	:hard	🦻	
+sc_pre	:har	🦻	
+sc	:accessibility	🦼	
+sc_pre	:acc	♿	
+sc	:mechanical	🦾	
+sc_pre	:mec	🕋	
+sc	:mecharm	🦾	
+sc_pre	:mec	🕋	
+sc	:prosthetic	🦾	
+sc_pre	:pro	🏗️	
+sc	:cheese	🧀	
+sc_pre	:che	♟️	
+sc	:wedge	🧀	
+sc_pre	:wed	👰	
+sc	:cupcake	🧁	
+sc_pre	:cup	🍶	
+sc	:sugar	🧁	
+sc_pre	:sug	🧁	
+sc	:treat	🧁	
+sc_pre	:tre	🌲	
+sc	:salt	🧂	
+sc_pre	:sal	🇸🇻	
+sc	:taste	🧂	
+sc_pre	:tas	🥸	
+sc	:upset	🧂	
+sc_pre	:ups	🧂	
+sc	:beverage	🧃	
+sc_pre	:bev	🧃	
+sc	:juice	🧃	
+sc_pre	:jui	🍑	
+sc	:straw	🧃	
+sc_pre	:str	🍓	
+sc	:flavoring	🧄	
+sc_pre	:fla	📸	
+sc	:garlic	🧄	
+sc_pre	:gar	🏡	
+sc	:onion	🧅	
+sc_pre	:oni	🧅	
+sc	:ulli	🧅	
+sc_pre	:ull	🧅	
+sc	:chickpea	🧆	
+sc_pre	:chi	🇨🇱	
+sc	:falafel	🧆	
+sc_pre	:fal	🇫🇰	
+sc	:meatball	🧆	
+sc_pre	:mea	🍖	
+sc	:indecisive	🧇	
+sc_pre	:ind	🇮🇩	
+sc	:iron	🧇	
+sc_pre	:iro	🧇	
+sc	:waffle	🧇	
+sc_pre	:waf	🧇	
+sc	:butter	🧈	
+sc_pre	:but	🦋	
+sc	:mate	🧉	
+sc_pre	:mat	➗	
+sc	:cube	🧊	
+sc_pre	:cub	🇨🇺	
+sc	:ice	🧊	
+sc_pre	:ice	🧊	
+sc	:boba	🧋	
+sc_pre	:bob	🧋	
+sc	:bubbletea	🧋	
+sc_pre	:bub	🧋	
+sc	:pearl	🧋	
+sc_pre	:pea	☮️	
+sc	:mystical	🧌	
+sc_pre	:mys	🧌	
+sc	:troll	🧌	
+sc_pre	:tro	🏆	
+sc	:stand	🧍	
+sc_pre	:sta	〽️	
+sc	:still	🧍	
+sc_pre	:sti	🏒	
+sc	:kneel	🧎	
+sc_pre	:kne	🦵	
+sc	:respectful	🧎	
+sc_pre	:res	⛑️	
+sc	:deafperson	🧏	
+sc_pre	:dea	☠️	
+sc	:monocle	🧐	
+sc_pre	:mon	🇲🇨	
+sc	:stuffy	🧐	
+sc_pre	:stu	🎫	
+sc	:wealthy	🧐	
+sc_pre	:wea	☁️	
+sc	:elder	🧓	
+sc_pre	:eld	🧓	
+sc	:senior	🧓	
+sc_pre	:sen	🇸🇳	
+sc	:bearded	🧔	
+sc_pre	:bea	⛱️	
+sc	:manbeard	🧔	
+sc_pre	:man	♂️	
+sc	:hijab	🧕	
+sc_pre	:hij	🧕	
+sc	:mantilla	🧕	
+sc_pre	:man	♂️	
+sc	:hamam	🧖	
+sc_pre	:ham	🍔	
+sc	:spa	🧖	
+sc_pre	:spa	🧖	
+sc	:bouldering	🧗	
+sc_pre	:bou	💐	
+sc	:climber	🧗	
+sc_pre	:cli	🇨🇵	
+sc	:legs	🧘	
+sc_pre	:leg	🦵	
+sc	:yoga	🧘	
+sc_pre	:yog	🧘	
+sc	:yogi	🧘	
+sc_pre	:yog	🧘	
+sc	:mage	🧙	
+sc_pre	:mag	🔍	
+sc	:spell	🧙	
+sc_pre	:spe	⏩	
+sc	:wizard	🧙	
+sc_pre	:wiz	🧙	
+sc	:fairy	🧚	
+sc_pre	:fai	🐉	
+sc	:pixie	🧚	
+sc_pre	:pix	🧚	
+sc	:fangs	🧛	
+sc_pre	:fan	👗	
+sc	:undead	🧛	
+sc_pre	:und	🐨	
+sc	:creature	🧜	
+sc_pre	:cre	⚒️	
+sc	:folklore	🧜	
+sc_pre	:fol	📁	
+sc	:mermaid	🧜	
+sc_pre	:mer	🥺	
+sc	:ears	🧝	
+sc_pre	:ear	👂	
+sc	:elf	🧝	
+sc_pre	:elf	🧝	
+sc	:magical	🧝	
+sc_pre	:mag	🔍	
+sc	:genie	🧞	
+sc_pre	:gen	🧞	
+sc	:wishes	🧞	
+sc_pre	:wis	👵	
+sc	:apocalypse	🧟	
+sc_pre	:apo	🧟	
+sc	:zombie	🧟	
+sc_pre	:zom	🧟	
+sc	:brain	🧠	
+sc_pre	:bra	🇧🇷	
+sc	:intelligent	🧠	
+sc_pre	:int	⁉️	
+sc	:smart	🧠	
+sc_pre	:sma	🧠	
+sc	:orangeheart	🧡	
+sc_pre	:ora	🍊	
+sc	:orangelove	🧡	
+sc_pre	:ora	🍊	
+sc	:cap	🧢	
+sc_pre	:cap	🧢	
+sc	:dad	🧢	
+sc_pre	:dad	🧢	
+sc	:neck	🧣	
+sc_pre	:nec	👔	
+sc	:scarf	🧣	
+sc_pre	:sca	⚖️	
+sc	:gloves	🧤	
+sc_pre	:glo	🌎	
+sc	:handwear	🧤	
+sc_pre	:han	♿	
+sc	:mittens	🧤	
+sc_pre	:mit	🍬	
+sc	:bundle	🧥	
+sc_pre	:bun	🐰	
+sc	:coat	🧥	
+sc_pre	:coa	🇨🇮	
+sc	:socks	🧦	
+sc_pre	:soc	⚽	
+sc	:stockings	🧦	
+sc_pre	:sto	⏱️	
+sc	:good	🧧	
+sc_pre	:goo	👶	
+sc	:lai	🧧	
+sc_pre	:lai	🧧	
+sc	:redenvelope	🧧	
+sc_pre	:red	🎴	
+sc	:firecrack	🧨	
+sc_pre	:fir	🎆	
+sc	:pop	🧨	
+sc_pre	:pop	🧨	
+sc	:spark	🧨	
+sc_pre	:spa	🧖	
+sc	:clue	🧩	
+sc_pre	:clu	♣️	
+sc	:piece	🧩	
+sc_pre	:pie	🥧	
+sc	:puzzle	🧩	
+sc_pre	:puz	🧩	
+sc	:test	🧪	
+sc_pre	:tes	🧪	
+sc	:testube	🧪	
+sc_pre	:tes	🧪	
+sc	:tube	🧪	
+sc_pre	:tub	🧪	
+sc	:dish	🧫	
+sc_pre	:dis	⚗️	
+sc	:petri	🧫	
+sc_pre	:pet	🐰	
+sc	:petridish	🧫	
+sc_pre	:pet	🐰	
+sc	:dna	🧬	
+sc_pre	:dna	🧬	
+sc	:gene	🧬	
+sc_pre	:gen	🧞	
+sc	:life	🧬	
+sc_pre	:lif	🏋️	
+sc	:compass	🧭	
+sc_pre	:com	☄️	
+sc	:magnetic	🧭	
+sc_pre	:mag	🔍	
+sc	:abacus	🧮	
+sc_pre	:aba	🏚️	
+sc	:count	🧮	
+sc_pre	:cou	⏳	
+sc	:counting	🧮	
+sc_pre	:cou	⏳	
+sc	:extinguish	🧯	
+sc_pre	:ext	🧯	
+sc	:quench	🧯	
+sc_pre	:que	❓	
+sc	:chest	🧰	
+sc_pre	:che	♟️	
+sc	:mechanic	🧰	
+sc_pre	:mec	🕋	
+sc	:toolbox	🧰	
+sc_pre	:too	⚒️	
+sc	:brick	🧱	
+sc_pre	:bri	☀️	
+sc	:bricks	🧱	
+sc_pre	:bri	☀️	
+sc	:clay	🧱	
+sc_pre	:cla	🎅	
+sc	:magnet	🧲	
+sc_pre	:mag	🔍	
+sc	:u	🧲	
+sc	:luggage	🧳	
+sc_pre	:lug	🧳	
+sc	:packing	🧳	
+sc_pre	:pac	📦	
+sc	:roller	🧳	
+sc_pre	:rol	🥐	
+sc	:shampoo	🧴	
+sc_pre	:sha	☘️	
+sc	:sunscreen	🧴	
+sc_pre	:sun	☀️	
+sc	:sewing	🧵	
+sc_pre	:sew	🧵	
+sc	:spool	🧵	
+sc_pre	:spo	⚾	
+sc	:thread	🧵	
+sc_pre	:thr	🖱️	
+sc	:crochet	🧶	
+sc_pre	:cro	⚔️	
+sc	:knit	🧶	
+sc_pre	:kni	🐉	
+sc	:yarn	🧶	
+sc_pre	:yar	🧶	
+sc	:diaper	🧷	
+sc_pre	:dia	↘️	
+sc	:punk	🧷	
+sc_pre	:pun	❗	
+sc	:safetypin	🧷	
+sc_pre	:saf	🦺	
+sc	:plush	🧸	
+sc_pre	:plu	➕	
+sc	:teddybear	🧸	
+sc_pre	:ted	🧸	
+sc	:broom	🧹	
+sc_pre	:bro	😎	
+sc	:cleaning	🧹	
+sc_pre	:cle	✊	
+sc	:witch	🧹	
+sc_pre	:wit	🧹	
+sc	:basket	🧺	
+sc_pre	:bas	⚾	
+sc	:farming	🧺	
+sc_pre	:far	🇫🇴	
+sc	:picnic	🧺	
+sc_pre	:pic	⛏️	
+sc	:rollofpaper	🧻	
+sc_pre	:rol	🥐	
+sc	:toiletpaper	🧻	
+sc_pre	:toi	🧻	
+sc	:towels	🧻	
+sc_pre	:tow	🗼	
+sc	:bathing	🧼	
+sc_pre	:bat	🦇	
+sc	:lather	🧼	
+sc_pre	:lat	🇱🇻	
+sc	:soap	🧼	
+sc_pre	:soa	🧼	
+sc	:porous	🧽	
+sc_pre	:por	🇵🇹	
+sc	:soak	🧽	
+sc_pre	:soa	🧼	
+sc	:sponge	🧽	
+sc_pre	:spo	⚾	
+sc	:invoice	🧾	
+sc_pre	:inv	🧾	
+sc	:proof	🧾	
+sc_pre	:pro	🏗️	
+sc	:receipt	🧾	
+sc_pre	:rec	♻️	
+sc	:boncuğu	🧿	
+sc_pre	:bon	🇧🇶	
+sc	:charm	🧿	
+sc_pre	:cha	⛓️	
+sc	:pointe	🩰	
+sc_pre	:poi	↖️	
+sc	:briefs	🩲	
+sc_pre	:bri	☀️	
+sc	:shorts	🩳	
+sc_pre	:sho	⚡	
+sc	:footwear	🩴	
+sc_pre	:foo	🌰	
+sc	:babyblue	🩵	
+sc_pre	:bab	🍼	
+sc	:greyheart	🩶	
+sc_pre	:gre	🇬🇩	
+sc	:monochrome	🩶	
+sc_pre	:mon	🇲🇨	
+sc	:cute	🩷	
+sc_pre	:cut	🔪	
+sc	:pinkheart	🩷	
+sc_pre	:pin	📌	
+sc	:bleed	🩸	
+sc_pre	:ble	🩸	
+sc	:blood	🩸	
+sc_pre	:blo	🌼	
+sc	:drop	🩸	
+sc_pre	:dro	🌵	
+sc	:adhesive	🩹	
+sc_pre	:adh	🩹	
+sc	:bandaid	🩹	
+sc_pre	:ban	‼️	
+sc	:stethoscope	🩺	
+sc_pre	:ste	💷	
+sc	:bones	🩻	
+sc_pre	:bon	🇧🇶	
+sc	:ray	🩻	
+sc_pre	:ray	🩻	
+sc	:xray	🩻	
+sc_pre	:xra	🩻	
+sc	:assist	🩼	
+sc_pre	:ass	🩼	
+sc	:crutch	🩼	
+sc_pre	:cru	🥰	
+sc	:fluctuate	🪀	
+sc_pre	:flu	🤧	
+sc	:yoyo	🪀	
+sc_pre	:yoy	🪀	
+sc	:kite	🪁	
+sc_pre	:kit	🇰🇳	
+sc	:soar	🪁	
+sc_pre	:soa	🧼	
+sc	:parachute	🪂	
+sc_pre	:par	🇵🇾	
+sc	:parasail	🪂	
+sc_pre	:par	🇵🇾	
+sc	:skydive	🪂	
+sc_pre	:sky	🏙️	
+sc	:boomerang	🪃	
+sc_pre	:boo	👻	
+sc	:magicwand	🪄	
+sc_pre	:mag	🔍	
+sc	:ata	🪅	
+sc_pre	:ata	🪅	
+sc	:mayo	🪅	
+sc_pre	:may	🇾🇹	
+sc	:pinata	🪅	
+sc_pre	:pin	📌	
+sc	:doll	🪆	
+sc_pre	:dol	🐬	
+sc	:matryoshka	🪆	
+sc_pre	:mat	➗	
+sc	:maracas	🪇	
+sc_pre	:mar	🇲🇭	
+sc	:bamboo	🪈	
+sc_pre	:bam	🪈	
+sc	:flute	🪈	
+sc_pre	:flu	🤧	
+sc	:harp	🪉	
+sc_pre	:har	🦻	
+sc	:trombone	🪊	
+sc_pre	:tro	🏆	
+sc	:haul	🪎	
+sc_pre	:hau	🪎	
+sc	:mimic	🪎	
+sc_pre	:mim	🪎	
+sc	:shovel	🪏	
+sc_pre	:sho	⚡	
+sc	:outerspace	🪐	
+sc_pre	:out	😵	
+sc	:planets	🪐	
+sc_pre	:pla	⏩	
+sc	:saturn	🪐	
+sc_pre	:sat	📡	
+sc	:chair	🪑	
+sc_pre	:cha	⛓️	
+sc	:razor	🪒	
+sc_pre	:raz	🪒	
+sc	:sharp	🪒	
+sc_pre	:sha	☘️	
+sc	:shave	🪒	
+sc_pre	:sha	☘️	
+sc	:axe	🪓	
+sc_pre	:axe	🪓	
+sc	:chop	🪓	
+sc_pre	:cho	🍫	
+sc	:diyalamp	🪔	
+sc_pre	:diy	🪔	
+sc	:lighting	🪔	
+sc_pre	:lig	⚡	
+sc	:oil	🪔	
+sc_pre	:oil	🪔	
+sc	:banjo	🪕	
+sc_pre	:ban	‼️	
+sc	:soldier	🪖	
+sc_pre	:sol	🇸🇧	
+sc	:accordian	🪗	
+sc_pre	:acc	♿	
+sc	:accordion	🪗	
+sc_pre	:acc	♿	
+sc	:beat	🪘	
+sc_pre	:bea	⛱️	
+sc	:longdrum	🪘	
+sc_pre	:lon	💔	
+sc	:currency	🪙	
+sc_pre	:cur	⚡	
+sc	:carpenter	🪚	
+sc_pre	:car	🏎️	
+sc	:screw	🪛	
+sc_pre	:scr	➰	
+sc	:screwdriver	🪛	
+sc_pre	:scr	➰	
+sc	:ladder	🪜	
+sc_pre	:lad	🐞	
+sc	:rung	🪜	
+sc_pre	:run	🏃	
+sc	:step	🪜	
+sc_pre	:ste	💷	
+sc	:catch	🪝	
+sc_pre	:cat	🐈	
+sc	:crook	🪝	
+sc_pre	:cro	⚔️	
+sc	:hook	🪝	
+sc_pre	:hoo	🏀	
+sc	:makeup	🪞	
+sc_pre	:mak	🪞	
+sc	:mirror	🪞	
+sc_pre	:mir	🪞	
+sc	:speculum	🪞	
+sc_pre	:spe	⏩	
+sc	:air	🪟	
+sc_pre	:air	🪟	
+sc	:window	🪟	
+sc_pre	:win	🏁	
+sc	:plunger	🪠	
+sc_pre	:plu	➕	
+sc	:toilet	🪠	
+sc_pre	:toi	🧻	
+sc	:embroidery	🪡	
+sc_pre	:emb	🔱	
+sc	:stitches	🪡	
+sc_pre	:sti	🏒	
+sc	:sutures	🪡	
+sc_pre	:sut	🪡	
+sc	:knot	🪢	
+sc_pre	:kno	🪢	
+sc	:rope	🪢	
+sc_pre	:rop	🪢	
+sc	:bucket	🪣	
+sc_pre	:buc	🦌	
+sc	:cask	🪣	
+sc_pre	:cas	➿	
+sc	:vat	🪣	
+sc_pre	:vat	🪣	
+sc	:bait	🪤	
+sc_pre	:bai	🪤	
+sc	:mousetrap	🪤	
+sc_pre	:mou	⛰️	
+sc	:brush	🪥	
+sc_pre	:bru	🇧🇳	
+sc	:dental	🪥	
+sc_pre	:den	🇩🇰	
+sc	:toothbrush	🪥	
+sc_pre	:too	⚒️	
+sc	:headstone	🪦	
+sc_pre	:hea	♥️	
+sc	:rip	🪦	
+sc_pre	:rip	🪦	
+sc	:lawn	🪧	
+sc_pre	:law	👮	
+sc	:picket	🪧	
+sc_pre	:pic	⛏️	
+sc	:placard	🪧	
+sc_pre	:pla	⏩	
+sc	:boulder	🪨	
+sc_pre	:bou	💐	
+sc	:stone	🪨	
+sc_pre	:sto	⏱️	
+sc	:glitter	🪩	
+sc_pre	:gli	🪩	
+sc	:mirrorball	🪩	
+sc_pre	:mir	🪞	
+sc	:id	🪪	
+sc	:license	🪪	
+sc_pre	:lic	🪪	
+sc	:emptybattery	🪫	
+sc_pre	:emp	🪫	
+sc	:energy	🪫	
+sc_pre	:ene	🪫	
+sc	:low	🪫	
+sc_pre	:low	🪫	
+sc	:lowbattery	🪫	
+sc_pre	:low	🪫	
+sc	:hamsa	🪬	
+sc_pre	:ham	🍔	
+sc	:flamenco	🪭	
+sc_pre	:fla	📸	
+sc	:sensu	🪭	
+sc_pre	:sen	🇸🇳	
+sc	:afro	🪮	
+sc_pre	:afr	🇨🇫	
+sc	:comb	🪮	
+sc_pre	:com	☄️	
+sc	:hairpick	🪮	
+sc_pre	:hai	🇭🇹	
+sc	:khanda	🪯	
+sc_pre	:kha	🪯	
+sc	:sikhism	🪯	
+sc_pre	:sik	🪯	
+sc	:disease	🪰	
+sc_pre	:dis	⚗️	
+sc	:parasite	🪱	
+sc_pre	:par	🇵🇾	
+sc	:worm	🪱	
+sc_pre	:wor	🌍	
+sc	:cockroach	🪳	
+sc_pre	:coc	🇨🇨	
+sc	:pests	🪳	
+sc_pre	:pes	🦟	
+sc	:decor	🪴	
+sc_pre	:dec	❣️	
+sc	:grow	🪴	
+sc_pre	:gro	🏪	
+sc	:pottedplant	🪴	
+sc_pre	:pot	🍯	
+sc	:timber	🪵	
+sc_pre	:tim	⌛	
+sc	:feather	🪶	
+sc_pre	:fea	🪶	
+sc	:flight	🪶	
+sc_pre	:fli	🐬	
+sc	:plumage	🪶	
+sc_pre	:plu	➕	
+sc	:calm	🪷	
+sc_pre	:cal	🇳🇨	
+sc	:lotus	🪷	
+sc_pre	:lot	🪷	
+sc	:purity	🪷	
+sc_pre	:pur	👛	
+sc	:coral	🪸	
+sc_pre	:cor	🌽	
+sc	:emptynest	🪹	
+sc_pre	:emp	🪫	
+sc	:nesting	🪹	
+sc_pre	:nes	🪹	
+sc	:hyacinth	🪻	
+sc_pre	:hya	🪻	
+sc	:lavender	🪻	
+sc_pre	:lav	🪻	
+sc	:jelly	🪼	
+sc_pre	:jel	😒	
+sc	:jellyfish	🪼	
+sc_pre	:jel	😒	
+sc	:ouch	🪼	
+sc_pre	:ouc	🪼	
+sc	:angel	🪽	
+sc_pre	:ang	🇦🇮	
+sc	:birds	🪽	
+sc_pre	:bir	🎈	
+sc	:wing	🪽	
+sc_pre	:win	🏁	
+sc	:leaflesstree	🪾	
+sc_pre	:lea	🍃	
+sc	:flock	🪿	
+sc_pre	:flo	🌷	
+sc	:goose	🪿	
+sc_pre	:goo	👶	
+sc	:honk	🪿	
+sc_pre	:hon	🇭🇰	
+sc	:cardiology	🫀	
+sc_pre	:car	🏎️	
+sc	:breath	🫁	
+sc_pre	:bre	🍞	
+sc	:breathe	🫁	
+sc_pre	:bre	🍞	
+sc	:lungs	🫁	
+sc_pre	:lun	🌑	
+sc	:goodbye	🫂	
+sc_pre	:goo	👶	
+sc	:hello	🫂	
+sc_pre	:hel	⛑️	
+sc	:belly	🫃	
+sc_pre	:bel	🇧🇪	
+sc	:bloated	🫃	
+sc_pre	:blo	🌼	
+sc	:monarch	🫅	
+sc_pre	:mon	🇲🇨	
+sc	:fingerprint	🫆	
+sc_pre	:fin	☝️	
+sc	:bigfoot	🫈	
+sc_pre	:big	🫈	
+sc	:sasquatch	🫈	
+sc_pre	:sas	🫈	
+sc	:treeman	🫈	
+sc_pre	:tre	🌲	
+sc	:orca	🫍	
+sc_pre	:orc	🫍	
+sc	:moose	🫎	
+sc_pre	:moo	🐮	
+sc	:donkey	🫏	
+sc_pre	:don	✅	
+sc	:eeyore	🫏	
+sc_pre	:eey	🫏	
+sc	:mule	🫏	
+sc_pre	:mul	✖️	
+sc	:berries	🫐	
+sc_pre	:ber	🇧🇲	
+sc	:berry	🫐	
+sc_pre	:ber	🇧🇲	
+sc	:blueberry	🫐	
+sc_pre	:blu	☺️	
+sc	:bellpepper	🫑	
+sc_pre	:bel	🇧🇪	
+sc	:olive	🫒	
+sc_pre	:oli	🫒	
+sc	:flour	🫓	
+sc_pre	:flo	🌷	
+sc	:masa	🫔	
+sc_pre	:mas	🎭	
+sc	:tamale	🫔	
+sc_pre	:tam	🫔	
+sc	:fondue	🫕	
+sc_pre	:fon	🫕	
+sc	:brew	🫖	
+sc_pre	:bre	🍞	
+sc	:teapot	🫖	
+sc_pre	:tea	🍵	
+sc	:beans	🫘	
+sc_pre	:bea	⛱️	
+sc	:kidney	🫘	
+sc_pre	:kid	👦	
+sc	:small	🫘	
+sc_pre	:sma	🧠	
+sc	:container	🫙	
+sc_pre	:con	☑️	
+sc	:sauce	🫙	
+sc_pre	:sau	🇸🇦	
+sc	:gingerroot	🫚	
+sc_pre	:gin	🫚	
+sc	:spice	🫚	
+sc_pre	:spi	🌶️	
+sc	:yellow	🫚	
+sc_pre	:yel	💛	
+sc	:cozy	🫛	
+sc_pre	:coz	🫛	
+sc	:peapod	🫛	
+sc_pre	:pea	☮️	
+sc	:radish	🫜	
+sc_pre	:rad	📻	
+sc	:splatter	🫟	
+sc_pre	:spl	🫟	
+sc	:dread	🫠	
+sc_pre	:dre	🐴	
+sc	:melt	🫠	
+sc_pre	:mel	🍈	
+sc	:melting	🫠	
+sc_pre	:mel	🍈	
+sc	:salute	🫡	
+sc_pre	:sal	🇸🇻	
+sc	:sir	🫡	
+sc_pre	:sir	🫡	
+sc	:hide	🫣	
+sc_pre	:hid	🫣	
+sc	:peeking	🫣	
+sc_pre	:pee	🫣	
+sc	:shy	🫣	
+sc_pre	:shy	🫣	
+sc	:confuse	🫤	
+sc_pre	:con	☑️	
+sc	:frustrated	🫤	
+sc_pre	:fru	🍈	
+sc	:skeptic	🫤	
+sc_pre	:ske	🍢	
+sc	:invisible	🫥	
+sc_pre	:inv	🧾	
+sc	:isolation	🫥	
+sc_pre	:iso	🫥	
+sc	:biting	🫦	
+sc_pre	:bit	🤏	
+sc	:lip	🫦	
+sc_pre	:lip	🫦	
+sc	:bubbles	🫧	
+sc_pre	:bub	🧋	
+sc	:burp	🫧	
+sc_pre	:bur	🇧🇫	
+sc	:clean	🫧	
+sc_pre	:cle	✊	
+sc	:blurry	🫨	
+sc_pre	:blu	☺️	
+sc	:exhausted	🫩	
+sc_pre	:exh	🫩	
+sc	:sleepy	🫩	
+sc_pre	:sle	🕵️	
+sc	:tired	🫩	
+sc_pre	:tir	🫩	
+sc	:fluttered	🫪	
+sc_pre	:flu	🤧	
+sc	:surprised	🫪	
+sc_pre	:sur	🇸🇷	
+sc	:wideeyed	🫪	
+sc_pre	:wid	🫪	
+sc	:conflict	🫯	
+sc_pre	:con	☑️	
+sc	:fightcloud	🫯	
+sc_pre	:fig	🫯	
+sc	:offer	🫱	
+sc_pre	:off	🏢	
+sc	:dismiss	🫳	
+sc_pre	:dis	⚗️	
+sc	:lift	🫴	
+sc_pre	:lif	🏋️	
+sc	:palmuphand	🫴	
+sc_pre	:pal	🇵🇸	
+sc	:pointat	🫵	
+sc_pre	:poi	↖️	
+sc	:poke	🫵	
+sc_pre	:pok	🃏	
+sc	:the	🫵	
+sc_pre	:the	🫵	
+sc	:heartfingers	🫶	
+sc_pre	:hea	♥️	
+sc	:you	🫶	
+sc_pre	:you	🫶	
+sc	:highfive	🫷	
+sc_pre	:hig	👠	
+sc	:pressing	🫷	
+sc_pre	:pre	🎁	
+sc	:cheery	😀	
+sc_pre	:che	♟️	
+sc	:grin	😀	
+sc_pre	:gri	🐻	
+sc	:smile	😀	
+sc_pre	:smi	🥲	
+sc	:smiling	😀	
+sc_pre	:smi	🥲	
+sc	:beaming	😁	
+sc_pre	:bea	⛱️	
+sc	:nice	😁	
+sc_pre	:nic	🇳🇮	
+sc	:teeth	😁	
+sc_pre	:tee	😁	
+sc	:haha	😂	
+sc_pre	:hah	😂	
+sc	:hehe	😂	
+sc_pre	:heh	😂	
+sc	:joy	😂	
+sc_pre	:joy	😂	
+sc	:happy	😃	
+sc_pre	:hap	😃	
+sc	:lol	😄	
+sc_pre	:lol	😄	
+sc	:pleased	😄	
+sc_pre	:ple	🥺	
+sc	:nervous	😅	
+sc_pre	:ner	🤓	
+sc	:stress	😅	
+sc_pre	:str	🍓	
+sc	:sweatsmile	😅	
+sc_pre	:swe	🇸🇪	
+sc	:hahaha	😆	
+sc_pre	:hah	😂	
+sc	:halo	😇	
+sc_pre	:hal	🍫	
+sc	:tale	😇	
+sc_pre	:tal	🗨️	
+sc	:demon	😈	
+sc_pre	:dem	🇨🇩	
+sc	:devil	😈	
+sc_pre	:dev	😈	
+sc	:horns	😈	
+sc_pre	:hor	↔️	
+sc	:sexy	😉	
+sc_pre	:sex	😉	
+sc	:slide	😉	
+sc_pre	:sli	🥧	
+sc	:wink	😉	
+sc_pre	:win	🏁	
+sc	:glad	😊	
+sc_pre	:gla	👓	
+sc	:proud	😊	
+sc_pre	:pro	🏗️	
+sc	:lick	😋	
+sc_pre	:lic	🪪	
+sc	:um	😋	
+sc	:yum	😋	
+sc_pre	:yum	😋	
+sc	:relieved	😌	
+sc_pre	:rel	☦️	
+sc	:whew	😌	
+sc_pre	:whe	♿	
+sc	:zen	😌	
+sc_pre	:zen	😌	
+sc	:loveeyes	😍	
+sc_pre	:lov	❣️	
+sc	:romance	😍	
+sc_pre	:rom	🇷🇴	
+sc	:bro	😎	
+sc_pre	:bro	😎	
+sc	:specs	😎	
+sc_pre	:spe	⏩	
+sc	:leer	😏	
+sc_pre	:lee	😏	
+sc	:smirk	😏	
+sc_pre	:smi	🥲	
+sc	:blank	😐	
+sc_pre	:bla	⚫	
+sc	:fine	😐	
+sc_pre	:fin	☝️	
+sc	:neutral	😐	
+sc_pre	:neu	😐	
+sc	:expressionless	😑	
+sc_pre	:exp	💣	
+sc	:oh	😑	
+sc	:uh	😑	
+sc	:jel	😒	
+sc_pre	:jel	😒	
+sc	:uhh	😒	
+sc_pre	:uhh	😒	
+sc	:unamused	😒	
+sc_pre	:una	😒	
+sc	:died	😔	
+sc_pre	:die	⚱️	
+sc	:lost	😔	
+sc_pre	:los	😔	
+sc	:pensive	😔	
+sc_pre	:pen	✒️	
+sc	:confused	😕	
+sc_pre	:con	☑️	
+sc	:hm	😕	
+sc	:meh	😕	
+sc_pre	:meh	😕	
+sc	:flirt	😘	
+sc_pre	:fli	🐬	
+sc	:lover	😘	
+sc_pre	:lov	❣️	
+sc	:facewithtongue	😛	
+sc_pre	:fac	☺️	
+sc	:stuckout	😛	
+sc_pre	:stu	🎫	
+sc	:funny	😜	
+sc_pre	:fun	🎳	
+sc	:joke	😜	
+sc_pre	:jok	🃏	
+sc	:winkytongue	😜	
+sc_pre	:win	🏁	
+sc	:horrible	😝	
+sc_pre	:hor	↔️	
+sc	:prank	😝	
+sc_pre	:pra	🤲	
+sc	:squinttongue	😝	
+sc_pre	:squ	🌰	
+sc	:nerves	😟	
+sc_pre	:ner	🤓	
+sc	:worried	😟	
+sc_pre	:wor	🌍	
+sc	:worry	😟	
+sc_pre	:wor	🌍	
+sc	:angryface	😠	
+sc_pre	:ang	🇦🇮	
+sc	:pout	😡	
+sc_pre	:pou	🍗	
+sc	:miss	😢	
+sc_pre	:mis	😢	
+sc	:tear	😢	
+sc_pre	:tea	🍵	
+sc	:from	😤	
+sc_pre	:fro	☹️	
+sc	:triumph	😤	
+sc_pre	:tri	🇹🇦	
+sc	:won	😤	
+sc_pre	:won	😤	
+sc	:phew	😥	
+sc_pre	:phe	😥	
+sc	:aw	😦	
+sc	:what	😦	
+sc_pre	:wha	🐋	
+sc	:stunned	😧	
+sc_pre	:stu	🎫	
+sc	:blame	😨	
+sc_pre	:bla	⚫	
+sc	:fear	😨	
+sc_pre	:fea	🪶	
+sc	:oops	😨	
+sc_pre	:oop	😨	
+sc	:nooo	😩	
+sc_pre	:noo	🍝	
+sc	:unhappy	😩	
+sc_pre	:unh	😩	
+sc	:weary	😩	
+sc_pre	:wea	☁️	
+sc	:cost	😫	
+sc_pre	:cos	🇨🇷	
+sc	:whine	😫	
+sc_pre	:whi	⚪	
+sc	:awk	😬	
+sc_pre	:awk	😬	
+sc	:dentist	😬	
+sc_pre	:den	🇩🇰	
+sc	:grimace	😬	
+sc_pre	:gri	🐻	
+sc	:loudly	😭	
+sc_pre	:lou	🔊	
+sc	:sob	😭	
+sc_pre	:sob	😭	
+sc	:forgot	😮	
+sc_pre	:for	⏭️	
+sc	:openmouth	😮	
+sc_pre	:ope	☂️	
+sc	:unreal	😮	
+sc_pre	:unr	😮	
+sc	:epic	😯	
+sc_pre	:epi	😯	
+sc	:hushed	😯	
+sc_pre	:hus	😯	
+sc	:whoa	😯	
+sc_pre	:who	😯	
+sc	:anxious	😰	
+sc_pre	:anx	😰	
+sc	:eek	😰	
+sc_pre	:eek	😰	
+sc	:munch	😱	
+sc_pre	:mun	😱	
+sc	:scream	😱	
+sc_pre	:scr	➰	
+sc	:woah	😱	
+sc_pre	:woa	😱	
+sc	:astonished	😲	
+sc_pre	:ast	⛎	
+sc	:omg	😲	
+sc_pre	:omg	😲	
+sc	:flushed	😳	
+sc_pre	:flu	🤧	
+sc	:geez	😳	
+sc_pre	:gee	🤓	
+sc	:bedtime	😴	
+sc_pre	:bed	🛌	
+sc	:nap	😴	
+sc_pre	:nap	😴	
+sc	:sleeping	😴	
+sc_pre	:sle	🕵️	
+sc	:feels	😵	
+sc_pre	:fee	🍴	
+sc	:out	😵	
+sc_pre	:out	😵	
+sc	:awkward	😶	
+sc_pre	:awk	😬	
+sc	:nomouth	😶	
+sc_pre	:nom	😶	
+sc	:dr	😷	
+sc	:ill	😷	
+sc_pre	:ill	😷	
+sc	:mask	😷	
+sc_pre	:mas	🎭	
+sc	:joycat	😹	
+sc_pre	:joy	😂	
+sc	:laughing	😹	
+sc_pre	:lau	🤣	
+sc	:grinning	😺	
+sc_pre	:gri	🐻	
+sc	:smileycat	😺	
+sc_pre	:smi	🥲	
+sc	:hearteyes	😻	
+sc_pre	:hea	♥️	
+sc	:lovecat	😻	
+sc_pre	:lov	❣️	
+sc	:kissingcat	😽	
+sc_pre	:kis	👄	
+sc	:poutingcat	😾	
+sc_pre	:pou	🍗	
+sc	:crycat	😿	
+sc_pre	:cry	🥺	
+sc	:crying	😿	
+sc_pre	:cry	🥺	
+sc	:horror	🙀	
+sc_pre	:hor	↔️	
+sc	:screamcat	🙀	
+sc_pre	:scr	➰	
+sc	:wearycat	🙀	
+sc_pre	:wea	☁️	
+sc	:frowning	🙁	
+sc_pre	:fro	☹️	
+sc	:upside	🙃	
+sc_pre	:ups	🧂	
+sc	:upsidedown	🙃	
+sc_pre	:ups	🧂	
+sc	:eyeroll	🙄	
+sc_pre	:eye	👁️	
+sc	:rolleyes	🙄	
+sc_pre	:rol	🥐	
+sc	:rolling	🙄	
+sc_pre	:rol	🥐	
+sc	:arms	🙅	
+sc_pre	:arm	💪	
+sc	:decline	🙅	
+sc_pre	:dec	❣️	
+sc	:apology	🙇	
+sc_pre	:apo	🧟	
+sc	:seenoevil	🙈	
+sc_pre	:see	👀	
+sc	:smh	🙈	
+sc_pre	:smh	🙈	
+sc	:hearnoevil	🙉	
+sc_pre	:hea	♥️	
+sc	:not	🙉	
+sc_pre	:not	🙉	
+sc	:shh	🙉	
+sc_pre	:shh	🙉	
+sc	:hush	🙊	
+sc_pre	:hus	😯	
+sc	:speak	🙊	
+sc_pre	:spe	⏩	
+sc	:speaknoevil	🙊	
+sc_pre	:spe	⏩	
+sc	:answering	🙋	
+sc_pre	:ans	🙋	
+sc	:gesture	🙋	
+sc_pre	:ges	🙋	
+sc	:hands	🙌	
+sc_pre	:han	♿	
+sc	:handsup	🙌	
+sc_pre	:han	♿	
+sc	:hooray	🙌	
+sc_pre	:hoo	🏀	
+sc	:ask	🙏	
+sc_pre	:ask	🙏	
+sc	:beg	🙏	
+sc_pre	:beg	🙏	
+sc	:foldedhands	🙏	
+sc_pre	:fol	📁	
+sc	:namaste	🙏	
+sc_pre	:nam	🇳🇦	
+sc	:launch	🚀	
+sc_pre	:lau	🤣	
+sc	:rocket	🚀	
+sc_pre	:roc	🗿	
+sc	:copter	🚁	
+sc_pre	:cop	👮	
+sc	:helicopter	🚁	
+sc_pre	:hel	⛑️	
+sc	:travel	🚁	
+sc_pre	:tra	📥	
+sc	:locomotive	🚂	
+sc_pre	:loc	📍	
+sc	:train	🚂	
+sc_pre	:tra	📥	
+sc	:vehicle	🚂	
+sc_pre	:veh	🚂	
+sc	:carriage	🚃	
+sc_pre	:car	🏎️	
+sc	:railwaycar	🚃	
+sc_pre	:rai	☔	
+sc	:railway	🚄	
+sc_pre	:rai	☔	
+sc	:shinkansen	🚄	
+sc_pre	:shi	⛴️	
+sc	:bullet	🚅	
+sc_pre	:bul	🇧🇬	
+sc	:bullettrain	🚅	
+sc_pre	:bul	🇧🇬	
+sc	:choo	🚆	
+sc_pre	:cho	🍫	
+sc	:metro	🚇	
+sc_pre	:met	☄️	
+sc	:subway	🚇	
+sc_pre	:sub	🥶	
+sc	:lightrail	🚈	
+sc_pre	:lig	⚡	
+sc	:public	🚉	
+sc_pre	:pub	🔞	
+sc	:station	🚉	
+sc_pre	:sta	〽️	
+sc	:tram	🚊	
+sc_pre	:tra	📥	
+sc	:trolleybus	🚊	
+sc_pre	:tro	🏆	
+sc	:tramcar	🚋	
+sc_pre	:tra	📥	
+sc	:bus	🚌	
+sc_pre	:bus	🚌	
+sc	:coach	🚌	
+sc_pre	:coa	🇨🇮	
+sc	:front	🚍	
+sc_pre	:fro	☹️	
+sc	:bart	🚎	
+sc_pre	:bar	🇦🇬	
+sc	:busstop	🚏	
+sc_pre	:bus	🚌	
+sc	:wait	🚏	
+sc_pre	:wai	🚏	
+sc	:minibus	🚐	
+sc_pre	:min	➖	
+sc	:ambulance	🚑	
+sc_pre	:amb	🚑	
+sc	:engine	🚒	
+sc_pre	:eng	💍	
+sc	:fireengine	🚒	
+sc_pre	:fir	🎆	
+sc	:firetruck	🚒	
+sc_pre	:fir	🎆	
+sc	:cops	🚓	
+sc_pre	:cop	👮	
+sc	:police	🚓	
+sc_pre	:pol	🇵🇫	
+sc	:legal	🚔	
+sc_pre	:leg	🦵	
+sc	:cab	🚕	
+sc_pre	:cab	🚕	
+sc	:drive	🚕	
+sc_pre	:dri	🍷	
+sc	:taxi	🚕	
+sc_pre	:tax	🚕	
+sc	:cars	🚖	
+sc_pre	:car	🏎️	
+sc	:uber	🚖	
+sc_pre	:ube	🚖	
+sc	:driving	🚗	
+sc_pre	:dri	🍷	
+sc	:redcar	🚗	
+sc_pre	:red	🎴	
+sc	:campervan	🚙	
+sc_pre	:cam	🇨🇲	
+sc	:deliverytruck	🚚	
+sc_pre	:del	📦	
+sc	:truck	🚚	
+sc_pre	:tru	🎺	
+sc	:express	🚛	
+sc_pre	:exp	💣	
+sc	:tractor	🚜	
+sc_pre	:tra	📥	
+sc	:monorail	🚝	
+sc_pre	:mon	🇲🇨	
+sc	:funicular	🚞	
+sc_pre	:fun	🎳	
+sc	:cable	🚠	
+sc_pre	:cab	🚕	
+sc	:passenger	🚢	
+sc_pre	:pas	🍝	
+sc	:paddles	🚣	
+sc_pre	:pad	🚣	
+sc	:lake	🚤	
+sc_pre	:lak	🚤	
+sc	:luxury	🚤	
+sc_pre	:lux	🇱🇺	
+sc	:speedboat	🚤	
+sc_pre	:spe	⏩	
+sc	:drove	🚦	
+sc_pre	:dro	🌵	
+sc	:traffic	🚦	
+sc_pre	:tra	📥	
+sc	:trafficlight	🚦	
+sc_pre	:tra	📥	
+sc	:barrier	🚧	
+sc_pre	:bar	🇦🇬	
+sc	:construction	🚧	
+sc_pre	:con	☑️	
+sc	:alert	🚨	
+sc_pre	:ale	🍺	
+sc	:siren	🚨	
+sc_pre	:sir	🫡	
+sc	:post	🚩	
+sc_pre	:pos	🏤	
+sc	:triangular	🚩	
+sc_pre	:tri	🇹🇦	
+sc	:block	🚫	
+sc_pre	:blo	🌼	
+sc	:entry	🚫	
+sc_pre	:ent	🎣	
+sc	:prohibited	🚫	
+sc_pre	:pro	🏗️	
+sc	:cigarette	🚬	
+sc_pre	:cig	🚬	
+sc	:kills	🚬	
+sc_pre	:kil	🚬	
+sc	:tobacco	🚬	
+sc_pre	:tob	🇹🇹	
+sc	:nosmoke	🚭	
+sc_pre	:nos	👃	
+sc	:smoke	🚭	
+sc_pre	:smo	🚭	
+sc	:smoking	🚭	
+sc_pre	:smo	🚭	
+sc	:bin	🚯	
+sc_pre	:bin	🚯	
+sc	:garbage	🚯	
+sc_pre	:gar	🏡	
+sc	:liquid	🚰	
+sc_pre	:liq	🥃	
+sc	:tap	🚰	
+sc_pre	:tap	🚰	
+sc	:faucet	🚱	
+sc_pre	:fau	🚱	
+sc	:bike	🚲	
+sc_pre	:bik	👙	
+sc	:gang	🚲	
+sc_pre	:gan	🚲	
+sc	:ride	🚲	
+sc_pre	:rid	🏇	
+sc	:bicycle	🚳	
+sc_pre	:bic	🚳	
+sc	:nobicycles	🚳	
+sc_pre	:nob	🚳	
+sc	:nobikes	🚳	
+sc_pre	:nob	🚳	
+sc	:cycling	🚴	
+sc_pre	:cyc	🌀	
+sc	:cyclist	🚵	
+sc_pre	:cyc	🌀	
+sc	:gait	🚶	
+sc_pre	:gai	🚶	
+sc	:walk	🚶	
+sc_pre	:wal	🇼🇫	
+sc	:walking	🚶	
+sc_pre	:wal	🇼🇫	
+sc	:crossing	🚷	
+sc_pre	:cro	⚔️	
+sc	:rules	🚷	
+sc_pre	:rul	📏	
+sc	:mensroom	🚹	
+sc_pre	:men	🍸	
+sc	:restroom	🚹	
+sc_pre	:res	⛑️	
+sc	:bathroom	🚽	
+sc_pre	:bat	🦇	
+sc	:wc	🚽	
+sc	:shower	🚿	
+sc_pre	:sho	⚡	
+sc	:wash	🚿	
+sc_pre	:was	🗑️	
+sc	:bath	🛁	
+sc_pre	:bat	🦇	
+sc	:customs	🛃	
+sc_pre	:cus	🍮	
+sc	:passport	🛃	
+sc_pre	:pas	🍝	
+sc	:airport	🛄	
+sc_pre	:air	🪟	
+sc	:baggage	🛅	
+sc_pre	:bag	🎒	
+sc	:couch	🛋️	
+sc_pre	:cou	⏳	
+sc	:sofa	🛋️	
+sc_pre	:sof	🥎	
+sc	:bed	🛌	
+sc_pre	:bed	🛌	
+sc	:rest	🛌	
+sc_pre	:res	⛑️	
+sc	:buy	🛍️	
+sc_pre	:buy	🛍️	
+sc	:purchase	🛍️	
+sc_pre	:pur	👛	
+sc	:service	🛎️	
+sc_pre	:ser	🇷🇸	
+sc	:sleep	🛏️	
+sc_pre	:sle	🕵️	
+sc	:trolley	🛒	
+sc_pre	:tro	🏆	
+sc	:hut	🛖	
+sc_pre	:hut	🛖	
+sc	:elevator	🛗	
+sc_pre	:ele	🐘	
+sc	:accident	🛘	
+sc_pre	:acc	♿	
+sc	:disaster	🛘	
+sc_pre	:dis	⚗️	
+sc	:landslide	🛘	
+sc_pre	:lan	☎️	
+sc	:router	🛜	
+sc_pre	:rou	⭕	
+sc	:wifi	🛜	
+sc_pre	:wif	🛜	
+sc	:wireless	🛜	
+sc_pre	:wir	🛜	
+sc	:tire	🛞	
+sc_pre	:tir	🫩	
+sc	:tyre	🛞	
+sc_pre	:tyr	🛞	
+sc	:wheel	🛞	
+sc_pre	:whe	♿	
+sc	:float	🛟	
+sc_pre	:flo	🌷	
+sc	:lifesaver	🛟	
+sc_pre	:lif	🏋️	
+sc	:armor	🛡️	
+sc_pre	:arm	💪	
+sc	:defense	🛡️	
+sc_pre	:def	🛡️	
+sc	:barrell	🛢️	
+sc_pre	:bar	🇦🇬	
+sc	:motorway	🛣️	
+sc_pre	:mot	🏍️	
+sc	:highway	🛣️	
+sc_pre	:hig	👠	
+sc	:road	🛣️	
+sc_pre	:roa	🛣️	
+sc	:landing	🛫	
+sc_pre	:lan	☎️	
+sc	:boarding	🛬	
+sc_pre	:boa	⛴️	
+sc	:gps	🛰️	
+sc_pre	:gps	🛰️	
+sc	:cruise	🛳️	
+sc_pre	:cru	🥰	
+sc	:kickscooter	🛴	
+sc_pre	:kic	🦶	
+sc	:scooter	🛴	
+sc_pre	:sco	♏	
+sc	:vespa	🛵	
+sc_pre	:ves	🛵	
+sc	:canoe	🛶	
+sc_pre	:can	🗑️	
+sc	:kayak	🛶	
+sc_pre	:kay	🛶	
+sc	:paddle	🛶	
+sc_pre	:pad	🚣	
+sc	:sled	🛷	
+sc_pre	:sle	🕵️	
+sc	:sleigh	🛷	
+sc_pre	:sle	🕵️	
+sc	:aliens	🛸	
+sc_pre	:ali	👽	
+sc	:flyingsaucer	🛸	
+sc_pre	:fly	✈️	
+sc	:skate	🛹	
+sc_pre	:ska	⛸️	
+sc	:skateboard	🛹	
+sc_pre	:ska	⛸️	
+sc	:wheels	🛹	
+sc_pre	:whe	♿	
+sc	:auto	🛺	
+sc_pre	:aut	🍂	
+sc	:tuk	🛺	
+sc_pre	:tuk	🛺	
+sc	:tempo	🛻	
+sc_pre	:tem	⛩️	
+sc	:orangeball	🟠	
+sc_pre	:ora	🍊	
+sc	:orangecircle	🟠	
+sc_pre	:ora	🍊	
+sc	:orangedot	🟠	
+sc_pre	:ora	🍊	
+sc	:yellowcircle	🟡	
+sc_pre	:yel	💛	
+sc	:greenball	🟢	
+sc_pre	:gre	🇬🇩	
+sc	:greencircle	🟢	
+sc_pre	:gre	🇬🇩	
+sc	:greendot	🟢	
+sc_pre	:gre	🇬🇩	
+sc	:purpleball	🟣	
+sc_pre	:pur	👛	
+sc	:purplecircle	🟣	
+sc_pre	:pur	👛	
+sc	:purpledot	🟣	
+sc_pre	:pur	👛	
+sc	:penalty	🟥	
+sc_pre	:pen	✒️	
+sc	:redbox	🟥	
+sc_pre	:red	🎴	
+sc	:redsquare	🟥	
+sc_pre	:red	🎴	
+sc	:bluebox	🟦	
+sc_pre	:blu	☺️	
+sc	:bluesquare	🟦	
+sc_pre	:blu	☺️	
+sc	:square	🟦	
+sc_pre	:squ	🌰	
+sc	:orangeblock	🟧	
+sc_pre	:ora	🍊	
+sc	:orangebox	🟧	
+sc_pre	:ora	🍊	
+sc	:orangesquare	🟧	
+sc_pre	:ora	🍊	
+sc	:yellowblock	🟨	
+sc_pre	:yel	💛	
+sc	:yellowbox	🟨	
+sc_pre	:yel	💛	
+sc	:yellowsquare	🟨	
+sc_pre	:yel	💛	
+sc	:greenblock	🟩	
+sc_pre	:gre	🇬🇩	
+sc	:greenbox	🟩	
+sc_pre	:gre	🇬🇩	
+sc	:greensquare	🟩	
+sc_pre	:gre	🇬🇩	
+sc	:purpleblock	🟪	
+sc_pre	:pur	👛	
+sc	:purplebox	🟪	
+sc_pre	:pur	👛	
+sc	:purplesquare	🟪	
+sc_pre	:pur	👛	
+sc	:equal	🟰	
+sc_pre	:equ	🇬🇶	
+sc	:i	ℹ️	
+sc	:info	ℹ️	
+sc_pre	:inf	♾️	
+sc	:m	Ⓜ️	
+sc	:tm	™️	
+rel	↔️?	↔️?	
+rel	↔️??	↔️??	
+rel	↔️???	↔️???	
+rel	↔️????	↔️????	
+rel	↔️?????	↔️?????	
+rel	↖️?	↖️?	
+rel	↖️??	↖️??	
+rel	↖️???	↖️???	
+rel	↖️????	↖️????	
+rel	↖️?????	↖️?????	
+rel	↘️?	↘️?	
+rel	↘️??	↘️??	
+rel	↩️?	↩️?	
+rel	↩️??	↩️??	
+rel	↩️???	↩️???	
+rel	⏩?	⏩?	
+rel	⏩??	⏩??	
+rel	⏩???	⏩???	
+rel	⏩????	⏩????	
+rel	⏩?????	⏩?????	
+rel	⏪?	⏪?	
+rel	⏪??	⏪??	
+rel	⏪???	⏪???	
+rel	⏪????	⏪????	
+rel	⏪?????	⏪?????	
+rel	⌚?	⌚?	
+rel	⌚??	⌚??	
+rel	⌚???	⌚???	
+rel	⌚????	⌚????	
+rel	⌛?	⌛?	
+rel	⌛??	⌛??	
+rel	⌛???	⌛???	
+rel	⌛????	⌛????	
+rel	⌛?????	⌛?????	
+rel	⏯️?	⏯️?	
+rel	⏯️??	⏯️??	
+rel	⏏️?	⏏️?	
+rel	⏏️??	⏏️??	
+rel	⏺️?	⏺️?	
+rel	⏺️??	⏺️??	
+rel	⏺️???	⏺️???	
+rel	⏺️????	⏺️????	
+rel	☠️?	☠️?	
+rel	☠️??	☠️??	
+rel	☠️???	☠️???	
+rel	☠️????	☠️????	
+rel	☠️?????	☠️?????	
+rel	⚽?	⚽?	
+rel	⚽??	⚽??	
+rel	⚽???	⚽???	
+rel	⚽????	⚽????	
+rel	⚽?????	⚽?????	
+rel	☃️?	☃️?	
+rel	☃️??	☃️??	
+rel	☃️???	☃️???	
+rel	☃️????	☃️????	
+rel	☃️?????	☃️?????	
+rel	☁️?	☁️?	
+rel	☁️??	☁️??	
+rel	☁️???	☁️???	
+rel	☁️????	☁️????	
+rel	☁️?????	☁️?????	
+rel	☣️?	☣️?	
+rel	☣️??	☣️??	
+rel	☣️???	☣️???	
+rel	⚒️?	⚒️?	
+rel	⚒️??	⚒️??	
+rel	⚒️???	⚒️???	
+rel	⚒️????	⚒️????	
+rel	⚒️?????	⚒️?????	
+rel	⛴️?	⛴️?	
+rel	⛴️??	⛴️??	
+rel	⛴️???	⛴️???	
+rel	⛴️????	⛴️????	
+rel	⛴️?????	⛴️?????	
+rel	⛸️?	⛸️?	
+rel	⛸️??	⛸️??	
+rel	⛸️???	⛸️???	
+rel	⛸️????	⛸️????	
+rel	⛸️?????	⛸️?????	
+rel	🇦🇩?	🇦🇩?	
+rel	🇦🇩??	🇦🇩??	
+rel	🇦🇩???	🇦🇩???	
+rel	🇦🇩????	🇦🇩????	
+rel	🇦🇩?????	🇦🇩?????	
+rel	🇦🇫?	🇦🇫?	
+rel	🇦🇫??	🇦🇫??	
+rel	🇦🇫???	🇦🇫???	
+rel	🇦🇫????	🇦🇫????	
+rel	🇦🇫?????	🇦🇫?????	
+rel	🇦🇽?	🇦🇽?	
+rel	🇦🇽??	🇦🇽??	
+rel	🇦🇽???	🇦🇽???	
+rel	🇦🇽????	🇦🇽????	
+rel	🇦🇽?????	🇦🇽?????	
+rel	🇨🇩?	🇨🇩?	
+rel	🇨🇩??	🇨🇩??	
+rel	🇨🇩???	🇨🇩???	
+rel	🇨🇩????	🇨🇩????	
+rel	🇨🇩?????	🇨🇩?????	
+rel	🇬🇪?	🇬🇪?	
+rel	🇬🇪??	🇬🇪??	
+rel	♂️?	♂️?	
+rel	♂️??	♂️??	
+rel	♂️???	♂️???	
+rel	♂️????	♂️????	
+rel	♂️?????	♂️?????	
+rel	⛩️?	⛩️?	
+rel	⛩️??	⛩️??	
+rel	⛩️???	⛩️???	
+rel	⛩️????	⛩️????	
+rel	⛩️?????	⛩️?????	
+rel	🇧🇱?	🇧🇱?	
+rel	🇧🇱??	🇧🇱??	
+rel	🇧🇱???	🇧🇱???	
+rel	🇧🇱????	🇧🇱????	
+rel	🇧🇱?????	🇧🇱?????	
+rel	🇰🇵?	🇰🇵?	
+rel	🇰🇵??	🇰🇵??	
+rel	🇰🇵???	🇰🇵???	
+rel	🇬🇸?	🇬🇸?	
+rel	🇬🇸??	🇬🇸??	
+rel	🇬🇸???	🇬🇸???	
+rel	🇬🇸????	🇬🇸????	
+rel	🇨🇽?	🇨🇽?	
+rel	🇨🇽??	🇨🇽??	
+rel	🇨🇽???	🇨🇽???	
+rel	🇨🇽????	🇨🇽????	
+rel	🇧🇻?	🇧🇻?	
+rel	🇧🇻??	🇧🇻??	
+rel	🇬🇫?	🇬🇫?	
+rel	🇬🇫??	🇬🇫??	
+rel	🇬🇫???	🇬🇫???	
+rel	🇬🇫????	🇬🇫????	
+rel	🇬🇳?	🇬🇳?	
+rel	🇬🇳??	🇬🇳??	
+rel	🇳🇨?	🇳🇨?	
+rel	🇳🇨??	🇳🇨??	
+rel	🇦🇪?	🇦🇪?	
+rel	🇦🇪??	🇦🇪??	
+rel	🇦🇪???	🇦🇪???	
+rel	🇦🇪????	🇦🇪????	
+rel	🇫🇲?	🇫🇲?	
+rel	🇫🇲??	🇫🇲??	
+rel	🇻🇬?	🇻🇬?	
+rel	🇻🇬??	🇻🇬??	
+rel	☑️?	☑️?	
+rel	☑️??	☑️??	
+rel	☑️???	☑️???	
+rel	☑️????	☑️????	
+rel	☮️?	☮️?	
+rel	☮️??	☮️??	
+rel	✅?	✅?	
+rel	✅??	✅??	
+rel	✅???	✅???	
+rel	✅????	✅????	
+rel	☦️?	☦️?	
+rel	☦️??	☦️??	
+rel	☦️???	☦️???	
+rel	☦️????	☦️????	
+rel	☦️?????	☦️?????	
+rel	✨?	✨?	
+rel	✨??	✨??	
+rel	✨???	✨???	
+rel	✨????	✨????	
+rel	✨?????	✨?????	
+rel	⛄?	⛄?	
+rel	⛄??	⛄??	
+rel	⛔?	⛔?	
+rel	⛔??	⛔??	
+rel	⛔???	⛔???	
+rel	⛔????	⛔????	
+rel	⛔?????	⛔?????	
+rel	❌?	❌?	
+rel	❌??	❌??	
+rel	❌???	❌???	
+rel	❌????	❌????	
+rel	❌?????	❌?????	
+rel	❔?	❔?	
+rel	❔??	❔??	
+rel	❔???	❔???	
+rel	⚠️?	⚠️?	
+rel	⚠️??	⚠️??	
+rel	⚠️???	⚠️???	
+rel	⚠️????	⚠️????	
+rel	⚠️?????	⚠️?????	
+rel	❣️?	❣️?	
+rel	❣️??	❣️??	
+rel	❣️???	❣️???	
+rel	❣️????	❣️????	
+rel	❣️?????	❣️?????	
+rel	▶️?	▶️?	
+rel	▶️??	▶️??	
+rel	▶️???	▶️???	
+rel	〰️?	〰️?	
+rel	〰️??	〰️??	
+rel	⏫?	⏫?	
+rel	⏫??	⏫??	
+rel	⏫???	⏫???	
+rel	⏬?	⏬?	
+rel	⏬??	⏬??	
+rel	⏬???	⏬???	
+rel	⏬????	⏬????	
+rel	◀️?	◀️?	
+rel	◀️??	◀️??	
+rel	◀️???	◀️???	
+rel	⛰️?	⛰️?	
+rel	⛰️??	⛰️??	
+rel	⛰️???	⛰️???	
+rel	⛈️?	⛈️?	
+rel	⛈️??	⛈️??	
+rel	⛈️???	⛈️???	
+rel	⛈️????	⛈️????	
+rel	🇻🇦?	🇻🇦?	
+rel	🇻🇦??	🇻🇦??	
+rel	🇻🇦???	🇻🇦???	
+rel	☀️?	☀️?	
+rel	☀️??	☀️??	
+rel	☀️???	☀️???	
+rel	☀️????	☀️????	
+rel	☀️?????	☀️?????	
+rel	🌄?	🌄?	
+rel	🌄??	🌄??	
+rel	🌄???	🌄???	
+rel	🌄????	🌄????	
+rel	🌄?????	🌄?????	
+rel	⚧️?	⚧️?	
+rel	⚧️??	⚧️??	
+rel	⚧️???	⚧️???	
+rel	⚧️????	⚧️????	
+rel	⚧️?????	⚧️?????	
+rel	🇮🇴?	🇮🇴?	
+rel	🇮🇴??	🇮🇴??	
+rel	🇮🇴???	🇮🇴???	
+rel	🇮🇴????	🇮🇴????	
+rel	🌎?	🌎?	
+rel	🌎??	🌎??	
+rel	🌍?	🌍?	
+rel	🌍??	🌍??	
+rel	🌍???	🌍???	
+rel	🌒?	🌒?	
+rel	🌒??	🌒??	
+rel	🌒???	🌒???	
+rel	🌒????	🌒????	
+rel	🌒?????	🌒?????	
+rel	🌑?	🌑?	
+rel	🌑??	🌑??	
+rel	🌑???	🌑???	
+rel	🌲?	🌲?	
+rel	🌲??	🌲??	
+rel	🌲???	🌲???	
+rel	🌲????	🌲????	
+rel	🌷?	🌷?	
+rel	🌷??	🌷??	
+rel	🌷???	🌷???	
+rel	🌷????	🌷????	
+rel	🌷?????	🌷?????	
+rel	🌳?	🌳?	
+rel	🌳??	🌳??	
+rel	🌳???	🌳???	
+rel	🌳????	🌳????	
+rel	🌳?????	🌳?????	
+rel	🍈?	🍈?	
+rel	🍈??	🍈??	
+rel	🍈???	🍈???	
+rel	🍈????	🍈????	
+rel	🍈?????	🍈?????	
+rel	🌰?	🌰?	
+rel	🌰??	🌰??	
+rel	🌰???	🌰???	
+rel	🌰????	🌰????	
+rel	🌰?????	🌰?????	
+rel	🍘?	🍘?	
+rel	🍘??	🍘??	
+rel	🍘???	🍘???	
+rel	🍘????	🍘????	
+rel	🍘?????	🍘?????	
+rel	⛵?	⛵?	
+rel	⛵??	⛵??	
+rel	⛵???	⛵???	
+rel	⛵????	⛵????	
+rel	⛵?????	⛵?????	
+rel	🍡?	🍡?	
+rel	🍡??	🍡??	
+rel	🍡???	🍡???	
+rel	🍡????	🍡????	
+rel	🍡?????	🍡?????	
+rel	🍔?	🍔?	
+rel	🍔??	🍔??	
+rel	🍔???	🍔???	
+rel	🍔????	🍔????	
+rel	🍔?????	🍔?????	
+rel	❕?	❕?	
+rel	❕??	❕??	
+rel	❕???	❕???	
+rel	✳️?	✳️?	
+rel	✳️??	✳️??	
+rel	✳️???	✳️???	
+rel	🎈?	🎈?	
+rel	🎈??	🎈??	
+rel	🎈???	🎈???	
+rel	🎈????	🎈????	
+rel	⚔️?	⚔️?	
+rel	⚔️??	⚔️??	
+rel	⚔️???	⚔️???	
+rel	⚖️?	⚖️?	
+rel	⚖️??	⚖️??	
+rel	🎚️?	🎚️?	
+rel	🎚️??	🎚️??	
+rel	🎚️???	🎚️???	
+rel	🎚️????	🎚️????	
+rel	🎚️?????	🎚️?????	
+rel	🎙️?	🎙️?	
+rel	🎙️??	🎙️??	
+rel	🎞️?	🎞️?	
+rel	🎞️??	🎞️??	
+rel	🎞️???	🎞️???	
+rel	🎠?	🎠?	
+rel	🎠??	🎠??	
+rel	🎠???	🎠???	
+rel	🎆?	🎆?	
+rel	🎆??	🎆??	
+rel	⚱️?	⚱️?	
+rel	⚱️??	⚱️??	
+rel	🀄?	🀄?	
+rel	🀄??	🀄??	
+rel	🀄???	🀄???	
+rel	🀄????	🀄????	
+rel	🀄?????	🀄?????	
+rel	🌇?	🌇?	
+rel	🌇??	🌇??	
+rel	⛹️?	⛹️?	
+rel	⛹️??	⛹️??	
+rel	⛹️???	⛹️???	
+rel	⛹️????	⛹️????	
+rel	⛹️?????	⛹️?????	
+rel	🎖️?	🎖️?	
+rel	🎖️??	🎖️??	
+rel	🎖️???	🎖️???	
+rel	⛱️?	⛱️?	
+rel	⛱️??	⛱️??	
+rel	⛱️???	⛱️???	
+rel	🎨?	🎨?	
+rel	🎨??	🎨??	
+rel	🇪🇭?	🇪🇭?	
+rel	🇪🇭??	🇪🇭??	
+rel	🏠?	🏠?	
+rel	🏠??	🏠??	
+rel	🏠???	🏠???	
+rel	✉️?	✉️?	
+rel	✉️??	✉️??	
+rel	✉️???	✉️???	
+rel	✉️????	✉️????	
+rel	✉️?????	✉️?????	
+rel	🏣?	🏣?	
+rel	🏣??	🏣??	
+rel	🏣???	🏣???	
+rel	🏣????	🏣????	
+rel	🏣?????	🏣?????	
+rel	🏦?	🏦?	
+rel	🏦??	🏦??	
+rel	🏦???	🏦???	
+rel	🏦????	🏦????	
+rel	🏦?????	🏦?????	
+rel	🏪?	🏪?	
+rel	🏪??	🏪??	
+rel	🏪???	🏪???	
+rel	⚫?	⚫?	
+rel	⚫??	⚫??	
+rel	🍯?	🍯?	
+rel	🍯??	🍯??	
+rel	🍯???	🍯???	
+rel	🍯????	🍯????	
+rel	🐁?	🐁?	
+rel	🐁??	🐁??	
+rel	🐁???	🐁???	
+rel	🐁????	🐁????	
+rel	🐁?????	🐁?????	
+rel	♉?	♉?	
+rel	♉??	♉??	
+rel	♉???	♉???	
+rel	♉????	♉????	
+rel	♉?????	♉?????	
+rel	🐂?	🐂?	
+rel	🐂??	🐂??	
+rel	🐂???	🐂???	
+rel	⛎?	⛎?	
+rel	⛎??	⛎??	
+rel	♈?	♈?	
+rel	♈??	♈??	
+rel	🐏?	🐏?	
+rel	🐏??	🐏??	
+rel	🎏?	🎏?	
+rel	🎏??	🎏??	
+rel	🐔?	🐔?	
+rel	🐔??	🐔??	
+rel	🐔???	🐔???	
+rel	🐔????	🐔????	
+rel	🇦🇶?	🇦🇶?	
+rel	🇦🇶??	🇦🇶??	
+rel	🐪?	🐪?	
+rel	🐪??	🐪??	
+rel	🐪???	🐪???	
+rel	🐪????	🐪????	
+rel	🐪?????	🐪?????	
+rel	🐅?	🐅?	
+rel	🐅??	🐅??	
+rel	🐇?	🐇?	
+rel	🐇??	🐇??	
+rel	🐈?	🐈?	
+rel	🐈??	🐈??	
+rel	🐈???	🐈???	
+rel	🐈????	🐈????	
+rel	🐈?????	🐈?????	
+rel	🐒?	🐒?	
+rel	🐒??	🐒??	
+rel	🐕?	🐕?	
+rel	🐕??	🐕??	
+rel	🐕???	🐕???	
+rel	🐕????	🐕????	
+rel	🐕?????	🐕?????	
+rel	🐖?	🐖?	
+rel	🐖??	🐖??	
+rel	👗?	👗?	
+rel	👗??	👗??	
+rel	👗???	👗???	
+rel	👗????	👗????	
+rel	👒?	👒?	
+rel	👒??	👒??	
+rel	👒???	👒???	
+rel	👒????	👒????	
+rel	👒?????	👒?????	
+rel	🎎?	🎎?	
+rel	🎎??	🎎??	
+rel	🎎???	🎎???	
+rel	🎎????	🎎????	
+rel	🎎?????	🎎?????	
+rel	🎒?	🎒?	
+rel	🎒??	🎒??	
+rel	🎒???	🎒???	
+rel	🏊?	🏊?	
+rel	🏊??	🏊??	
+rel	🏊???	🏊???	
+rel	🏊????	🏊????	
+rel	🏊?????	🏊?????	
+rel	👤?	👤?	
+rel	👤??	👤??	
+rel	👤???	👤???	
+rel	♀️?	♀️?	
+rel	♀️??	♀️??	
+rel	♀️???	♀️???	
+rel	♀️????	♀️????	
+rel	👫?	👫?	
+rel	👫??	👫??	
+rel	👫???	👫???	
+rel	👫????	👫????	
+rel	👫?????	👫?????	
+rel	👬?	👬?	
+rel	👬??	👬??	
+rel	👬???	👬???	
+rel	👬????	👬????	
+rel	👞?	👞?	
+rel	👞??	👞??	
+rel	🐥?	🐥?	
+rel	🐥??	🐥??	
+rel	🐥???	🐥???	
+rel	🐥????	🐥????	
+rel	🐥?????	🐥?????	
+rel	🎴?	🎴?	
+rel	🎴??	🎴??	
+rel	🎴???	🎴???	
+rel	🎴????	🎴????	
+rel	☺️?	☺️?	
+rel	☺️??	☺️??	
+rel	☺️???	☺️???	
+rel	☺️????	☺️????	
+rel	☺️?????	☺️?????	
+rel	🇬🇧?	🇬🇧?	
+rel	🇬🇧??	🇬🇧??	
+rel	👯?	👯?	
+rel	👯??	👯??	
+rel	👧?	👧?	
+rel	👧??	👧??	
+rel	👧???	👧???	
+rel	👧????	👧????	
+rel	👱?	👱?	
+rel	👱??	👱??	
+rel	💋?	💋?	
+rel	💋??	💋??	
+rel	💋???	💋???	
+rel	💋????	💋????	
+rel	💋?????	💋?????	
+rel	💑?	💑?	
+rel	💑??	💑??	
+rel	💑???	💑???	
+rel	💑????	💑????	
+rel	💑?????	💑?????	
+rel	👰?	👰?	
+rel	👰??	👰??	
+rel	👰???	👰???	
+rel	❤️?	❤️?	
+rel	❤️??	❤️??	
+rel	❤️???	❤️???	
+rel	❤️????	❤️????	
+rel	❤️?????	❤️?????	
+rel	🌞?	🌞?	
+rel	🌞??	🌞??	
+rel	💎?	💎?	
+rel	💎??	💎??	
+rel	💎???	💎???	
+rel	💎????	💎????	
+rel	💎?????	💎?????	
+rel	🌼?	🌼?	
+rel	🌼??	🌼??	
+rel	🌸?	🌸?	
+rel	🌸??	🌸??	
+rel	🌸???	🌸???	
+rel	🌸????	🌸????	
+rel	🌸?????	🌸?????	
+rel	💰?	💰?	
+rel	💰??	💰??	
+rel	💰???	💰???	
+rel	💰????	💰????	
+rel	💰?????	💰?????	
+rel	〽️?	〽️?	
+rel	〽️??	〽️??	
+rel	〽️???	〽️???	
+rel	✈️?	✈️?	
+rel	✈️??	✈️??	
+rel	✈️???	✈️???	
+rel	✈️????	✈️????	
+rel	📂?	📂?	
+rel	📂??	📂??	
+rel	📂???	📂???	
+rel	📂????	📂????	
+rel	🏢?	🏢?	
+rel	🏢??	🏢??	
+rel	🏢???	🏢???	
+rel	🏮?	🏮?	
+rel	🏮??	🏮??	
+rel	🏮???	🏮???	
+rel	🏮????	🏮????	
+rel	💐?	💐?	
+rel	💐??	💐??	
+rel	💐???	💐???	
+rel	📅?	📅?	
+rel	📅??	📅??	
+rel	📅???	📅???	
+rel	💼?	💼?	
+rel	💼??	💼??	
+rel	💼???	💼???	
+rel	💼????	💼????	
+rel	💼?????	💼?????	
+rel	✒️?	✒️?	
+rel	✒️??	✒️??	
+rel	✒️???	✒️???	
+rel	✒️????	✒️????	
+rel	✒️?????	✒️?????	
+rel	💽?	💽?	
+rel	💽??	💽??	
+rel	💽???	💽???	
+rel	💽????	💽????	
+rel	💽?????	💽?????	
+rel	➗?	➗?	
+rel	➗??	➗??	
+rel	💾?	💾?	
+rel	💾??	💾??	
+rel	🎶?	🎶?	
+rel	🎶??	🎶??	
+rel	🎶???	🎶???	
+rel	🎶????	🎶????	
+rel	🎶?????	🎶?????	
+rel	📕?	📕?	
+rel	📕??	📕??	
+rel	📕???	📕???	
+rel	📕????	📕????	
+rel	📖?	📖?	
+rel	📖??	📖??	
+rel	☎️?	☎️?	
+rel	☎️??	☎️??	
+rel	☎️???	☎️???	
+rel	☎️????	☎️????	
+rel	☎️?????	☎️?????	
+rel	🏤?	🏤?	
+rel	🏤??	🏤??	
+rel	🏤???	🏤???	
+rel	🏤????	🏤????	
+rel	🏤?????	🏤?????	
+rel	📥?	📥?	
+rel	📥??	📥??	
+rel	📥???	📥???	
+rel	📥????	📥????	
+rel	📥?????	📥?????	
+rel	⬇️?	⬇️?	
+rel	⬇️??	⬇️??	
+rel	📧?	📧?	
+rel	📧??	📧??	
+rel	📫?	📫?	
+rel	📫??	📫??	
+rel	🎸?	🎸?	
+rel	🎸??	🎸??	
+rel	🎸???	🎸???	
+rel	🎸????	🎸????	
+rel	🎸?????	🎸?????	
+rel	📱?	📱?	
+rel	📱??	📱??	
+rel	📲?	📲?	
+rel	📲??	📲??	
+rel	📲???	📲???	
+rel	📴?	📴?	
+rel	📴??	📴??	
+rel	📴???	📴???	
+rel	📴????	📴????	
+rel	📴?????	📴?????	
+rel	📟?	📟?	
+rel	📟??	📟??	
+rel	🎥?	🎥?	
+rel	🎥??	🎥??	
+rel	🎥???	🎥???	
+rel	➿?	➿?	
+rel	➿??	➿??	
+rel	👛?	👛?	
+rel	👛??	👛??	
+rel	👛???	👛???	
+rel	👛????	👛????	
+rel	👛?????	👛?????	
+rel	🔁?	🔁?	
+rel	🔁??	🔁??	
+rel	⭕?	⭕?	
+rel	⭕??	⭕??	
+rel	⭕???	⭕???	
+rel	🏻?	🏻?	
+rel	🏻??	🏻??	
+rel	📢?	📢?	
+rel	📢??	📢??	
+rel	📢???	📢???	
+rel	📢????	📢????	
+rel	📢?????	📢?????	
+rel	🔇?	🔇?	
+rel	🔇??	🔇??	
+rel	🏎️?	🏎️?	
+rel	🏎️??	🏎️??	
+rel	🏎️???	🏎️???	
+rel	🏎️????	🏎️????	
+rel	🏎️?????	🏎️?????	
+rel	⛲?	⛲?	
+rel	⛲??	⛲??	
+rel	🔏?	🔏?	
+rel	🔏??	🔏??	
+rel	🔏???	🔏???	
+rel	🔏????	🔏????	
+rel	🔏?????	🔏?????	
+rel	🔑?	🔑?	
+rel	🔑??	🔑??	
+rel	🔑???	🔑???	
+rel	🔑????	🔑????	
+rel	👴?	👴?	
+rel	👴??	👴??	
+rel	👴???	👴???	
+rel	🍾?	🍾?	
+rel	🍾??	🍾??	
+rel	🍾???	🍾???	
+rel	🍾????	🍾????	
+rel	🍾?????	🍾?????	
+rel	🌉?	🌉?	
+rel	🌉??	🌉??	
+rel	🔟?	🔟?	
+rel	🔟??	🔟??	
+rel	📛?	📛?	
+rel	📛??	📛??	
+rel	📛???	📛???	
+rel	⬆️?	⬆️?	
+rel	⬆️??	⬆️??	
+rel	☪️?	☪️?	
+rel	☪️??	☪️??	
+rel	🕋?	🕋?	
+rel	🕋??	🕋??	
+rel	🕚?	🕚?	
+rel	🕚??	🕚??	
+rel	🕚???	🕚???	
+rel	⛳?	⛳?	
+rel	⛳??	⛳??	
+rel	👙?	👙?	
+rel	👙??	👙??	
+rel	🔗?	🔗?	
+rel	🔗??	🔗??	
+rel	✍️?	✍️?	
+rel	✍️??	✍️??	
+rel	☝️?	☝️?	
+rel	☝️??	☝️??	
+rel	☝️???	☝️???	
+rel	🌴?	🌴?	
+rel	🌴??	🌴??	
+rel	🌴???	🌴???	
+rel	🌴????	🌴????	
+rel	🌴?????	🌴?????	
+rel	👺?	👺?	
+rel	👺??	👺??	
+rel	🔲?	🔲?	
+rel	🔲??	🔲??	
+rel	🗂️?	🗂️?	
+rel	🗂️??	🗂️??	
+rel	📝?	📝?	
+rel	📝??	📝??	
+rel	📝???	📝???	
+rel	📆?	📆?	
+rel	📆??	📆??	
+rel	📦?	📦?	
+rel	📦??	📦??	
+rel	📰?	📰?	
+rel	📰??	📰??	
+rel	💬?	💬?	
+rel	💬??	💬??	
+rel	📍?	📍?	
+rel	📍??	📍??	
+rel	☕?	☕?	
+rel	☕??	☕??	
+rel	☕???	☕???	
+rel	☕????	☕????	
+rel	☕?????	☕?????	
+rel	🌨️?	🌨️?	
+rel	🌨️??	🌨️??	
+rel	🌨️???	🌨️???	
+rel	🗯️?	🗯️?	
+rel	🗯️??	🗯️??	
+rel	🗿?	🗿?	
+rel	🗿??	🗿??	
+rel	🗿???	🗿???	
+rel	🗿????	🗿????	
+rel	👋?	👋?	
+rel	👋??	👋??	
+rel	👋???	👋???	
+rel	👋????	👋????	
+rel	👋?????	👋?????	
+rel	🖐️?	🖐️?	
+rel	🖐️??	🖐️??	
+rel	🖐️???	🖐️???	
+rel	🖐️????	🖐️????	
+rel	🤛?	🤛?	
+rel	🤛??	🤛??	
+rel	🖱️?	🖱️?	
+rel	🖱️??	🖱️??	
+rel	🤒?	🤒?	
+rel	🤒??	🤒??	
+rel	🤒???	🤒???	
+rel	🤒????	🤒????	
+rel	🤒?????	🤒?????	
+rel	👅?	👅?	
+rel	👅??	👅??	
+rel	👅???	👅???	
+rel	👅????	👅????	
+rel	💆?	💆?	
+rel	💆??	💆??	
+rel	💆???	💆???	
+rel	👶?	👶?	
+rel	👶??	👶??	
+rel	👶???	👶???	
+rel	👶????	👶????	
+rel	👶?????	👶?????	
+rel	⚾?	⚾?	
+rel	⚾??	⚾??	
+rel	⚾???	⚾???	
+rel	⚾????	⚾????	
+rel	⚾?????	⚾?????	
+rel	🏅?	🏅?	
+rel	🏅??	🏅??	
+rel	🏅???	🏅???	
+rel	🏅????	🏅????	
+rel	🏟️?	🏟️?	
+rel	🏟️??	🏟️??	
+rel	🍲?	🍲?	
+rel	🍲??	🍲??	
+rel	🍳?	🍳?	
+rel	🍳??	🍳??	
+rel	🍳???	🍳???	
+rel	🍜?	🍜?	
+rel	🍜??	🍜??	
+rel	🥕?	🥕?	
+rel	🥕??	🥕??	
+rel	🍂?	🍂?	
+rel	🍂??	🍂??	
+rel	🏥?	🏥?	
+rel	🏥??	🏥??	
+rel	🔬?	🔬?	
+rel	🔬??	🔬??	
+rel	🏕️?	🏕️?	
+rel	🏕️??	🏕️??	
+rel	🇹🇷?	🇹🇷?	
+rel	🇹🇷??	🇹🇷??	
+rel	🏏?	🏏?	
+rel	🏏??	🏏??	
+rel	🗨️?	🗨️?	
+rel	🗨️??	🗨️??	
+rel	🐦?	🐦?	
+rel	🐦??	🐦??	
+rel	🦍?	🦍?	
+rel	🦍??	🦍??	
+rel	🤿?	🤿?	
+rel	🤿??	🤿??	
+rel	🏳️?	🏳️?	
+rel	🏳️??	🏳️??	
+rel	🏳️???	🏳️???	
+rel	🏳️????	🏳️????	
+rel	🏳️?????	🏳️?????	
+rel	🦼?	🦼?	
+rel	🦼??	🦼??	
+rel	🦾?	🦾?	
+rel	🦾??	🦾??	
+rel	🇨🇰?	🇨🇰?	
+rel	🇨🇰??	🇨🇰??	
+rel	🍵?	🍵?	
+rel	🍵??	🍵??	
+rel	👹?	👹?	
+rel	👹??	👹??	
+rel	🤲?	🤲?	
+rel	🤲??	🤲??	
+rel	🤲???	🤲???	
+rel	👂?	👂?	
+rel	👂??	👂??	
+rel	👨?	👨?	
+rel	👨??	👨??	
+rel	👨???	👨???	
+rel	👨????	👨????	
+rel	🐲?	🐲?	
+rel	🐲??	🐲??	
+rel	⚰️?	⚰️?	
+rel	⚰️??	⚰️??	
+rel	🧝?	🧝?	
+rel	🧝??	🧝??	
+rel	👜?	👜?	
+rel	👜??	👜??	
+rel	💵?	💵?	
+rel	💵??	💵??	
+rel	💵???	💵???	
+rel	💵????	💵????	
+rel	💵?????	💵?????	
+rel	💃?	💃?	
+rel	💃??	💃??	
+rel	🧼?	🧼?	
+rel	🧼??	🧼??	
+rel	🧼???	🧼???	
+rel	🧼????	🧼????	
+rel	🧊?	🧊?	
+rel	🧊??	🧊??	
+rel	🥈?	🥈?	
+rel	🥈??	🥈??	
+rel	🤕?	🤕?	
+rel	🤕??	🤕??	
+rel	⛑️?	⛑️?	
+rel	⛑️??	⛑️??	
+rel	⛑️???	⛑️???	
+rel	⛑️????	⛑️????	
+rel	⛑️?????	⛑️?????	
+rel	🇦🇺?	🇦🇺?	
+rel	🇦🇺??	🇦🇺??	
+rel	🏹?	🏹?	
+rel	🏹??	🏹??	
+rel	🏹???	🏹???	
+rel	🔋?	🔋?	
+rel	🔋??	🔋??	
+rel	🔋???	🔋???	
+rel	🧹?	🧹?	
+rel	🧹??	🧹??	
+rel	🥇?	🥇?	
+rel	🥇??	🥇??	
+rel	⛏️?	⛏️?	
+rel	⛏️??	⛏️??	
+rel	🗜️?	🗜️?	
+rel	🗜️??	🗜️??	
+rel	💺?	💺?	
+rel	💺??	💺??	
+rel	🦺?	🦺?	
+rel	🦺??	🦺??	
+rel	🦺???	🦺???	
+rel	🦺????	🦺????	
+rel	🦺?????	🦺?????	
+rel	🪓?	🪓?	
+rel	🪓??	🪓??	
+rel	🔪?	🔪?	
+rel	🔪??	🔪??	
+rel	🔩?	🔩?	
+rel	🔩??	🔩??	
+rel	🍶?	🍶?	
+rel	🍶??	🍶??	
+rel	🍶???	🍶???	
+rel	⚜️?	⚜️?	
+rel	⚜️??	⚜️??	
+rel	🧀?	🧀?	
+rel	🧀??	🧀??	
+rel	🧀???	🧀???	
+rel	📜?	📜?	
+rel	📜??	📜??	
+rel	🐝?	🐝?	
+rel	🐝??	🐝??	
+rel	🐝???	🐝???	
+rel	🐝????	🐝????	
+rel	🐞?	🐞?	
+rel	🐞??	🐞??	
+rel	🐛?	🐛?	
+rel	🐛??	🐛??	
+rel	🪹?	🪹?	
+rel	🪹??	🪹??	
+rel	💊?	💊?	
+rel	💊??	💊??	
+rel	💓?	💓?	
+rel	💓??	💓??	
+rel	💅?	💅?	
+rel	💅??	💅??	
+rel	🫃?	🫃?	
+rel	🫃??	🫃??	
+rel	👸?	👸?	
+rel	👸??	👸??	
+rel	🐋?	🐋?	
+rel	🐋??	🐋??	
+rel	🇨🇦?	🇨🇦?	
+rel	🇨🇦??	🇨🇦??	
+rel	🇸🇪?	🇸🇪?	
+rel	🇸🇪??	🇸🇪??	
+rel	🥙?	🥙?	
+rel	🥙??	🥙??	
+rel	💧?	💧?	
+rel	💧??	💧??	
+rel	🍏?	🍏?	
+rel	🍏??	🍏??	
+rel	🍏???	🍏???	
+rel	🍏????	🍏????	
+rel	🍏?????	🍏?????	
+rel	⚡?	⚡?	
+rel	⚡??	⚡??	
+rel	⚡???	⚡???	
+rel	💔?	💔?	
+rel	💔??	💔??	
+rel	💔???	💔???	
+rel	💔????	💔????	
+rel	💔?????	💔?????	
+rel	💫?	💫?	
+rel	💫??	💫??	
+rel	💫???	💫???	
+rel	🫱?	🫱?	
+rel	🫱??	🫱??	
+rel	🫱???	🫱???	
+rel	🩸?	🩸?	
+rel	🩸??	🩸??	
+rel	🫷?	🫷?	
+rel	🫷??	🫷??	
+rel	😀?	😀?	
+rel	😀??	😀??	
+rel	😀???	😀???	
+rel	😀????	😀????	
+rel	😀?????	😀?????	
+rel	🤣?	🤣?	
+rel	🤣??	🤣??	
+rel	🤣???	🤣???	
+rel	🤣????	🤣????	
+rel	🤣?????	🤣?????	
+rel	😂?	😂?	
+rel	😂??	😂??	
+rel	😂???	😂???	
+rel	😂????	😂????	
+rel	😂?????	😂?????	
+rel	😃?	😃?	
+rel	😃??	😃??	
+rel	😃???	😃???	
+rel	😃????	😃????	
+rel	😃?????	😃?????	
+rel	🔐?	🔐?	
+rel	🔐??	🔐??	
+rel	🪽?	🪽?	
+rel	🪽??	🪽??	
+rel	🕶️?	🕶️?	
+rel	🕶️??	🕶️??	
+rel	☹️?	☹️?	
+rel	☹️??	☹️??	
+rel	☹️???	☹️???	
+rel	☹️????	☹️????	
+rel	☹️?????	☹️?????	
+rel	😕?	😕?	
+rel	😕??	😕??	
+rel	😕???	😕???	
+rel	😕????	😕????	
+rel	😕?????	😕?????	
+rel	🧂?	🧂?	
+rel	🧂??	🧂??	
+rel	🧂???	🧂???	
+rel	💢?	💢?	
+rel	💢??	💢??	
+rel	🤬?	🤬?	
+rel	🤬??	🤬??	
+rel	🤬???	🤬???	
+rel	🤬????	🤬????	
+rel	🤬?????	🤬?????	
+rel	🥺?	🥺?	
+rel	🥺??	🥺??	
+rel	🥺???	🥺???	
+rel	🥺????	🥺????	
+rel	💦?	💦?	
+rel	💦??	💦??	
+rel	😅?	😅?	
+rel	😅??	😅??	
+rel	🫩?	🫩?	
+rel	🫩??	🫩??	
+rel	🫩???	🫩???	
+rel	💠?	💠?	
+rel	💠??	💠??	
+rel	💠???	💠???	
+rel	↕️?	↕️?	
+rel	↕️??	↕️??	
+rel	😏?	😏?	
+rel	😏??	😏??	
+rel	😏???	😏???	
+rel	😐?	😐?	
+rel	😐??	😐??	
+rel	😐???	😐???	
+rel	😐????	😐????	
+rel	🤝?	🤝?	
+rel	🤝??	🤝??	
+rel	🤝???	🤝???	
+rel	🤝????	🤝????	
+rel	🤝?????	🤝?????	
+rel	🦯?	🦯?	
+rel	🦯??	🦯??	
+rel	❓?	❓?	
+rel	❓??	❓??	
+rel	❓???	❓???	
+rel	❓????	❓????	
+rel	👏?	👏?	
+rel	👏??	👏??	
+rel	👏???	👏???	
+rel	👏????	👏????	
+rel	👏?????	👏?????	
+rel	🙋?	🙋?	
+rel	🙋??	🙋??	
+rel	😟?	😟?	
+rel	😟??	😟??	
+rel	🚂?	🚂?	
+rel	🚂??	🚂??	
+rel	🚂???	🚂???	
+rel	🚂????	🚂????	
+rel	🚂?????	🚂?????	
+rel	🚄?	🚄?	
+rel	🚄??	🚄??	
+rel	🚄???	🚄???	
+rel	🚃?	🚃?	
+rel	🚃??	🚃??	
+rel	🚊?	🚊?	
+rel	🚊??	🚊??	
+rel	👮?	👮?	
+rel	👮??	👮??	
+rel	🚍?	🚍?	
+rel	🚍??	🚍??	
+rel	🚍???	🚍???	
+rel	🚖?	🚖?	
+rel	🚖??	🚖??	
+rel	⛷️?	⛷️?	
+rel	⛷️??	⛷️??	
+rel	⛷️???	⛷️???	
+rel	⛷️????	⛷️????	
+rel	⛷️?????	⛷️?????	
+rel	🚠?	🚠?	
+rel	🚠??	🚠??	
+rel	🏃?	🏃?	
+rel	🏃??	🏃??	
+rel	📡?	📡?	
+rel	📡??	📡??	
+rel	📡???	📡???	
+rel	🏗️?	🏗️?	
+rel	🏗️??	🏗️??	
+rel	🗝️?	🗝️?	
+rel	🗝️??	🗝️??	
+rel	🗑️?	🗑️?	
+rel	🗑️??	🗑️??	
+rel	🚰?	🚰?	
+rel	🚰??	🚰??	
+rel	🚳?	🚳?	
+rel	🚳??	🚳??	
+rel	🚳???	🚳???	
+rel	🔃?	🔃?	
+rel	🔃??	🔃??	
+rel	🚶?	🚶?	
+rel	🚶??	🚶??	
+rel	🏫?	🏫?	
+rel	🏫??	🏫??	
+rel	🪠?	🪠?	
+rel	🪠??	🪠??	
+rel	🪠???	🪠???	
+rel	🪠????	🪠????	
+rel	🪠?????	🪠?????	
+rel	🚹?	🚹?	
+rel	🚹??	🚹??	
+rel	🚹???	🚹???	
+rel	🚽?	🚽?	
+rel	🚽??	🚽??	
+rel	🚽???	🚽???	
+rel	🫧?	🫧?	
+rel	🫧??	🫧??	
+rel	🚿?	🚿?	
+rel	🚿??	🚿??	
+rel	🚁?	🚁?	
+rel	🚁??	🚁??	
+rel	🏨?	🏨?	
+rel	🏨??	🏨??	
+rel	🏨???	🏨???	
+rel	🏬?	🏬?	
+rel	🏬??	🏬??	
+rel	🛌?	🛌?	
+rel	🛌??	🛌??	
+rel	⛪?	⛪?	
+rel	⛪??	⛪??	
+rel	🕉️?	🕉️?	
+rel	🕉️??	🕉️??	
+rel	🫴?	🫴?	
+rel	🫴??	🫴??	
+rel	😉?	😉?	
+rel	😉??	😉??	
+rel	🎳?	🎳?	
+rel	🎳??	🎳??	
+rel	🎢?	🎢?	
+rel	🎢??	🎢??	
+rel	🔰?	🔰?	
+rel	🔰??	🔰??	
+rel	🪔?	🪔?	
+rel	🪔??	🪔??	
+rel	🪶?	🪶?	
+rel	🪶??	🪶??	
+rel	🪶???	🪶???	
+rel	🪶????	🪶????	
+rel	🛄?	🛄?	
+rel	🛄??	🛄??	
+rel	🛄???	🛄???	
+rel	🛴?	🛴?	
+rel	🛴??	🛴??	
+rel	👽?	👽?	
+rel	👽??	👽??	
+rel	🩴?	🩴?	
+rel	🩴??	🩴??	
+rel	🫚?	🫚?	
+rel	🫚??	🫚??	
+rel	🤪?	🤪?	
+rel	🤪??	🤪??	
+rel	☄️?	☄️?	
+rel	☄️??	☄️??	
+rel	☄️???	☄️???	
+rel	☄️????	☄️????	
+rel	☄️?????	☄️?????	
+rel	✌️?	✌️?	
+rel	✌️??	✌️??	
+rel	✌️???	✌️???	
+rel	✌️????	✌️????	
+rel	✌️?????	✌️?????	
+rel	❄️?	❄️?	
+rel	❄️??	❄️??	
+rel	❄️???	❄️???	
+rel	❄️????	❄️????	
+rel	❄️?????	❄️?????	
+rel	❗?	❗?	
+rel	❗??	❗??	
+rel	⭐?	⭐?	
+rel	⭐??	⭐??	
+rel	⭐???	⭐???	
+rel	🌈?	🌈?	
+rel	🌈??	🌈??	
+rel	🌈???	🌈???	
+rel	🌈????	🌈????	
+rel	🌈?????	🌈?????	
+rel	🌟?	🌟?	
+rel	🌟??	🌟??	
+rel	🌟???	🌟???	
+rel	🌧️?	🌧️?	
+rel	🌧️??	🌧️??	
+rel	🌧️???	🌧️???	
+rel	🌧️????	🌧️????	
+rel	🌧️?????	🌧️?????	
+rel	🌭?	🌭?	
+rel	🌭??	🌭??	
+rel	🌮?	🌮?	
+rel	🌮??	🌮??	
+rel	🌯?	🌯?	
+rel	🌯??	🌯??	
+rel	🌹?	🌹?	
+rel	🌹??	🌹??	
+rel	🌹???	🌹???	
+rel	🌹????	🌹????	
+rel	🌹?????	🌹?????	
+rel	🌻?	🌻?	
+rel	🌻??	🌻??	
+rel	🌻???	🌻???	
+rel	🌻????	🌻????	
+rel	🌻?????	🌻?????	
+rel	🍎?	🍎?	
+rel	🍎??	🍎??	
+rel	🍎???	🍎???	
+rel	🍎????	🍎????	
+rel	🍎?????	🍎?????	
+rel	🍕?	🍕?	
+rel	🍕??	🍕??	
+rel	🍺?	🍺?	
+rel	🍺??	🍺??	
+rel	🍺???	🍺???	
+rel	🍺????	🍺????	
+rel	🍺?????	🍺?????	
+rel	🍿?	🍿?	
+rel	🍿??	🍿??	
+rel	🎃?	🎃?	
+rel	🎃??	🎃??	
+rel	🎄?	🎄?	
+rel	🎄??	🎄??	
+rel	🎄???	🎄???	
+rel	🎄????	🎄????	
+rel	🎄?????	🎄?????	
+rel	🎉?	🎉?	
+rel	🎉??	🎉??	
+rel	🎉???	🎉???	
+rel	🎉????	🎉????	
+rel	🎉?????	🎉?????	
+rel	🎊?	🎊?	
+rel	🎊??	🎊??	
+rel	🎊???	🎊???	
+rel	🎊????	🎊????	
+rel	🎊?????	🎊?????	
+rel	🎤?	🎤?	
+rel	🎤??	🎤??	
+rel	🎤???	🎤???	
+rel	🎤????	🎤????	
+rel	🎤?????	🎤?????	
+rel	🎩?	🎩?	
+rel	🎩??	🎩??	
+rel	🎩???	🎩???	
+rel	🎱?	🎱?	
+rel	🎱??	🎱??	
+rel	🎱???	🎱???	
+rel	🎱????	🎱????	
+rel	🎱?????	🎱?????	
+rel	🎵?	🎵?	
+rel	🎵??	🎵??	
+rel	🎵???	🎵???	
+rel	🎵????	🎵????	
+rel	🎵?????	🎵?????	
+rel	🏁?	🏁?	
+rel	🏁??	🏁??	
+rel	🏁???	🏁???	
+rel	🏁????	🏁????	
+rel	🏂?	🏂?	
+rel	🏂??	🏂??	
+rel	🏂???	🏂???	
+rel	🏂????	🏂????	
+rel	🏂?????	🏂?????	
+rel	🏄?	🏄?	
+rel	🏄??	🏄??	
+rel	🏇?	🏇?	
+rel	🏇??	🏇??	
+rel	🏇???	🏇???	
+rel	🏇????	🏇????	
+rel	🏴?	🏴?	
+rel	🏴??	🏴??	
+rel	🏴???	🏴???	
+rel	🏴????	🏴????	
+rel	🐘?	🐘?	
+rel	🐘??	🐘??	
+rel	🐫?	🐫?	
+rel	🐫??	🐫??	
+rel	🐱?	🐱?	
+rel	🐱??	🐱??	
+rel	🐱???	🐱???	
+rel	🐱????	🐱????	
+rel	🐱?????	🐱?????	
+rel	🐴?	🐴?	
+rel	🐴??	🐴??	
+rel	🐶?	🐶?	
+rel	🐶??	🐶??	
+rel	🐶???	🐶???	
+rel	🐶????	🐶????	
+rel	🐶?????	🐶?????	
+rel	🐺?	🐺?	
+rel	🐺??	🐺??	
+rel	👍?	👍?	
+rel	👍??	👍??	
+rel	👍???	👍???	
+rel	👍????	👍????	
+rel	👍?????	👍?????	
+rel	👎?	👎?	
+rel	👎??	👎??	
+rel	👎???	👎???	
+rel	👎????	👎????	
+rel	👎?????	👎?????	
+rel	👑?	👑?	
+rel	👑??	👑??	
+rel	👑???	👑???	
+rel	👔?	👔?	
+rel	👔??	👔??	
+rel	👕?	👕?	
+rel	👕??	👕??	
+rel	👖?	👖?	
+rel	👖??	👖??	
+rel	👦?	👦?	
+rel	👦??	👦??	
+rel	👩?	👩?	
+rel	👩??	👩??	
+rel	👩???	👩???	
+rel	👵?	👵?	
+rel	👵??	👵??	
+rel	👿?	👿?	
+rel	👿??	👿??	
+rel	💀?	💀?	
+rel	💀??	💀??	
+rel	💍?	💍?	
+rel	💍??	💍??	
+rel	💍???	💍???	
+rel	💍????	💍????	
+rel	💙?	💙?	
+rel	💙??	💙??	
+rel	💙???	💙???	
+rel	💙????	💙????	
+rel	💙?????	💙?????	
+rel	💚?	💚?	
+rel	💚??	💚??	
+rel	💚???	💚???	
+rel	💚????	💚????	
+rel	💚?????	💚?????	
+rel	💛?	💛?	
+rel	💛??	💛??	
+rel	💛???	💛???	
+rel	💛????	💛????	
+rel	💛?????	💛?????	
+rel	💜?	💜?	
+rel	💜??	💜??	
+rel	💜???	💜???	
+rel	💜????	💜????	
+rel	💜?????	💜?????	
+rel	💤?	💤?	
+rel	💤??	💤??	
+rel	💤???	💤???	
+rel	💥?	💥?	
+rel	💥??	💥??	
+rel	💥???	💥???	
+rel	💥????	💥????	
+rel	💥?????	💥?????	
+rel	💨?	💨?	
+rel	💨??	💨??	
+rel	💨???	💨???	
+rel	💨????	💨????	
+rel	💨?????	💨?????	
+rel	💪?	💪?	
+rel	💪??	💪??	
+rel	💪???	💪???	
+rel	💪????	💪????	
+rel	💪?????	💪?????	
+rel	💸?	💸?	
+rel	💸??	💸??	
+rel	📁?	📁?	
+rel	📁??	📁??	
+rel	📈?	📈?	
+rel	📈??	📈??	
+rel	📈???	📈???	
+rel	📉?	📉?	
+rel	📉??	📉??	
+rel	📉???	📉???	
+rel	📊?	📊?	
+rel	📊??	📊??	
+rel	📊???	📊???	
+rel	📊????	📊????	
+rel	📊?????	📊?????	
+rel	📋?	📋?	
+rel	📋??	📋??	
+rel	📌?	📌?	
+rel	📌??	📌??	
+rel	📌???	📌???	
+rel	📏?	📏?	
+rel	📏??	📏??	
+rel	📏???	📏???	
+rel	🔥?	🔥?	
+rel	🔥??	🔥??	
+rel	🔥???	🔥???	
+rel	🔥????	🔥????	
+rel	🔥?????	🔥?????	
+rel	🖤?	🖤?	
+rel	🖤??	🖤??	
+rel	🖤???	🖤???	
+rel	🖤????	🖤????	
+rel	🖤?????	🖤?????	
+rel	😁?	😁?	
+rel	😁??	😁??	
+rel	😁???	😁???	
+rel	😁????	😁????	
+rel	😁?????	😁?????	
+rel	😄?	😄?	
+rel	😄??	😄??	
+rel	😄???	😄???	
+rel	😄????	😄????	
+rel	😄?????	😄?????	
+rel	😆?	😆?	
+rel	😆??	😆??	
+rel	😆???	😆???	
+rel	😆????	😆????	
+rel	😆?????	😆?????	
+rel	😈?	😈?	
+rel	😈??	😈??	
+rel	😈???	😈???	
+rel	😊?	😊?	
+rel	😊??	😊??	
+rel	😊???	😊???	
+rel	😊????	😊????	
+rel	😊?????	😊?????	
+rel	😍?	😍?	
+rel	😍??	😍??	
+rel	😍???	😍???	
+rel	😍????	😍????	
+rel	😍?????	😍?????	
+rel	😔?	😔?	
+rel	😔??	😔??	
+rel	😔???	😔???	
+rel	😔????	😔????	
+rel	😔?????	😔?????	
+rel	😘?	😘?	
+rel	😘??	😘??	
+rel	😘???	😘???	
+rel	😘????	😘????	
+rel	😘?????	😘?????	
+rel	😞?	😞?	
+rel	😞??	😞??	
+rel	😞???	😞???	
+rel	😞????	😞????	
+rel	😞?????	😞?????	
+rel	😠?	😠?	
+rel	😠??	😠??	
+rel	😠???	😠???	
+rel	😠????	😠????	
+rel	😠?????	😠?????	
+rel	😡?	😡?	
+rel	😡??	😡??	
+rel	😡???	😡???	
+rel	😡????	😡????	
+rel	😡?????	😡?????	
+rel	😢?	😢?	
+rel	😢??	😢??	
+rel	😢???	😢???	
+rel	😢????	😢????	
+rel	😢?????	😢?????	
+rel	😤?	😤?	
+rel	😤??	😤??	
+rel	😤???	😤???	
+rel	😨?	😨?	
+rel	😨??	😨??	
+rel	😫?	😫?	
+rel	😫??	😫??	
+rel	😫???	😫???	
+rel	😫????	😫????	
+rel	😭?	😭?	
+rel	😭??	😭??	
+rel	😭???	😭???	
+rel	😭????	😭????	
+rel	😭?????	😭?????	
+rel	😮?	😮?	
+rel	😮??	😮??	
+rel	😮???	😮???	
+rel	😮????	😮????	
+rel	😮?????	😮?????	
+rel	😯?	😯?	
+rel	😯??	😯??	
+rel	😯???	😯???	
+rel	😯????	😯????	
+rel	😯?????	😯?????	
+rel	😰?	😰?	
+rel	😰??	😰??	
+rel	😱?	😱?	
+rel	😱??	😱??	
+rel	😲?	😲?	
+rel	😲??	😲??	
+rel	😲???	😲???	
+rel	😲????	😲????	
+rel	😲?????	😲?????	
+rel	😹?	😹?	
+rel	😹??	😹??	
+rel	😹???	😹???	
+rel	😹????	😹????	
+rel	😹?????	😹?????	
+rel	🙂?	🙂?	
+rel	🙂??	🙂??	
+rel	🙂???	🙂???	
+rel	🙂????	🙂????	
+rel	🙂?????	🙂?????	
+rel	🙄?	🙄?	
+rel	🙄??	🙄??	
+rel	🚀?	🚀?	
+rel	🚀??	🚀??	
+rel	🚀???	🚀???	
+rel	🚀????	🚀????	
+rel	🚀?????	🚀?????	
+rel	🚕?	🚕?	
+rel	🚕??	🚕??	
+rel	🚕???	🚕???	
+rel	🚕????	🚕????	
+rel	🚕?????	🚕?????	
+rel	🚗?	🚗?	
+rel	🚗??	🚗??	
+rel	🚗???	🚗???	
+rel	🚗????	🚗????	
+rel	🚗?????	🚗?????	
+rel	🚩?	🚩?	
+rel	🚩??	🚩??	
+rel	🚩???	🚩???	
+rel	🚩????	🚩????	
+rel	🚴?	🚴?	
+rel	🚴??	🚴??	
+rel	🛸?	🛸?	
+rel	🛸??	🛸??	
+rel	🛸???	🛸???	
+rel	🛸????	🛸????	
+rel	🛸?????	🛸?????	
+rel	🤍?	🤍?	
+rel	🤍??	🤍??	
+rel	🤍???	🤍???	
+rel	🤍????	🤍????	
+rel	🤍?????	🤍?????	
+rel	🤎?	🤎?	
+rel	🤎??	🤎??	
+rel	🤎???	🤎???	
+rel	🤎????	🤎????	
+rel	🤎?????	🤎?????	
+rel	🤔?	🤔?	
+rel	🤔??	🤔??	
+rel	🤔???	🤔???	
+rel	🤔????	🤔????	
+rel	🤔?????	🤔?????	
+rel	🤞?	🤞?	
+rel	🤞??	🤞??	
+rel	🤞???	🤞???	
+rel	🤞????	🤞????	
+rel	🤞?????	🤞?????	
+rel	🤢?	🤢?	
+rel	🤢??	🤢??	
+rel	🤢???	🤢???	
+rel	🤢????	🤢????	
+rel	🤢?????	🤢?????	
+rel	🤧?	🤧?	
+rel	🤧??	🤧??	
+rel	🤧???	🤧???	
+rel	🤧????	🤧????	
+rel	🤧?????	🤧?????	
+rel	🤮?	🤮?	
+rel	🤮??	🤮??	
+rel	🤮???	🤮???	
+rel	🤮????	🤮????	
+rel	🤮?????	🤮?????	
+rel	🥰?	🥰?	
+rel	🥰??	🥰??	
+rel	🥰???	🥰???	
+rel	🥰????	🥰????	
+rel	🥰?????	🥰?????	
+rel	🥳?	🥳?	
+rel	🥳??	🥳??	
+rel	🥳???	🥳???	
+rel	🥳????	🥳????	
+rel	🥳?????	🥳?????	
+rel	🦄?	🦄?	
+rel	🦄??	🦄??	
+rel	🧡?	🧡?	
+rel	🧡??	🧡??	
+rel	🧡???	🧡???	
+rel	🧡????	🧡????	
+rel	🧡?????	🧡?????	
