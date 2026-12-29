@@ -3,11 +3,11 @@
   "updated": "2026-12-29",
   "platforms": {
     "android": {
-      "version": "1.65.15",
-      "versionCode": 120,
+      "version": "1.65.16",
+      "versionCode": 121,
       "url": "https://cibu.github.io/varamozhi/downloads/VaramozhiIME.apk",
       "updatePage": "https://cibu.github.io/varamozhi/update.html?p=android",
-      "summary": "Matches English candidate x-height directly to the active Malayalam font's body height across all Malayalam and Latin font pairs in the Suggest bar, Suggest list, Glide picker, and Equalizer, on top of v1.65.14's Mozhi nnh -> ണ്ണ് rule and uniform Suggest list baseline alignment."
+      "summary": "Upgrades offline English auto-capitalization across suggestions, taps, and glides for brands, person names, places, unambiguous acronyms, honorifics, contextual months, and sentence/line starts, adapted automatically to each app and field (including Contacts name fields and prose apps, while staying off in terminals, code editors, app drawers, and password/URL/email fields)."
     },
     "ios": {
       "version": "2.0.0",

@@ -331,30 +331,26 @@
     const RELEASES = {
       android: {
         name: "Android",
-        version: "1.65.15",
+        version: "1.65.16",
         primaryUrl: "downloads/VaramozhiIME.apk",
-        primaryLabel: "Download APK (v1.65.15)",
+        primaryLabel: "Download APK (v1.65.16)",
         installHint: "Open the downloaded APK and tap Update (ARM phones: arm64-v8a & armeabi-v7a, ~19.9 MB, R8-optimized). Your settings stay intact. Typing, glide, English auto-complete, spell correction, and transliteration stay offline. Enhanced bilingual handwriting uses Google ML Kit Digital Ink Recognition (subject to the ML Kit Terms of Service at https://developers.google.com/ml-kit/terms) and prefetches one-time Malayalam (~10 MB) and English (~13 MB) model packs (~23 MB total) over Wi-Fi in the background (or on mobile data if you open handwriting or tap Retry), then runs on-device. Microphone permission is asked only if you tap the mic key; on Android 13 and newer, installed on-device speech packs unlock system language switching, punctuation, offline word confidence, and on-device vocabulary and device-context biasing (learned words are never sent to online voice recognition), otherwise online recognition is used with built-in offline English recovery.",
         notes: [
           {
-            title: "Matched x-height across Malayalam and English suggestions",
-            text: "English candidates in the Suggest bar, Suggest list, Glide picker, and Equalizer now dynamically match their lowercase x-height directly to the active Malayalam font's letter-body height (പ, ട, വ) above their shared baseline across every Malayalam and Latin font pair, so side-by-side English and Malayalam words read at equal optical size.",
-            tryIt: "Type or glide an English word beside Malayalam candidates (such as print or koode) and check the Suggest bar and ▾ Suggest list."
+            title: "Automatic capitalization for English candidates (brands, names, acronyms, and sentences)",
+            text: "English suggestions in the Suggest bar, Suggest list, glide picker, and live glide preview now display and commit canonical capitalization without ever toggling Shift (so Mozhi Malayalam letters stay untouched). Covers all ~12,900 proper nouns already in the core and extended English dictionaries, modern brands and mis-cased entries (WhatsApp, Gmail, Android, GitHub, iOS, macOS, ChatGPT, Wikipedia, Malayalam), Kerala and Indian places, festivals, and common names (Kochi, Bengaluru, Onam, Rahul, Priya, Lakshmi), unambiguous acronyms and plurals (CPM, BJP, KSRTC, PDF, PDFs, UPI, USA, UK), possessives (iPhone's), and learned personal spellings.",
+            tryIt: "Type 'please check gmail and whatsapp with rahul in kochi in may' to get 'Please check Gmail and WhatsApp with Rahul in Kochi in May'."
           },
           {
-            title: "Mozhi nnh now produces ണ്ണ് (from v1.65.14)",
-            text: "Added the missing geminate retroflex nasal rule (ന്ന് + h -> ണ്ണ്, mirroring ല്ല് + h -> ള്ള്) so typing nnh, kannhu, or ennha directly yields ണ്ണ്, കണ്ണു, and എണ്ണ, while keeping explicit n`nh -> ന്ൺ intact.",
-            tryIt: "Type kannhu or ennha to get കണ്ണു and എണ്ണ directly."
-          },
-          {
-            title: "Uniform baseline alignment across the Suggest list (from v1.65.14)",
-            text: "Every candidate row in the Suggest list, Glide picker, and Equalizer shares one straight Malayalam typographic baseline, so words with low vowel signs (like കൂടെ or കഴിച്ചു) and tall vowel signs (like കിണ്ടി or നബി) sit completely level side by side.",
-            tryIt: "Open the expanded ▾ Suggest list and check that adjacent Malayalam and English words sit cleanly on one line."
+            title: "Context-aware and app-aware capitalization rules",
+            text: "Capitalizes names after honorifics with or without a period (Dr. Sharma, Mr Nair, while keeping 'Dr. is' lowercase), ambiguous calendar months in date context (in May, 3rd March, while keeping 'you may' and 'a march' lowercase), and sentence starts including opening quotes and line-start bullets while skipping abbreviations like e.g., i.e., etc., ellipses, domains, and handles. Automatically adapts to each app and field: sentence-cases chat, email, notes, and docs even when an app omits CAP_SENTENCES, title-cases Contacts person-name and postal-address fields, keeps only proper nouns in web search, and stays completely off in passwords, URLs, emails, app drawers, NO_SUGGESTIONS fields, terminals, and code editors. A 1-tap lowercase swap chip stays available whenever an English winner is auto-capitalized, and sentence-start capitals never pollute My words.",
+            tryIt: "Type 'arun nair' in a Contacts name field for 'Arun Nair', or tap the lowercase swap chip right after 'Please' to revert to 'please'."
           }
         ],
         rollbackHint: "Android blocks installing an older version over a newer one. To roll back, copy your look code (VM1-...) in Customize and export your learned words as TSV in My words if you want to keep them, uninstall Varamozhi Keyboard, then install the older APK.",
         historyUrl: "https://github.com/cibu/varamozhi/commits/main/downloads/VaramozhiIME.apk",
         previous: [
+          { version: "1.65.15", date: "2026-12-29", sha: "01ed75d", desc: "Matched English candidate lowercase x-height directly to the active Malayalam font's letter-body height (പ, ട, വ) above their shared baseline across all Malayalam and Latin font pairs in the Suggest bar, Suggest list, Glide picker, and Equalizer." },
           { version: "1.65.14", date: "2026-12-29", sha: "ea7fa6c", desc: "Added Mozhi nnh -> ണ്ണ് (keeping explicit n`nh -> ന്ൺ) and aligned every Malayalam and English word in the Suggest list, Glide picker, and Equalizer onto one uniform typographic baseline." },
           { version: "1.65.13", date: "2026-12-28", sha: "3dc1db4", desc: "Fixed a one-row upward tap offset in the expanded Suggest list by restricting raw-Y touch anchoring strictly to the alpha keyboard." },
           { version: "1.65.12", date: "2026-12-28", sha: "b81ec09", desc: "Eliminated the vertical step jump in the middle of long glides when the hidden Suggest bar opens mid-stroke by anchoring touch and batched historical coordinates to Row 0's fixed screen position and rebasing by the exact Row 0 shift." },
