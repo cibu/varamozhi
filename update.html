@@ -331,15 +331,20 @@
     const RELEASES = {
       android: {
         name: "Android",
-        version: "1.65.13",
+        version: "1.65.14",
         primaryUrl: "downloads/VaramozhiIME.apk",
-        primaryLabel: "Download APK (v1.65.13)",
+        primaryLabel: "Download APK (v1.65.14)",
         installHint: "Open the downloaded APK and tap Update (ARM phones: arm64-v8a & armeabi-v7a, ~19.9 MB, R8-optimized). Your settings stay intact. Typing, glide, English auto-complete, spell correction, and transliteration stay offline. Enhanced bilingual handwriting uses Google ML Kit Digital Ink Recognition (subject to the ML Kit Terms of Service at https://developers.google.com/ml-kit/terms) and prefetches one-time Malayalam (~10 MB) and English (~13 MB) model packs (~23 MB total) over Wi-Fi in the background (or on mobile data if you open handwriting or tap Retry), then runs on-device. Microphone permission is asked only if you tap the mic key; on Android 13 and newer, installed on-device speech packs unlock system language switching, punctuation, offline word confidence, and on-device vocabulary and device-context biasing (learned words are never sent to online voice recognition), otherwise online recognition is used with built-in offline English recovery.",
         notes: [
           {
-            title: "Fixed one-row upward tap offset in the Suggest list",
-            text: "Fixed a v1.65.12 regression where opening the expanded ▾ Suggest list (which keeps the exact same keyboard height and skips onLayout) left a stale top-row anchor from the letter pane, shifting Suggest-list taps up by one row (so tapping +ത്തി ▸ hit \" above it and tapping +ങ്ങളിൽ hit +ത്തി ▸). Raw screen-Y touch anchoring now applies strictly on the main letter pane after touch-down, preserving smooth, step-free glides when the Suggest bar opens mid-stroke while every Suggest-list tap hits the exact tile under your finger.",
-            tryIt: "Type a word such as ആകാശം, open ▾ to show the Suggest list, and tap +ത്തി ▸ or +ങ്ങളിൽ to verify the exact tapped candidate is inserted."
+            title: "Mozhi nnh now produces ണ്ണ്",
+            text: "Added the missing geminate retroflex nasal rule (ന്ന് + h -> ണ്ണ്, mirroring ല്ല് + h -> ള്ള്) so typing nnh, kannhu, or ennha directly yields ണ്ണ്, കണ്ണു, and എണ്ണ, while keeping explicit n`nh -> ന്ൺ intact.",
+            tryIt: "Type kannhu or ennha to get കണ്ണു and എണ്ണ directly."
+          },
+          {
+            title: "Uniform baseline alignment across the Suggest list",
+            text: "Every candidate row in the Suggest list, Glide picker, and Equalizer now shares one straight Malayalam typographic baseline and uniform optical size (matching the Suggest bar), so words with low vowel signs (like കൂടെ or കഴിച്ചു) and tall vowel signs (like കിണ്ടി or നബി) sit completely level side by side.",
+            tryIt: "Open the expanded ▾ Suggest list and check that adjacent Malayalam and English words sit cleanly on one line."
           }
         ],
         rollbackHint: "Android blocks installing an older version over a newer one. To roll back, copy your look code (VM1-...) in Customize and export your learned words as TSV in My words if you want to keep them, uninstall Varamozhi Keyboard, then install the older APK.",

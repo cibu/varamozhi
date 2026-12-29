@@ -1,13 +1,13 @@
 {
   "schema": 1,
-  "updated": "2026-12-28",
+  "updated": "2026-12-29",
   "platforms": {
     "android": {
-      "version": "1.65.13",
-      "versionCode": 118,
+      "version": "1.65.14",
+      "versionCode": 119,
       "url": "https://cibu.github.io/varamozhi/downloads/VaramozhiIME.apk",
       "updatePage": "https://cibu.github.io/varamozhi/update.html?p=android",
-      "summary": "Fixes a one-row upward tap offset in the expanded Suggest list introduced in v1.65.12 while preserving smooth, step-free mid-glide Suggest-bar resizing."
+      "summary": "Adds Mozhi nnh -> ണ്ണ് (e.g. kannhu -> കണ്ണു, ennha -> എണ്ണ) while preserving explicit n`nh -> ന്ൺ, and aligns all Malayalam and English words in the Suggest list, Glide picker, and Equalizer onto one uniform baseline and optical size."
     },
     "ios": {
       "version": "2.0.0",
