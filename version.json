@@ -3,11 +3,11 @@
   "updated": "2026-12-30",
   "platforms": {
     "android": {
-      "version": "1.65.17",
-      "versionCode": 122,
+      "version": "1.65.18",
+      "versionCode": 123,
       "url": "https://cibu.github.io/varamozhi/downloads/VaramozhiIME.apk",
       "updatePage": "https://cibu.github.io/varamozhi/update.html?p=android",
-      "summary": "Fixes three English auto-capitalization bugs: keeps code editors, terminals, NO_SUGGESTIONS fields, and app drawers strictly lowercase across glides, live look-ahead, prefix completions, next-word chips, and typo corrections; guarantees a 1-tap lowercase swap chip on the post-commit Suggest bar for every auto-capped tap, glide (even with 24+ rivals), and sentence-start contraction; and fixes hyphenated words in Contacts, Postal, CAP_WORDS, and CAP_CHARACTERS fields so previews match committed text with every segment properly cased."
+      "summary": "Hotfix for English auto-capitalization: prevents post-commit 1-tap lowercase escape taps (such as Monday -> monday or Today -> today) from saving into FormMemory or shifting language lean, keeps lowercase escape chips pinned on remembered English words (such as WhatsApp, Android, and any entries saved on v1.65.17), and uppercases apostrophe contraction and possessive clitics (DON'T, CAN'T, I'M, IT'S, WE'RE, RAM'S) in CAP_CHARACTERS fields."
     },
     "ios": {
       "version": "2.0.0",

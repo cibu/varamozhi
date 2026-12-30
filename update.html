@@ -331,30 +331,26 @@
     const RELEASES = {
       android: {
         name: "Android",
-        version: "1.65.17",
+        version: "1.65.18",
         primaryUrl: "downloads/VaramozhiIME.apk",
-        primaryLabel: "Download APK (v1.65.17)",
+        primaryLabel: "Download APK (v1.65.18)",
         installHint: "Open the downloaded APK and tap Update (ARM phones: arm64-v8a & armeabi-v7a, ~19.9 MB, R8-optimized). Your settings stay intact. Typing, glide, English auto-complete, spell correction, and transliteration stay offline. Enhanced bilingual handwriting uses Google ML Kit Digital Ink Recognition (subject to the ML Kit Terms of Service at https://developers.google.com/ml-kit/terms) and prefetches one-time Malayalam (~10 MB) and English (~13 MB) model packs (~23 MB total) over Wi-Fi in the background (or on mobile data if you open handwriting or tap Retry), then runs on-device. Microphone permission is asked only if you tap the mic key; on Android 13 and newer, installed on-device speech packs unlock system language switching, punctuation, offline word confidence, and on-device vocabulary and device-context biasing (learned words are never sent to online voice recognition), otherwise online recognition is used with built-in offline English recovery.",
         notes: [
           {
-            title: "Strictly lowercase in code editors, terminals, NO_SUGGESTIONS fields, and app drawers",
-            text: "Fields where auto-capitalization is off (such as Acode, Termux, NO_SUGGESTIONS inputs, and Pixel Launcher app search) now actively lowercase pre-capitalized dictionary and personal display forms across glides, live glide look-ahead, prefix completions, next-word chips (such as 'I' after 'this can '), and tap typo corrections (such as inida -> india), while still preserving capitals you type explicitly with Shift.",
-            tryIt: "In Termux or a code editor, glide 'linux' or 'monday', or type 'inida ', and confirm the text and chips stay lowercase."
+            title: "Lowercase escape chips no longer overwrite learned word choices",
+            text: "Tapping the post-commit 1-tap lowercase swap chip (such as reverting Monday to monday or sentence-start Today to today) no longer writes a case-only entry into FormMemory or shifts your Malayalam/English lean, keeping Malayalam loanwords (such as മണ്ടേ, ടുഡേ, and ഹലോ) intact across restarts while preserving intentional cross-script swaps (such as വാട്സാപ്പ് to WhatsApp). Remembered English overrides (such as WhatsApp and Android) and any entries saved on v1.65.17 also keep their lowercase escape chip pinned in the collapsed 1-tap bar.",
+            tryIt: "Revert 'Monday ' to 'monday' or 'Today ' to 'today' from the Suggest bar, then type 'innu today ' and confirm it stays 'ഇന്ന് ടുഡേ '."
           },
           {
-            title: "Always-visible 1-tap lowercase swap chip on auto-capped taps, glides, and contractions",
-            text: "Every lowercase word auto-capitalized from the AOSP dictionary, curated overrides, or My words (such as Monday, Linux, Google, iPhone, YouTube, Gmail, WhatsApp, or GitHub) now places its lowercase escape chip directly in the collapsed 1-tap post-commit Suggest bar, including on glides with 24 or more rival candidates (slot 1 beside the top rival when auto-accepted, slot 0 when picked from the list). Sentence-start contraction stems (such as don', wouldn', isn') also keep their post-commit chips synced right after the apostrophe and show a 1-tap lowercase chip (don't) once the clitic ends.",
-            tryIt: "Type 'gmail ' or 'don't ' in a chat and tap 'gmail' or 'don't' straight from the Suggest bar to revert."
-          },
-          {
-            title: "Consistent hyphenated casing in Contacts, Postal, CAP_WORDS, and CAP_CHARACTERS",
-            text: "Strict-Latin composing now accepts internal single hyphens (while leading and double hyphens such as --flag, -foo, and a--b still exit safely), and CAP_WORDS title-cases every hyphen-delimited segment (Mary-Ann, Mg-Road, North-East, Foo-Bar, Ab-Cd, while preserving mixed-case brands like iPhone-Pro and keeping CAP_CHARACTERS all-caps like AB-CD), so pressing Space matches the Suggest-bar preview.",
-            tryIt: "Type 'jean-paul ' or 'mary-ann ' in Contacts to get 'Jean-Paul ' and 'Mary-Ann '."
+            title: "All-caps contractions and possessives in CAP_CHARACTERS fields",
+            text: "Apostrophe contraction and possessive clitics now commit uppercase in all-caps CAP_CHARACTERS fields (DON'T, CAN'T, WON'T, I'M, I'LL, I'VE, I'D, IT'S, WE'RE, YOU'RE, THEY'RE, RAM'S) instead of committing lowercase endings before spaces or punctuation.",
+            tryIt: "In an all-caps input field, type \"i don't think it's ram's fault \" to get \"I DON'T THINK IT'S RAM'S FAULT \"."
           }
         ],
         rollbackHint: "Android blocks installing an older version over a newer one. To roll back, copy your look code (VM1-...) in Customize and export your learned words as TSV in My words if you want to keep them, uninstall Varamozhi Keyboard, then install the older APK.",
         historyUrl: "https://github.com/cibu/varamozhi/commits/main/downloads/VaramozhiIME.apk",
         previous: [
+          { version: "1.65.17", date: "2026-12-30", sha: "44e3274", desc: "Fixed three English auto-capitalization bugs: active lowercasing in Policy.NONE fields (code editors, terminals, NO_SUGGESTIONS, and app drawers), always-visible 1-tap lowercase swap chips on auto-capped taps, glides (even with 24+ rivals), and sentence-start contractions, and hyphenated word casing in Contacts, Postal, CAP_WORDS, and CAP_CHARACTERS fields." },
           { version: "1.65.16", date: "2026-12-29", sha: "91fc10a", desc: "Added offline app- and context-aware English candidate auto-capitalization (EnglishCasing) across the Suggest bar, Suggest list, glide picker, live glide preview, taps, glides, and voice without toggling Shift." },
           { version: "1.65.15", date: "2026-12-29", sha: "01ed75d", desc: "Matched English candidate lowercase x-height directly to the active Malayalam font's letter-body height (പ, ട, വ) above their shared baseline across all Malayalam and Latin font pairs in the Suggest bar, Suggest list, Glide picker, and Equalizer." },
           { version: "1.65.14", date: "2026-12-29", sha: "ea7fa6c", desc: "Added Mozhi nnh -> ണ്ണ് (keeping explicit n`nh -> ന്ൺ) and aligned every Malayalam and English word in the Suggest list, Glide picker, and Equalizer onto one uniform typographic baseline." },
