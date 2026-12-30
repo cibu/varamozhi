@@ -331,30 +331,36 @@
     const RELEASES = {
       android: {
         name: "Android",
-        version: "1.65.21",
+        version: "1.65.22",
         primaryUrl: "downloads/VaramozhiIME.apk",
-        primaryLabel: "Download APK (v1.65.21)",
+        primaryLabel: "Download APK (v1.65.22)",
         installHint: "Open the downloaded APK and tap Update (ARM phones: arm64-v8a & armeabi-v7a, ~19.9 MB, R8-optimized). Your settings stay intact. Typing, glide, English auto-complete, spell correction, and transliteration stay offline. Enhanced bilingual handwriting uses Google ML Kit Digital Ink Recognition (subject to the ML Kit Terms of Service at https://developers.google.com/ml-kit/terms) and prefetches one-time Malayalam (~10 MB) and English (~13 MB) model packs (~23 MB total) over Wi-Fi in the background (or on mobile data if you open handwriting or tap Retry), then runs on-device. Microphone permission is asked only if you tap the mic key; on Android 13 and newer, installed on-device speech packs unlock system language switching, punctuation, offline word confidence, and on-device vocabulary and device-context biasing (learned words are never sent to online voice recognition), otherwise online recognition is used with built-in offline English recovery.",
         notes: [
           {
-            title: "Minimal-ZWNJ handwriting for കാട്ട്ണ്‌ണ്ട് and cleaner Sulekha rendering",
-            text: "Handwriting now recognizes and recovers കാട്ട്ണ്‌ണ്ട്, കിട്ട്ണ്‌ണ്ട്, ഇട്ട്ണ്‌ണ്ട്, എടുക്ക്ണ്‌ണ്ട്, കൊടുക്ക്ണ്‌ണ്ട്, നിൽക്ക്ണ്‌ണ്ട്, and കേൾക്ക്ണ്‌ണ്ട് across fused, spaced, chillu, and multi-chunk input. ZWNJ is now inserted only where Sulekha would actually form a ligature, so non-ligating pairs (such as വന്ന്ണ്ട്, ചെയ്ത്ണ്ട്, നിൽക്ക്ണു, ഉണ്ട്ല്ലോ, നോക്ക്ടാ, and പോയിട്ട്ടാ) stay clean without visible ZWNJ inspection badges. The bundled Sulekha font also updates its contextual ZWNJ rules so valid breaks after conjuncts (such as ഉണ്ട്‌ട്ടാ, ഉണ്ട്‌ടാ, കണ്ട്‌ട്ടാ, and സൗണ്ട്‌ട്രാക്ക്) render cleanly with zero visible badge.",
-            tryIt: "Handwrite കാട്ട്ണ്‌ണ്ട് or ഉണ്ട്‌ട്ടാ in one pass or in chunks using the Sulekha font."
+            title: "Handwriting pad stays open with long-press Equalizer tuning",
+            text: "After a handwritten word commits (whether auto-accepted or tapped), the handwriting pad now stays open for your next word instead of switching back to the keyboard, and keeps the committed word chip pinned at the top of the strip alongside its alternates (even when only one reading such as ക്ര was returned). Long-press any live or committed chip to jump straight into the Akshara Equalizer; accepting or canceling brings you back to the handwriting pad.",
+            tryIt: "Handwrite ക്ര, wait for it to commit, then long-press ക്ര in the top strip to open the Equalizer and pick ക\u200D്ര."
           },
           {
-            title: "Sulekha and Mozhi cursive/disconnected joiner forms preserved and tunable",
-            text: "Valid ZWJ subscript, disconnected ര/യ/വ/ല, disconnected vowel (◌ു/◌ൂ/◌ൃ/◌ൄ), ൻ‍്റ / ൻ്‌റ / ൻ‌്ര, and horizontal റ‍റ്ര sequences are now preserved across normalization, scoring, and akshara cursor stepping. Because ML Kit outputs standard Unicode Malayalam rather than custom styling joiners, tall Akshara Equalizer pages also expose valid cursive, disconnected, and stacked variants in their trailing rows (without displacing the top 6 ranked phonetic choices).",
-            tryIt: "Long-press a chip like ക്ര, കു, or ൻ്റ to open the Akshara Equalizer and pick a disconnected or stacked form."
+            title: "Auto-panning canvas for long handwritten words",
+            text: "When a stroke reaches near the right edge of the handwriting pad, the canvas smoothly shifts left by half its width and fades older strokes so you have room to finish long words in one continuous line. Undoing the last stroke pans back left when the remaining strokes fit, and the full unwrapped stroke width is sent to the recognizer.",
+            tryIt: "Keep writing across the handwriting pad past three-quarters of its width and watch earlier strokes shift left and fade."
           },
           {
-            title: "Three ZWNJ regression fixes: chained spacing, typo recovery, and Equalizer scoring",
-            text: "Chained handwriting now inserts a space after completed ZWNJ/ZWJ words (such as ഉണ്ട്‌ട്ടാ ഇവിടെ, വരണ്‌ണ്ടേ ഇവിടെ, വരണ്‌ണ്ട് നീ, വരണ്‌ണ്ട് വാ, പറയ്‌ണു നീ, and കാട്ട്ണ്‌ണ്ട് നീ) while still keeping continuations like വരണ്‌ണ്ട് + ട്ടോ and ഫുട്‌ബോ + ൾ attached. Speculative ZWNJ insertion no longer blocks recovery of post-virama 1-letter typos (such as എന്ടാൽ -> എന്നാൽ, തന്രെ -> തന്നെ, നിങ്തൾ -> നിങ്ങൾ, ചെയ്യ്കുന്നു -> ചെയ്യുന്നു). The Akshara Equalizer now strips joiners during stroke/key fit and scores valid ZWNJ splits by segment so ligating vernacular splits appear in the top 6 rows without intruding on valid 3-consonant lexicon words.",
-            tryIt: "Handwrite ഉണ്ട്‌ട്ടാ followed by ഇവിടെ, or open the Equalizer on വരണ്ണ്ട് or ഉണ്ട്ട്ടാ."
+            title: "Cleaner Akshara Equalizer joiner rows on every screen size",
+            text: "Sulekha joiner shaping variants now stay strictly below the top 6 phonetic rows whenever the selected word has no joiner, so everyday typed words (such as പ്രശ്നം, സംസ്കൃതം, ഹൃദയം, പറയുന്നു, and കുടുംബം) no longer crowd their top rows with shaping variants. On compact 5-row phones, words with valid shaping variants now unlock scrollable trailing rows below the fold (while keeping the blank delete cell visible), tall pages no longer let the blank cell overwrite trailing variants such as ക\u200Cൃ or ക\u200Cു, and invalid visible-badge chips (ര\u200Dറ്ര, റ\u200Dറ്\u200Cര, ണ\u200Cൃ, ഩ\u200Cു) are omitted.",
+            tryIt: "Open the Equalizer on ക്ര on a normal-height phone, scroll down past the phonetic rows, and tap ക\u200D്ര."
+          },
+          {
+            title: "Minimal-ZWNJ colloquial gates and 3-part / chillu+space recovery",
+            text: "Joiner-free non-ligating colloquial words (such as വന്ന്ണ്ട്, ചെയ്ത്ണ്ട്, നിൽക്ക്ണു, പറയ്ണു, ഉണ്ട്ല്ലോ, ഉണ്ട്ന്നേ, നോക്ക്ടാ, നോക്ക്ട്ടോ, and പോയിട്ട്ടാ) now pass auto-accept, formal-word reranking protection, chained 1-akshara handwriting spacing, and tap-after-handwriting spacing. Handwriting recovery also merges 3-part spaced forms (കാട്ട് ണ് ണ്ട്), chillu plus space forms (കാട്ട്ൺ ണ്ട്, വരൺ ണ്ട്, പോൺ ണ്ട്), and chained clitics (വരണ് ണ്ട് ട്ടോ).",
+            tryIt: "Handwrite വന്ന്ണ്ട് followed by നീ, or write കാട്ട് ണ് ണ്ട് across three separate words."
           }
         ],
         rollbackHint: "Android blocks installing an older version over a newer one. To roll back, copy your look code (VM1-...) in Customize and export your learned words as TSV in My words if you want to keep them, uninstall Varamozhi Keyboard, then install the older APK.",
         historyUrl: "https://github.com/cibu/varamozhi/commits/main/downloads/VaramozhiIME.apk",
         previous: [
+          { version: "1.65.21", date: "2026-12-30", sha: "fc0a1e0", desc: "Added minimal-ZWNJ Malayalam handwriting aligned with Sulekha rendering (including the കാട്ട്ണ്\u200Cണ്ട് family and an updated bundled Sulekha font for conjunct breaks like ഉണ്ട്\u200Cട്ടാ and ഉണ്ട്\u200Cടാ), preserved Sulekha and Mozhi ZWJ/ZWNJ forms across normalization, scoring, akshara stepping, and tall Equalizer pages, and fixed chained ZWNJ spacing, post-virama typo recovery, and Equalizer ZWNJ split scoring." },
           { version: "1.65.20", date: "2026-12-30", sha: "71270b6", desc: "Added lexicon-aware ZWNJ cluster-split scoring and bound colloquial clitics for handwriting (ഉണ്ട്‌ട്ടാ, ഉണ്ട്‌ടാ, കണ്ട്‌ട്ടാ, ആണ്‌ട്ടാ, ല്ലോ, ന്നേ, പ്പോ), and normalized context-cased English cross-script picks at the two FormMemory write sites with a one-shot post-spell-load migration for legacy v1.65.16 to v1.65.19 entries." },
           { version: "1.65.19", date: "2026-12-30", sha: "aefb07f", desc: "Added generic explicit-virama ZWNJ support in Malayalam handwriting: preserved and auto-accepted vernacular phrases (such as വരണ്‌ണ്ട്, പോണ്‌ണ്ട്, വന്ന്‌ണ്ട്) and explicit-virama loanwords (ഫുട്‌ബോൾ), recovered missing ZWNJ in unattested fused clusters, spaced clipped ഉണ്ട് clitics, and chillu ൺ + ണ്ട outputs, inserted ZWNJ on two-chunk and offline-CNN joins, and added 3+ consonant ZWNJ breaks in the Akshara Equalizer." },
           { version: "1.65.18", date: "2026-12-30", sha: "625dca7", desc: "Hotfix for English auto-capitalization: ignored case-only lowercase escape taps in noteFormPick so FormMemory and language lean are not overwritten, pinned lowercase escape chips on REMEMBERED English words (including v1.65.17 entries), and uppercased apostrophe contraction/possessive clitics in CAP_CHARACTERS fields." },

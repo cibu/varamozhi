@@ -3,11 +3,11 @@
   "updated": "2026-12-30",
   "platforms": {
     "android": {
-      "version": "1.65.21",
-      "versionCode": 126,
+      "version": "1.65.22",
+      "versionCode": 127,
       "url": "https://cibu.github.io/varamozhi/downloads/VaramozhiIME.apk",
       "updatePage": "https://cibu.github.io/varamozhi/update.html?p=android",
-      "summary": "Minimal-ZWNJ Malayalam handwriting aligned with Sulekha rendering plus three ZWNJ regression fixes: (1) supports കാട്ട്ണ്‌ണ്ട്, കിട്ട്ണ്‌ണ്ട്, ഇട്ട്ണ്‌ണ്ട്, എടുക്ക്ണ്‌ണ്ട്, കൊടുക്ക്ണ്‌ണ്ട്, നിൽക്ക്ണ്‌ണ്ട്, and കേൾക്ക്ണ്‌ണ്ട് across fused, spaced, chillu, and multi-chunk handwriting, inserting ZWNJ only where Sulekha would actually ligate so non-ligating forms (such as വന്ന്ണ്ട്, ചെയ്ത്ണ്ട്, നിൽക്ക്ണു, ഉണ്ട്ല്ലോ, നോക്ക്ടാ, പോയിട്ട്ടാ) stay free of spurious ZWNJ badges; (2) updates bundled Sulekha so valid ZWNJ after conjuncts such as ഉണ്ട്‌ട്ടാ, ഉണ്ട്‌ടാ, കണ്ട്‌ട്ടാ, and സൗണ്ട്‌ട്രാക്ക് renders cleanly without a visible badge; (3) preserves Sulekha and Mozhi ZWJ/ZWNJ forms (including ൻ‍്റ, ൻ്‌റ, ൻ‌്ര, ക‌്ര, ക‍്ര, ക‌ു, ക‌ൃ, ല‍്ക, റ‍റ്ര) across normalization, scoring, and akshara stepping, and exposes them on tall Akshara Equalizer pages; (4) fixes chained handwriting spacing after completed ZWNJ/ZWJ words, stops speculative ZWNJ insertion from hijacking post-virama 1-letter typo recovery, and scores ZWNJ/ZWJ splits cleanly in the Akshara Equalizer so ligating vernacular splits appear in the top 6 rows without intruding on valid 3-consonant lexicon words."
+      "summary": "Smoother continuous handwriting and three v1.65.21 regression fixes: (1) the handwriting pad now stays open after a word commits, keeps the committed word chip visible at the top (even for single-candidate words such as ക്ര), and lets you long-press any chip to open the Akshara Equalizer and return straight back to the pad; (2) writing near the right edge smoothly shifts the pad left by half its width and fades older strokes so you can write long words without running out of room (and undoing a stroke pans back); (3) the Akshara Equalizer keeps Sulekha joiner shaping variants out of the top 6 phonetic rows when the word has no joiner, unlocks scrollable trailing rows on compact 5-row phones so ക‍്ര, ക‌്ര, and ക്‌ര stay reachable while keeping the blank delete cell visible, stops tall-page blank cells from overwriting trailing joiner rows, and drops invalid visible-badge chips; (4) wires minimal-ZWNJ non-ligating colloquial words (such as വന്ന്ണ്ട്, പറയ്ണു, ഉണ്ട്ല്ലോ, നോക്ക്ടാ) through auto-accept, reranking, and chained/tap spacing, and recovers 3-part spaced (കാട്ട് ണ് ണ്ട്), chillu+space (കാട്ട്ൺ ണ്ട്, വരൺ ണ്ട്), and chained clitic (വരണ് ണ്ട് ട്ടോ) handwriting."
     },
     "ios": {
       "version": "2.0.0",
