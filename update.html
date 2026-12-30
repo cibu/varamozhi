@@ -331,25 +331,31 @@
     const RELEASES = {
       android: {
         name: "Android",
-        version: "1.65.16",
+        version: "1.65.17",
         primaryUrl: "downloads/VaramozhiIME.apk",
-        primaryLabel: "Download APK (v1.65.16)",
+        primaryLabel: "Download APK (v1.65.17)",
         installHint: "Open the downloaded APK and tap Update (ARM phones: arm64-v8a & armeabi-v7a, ~19.9 MB, R8-optimized). Your settings stay intact. Typing, glide, English auto-complete, spell correction, and transliteration stay offline. Enhanced bilingual handwriting uses Google ML Kit Digital Ink Recognition (subject to the ML Kit Terms of Service at https://developers.google.com/ml-kit/terms) and prefetches one-time Malayalam (~10 MB) and English (~13 MB) model packs (~23 MB total) over Wi-Fi in the background (or on mobile data if you open handwriting or tap Retry), then runs on-device. Microphone permission is asked only if you tap the mic key; on Android 13 and newer, installed on-device speech packs unlock system language switching, punctuation, offline word confidence, and on-device vocabulary and device-context biasing (learned words are never sent to online voice recognition), otherwise online recognition is used with built-in offline English recovery.",
         notes: [
           {
-            title: "Automatic capitalization for English candidates (brands, names, acronyms, and sentences)",
-            text: "English suggestions in the Suggest bar, Suggest list, glide picker, and live glide preview now display and commit canonical capitalization without ever toggling Shift (so Mozhi Malayalam letters stay untouched). Covers all ~12,900 proper nouns already in the core and extended English dictionaries, modern brands and mis-cased entries (WhatsApp, Gmail, Android, GitHub, iOS, macOS, ChatGPT, Wikipedia, Malayalam), Kerala and Indian places, festivals, and common names (Kochi, Bengaluru, Onam, Rahul, Priya, Lakshmi), unambiguous acronyms and plurals (CPM, BJP, KSRTC, PDF, PDFs, UPI, USA, UK), possessives (iPhone's), and learned personal spellings.",
-            tryIt: "Type 'please check gmail and whatsapp with rahul in kochi in may' to get 'Please check Gmail and WhatsApp with Rahul in Kochi in May'."
+            title: "Strictly lowercase in code editors, terminals, NO_SUGGESTIONS fields, and app drawers",
+            text: "Fields where auto-capitalization is off (such as Acode, Termux, NO_SUGGESTIONS inputs, and Pixel Launcher app search) now actively lowercase pre-capitalized dictionary and personal display forms across glides, live glide look-ahead, prefix completions, next-word chips (such as 'I' after 'this can '), and tap typo corrections (such as inida -> india), while still preserving capitals you type explicitly with Shift.",
+            tryIt: "In Termux or a code editor, glide 'linux' or 'monday', or type 'inida ', and confirm the text and chips stay lowercase."
           },
           {
-            title: "Context-aware and app-aware capitalization rules",
-            text: "Capitalizes names after honorifics with or without a period (Dr. Sharma, Mr Nair, while keeping 'Dr. is' lowercase), ambiguous calendar months in date context (in May, 3rd March, while keeping 'you may' and 'a march' lowercase), and sentence starts including opening quotes and line-start bullets while skipping abbreviations like e.g., i.e., etc., ellipses, domains, and handles. Automatically adapts to each app and field: sentence-cases chat, email, notes, and docs even when an app omits CAP_SENTENCES, title-cases Contacts person-name and postal-address fields, keeps only proper nouns in web search, and stays completely off in passwords, URLs, emails, app drawers, NO_SUGGESTIONS fields, terminals, and code editors. A 1-tap lowercase swap chip stays available whenever an English winner is auto-capitalized, and sentence-start capitals never pollute My words.",
-            tryIt: "Type 'arun nair' in a Contacts name field for 'Arun Nair', or tap the lowercase swap chip right after 'Please' to revert to 'please'."
+            title: "Always-visible 1-tap lowercase swap chip on auto-capped taps, glides, and contractions",
+            text: "Every lowercase word auto-capitalized from the AOSP dictionary, curated overrides, or My words (such as Monday, Linux, Google, iPhone, YouTube, Gmail, WhatsApp, or GitHub) now places its lowercase escape chip directly in the collapsed 1-tap post-commit Suggest bar, including on glides with 24 or more rival candidates (slot 1 beside the top rival when auto-accepted, slot 0 when picked from the list). Sentence-start contraction stems (such as don', wouldn', isn') also keep their post-commit chips synced right after the apostrophe and show a 1-tap lowercase chip (don't) once the clitic ends.",
+            tryIt: "Type 'gmail ' or 'don't ' in a chat and tap 'gmail' or 'don't' straight from the Suggest bar to revert."
+          },
+          {
+            title: "Consistent hyphenated casing in Contacts, Postal, CAP_WORDS, and CAP_CHARACTERS",
+            text: "Strict-Latin composing now accepts internal single hyphens (while leading and double hyphens such as --flag, -foo, and a--b still exit safely), and CAP_WORDS title-cases every hyphen-delimited segment (Mary-Ann, Mg-Road, North-East, Foo-Bar, Ab-Cd, while preserving mixed-case brands like iPhone-Pro and keeping CAP_CHARACTERS all-caps like AB-CD), so pressing Space matches the Suggest-bar preview.",
+            tryIt: "Type 'jean-paul ' or 'mary-ann ' in Contacts to get 'Jean-Paul ' and 'Mary-Ann '."
           }
         ],
         rollbackHint: "Android blocks installing an older version over a newer one. To roll back, copy your look code (VM1-...) in Customize and export your learned words as TSV in My words if you want to keep them, uninstall Varamozhi Keyboard, then install the older APK.",
         historyUrl: "https://github.com/cibu/varamozhi/commits/main/downloads/VaramozhiIME.apk",
         previous: [
+          { version: "1.65.16", date: "2026-12-29", sha: "91fc10a", desc: "Added offline app- and context-aware English candidate auto-capitalization (EnglishCasing) across the Suggest bar, Suggest list, glide picker, live glide preview, taps, glides, and voice without toggling Shift." },
           { version: "1.65.15", date: "2026-12-29", sha: "01ed75d", desc: "Matched English candidate lowercase x-height directly to the active Malayalam font's letter-body height (പ, ട, വ) above their shared baseline across all Malayalam and Latin font pairs in the Suggest bar, Suggest list, Glide picker, and Equalizer." },
           { version: "1.65.14", date: "2026-12-29", sha: "ea7fa6c", desc: "Added Mozhi nnh -> ണ്ണ് (keeping explicit n`nh -> ന്ൺ) and aligned every Malayalam and English word in the Suggest list, Glide picker, and Equalizer onto one uniform typographic baseline." },
           { version: "1.65.13", date: "2026-12-28", sha: "3dc1db4", desc: "Fixed a one-row upward tap offset in the expanded Suggest list by restricting raw-Y touch anchoring strictly to the alpha keyboard." },

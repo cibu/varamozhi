@@ -1,13 +1,13 @@
 {
   "schema": 1,
-  "updated": "2026-12-29",
+  "updated": "2026-12-30",
   "platforms": {
     "android": {
-      "version": "1.65.16",
-      "versionCode": 121,
+      "version": "1.65.17",
+      "versionCode": 122,
       "url": "https://cibu.github.io/varamozhi/downloads/VaramozhiIME.apk",
       "updatePage": "https://cibu.github.io/varamozhi/update.html?p=android",
-      "summary": "Upgrades offline English auto-capitalization across suggestions, taps, and glides for brands, person names, places, unambiguous acronyms, honorifics, contextual months, and sentence/line starts, adapted automatically to each app and field (including Contacts name fields and prose apps, while staying off in terminals, code editors, app drawers, and password/URL/email fields)."
+      "summary": "Fixes three English auto-capitalization bugs: keeps code editors, terminals, NO_SUGGESTIONS fields, and app drawers strictly lowercase across glides, live look-ahead, prefix completions, next-word chips, and typo corrections; guarantees a 1-tap lowercase swap chip on the post-commit Suggest bar for every auto-capped tap, glide (even with 24+ rivals), and sentence-start contraction; and fixes hyphenated words in Contacts, Postal, CAP_WORDS, and CAP_CHARACTERS fields so previews match committed text with every segment properly cased."
     },
     "ios": {
       "version": "2.0.0",
