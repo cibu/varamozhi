@@ -3,11 +3,11 @@
   "updated": "2026-12-30",
   "platforms": {
     "android": {
-      "version": "1.65.24",
-      "versionCode": 129,
+      "version": "1.65.25",
+      "versionCode": 130,
       "url": "https://cibu.github.io/varamozhi/downloads/VaramozhiIME.apk",
       "updatePage": "https://cibu.github.io/varamozhi/update.html?p=android",
-      "summary": "Fixes five regressions found in v1.65.22 continuous handwriting, Akshara Equalizer, and minimal-ZWNJ gating (on top of v1.65.23): (1) fixes an ArrayIndexOutOfBoundsException crash when opening the Akshara Equalizer on multi-candidate joiner words (such as നിൽക്ക്ണ്‌ണ്ട് or കാട്ട്ണ്‌ണ്ട്) when a slot has fewer options than the 10-row scroll cap; (2) clears stale committed handwriting chips on cursor moves, in-app Send clears, clipboard pastes, two-finger Suggest-bar taps, Backspace, and Undo, gates Equalizer return-to-pad on an explicit from-handwriting flag so Suggest-bar long-presses do not reopen the pad, and verifies the text immediately before the cursor matches before replacing; (3) routes live uncommitted handwriting chip Equalizer accepts through handwriting commit (preserving multi-chunk joins and ZWNJ) and restores drawn ink strokes and pan state on Cancel; (4) tracks the full committed chunk including leading ZWNJ or space so swapping a two-chunk join (such as വരണ്‌ണ്ട് to ഉണ്ട്) yields വരണ് ഉണ്ട് with no stray ZWNJ badge; (5) tightens the minimal-ZWNJ non-ligating gate (dropping unattested ട്ട* fallback, gating 2-char vocative/ണു stems to wCost <= 192, and limiting unlisted ണു stems to യ്/വ്/geminate virama prefixes) to eliminate 65 top-1,000 typo false positives while keeping all 16 core colloquial forms plus ചെയ്ണു, മാറ്ടി, and വിട്ണു."
+      "summary": "Fixes four handwriting pad and Malayalam typo-gate bugs found in v1.65.24: (1) stops two-finger Suggest-bar rollover onto the open handwriting pad from firing hidden QWERTY keys underneath (preventing runaway hands-free Backspace and hidden picker triggers), clears active key/repeat/long-press state on pad close, and closes handwriting when pulling down the Suggest bar; (2) resets hwExpanded and scroll state on committed-chip clear and on tapping tile 0 inside the expanded committed mosaic so the pad never freezes blank and unwritable; (3) adds clearHandwritingForExternalEdit() across Suggest-bar taps/Undo/clipboard pastes, cursor moves, in-app clears, direct inserts, and Backspace to discard live uncommitted ink, cancel pending auto-accept/fade/pan timers, and bump hwReqGen against stale async replies; (4) tightens vowel-to-virama typo deferral, clipped geminate bound-clitic vowels, and non-ligating stem checks (including spaced non-ligating merges while keeping കാട്ട് ണ്‌ണ്ട് / കാട്ട് ണ്ണ്ട്) so single-character vowel-to-virama misreads recover cleanly while keeping all 16 core colloquial forms plus -ഇട്ട്ണ്ട്, -വ്ണ്ട്, -ല്ലേ, ഏത്ണ്ട്, ചെയ്ണു, മാറ്ടി, and വിട്ണു."
     },
     "ios": {
       "version": "2.0.0",
