@@ -3,11 +3,11 @@
   "updated": "2026-12-30",
   "platforms": {
     "android": {
-      "version": "1.65.22",
-      "versionCode": 127,
+      "version": "1.65.23",
+      "versionCode": 128,
       "url": "https://cibu.github.io/varamozhi/downloads/VaramozhiIME.apk",
       "updatePage": "https://cibu.github.io/varamozhi/update.html?p=android",
-      "summary": "Smoother continuous handwriting and three v1.65.21 regression fixes: (1) the handwriting pad now stays open after a word commits, keeps the committed word chip visible at the top (even for single-candidate words such as ക്ര), and lets you long-press any chip to open the Akshara Equalizer and return straight back to the pad; (2) writing near the right edge smoothly shifts the pad left by half its width and fades older strokes so you can write long words without running out of room (and undoing a stroke pans back); (3) the Akshara Equalizer keeps Sulekha joiner shaping variants out of the top 6 phonetic rows when the word has no joiner, unlocks scrollable trailing rows on compact 5-row phones so ക‍്ര, ക‌്ര, and ക്‌ര stay reachable while keeping the blank delete cell visible, stops tall-page blank cells from overwriting trailing joiner rows, and drops invalid visible-badge chips; (4) wires minimal-ZWNJ non-ligating colloquial words (such as വന്ന്ണ്ട്, പറയ്ണു, ഉണ്ട്ല്ലോ, നോക്ക്ടാ) through auto-accept, reranking, and chained/tap spacing, and recovers 3-part spaced (കാട്ട് ണ് ണ്ട്), chillu+space (കാട്ട്ൺ ണ്ട്, വരൺ ണ്ട്), and chained clitic (വരണ് ണ്ട് ട്ടോ) handwriting."
+      "summary": "Three quick handwriting and Akshara Equalizer refinements: (1) the handwriting pad now shifts half a screen left only when a stroke reaches very close to the right border (within 28dp / 8% of pad width, down from 78%), with a brief 140ms pause before sliding so rapid multi-stroke letters near the border stay intact and never double-pan; (2) after a word commits and you pause writing for 3 seconds, the idle handwriting pad automatically returns to the keyboard without needing to tap ×; (3) in the single-akshara Akshara Equalizer, each multi-character row now displays its decomposed Unicode sequence to the right of the glyph (for example ക zwj ◌് ര beside ക‍്ര and ക ◌് zwnj ര beside ക്‌ര)."
     },
     "ios": {
       "version": "2.0.0",
