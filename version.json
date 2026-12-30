@@ -3,11 +3,11 @@
   "updated": "2026-12-30",
   "platforms": {
     "android": {
-      "version": "1.65.23",
-      "versionCode": 128,
+      "version": "1.65.24",
+      "versionCode": 129,
       "url": "https://cibu.github.io/varamozhi/downloads/VaramozhiIME.apk",
       "updatePage": "https://cibu.github.io/varamozhi/update.html?p=android",
-      "summary": "Three quick handwriting and Akshara Equalizer refinements: (1) the handwriting pad now shifts half a screen left only when a stroke reaches very close to the right border (within 28dp / 8% of pad width, down from 78%), with a brief 140ms pause before sliding so rapid multi-stroke letters near the border stay intact and never double-pan; (2) after a word commits and you pause writing for 3 seconds, the idle handwriting pad automatically returns to the keyboard without needing to tap ×; (3) in the single-akshara Akshara Equalizer, each multi-character row now displays its decomposed Unicode sequence to the right of the glyph (for example ക zwj ◌് ര beside ക‍്ര and ക ◌് zwnj ര beside ക്‌ര)."
+      "summary": "Fixes five regressions found in v1.65.22 continuous handwriting, Akshara Equalizer, and minimal-ZWNJ gating (on top of v1.65.23): (1) fixes an ArrayIndexOutOfBoundsException crash when opening the Akshara Equalizer on multi-candidate joiner words (such as നിൽക്ക്ണ്‌ണ്ട് or കാട്ട്ണ്‌ണ്ട്) when a slot has fewer options than the 10-row scroll cap; (2) clears stale committed handwriting chips on cursor moves, in-app Send clears, clipboard pastes, two-finger Suggest-bar taps, Backspace, and Undo, gates Equalizer return-to-pad on an explicit from-handwriting flag so Suggest-bar long-presses do not reopen the pad, and verifies the text immediately before the cursor matches before replacing; (3) routes live uncommitted handwriting chip Equalizer accepts through handwriting commit (preserving multi-chunk joins and ZWNJ) and restores drawn ink strokes and pan state on Cancel; (4) tracks the full committed chunk including leading ZWNJ or space so swapping a two-chunk join (such as വരണ്‌ണ്ട് to ഉണ്ട്) yields വരണ് ഉണ്ട് with no stray ZWNJ badge; (5) tightens the minimal-ZWNJ non-ligating gate (dropping unattested ട്ട* fallback, gating 2-char vocative/ണു stems to wCost <= 192, and limiting unlisted ണു stems to യ്/വ്/geminate virama prefixes) to eliminate 65 top-1,000 typo false positives while keeping all 16 core colloquial forms plus ചെയ്ണു, മാറ്ടി, and വിട്ണു."
     },
     "ios": {
       "version": "2.0.0",

@@ -331,30 +331,31 @@
     const RELEASES = {
       android: {
         name: "Android",
-        version: "1.65.23",
+        version: "1.65.24",
         primaryUrl: "downloads/VaramozhiIME.apk",
-        primaryLabel: "Download APK (v1.65.23)",
+        primaryLabel: "Download APK (v1.65.24)",
         installHint: "Open the downloaded APK and tap Update (ARM phones: arm64-v8a & armeabi-v7a, ~19.9 MB, R8-optimized). Your settings stay intact. Typing, glide, English auto-complete, spell correction, and transliteration stay offline. Enhanced bilingual handwriting uses Google ML Kit Digital Ink Recognition (subject to the ML Kit Terms of Service at https://developers.google.com/ml-kit/terms) and prefetches one-time Malayalam (~10 MB) and English (~13 MB) model packs (~23 MB total) over Wi-Fi in the background (or on mobile data if you open handwriting or tap Retry), then runs on-device. Microphone permission is asked only if you tap the mic key; on Android 13 and newer, installed on-device speech packs unlock system language switching, punctuation, offline word confidence, and on-device vocabulary and device-context biasing (learned words are never sent to online voice recognition), otherwise online recognition is used with built-in offline English recovery.",
         notes: [
           {
-            title: "Handwriting auto-pan triggers right near the border",
-            text: "The handwriting pad still shifts half a screen to the left for long words, and now waits until a stroke reaches very close to the right border (within 28dp or 8% of pad width, instead of shifting at 78%). A brief 140ms debounce and mid-pan hold keep rapid multi-stroke letters near the border together so they do not double-pan.",
-            tryIt: "Write across to ~80% of the pad (it stays still), then continue right next to the right border to slide left by half a screen."
+            title: "Akshara Equalizer crash fix on multi-candidate joiner words",
+            text: "Fixed an out-of-bounds crash when opening the Akshara Equalizer on multi-candidate Malayalam joiner words (such as നിൽക്ക്ണ്\u200Cണ്ട്, കേൾക്ക്ണ്\u200Cണ്ട്, കൊടുക്ക്ണ്\u200Cണ്ട്, ഇട്ട്ണ്\u200Cണ്ട്, കിട്ട്ണ്\u200Cണ്ട്, and കാട്ട്ണ്\u200Cണ്ട്) whenever a column had fewer candidates than the 10-row scroll cap and the blank delete cell landed on the last filled row.",
+            tryIt: "Long-press a multi-candidate joiner word such as നിൽക്ക്ണ്\u200Cണ്ട് to open the Equalizer cleanly."
           },
           {
-            title: "Automatic return to keyboard after pausing handwriting",
-            text: "After a handwritten word commits, the pad stays open for 3 seconds so you can write your next word or long-press the committed chip to tune it. Once you pause writing for 3 seconds, the pad automatically shifts back to the keyboard with no need to tap ×.",
-            tryIt: "Handwrite a word, pause for 3 seconds after it commits, and watch the keyboard return automatically."
+            title: "Safer committed handwriting chips and live-chip Equalizer round-trips",
+            text: "Committed handwriting chips now clear immediately on cursor moves, in-app Send clears, clipboard pastes, two-finger Suggest-bar taps, direct edits, Backspace, and Undo, and always verify the text right before the cursor matches before deleting. Long-pressing a Suggest-bar next word no longer reopens the handwriting pad with stale alternates. Long-pressing a live uncommitted handwriting chip now preserves multi-chunk joins and ZWNJ on Accept (such as കേരള + ത്തിൽ and വരണ് + ണ്ട്) and restores your drawn ink strokes, pan position, and Undo button on Cancel.",
+            tryIt: "Handwrite a two-stroke word, long-press a live chip to preview it in the Equalizer, and tap × to return with your ink intact."
           },
           {
-            title: "Unicode sequence shown in the single-akshara Equalizer",
-            text: "When you long-press a single akshara (such as ക്ര) to open the Akshara Equalizer, every multi-character option now displays its decomposed Unicode sequence in a muted column to the right (for example ക zwj \u25CC\u0D4D ര beside ക\u200D്ര and ക \u25CC\u0D4D zwnj ര beside ക്\u200Cര), making ZWJ and ZWNJ variants easy to tell apart at a glance.",
-            tryIt: "Handwrite or type ക്ര, long-press it, and scroll down to see ക\u200D്ര paired with ക zwj \u25CC\u0D4D ര."
+            title: "Clean two-chunk ZWNJ swaps and tighter minimal-ZWNJ typo gating",
+            text: "Swapping a committed two-chunk ZWNJ join (such as വരണ്\u200Cണ്ട് to ഉണ്ട്) now replaces the full chunk including ZWNJ and recomputes spacing cleanly (വരണ് ഉണ്ട്, with no stray ZWNJ badge). The minimal-ZWNJ colloquial gate also drops the unattested ട്ട* fallback, requires attested frequent stems for 2-character vocatives and ണു, and limits unlisted ണു stems to യ്, വ്, or geminate virama prefixes so everyday post-virama typos (such as ആയിരുന്ണു, പറയുന്ണു, രാഷ്ട്ടീയ, and മന്ത്ടി) recover cleanly while keeping all 16 core colloquial forms plus ചെയ്ണു, മാറ്ടി, and വിട്ണു.",
+            tryIt: "Handwrite വരണ് then ണ്ട് (വരണ്\u200Cണ്ട്), then tap alternate ഉണ്ട് to get വരണ് ഉണ്ട്."
           }
         ],
         rollbackHint: "Android blocks installing an older version over a newer one. To roll back, copy your look code (VM1-...) in Customize and export your learned words as TSV in My words if you want to keep them, uninstall Varamozhi Keyboard, then install the older APK.",
         historyUrl: "https://github.com/cibu/varamozhi/commits/main/downloads/VaramozhiIME.apk",
         previous: [
+          { version: "1.65.23", date: "2026-12-30", sha: "903dbc4", desc: "Moved the handwriting half-screen auto-pan trigger right next to the right border (within 28dp / 8% of pad width) with a 140ms debounce and mid-pan hold for multi-stroke letters, added a 3-second idle auto-close returning the empty pad to the keyboard automatically, and displayed decomposed Unicode sequences (such as ക zwj \u25CC\u0D4D ര) to the right of multi-character rows in the single-akshara Akshara Equalizer." },
           { version: "1.65.22", date: "2026-12-30", sha: "c0a479d", desc: "Kept the handwriting pad open after commit with the committed word chip pinned for long-press Akshara Equalizer tuning (including single-candidate replies such as ക്ര), added half-width left auto-pan with older-stroke fading, deferred Equalizer shaping joiners strictly below the top 6 phonetic rows with scrollable trailing rows on compact 5-row phones, fixed tall-page blank-cell clobber and invalid visible-badge chips, wired 16 minimal-ZWNJ non-ligating colloquial words through all five handwriting gates, and recovered 3-part spaced, chillu+space, and chained clitic handwriting." },
           { version: "1.65.21", date: "2026-12-30", sha: "fc0a1e0", desc: "Added minimal-ZWNJ Malayalam handwriting aligned with Sulekha rendering (including the കാട്ട്ണ്\u200Cണ്ട് family and an updated bundled Sulekha font for conjunct breaks like ഉണ്ട്\u200Cട്ടാ and ഉണ്ട്\u200Cടാ), preserved Sulekha and Mozhi ZWJ/ZWNJ forms across normalization, scoring, akshara stepping, and tall Equalizer pages, and fixed chained ZWNJ spacing, post-virama typo recovery, and Equalizer ZWNJ split scoring." },
           { version: "1.65.20", date: "2026-12-30", sha: "71270b6", desc: "Added lexicon-aware ZWNJ cluster-split scoring and bound colloquial clitics for handwriting (ഉണ്ട്‌ട്ടാ, ഉണ്ട്‌ടാ, കണ്ട്‌ട്ടാ, ആണ്‌ട്ടാ, ല്ലോ, ന്നേ, പ്പോ), and normalized context-cased English cross-script picks at the two FormMemory write sites with a one-shot post-spell-load migration for legacy v1.65.16 to v1.65.19 entries." },
