@@ -3,11 +3,11 @@
   "updated": "2026-12-30",
   "platforms": {
     "android": {
-      "version": "1.65.25",
-      "versionCode": 130,
+      "version": "1.65.26",
+      "versionCode": 131,
       "url": "https://cibu.github.io/varamozhi/downloads/VaramozhiIME.apk",
       "updatePage": "https://cibu.github.io/varamozhi/update.html?p=android",
-      "summary": "Fixes four handwriting pad and Malayalam typo-gate bugs found in v1.65.24: (1) stops two-finger Suggest-bar rollover onto the open handwriting pad from firing hidden QWERTY keys underneath (preventing runaway hands-free Backspace and hidden picker triggers), clears active key/repeat/long-press state on pad close, and closes handwriting when pulling down the Suggest bar; (2) resets hwExpanded and scroll state on committed-chip clear and on tapping tile 0 inside the expanded committed mosaic so the pad never freezes blank and unwritable; (3) adds clearHandwritingForExternalEdit() across Suggest-bar taps/Undo/clipboard pastes, cursor moves, in-app clears, direct inserts, and Backspace to discard live uncommitted ink, cancel pending auto-accept/fade/pan timers, and bump hwReqGen against stale async replies; (4) tightens vowel-to-virama typo deferral, clipped geminate bound-clitic vowels, and non-ligating stem checks (including spaced non-ligating merges while keeping കാട്ട് ണ്‌ണ്ട് / കാട്ട് ണ്ണ്ട്) so single-character vowel-to-virama misreads recover cleanly while keeping all 16 core colloquial forms plus -ഇട്ട്ണ്ട്, -വ്ണ്ട്, -ല്ലേ, ഏത്ണ്ട്, ചെയ്ണു, മാറ്ടി, and വിട്ണു."
+      "summary": "Fixes three bug groups found in v1.65.25: (1) stops stale async (n -> 0) selection callbacks (such as live-chip Equalizer Accept Batch-1 delete or late WhatsApp Send) from wiping committed handwriting chips, undo, and history while preserving answersLate external clears, preserves restored live strokes when canceling Equalizer in initialSelStart == -1 WebView/SearchView fields (with lastSelStart - removedLen fallback keeping trailing-space fields intact), and clears live uncommitted handwriting ink on hardware onText, onEnter, onMoveCursor, and onKeyDown; (2) restores five colloquial Malayalam virama families (തന്ന്* at wCost <= 194 for 3+ char clitics, -പ്പെട്ട്*, -ഇട്ട് across all 3+ char bound clitics, -അണ് + ല്ലേ/ല്ലോ, and short -ട്ട് + ണ്ട്*) while keeping wCost <= 192 for 2-char clitics and tightening -വ് to -ുന്നു/-ുക verbs; (3) blocks false spaced stem merges across needZ, ണ്‌ണ്ട്/Branch-2, chillu ൺ, and -വ് paths, and gates ZWNJ [U+200C] synthesis (not explicit user-entered ZWNJ loanwords) to bound colloquial clitics after validated stems (eliminating solo/rank-4+ synthesis leaks)."
     },
     "ios": {
       "version": "2.0.0",
