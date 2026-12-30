@@ -331,25 +331,26 @@
     const RELEASES = {
       android: {
         name: "Android",
-        version: "1.65.19",
+        version: "1.65.20",
         primaryUrl: "downloads/VaramozhiIME.apk",
-        primaryLabel: "Download APK (v1.65.19)",
+        primaryLabel: "Download APK (v1.65.20)",
         installHint: "Open the downloaded APK and tap Update (ARM phones: arm64-v8a & armeabi-v7a, ~19.9 MB, R8-optimized). Your settings stay intact. Typing, glide, English auto-complete, spell correction, and transliteration stay offline. Enhanced bilingual handwriting uses Google ML Kit Digital Ink Recognition (subject to the ML Kit Terms of Service at https://developers.google.com/ml-kit/terms) and prefetches one-time Malayalam (~10 MB) and English (~13 MB) model packs (~23 MB total) over Wi-Fi in the background (or on mobile data if you open handwriting or tap Retry), then runs on-device. Microphone permission is asked only if you tap the mic key; on Android 13 and newer, installed on-device speech packs unlock system language switching, punctuation, offline word confidence, and on-device vocabulary and device-context biasing (learned words are never sent to online voice recognition), otherwise online recognition is used with built-in offline English recovery.",
         notes: [
           {
-            title: "Explicit-virama ZWNJ support in Malayalam handwriting",
-            text: "Vernacular Malayalam phrases that rely on ZWNJ (such as വരണ്‌ണ്ട്, പോണ്‌ണ്ട്, വന്ന്‌ണ്ട്, ചെയ്ത്‌ണ്ട്, കഴിക്കണ്‌ണ്ട്, പറയ്‌ണു, നിൽക്ക്‌ണു, and വന്ന്‌പോയി) and explicit-virama loanwords (such as ഫുട്‌ബോൾ) are now scored, preserved, auto-accepted, and auto-spaced properly instead of being treated as unknown words and replaced by formal spellings like വരുന്നുണ്ട്. When ML Kit omits ZWNJ into an unattested conjunct (വരണ്ണ്ട്), inserts a space before a clipped ഉണ്ട് clitic (വരണ് ണ്ട്, വരണ് ണ്ടല്ലോ), or reads chillu ൺ before ണ്ട (വരൺണ്ട്), the ZWNJ form is offered right ahead of the raw reading (which stays one tap behind as a fallback) while leaving valid conjuncts such as സ്ത്രീകളുടേതല്ല, കേന്ദ്രങ്ങളിലേക്കും, and സോഫ്റ്റ്വെയറുകളെ untouched.",
-            tryIt: "Handwrite വരണ്‌ണ്ട് (in one pass or as വരണ് followed by ണ്ട്) and confirm the explicit chandrakkala stays intact."
+            title: "Handwriting ZWNJ for ഉണ്ട്‌ട്ടാ, ഉണ്ട്‌ടാ, and colloquial clitics",
+            text: "Cluster-split scoring now weighs lexicon word boundaries, clitic suffixes, and triple-geminate avoidance alongside character-pair rarity, fixing splits such as ഉണ്ട്ട്ടാ -> ഉണ്ട്‌ട്ടാ and ഉണ്ട്ടാ -> ഉണ്ട്‌ടാ (previously ഉണ്‌ട്ട്ടാ and ഉണ്‌ട്ടാ), as well as കണ്ട്ട്ടാ, കണ്ട്‌ടാ, നോക്ക്‌ടാ, പറയ്‌ടാ, and പോയിട്ട്‌ടാ. Bound colloquial clitics (ട്ടാ, ട്ടോ, ട്ടേ, ട്ടെ, ടാ, ടി, ടീ, ടോ, ടേ, ല്ലോ, ല്ലേ, ന്നേ, ന്നാ, ന്ന്, പ്പോ, പ്പാ) now also attach with ZWNJ across spaced ML Kit reads and two-chunk handwriting (including ഉണ്ട് + ട്ടാ and ഉണ്ട് + ടാ) and arm auto-space afterward, while standalone words such as ഉണ്ട് ടീം, ഉണ്ട് ടിവി, കുട്ടി, കേട്ടോ, and വരണ്ടാ stay untouched.",
+            tryIt: "Handwrite ഉണ്ട്‌ട്ടാ or ഉണ്ട്‌ടാ in one pass or as two chunks (ഉണ്ട് then ട്ടാ/ടാ)."
           },
           {
-            title: "Two-chunk, offline-CNN, and Equalizer ZWNJ breaks",
-            text: "Writing a virama-ended stem and its continuation in two chunks (such as വരണ് then ണ്ട് or ണ്ടല്ലോ) or via the offline built-in handwriting model now inserts ZWNJ automatically when joining them would produce an unattested cluster, while keeping lone consonant joins (ക് + ഷ -> ക്ഷ) and real words (ഉണ്ടാക്കി, കേരളത്തിൽ, അമ്മ) unchanged. Undo removes the inserted ZWNJ and chunk together. The Akshara Equalizer also offers ZWNJ split options when editing 3+ consonant conjuncts.",
-            tryIt: "Write വരണ്, pause, then write ണ്ട് (or ണ്ടല്ലോ) to insert വരണ്‌ണ്ട്; tap Undo to return cleanly to വരണ്."
+            title: "Cross-script English picks no longer lock context capitalization",
+            text: "Tapping a capitalized English cross-script chip after a Malayalam sentence end, in CAP_WORDS, in CAP_CHARACTERS, in a date context (such as 15 March), or from the composing bar now stores its canonical or lowercase form in FormMemory (today, WhatsApp, iPhone, don't, I'm) instead of locking Today or TODAY across restarts, while preserving explicit Shift-typed keys (such as App) and manual entries in My words. Includes a one-shot migration after the extended English dictionary loads to clean up legacy v1.65.16 to v1.65.19 entries (leaving unknown names such as Cibu and mixed-case entries such as MyCo untouched).",
+            tryIt: "Type 'namaskaram. today ', tap 'Today', then start a new line and type 'I saw today ' to confirm it commits 'I saw today '."
           }
         ],
         rollbackHint: "Android blocks installing an older version over a newer one. To roll back, copy your look code (VM1-...) in Customize and export your learned words as TSV in My words if you want to keep them, uninstall Varamozhi Keyboard, then install the older APK.",
         historyUrl: "https://github.com/cibu/varamozhi/commits/main/downloads/VaramozhiIME.apk",
         previous: [
+          { version: "1.65.19", date: "2026-12-30", sha: "aefb07f", desc: "Added generic explicit-virama ZWNJ support in Malayalam handwriting: preserved and auto-accepted vernacular phrases (such as വരണ്‌ണ്ട്, പോണ്‌ണ്ട്, വന്ന്‌ണ്ട്) and explicit-virama loanwords (ഫുട്‌ബോൾ), recovered missing ZWNJ in unattested fused clusters, spaced clipped ഉണ്ട് clitics, and chillu ൺ + ണ്ട outputs, inserted ZWNJ on two-chunk and offline-CNN joins, and added 3+ consonant ZWNJ breaks in the Akshara Equalizer." },
           { version: "1.65.18", date: "2026-12-30", sha: "625dca7", desc: "Hotfix for English auto-capitalization: ignored case-only lowercase escape taps in noteFormPick so FormMemory and language lean are not overwritten, pinned lowercase escape chips on REMEMBERED English words (including v1.65.17 entries), and uppercased apostrophe contraction/possessive clitics in CAP_CHARACTERS fields." },
           { version: "1.65.17", date: "2026-12-30", sha: "44e3274", desc: "Fixed three English auto-capitalization bugs: active lowercasing in Policy.NONE fields (code editors, terminals, NO_SUGGESTIONS, and app drawers), always-visible 1-tap lowercase swap chips on auto-capped taps, glides (even with 24+ rivals), and sentence-start contractions, and hyphenated word casing in Contacts, Postal, CAP_WORDS, and CAP_CHARACTERS fields." },
           { version: "1.65.16", date: "2026-12-29", sha: "91fc10a", desc: "Added offline app- and context-aware English candidate auto-capitalization (EnglishCasing) across the Suggest bar, Suggest list, glide picker, live glide preview, taps, glides, and voice without toggling Shift." },
