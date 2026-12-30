@@ -3,11 +3,11 @@
   "updated": "2026-12-30",
   "platforms": {
     "android": {
-      "version": "1.65.26",
-      "versionCode": 131,
+      "version": "1.65.27",
+      "versionCode": 132,
       "url": "https://cibu.github.io/varamozhi/downloads/VaramozhiIME.apk",
       "updatePage": "https://cibu.github.io/varamozhi/update.html?p=android",
-      "summary": "Fixes three bug groups found in v1.65.25: (1) stops stale async (n -> 0) selection callbacks (such as live-chip Equalizer Accept Batch-1 delete or late WhatsApp Send) from wiping committed handwriting chips, undo, and history while preserving answersLate external clears, preserves restored live strokes when canceling Equalizer in initialSelStart == -1 WebView/SearchView fields (with lastSelStart - removedLen fallback keeping trailing-space fields intact), and clears live uncommitted handwriting ink on hardware onText, onEnter, onMoveCursor, and onKeyDown; (2) restores five colloquial Malayalam virama families (തന്ന്* at wCost <= 194 for 3+ char clitics, -പ്പെട്ട്*, -ഇട്ട് across all 3+ char bound clitics, -അണ് + ല്ലേ/ല്ലോ, and short -ട്ട് + ണ്ട്*) while keeping wCost <= 192 for 2-char clitics and tightening -വ് to -ുന്നു/-ുക verbs; (3) blocks false spaced stem merges across needZ, ണ്‌ണ്ട്/Branch-2, chillu ൺ, and -വ് paths, and gates ZWNJ [U+200C] synthesis (not explicit user-entered ZWNJ loanwords) to bound colloquial clitics after validated stems (eliminating solo/rank-4+ synthesis leaks)."
+      "summary": "Adds contextual punctuation (?, !, ,, ., …, :) and expanded bilingual emoji suggestions directly on the 1-line Suggest bar across handwriting, voice dictation, glide, and tap input: detects Malayalam polar (-◌ോ, -ല്ലേ, -ട്ടേ), WH-word, and English/code-mixed questions (excluding non-question -◌ോ loanwords, -ല്ലോ/-ട്ടോ/-യ്ക്കോ tags, indefinites, and embedded quotative clauses), exclamations, discourse-opener commas, ellipsis, colons, and statement periods when handwriting or voice hides the primary punctuation keys; trims a single trailing space cleanly on tap; caps inline alternates to 1 right after handwriting or voice when punctuation or emojis appear so compact chips stay 1-tap visible without scrolling off; expands everyday Malayalam and English emoji cues with same-sentence fallback lookup; keeps hidden alternates collapsed and excludes bar punctuation from the expanded Suggest list, long-press Equalizer, search bars, password/bypass fields, and code or terminal apps."
     },
     "ios": {
       "version": "2.0.0",
