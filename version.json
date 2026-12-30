@@ -3,11 +3,11 @@
   "updated": "2026-12-30",
   "platforms": {
     "android": {
-      "version": "1.65.20",
-      "versionCode": 125,
+      "version": "1.65.21",
+      "versionCode": 126,
       "url": "https://cibu.github.io/varamozhi/downloads/VaramozhiIME.apk",
       "updatePage": "https://cibu.github.io/varamozhi/update.html?p=android",
-      "summary": "Two fixes: (1) Malayalam handwriting ZWNJ support now handles ഉണ്ട്‌ട്ടാ, ഉണ്ട്‌ടാ, and other bound colloquial clitics (ട്ടാ, ട്ടോ, ട്ടേ, ട്ടെ, ടാ, ടി, ടീ, ടോ, ടേ, ല്ലോ, ല്ലേ, ന്നേ, ന്നാ, ന്ന്) by scoring consonant-cluster split points with lexicon word boundaries (fixing ഉണ്ട്ട്ടാ -> ഉണ്‌ട്ട്ടാ and ഉണ്ട്ടാ -> ഉണ്‌ട്ടാ), joining spaced and two-chunk virama-word plus clitic forms with ZWNJ, and arming auto-space after them; (2) FormMemory no longer locks context-cased English cross-script picks (such as today=Today, today=TODAY, whatsapp=WHATSAPP, iphone=IPHONE, march=March) from CAP_SENTENCES, CAP_WORDS, CAP_CHARACTERS, date context, or composing-bar taps, with a one-shot post-spell-load migration for legacy v1.65.16 to v1.65.19 files."
+      "summary": "Minimal-ZWNJ Malayalam handwriting aligned with Sulekha rendering plus three ZWNJ regression fixes: (1) supports കാട്ട്ണ്‌ണ്ട്, കിട്ട്ണ്‌ണ്ട്, ഇട്ട്ണ്‌ണ്ട്, എടുക്ക്ണ്‌ണ്ട്, കൊടുക്ക്ണ്‌ണ്ട്, നിൽക്ക്ണ്‌ണ്ട്, and കേൾക്ക്ണ്‌ണ്ട് across fused, spaced, chillu, and multi-chunk handwriting, inserting ZWNJ only where Sulekha would actually ligate so non-ligating forms (such as വന്ന്ണ്ട്, ചെയ്ത്ണ്ട്, നിൽക്ക്ണു, ഉണ്ട്ല്ലോ, നോക്ക്ടാ, പോയിട്ട്ടാ) stay free of spurious ZWNJ badges; (2) updates bundled Sulekha so valid ZWNJ after conjuncts such as ഉണ്ട്‌ട്ടാ, ഉണ്ട്‌ടാ, കണ്ട്‌ട്ടാ, and സൗണ്ട്‌ട്രാക്ക് renders cleanly without a visible badge; (3) preserves Sulekha and Mozhi ZWJ/ZWNJ forms (including ൻ‍്റ, ൻ്‌റ, ൻ‌്ര, ക‌്ര, ക‍്ര, ക‌ു, ക‌ൃ, ല‍്ക, റ‍റ്ര) across normalization, scoring, and akshara stepping, and exposes them on tall Akshara Equalizer pages; (4) fixes chained handwriting spacing after completed ZWNJ/ZWJ words, stops speculative ZWNJ insertion from hijacking post-virama 1-letter typo recovery, and scores ZWNJ/ZWJ splits cleanly in the Akshara Equalizer so ligating vernacular splits appear in the top 6 rows without intruding on valid 3-consonant lexicon words."
     },
     "ios": {
       "version": "2.0.0",
