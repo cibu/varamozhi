@@ -3,11 +3,11 @@
   "updated": "2026-12-31",
   "platforms": {
     "android": {
-      "version": "1.65.29",
-      "versionCode": 134,
+      "version": "1.65.30",
+      "versionCode": 135,
       "url": "https://cibu.github.io/varamozhi/downloads/VaramozhiIME.apk",
       "updatePage": "https://cibu.github.io/varamozhi/update.html?p=android",
-      "summary": "Fixes four contextual-punctuation and emoji regressions plus three Suggest bar and Suggest list improvements: punctuation chips (., ,, ?, !, …, :) now insert a separating space before the next tapped word (restoring English sentence auto-capitalization while keeping typed 3.14, a.b, and 10:30 unspaced), mid-word Suggest bar and expanded-picker emoji taps finalize the active word before appending the emoji (with first Undo removing only the emoji), Malayalam question detection replaces broad എന്ന* matching with an explicit quotative allowlist plus concessive (-ഞ്ഞാലും, -ന്നാലും, -താലും) and non-question ◌ോ [U+0D4B] entries while gating English imperative/elliptical auxiliaries across both the Suggest bar and voice dictation, and leading contextual emojis stay pinned without disabling Suggest-bar prefix folding. Also locks the Suggest bar font size to match the Suggest list (13.5dp, removing extra system font-scale inflation), pins the currently accepted word highlighted first in the expanded Suggest list Replace row (without duplicating it on the 1-line bar), and adds the top-right Akshara Equalizer button directly inside the expanded Suggest list whenever a tunable Malayalam word is active."
+      "summary": "Keeps continuous handwriting readable and fixes four Suggest-list, Equalizer, and handwriting bugs: completed earlier words during continuous multi-word handwriting now flush automatically into the input buffer (trimming their strokes and rebasing pan coordinates across clean horizontal word gaps while preserving history alternates) so the candidate strip stays focused on the active last word, and candidate chips expand up to 86% of the scrollable strip width (sharing surplus width rather than squeezing into 44%). Also keeps short-tapping the pinned accepted tile or confirming Equalizer unchanged as a clean no-op on composing words (preventing Undo breaks and FormMemory poisoning), restores the active composing span on Equalizer cancel (preserving Space auto-form, mid-word emoji finalization, Undo, and unreadable-text fields), includes the pinned accepted word in TalkBack long-click Equalizer anchors, and keeps the ⊞ glide-rescue button next to × in the top strip when an async ML Kit reply comes back empty."
     },
     "ios": {
       "version": "2.0.0",
