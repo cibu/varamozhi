@@ -3,11 +3,11 @@
   "updated": "2026-12-31",
   "platforms": {
     "android": {
-      "version": "1.65.32",
-      "versionCode": 137,
+      "version": "1.65.33",
+      "versionCode": 138,
       "url": "https://cibu.github.io/varamozhi/downloads/VaramozhiIME.apk",
       "updatePage": "https://cibu.github.io/varamozhi/update.html?p=android",
-      "summary": "Fixes six continuous-handwriting flush and Akshara Equalizer regressions: preserves recognized word spaces (without spurious ZWNJ) across flushed prefixes, 3-word chains, committed-chip swaps, and live tail Equalizer previews/accepts while keeping hard non-space guardrails (whitespace, open brackets, combining marks, and closing punctuation); stops ambiguous multi-word flushes when qualifying gaps are fewer than the space count or compete within 1.35x; clears meta-key entry trimming state after a prefix flush so subsequent words are never clipped or drawn with stale entry dots; respects the Auto-accept off setting and post-cancel suppression during continuous flush; avoids finalizing a composing span in unreadable-text fields on Next-chip Equalizer preview; and treats unchanged Suggest-bar long-press Equalizer accepts (touch and TalkBack) as a no-op that preserves composing and Undo."
+      "summary": "Fixes three Keys gradient bugs: adding Keys gradient Layer 2 or Layer 3 now initializes two distinct triadic hue-shifted stops (instead of an identical solid wash where direction and linear/radial controls had no effect), keeping background fade-edge layers unchanged; stacking a Keys fill gradient with an Outline gradient now keeps Enter's accent background fill and ink instead of reverting Enter to a plain keycap or leaking the letter gradient onto it; and exiting gradient-stop editing via Opacity, Shadow, theme/custom/saved/appearance/reset switches, look-code import, or closing and reopening the inline settings panel now clears the selected stop so later solid-color edits never overwrite Stop 1 (while keeping Swatches <-> HSL and Undo/Redo stop editing intact)."
     },
     "ios": {
       "version": "2.0.0",
