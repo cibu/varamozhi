@@ -3,11 +3,11 @@
   "updated": "2026-12-31",
   "platforms": {
     "android": {
-      "version": "1.65.28",
-      "versionCode": 133,
+      "version": "1.65.29",
+      "versionCode": 134,
       "url": "https://cibu.github.io/varamozhi/downloads/VaramozhiIME.apk",
       "updatePage": "https://cibu.github.io/varamozhi/update.html?p=android",
-      "summary": "Removes the floating bottom row (backspace undo-stroke, Gboard pill, close button, and 1-stroke glide-rescue chips) from the handwriting pad so the entire bottom area is clean, writable canvas (reducing bottom stroke padding from 48dp to 12dp and lowering the baseline guide from 68% to 74%). Moves × to the top-right corner of the candidate strip right beside ▾ (matching its compact style and keeping the prompt centered to its left), keeps the glide-picker grid switch inside the expanded ▾ list whenever competing single-stroke glide words exist, preserves direct meta-key drag handoff to Gboard Malayalam handwriting when enabled, and extends the 3-second idle auto-close to uncommitted strokes (such as non-auto-accepted results or canceled Equalizer sessions) so the pad never stays stranded."
+      "summary": "Fixes four contextual-punctuation and emoji regressions plus three Suggest bar and Suggest list improvements: punctuation chips (., ,, ?, !, …, :) now insert a separating space before the next tapped word (restoring English sentence auto-capitalization while keeping typed 3.14, a.b, and 10:30 unspaced), mid-word Suggest bar and expanded-picker emoji taps finalize the active word before appending the emoji (with first Undo removing only the emoji), Malayalam question detection replaces broad എന്ന* matching with an explicit quotative allowlist plus concessive (-ഞ്ഞാലും, -ന്നാലും, -താലും) and non-question ◌ോ [U+0D4B] entries while gating English imperative/elliptical auxiliaries across both the Suggest bar and voice dictation, and leading contextual emojis stay pinned without disabling Suggest-bar prefix folding. Also locks the Suggest bar font size to match the Suggest list (13.5dp, removing extra system font-scale inflation), pins the currently accepted word highlighted first in the expanded Suggest list Replace row (without duplicating it on the 1-line bar), and adds the top-right Akshara Equalizer button directly inside the expanded Suggest list whenever a tunable Malayalam word is active."
     },
     "ios": {
       "version": "2.0.0",
