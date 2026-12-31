@@ -3,11 +3,11 @@
   "updated": "2026-12-31",
   "platforms": {
     "android": {
-      "version": "1.65.31",
-      "versionCode": 136,
+      "version": "1.65.32",
+      "versionCode": 137,
       "url": "https://cibu.github.io/varamozhi/downloads/VaramozhiIME.apk",
       "updatePage": "https://cibu.github.io/varamozhi/update.html?p=android",
-      "summary": "Adds separate multi-color gradients (2 to 8 color stops) for keycaps and letters alongside background gradients, with your choice of 8 linear directions or 9 radial centers. Custom gradients start with 2 colors and expand or shrink in a scrollable stop strip (+ adds a blended stop up to 8, remove trims down to 2, tap any stop to edit via Swatches, HSL, or Hex). Key gradients support up to 3 stacked layers plus an Outline mode that strokes keycap borders instead of filling them (including curated Sage, Neon, Peach, Ocean, Lavender, Sunset, and Gold presets), and letter gradients include a curated Rainbow radial spectrum plus 6 more presets. All new gradients save separately for light and dark themes, undo and redo cleanly, and round-trip backward-compatibly inside VM1 look codes (leaving existing default and 3-stop codes unchanged)."
+      "summary": "Fixes six continuous-handwriting flush and Akshara Equalizer regressions: preserves recognized word spaces (without spurious ZWNJ) across flushed prefixes, 3-word chains, committed-chip swaps, and live tail Equalizer previews/accepts while keeping hard non-space guardrails (whitespace, open brackets, combining marks, and closing punctuation); stops ambiguous multi-word flushes when qualifying gaps are fewer than the space count or compete within 1.35x; clears meta-key entry trimming state after a prefix flush so subsequent words are never clipped or drawn with stale entry dots; respects the Auto-accept off setting and post-cancel suppression during continuous flush; avoids finalizing a composing span in unreadable-text fields on Next-chip Equalizer preview; and treats unchanged Suggest-bar long-press Equalizer accepts (touch and TalkBack) as a no-op that preserves composing and Undo."
     },
     "ios": {
       "version": "2.0.0",
