@@ -3,11 +3,11 @@
   "updated": "2026-12-31",
   "platforms": {
     "android": {
-      "version": "1.65.33",
-      "versionCode": 138,
+      "version": "1.65.34",
+      "versionCode": 139,
       "url": "https://cibu.github.io/varamozhi/downloads/VaramozhiIME.apk",
       "updatePage": "https://cibu.github.io/varamozhi/update.html?p=android",
-      "summary": "Fixes three Keys gradient bugs: adding Keys gradient Layer 2 or Layer 3 now initializes two distinct triadic hue-shifted stops (instead of an identical solid wash where direction and linear/radial controls had no effect), keeping background fade-edge layers unchanged; stacking a Keys fill gradient with an Outline gradient now keeps Enter's accent background fill and ink instead of reverting Enter to a plain keycap or leaking the letter gradient onto it; and exiting gradient-stop editing via Opacity, Shadow, theme/custom/saved/appearance/reset switches, look-code import, or closing and reopening the inline settings panel now clears the selected stop so later solid-color edits never overwrite Stop 1 (while keeping Swatches <-> HSL and Undo/Redo stop editing intact)."
+      "summary": "Fixes two bugs from the v1.65.32 update: accepting a standalone Next-word (or standalone glide) suggestion from the Akshara Equalizer now restores the pre-preview composing span so pending auto-form conversion still runs (for example, typing good, thanks, or school before the live preview and accepting a Next word via the Equalizer yields Good, Thanks, or സ്കൂൾ instead of literal Mozhi, while keeping replace, attach, insert-without-space, and live handwriting Equalizer behavior intact); and with the Suggest bar hidden, pressing Backspace after an auto-accepted continuous handwriting word now remembers the flushed-prefix word space so picking an alternate, re-picking the top chip, or using the Equalizer preserves the space (without gluing words or inserting a spurious ZWNJ)."
     },
     "ios": {
       "version": "2.0.0",
