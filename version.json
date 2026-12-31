@@ -3,11 +3,11 @@
   "updated": "2026-12-31",
   "platforms": {
     "android": {
-      "version": "1.65.30",
-      "versionCode": 135,
+      "version": "1.65.31",
+      "versionCode": 136,
       "url": "https://cibu.github.io/varamozhi/downloads/VaramozhiIME.apk",
       "updatePage": "https://cibu.github.io/varamozhi/update.html?p=android",
-      "summary": "Keeps continuous handwriting readable and fixes four Suggest-list, Equalizer, and handwriting bugs: completed earlier words during continuous multi-word handwriting now flush automatically into the input buffer (trimming their strokes and rebasing pan coordinates across clean horizontal word gaps while preserving history alternates) so the candidate strip stays focused on the active last word, and candidate chips expand up to 86% of the scrollable strip width (sharing surplus width rather than squeezing into 44%). Also keeps short-tapping the pinned accepted tile or confirming Equalizer unchanged as a clean no-op on composing words (preventing Undo breaks and FormMemory poisoning), restores the active composing span on Equalizer cancel (preserving Space auto-form, mid-word emoji finalization, Undo, and unreadable-text fields), includes the pinned accepted word in TalkBack long-click Equalizer anchors, and keeps the ⊞ glide-rescue button next to × in the top strip when an async ML Kit reply comes back empty."
+      "summary": "Adds separate multi-color gradients (2 to 8 color stops) for keycaps and letters alongside background gradients, with your choice of 8 linear directions or 9 radial centers. Custom gradients start with 2 colors and expand or shrink in a scrollable stop strip (+ adds a blended stop up to 8, remove trims down to 2, tap any stop to edit via Swatches, HSL, or Hex). Key gradients support up to 3 stacked layers plus an Outline mode that strokes keycap borders instead of filling them (including curated Sage, Neon, Peach, Ocean, Lavender, Sunset, and Gold presets), and letter gradients include a curated Rainbow radial spectrum plus 6 more presets. All new gradients save separately for light and dark themes, undo and redo cleanly, and round-trip backward-compatibly inside VM1 look codes (leaving existing default and 3-stop codes unchanged)."
     },
     "ios": {
       "version": "2.0.0",
