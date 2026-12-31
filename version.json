@@ -1,13 +1,13 @@
 {
   "schema": 1,
-  "updated": "2026-12-30",
+  "updated": "2026-12-31",
   "platforms": {
     "android": {
-      "version": "1.65.27",
-      "versionCode": 132,
+      "version": "1.65.28",
+      "versionCode": 133,
       "url": "https://cibu.github.io/varamozhi/downloads/VaramozhiIME.apk",
       "updatePage": "https://cibu.github.io/varamozhi/update.html?p=android",
-      "summary": "Adds contextual punctuation (?, !, ,, ., …, :) and expanded bilingual emoji suggestions directly on the 1-line Suggest bar across handwriting, voice dictation, glide, and tap input: detects Malayalam polar (-◌ോ, -ല്ലേ, -ട്ടേ), WH-word, and English/code-mixed questions (excluding non-question -◌ോ loanwords, -ല്ലോ/-ട്ടോ/-യ്ക്കോ tags, indefinites, and embedded quotative clauses), exclamations, discourse-opener commas, ellipsis, colons, and statement periods when handwriting or voice hides the primary punctuation keys; trims a single trailing space cleanly on tap; caps inline alternates to 1 right after handwriting or voice when punctuation or emojis appear so compact chips stay 1-tap visible without scrolling off; expands everyday Malayalam and English emoji cues with same-sentence fallback lookup; keeps hidden alternates collapsed and excludes bar punctuation from the expanded Suggest list, long-press Equalizer, search bars, password/bypass fields, and code or terminal apps."
+      "summary": "Removes the floating bottom row (backspace undo-stroke, Gboard pill, close button, and 1-stroke glide-rescue chips) from the handwriting pad so the entire bottom area is clean, writable canvas (reducing bottom stroke padding from 48dp to 12dp and lowering the baseline guide from 68% to 74%). Moves × to the top-right corner of the candidate strip right beside ▾ (matching its compact style and keeping the prompt centered to its left), keeps the glide-picker grid switch inside the expanded ▾ list whenever competing single-stroke glide words exist, preserves direct meta-key drag handoff to Gboard Malayalam handwriting when enabled, and extends the 3-second idle auto-close to uncommitted strokes (such as non-auto-accepted results or canceled Equalizer sessions) so the pad never stays stranded."
     },
     "ios": {
       "version": "2.0.0",
