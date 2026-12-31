@@ -3,11 +3,11 @@
   "updated": "2026-12-31",
   "platforms": {
     "android": {
-      "version": "1.65.34",
-      "versionCode": 139,
+      "version": "1.65.35",
+      "versionCode": 140,
       "url": "https://cibu.github.io/varamozhi/downloads/VaramozhiIME.apk",
       "updatePage": "https://cibu.github.io/varamozhi/update.html?p=android",
-      "summary": "Fixes two bugs from the v1.65.32 update: accepting a standalone Next-word (or standalone glide) suggestion from the Akshara Equalizer now restores the pre-preview composing span so pending auto-form conversion still runs (for example, typing good, thanks, or school before the live preview and accepting a Next word via the Equalizer yields Good, Thanks, or സ്കൂൾ instead of literal Mozhi, while keeping replace, attach, insert-without-space, and live handwriting Equalizer behavior intact); and with the Suggest bar hidden, pressing Backspace after an auto-accepted continuous handwriting word now remembers the flushed-prefix word space so picking an alternate, re-picking the top chip, or using the Equalizer preserves the space (without gluing words or inserting a spurious ZWNJ)."
+      "summary": "Adds six built-in gradient themes (bringing the total to 18) and replaces the Style tab theme grid with a compact Theme pulldown menu. New themes include Sage Fade (cream-to-olive keycap gradient), Neon (obsidian canvas with radial rainbow key outlines and letters), and four Gboard-inspired 3-color background gradients: Midnight (steel blue to navy), Meadow (pastel green, cream, and blush), Nebula (diagonal indigo, violet, and magenta), and Lilac (periwinkle, orchid, and peach), with extended VM1 look-code support. Each pulldown entry previews its own gradient or colors inside its name, and hovering with a pointer (or pressing and dragging on touch) previews the theme live on the keyboard without saving or overwriting your Custom theme or background image."
     },
     "ios": {
       "version": "2.0.0",
