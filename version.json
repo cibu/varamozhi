@@ -3,11 +3,11 @@
   "updated": "2026-12-31",
   "platforms": {
     "android": {
-      "version": "1.65.35",
-      "versionCode": 140,
+      "version": "1.65.36",
+      "versionCode": 141,
       "url": "https://cibu.github.io/varamozhi/downloads/VaramozhiIME.apk",
       "updatePage": "https://cibu.github.io/varamozhi/update.html?p=android",
-      "summary": "Adds six built-in gradient themes (bringing the total to 18) and replaces the Style tab theme grid with a compact Theme pulldown menu. New themes include Sage Fade (cream-to-olive keycap gradient), Neon (obsidian canvas with radial rainbow key outlines and letters), and four Gboard-inspired 3-color background gradients: Midnight (steel blue to navy), Meadow (pastel green, cream, and blush), Nebula (diagonal indigo, violet, and magenta), and Lilac (periwinkle, orchid, and peach), with extended VM1 look-code support. Each pulldown entry previews its own gradient or colors inside its name, and hovering with a pointer (or pressing and dragging on touch) previews the theme live on the keyboard without saving or overwriting your Custom theme or background image."
+      "summary": "Fixes three Theme pulldown bugs introduced in v1.65.35: hides occluded Style controls (including Reset all settings) behind the open Theme menu from TalkBack, stops exploring the scrollbar strip or row gaps from falling through, removes dangling null scrolled-off items, clamps partially clipped row bounds, adds host scroll actions and focus-preserving auto-scroll so every theme (including Cloud, Rose, and Peach) is reachable by TalkBack, and skips hover preview during TalkBack touch exploration in Customize while forwarding virtual-child hover events; anchors the Theme trigger width, Save/Edit button, and Reset visibility to the committed theme so hovering or touch-scrubbing never shifts the trigger or flashes a bogus + Save label; and closes the Theme pulldown cleanly on Customize pause/resume, IME hide, window focus loss, external settings reloads, and Undo/Redo/Reset/Save so stale hover previews cannot overwrite reloaded or undone settings."
     },
     "ios": {
       "version": "2.0.0",
