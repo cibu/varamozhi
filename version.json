@@ -18,10 +18,10 @@
       "summary": "Full Android v1.65.13 parity on iPhone & iPad (100% offline, no Full Access): bilingual Malayalam & English typing and 300k-word glide decoding, Suggest bar/list with ▸ prefix folding and live Akshara Equalizer, built-in offline Malayalam handwriting pad, 12 themes, 10 Malayalam fonts, and 17 animated tips."
     },
     "windows": {
-      "version": "1.3.4",
+      "version": "1.3.5",
       "url": "https://cibu.github.io/varamozhi/downloads/VaramozhiIME-Setup.exe",
       "updatePage": "https://cibu.github.io/varamozhi/update.html?p=windows",
-      "summary": "Fixes freezing and English key leaks in browser web chat apps (such as Google Chat in Chrome and Edge) by routing desktop browsers and transitory TSF contexts to direct keystroke injection with mid-word virama guarding."
+      "summary": "After you lock and unlock the screen, Varamozhi selects itself again if you were using it before. Also, nnh now gives ണ്ണ് (kannhu → കണ്ണു), as in the web app."
     },
     "macos": {
       "version": "1.0.2",

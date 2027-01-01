@@ -500,19 +500,20 @@
       },
       windows: {
         name: "Windows 10 / 11",
-        version: "1.3.4",
+        version: "1.3.5",
         primaryUrl: "downloads/VaramozhiIME-Setup.exe",
-        primaryLabel: "Download installer (v1.3.4)",
-        installHint: "Run VaramozhiIME-Setup.exe to upgrade in place over your existing installation.",
+        primaryLabel: "Download installer (v1.3.5)",
+        installHint: "Run VaramozhiIME-Setup.exe to upgrade in place over your existing installation. Then restart Windows once, so that every open app uses the new version.",
         notes: [
-          "Fixes persistent typing freezes and English key leaks in browser web chat apps (such as Google Chat in Chrome, Edge, and Firefox) by routing desktop browsers and transitory TSF contexts to direct keystroke injection instead of long-lived TSF compositions.",
-          "Preserves mid-word Malayalam editing in Chromium editors (such as inserting y then i in ജോ|ൻ to get ജോയിൻ without losing ൻ) with automatic temporary virama guarding.",
-          "Keeps Windows 11 Notepad and Microsoft Word on direct TSF editing, and hardens TSF composition mode for sandboxed Microsoft Store apps (such as WhatsApp Desktop).",
+          "After you lock and unlock the screen, Varamozhi selects itself again if you were using it before. Windows often goes back to its default keyboard there, and you had to pick Varamozhi by hand.",
+          "If you had switched to English letters with Ctrl+Space or F12, it comes back that way. If you pick another keyboard after that, your choice stays.",
+          "nnh now gives ണ്ണ്, the same as in the web app: kannhu → കണ്ണു, ennham → എണ്ണം.",
           "Refreshed the bundled offline typing guide."
         ],
         rollbackHint: "Uninstall the newer version from Windows Settings > Apps before running an older installer.",
         historyUrl: "https://github.com/cibu/varamozhi/commits/main/downloads/VaramozhiIME-Setup.exe",
         previous: [
+          { version: "1.3.4", date: "2026-12-15", sha: "14ab671", desc: "Google Chat freeze and English key leak fixes in browsers" },
           { version: "1.35.0", date: "2026-12-18", sha: "a446831", desc: "Optional dedicated 123 number row (1 to 0, off by default), compacted 3-pane symbol layout with Malayalam digits promoted to pane 1, and smart deferred auto-spacing after picking a completed word" },
           { version: "1.34.0", date: "2026-12-18", sha: "66b801a", desc: "Quieter voice dictation (Android 13+ segmented sessions, longer silence timeouts, brief zero-permission stream muting), throbbing red record button on the active mic key and Suggest-bar dot, and refreshed 12-lesson in-app and web walkthroughs" },
           { version: "1.33.1", date: "2026-12-18", sha: "8716a06", desc: "Smooth 1.1s record-button blink pulse on the active voice mic key and Suggest-bar status dot during live dictation" },
