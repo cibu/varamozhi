@@ -331,30 +331,26 @@
     const RELEASES = {
       android: {
         name: "Android",
-        version: "1.65.36",
+        version: "1.65.37",
         primaryUrl: "downloads/VaramozhiIME.apk",
-        primaryLabel: "Download APK (v1.65.36)",
+        primaryLabel: "Download APK (v1.65.37)",
         installHint: "Open the downloaded APK and tap Update (ARM phones: arm64-v8a & armeabi-v7a, ~19.9 MB, R8-optimized). Your settings stay intact. Typing, glide, English auto-complete, spell correction, and transliteration stay offline. Enhanced bilingual handwriting uses Google ML Kit Digital Ink Recognition (subject to the ML Kit Terms of Service at https://developers.google.com/ml-kit/terms) and prefetches one-time Malayalam (~10 MB) and English (~13 MB) model packs (~23 MB total) over Wi-Fi in the background (or on mobile data if you open handwriting or tap Retry), then runs on-device. Microphone permission is asked only if you tap the mic key; on Android 13 and newer, installed on-device speech packs unlock system language switching, punctuation, offline word confidence, and on-device vocabulary and device-context biasing (learned words are never sent to online voice recognition), otherwise online recognition is used with built-in offline English recovery.",
         notes: [
           {
-            title: "TalkBack accessibility fixes for the open Theme menu",
-            text: "When the Theme pulldown is open, covered Style controls behind it (including Reset all settings) are hidden from TalkBack, and exploring the scrollbar strip or row gaps no longer falls through to them. Off-screen themes are no longer emitted as null child nodes, partially clipped bottom-row bounds are clamped to the menu, host scroll actions and focus-preserving auto-scroll let TalkBack reach every theme including Cloud, Rose, and Peach, and the Customize screen now forwards virtual-child hover events without triggering live hover preview during TalkBack touch exploration.",
-            tryIt: "With TalkBack enabled, open the Theme menu, swipe down onto a partially clipped row to auto-scroll it into view, and scroll forward to select Peach."
+            title: "TalkBack can scroll the Theme menu on real phones",
+            text: "The keyboard told Android that the Theme menu had opened or scrolled without saying which window it came from, and Android silently throws such messages away. They now arrive. TalkBack also treats the open menu as a scrolling list, so swiping right past Lavender goes on by itself to Cloud, Rose, and Peach. The same holds for the Customize screen.",
+            tryIt: "With TalkBack on, open Style, double-tap Theme, and swipe right until you hear Peach."
           },
           {
-            title: "No layout jump or false + Save flash while scrubbing themes",
-            text: "The Theme trigger width, the Customize Save/Edit button, and Reset visibility now stay anchored to your committed theme instead of the transient hovered preview. Hovering or press-dragging from Custom onto a built-in theme, or from a built-in theme across a saved theme, keeps the trigger steady with no + Save flash.",
-            tryIt: "In Customize, create a custom theme or switch to a built-in theme with a saved theme present, open Theme, and drag across entries without releasing."
-          },
-          {
-            title: "Clean Theme menu dismissal across hide, reload, and undo",
-            text: "The Theme pulldown now dismisses cleanly and discards stale hover snapshots when leaving or resuming Customize, hiding the keyboard, losing window focus, receiving reloaded settings, or invoking Undo, Redo, Reset, or Save, so an earlier hover preview can no longer overwrite fresh or undone settings.",
-            tryIt: "Open the Theme menu, hover another theme, and hide the keyboard or run Undo: the menu closes and your real theme stays intact."
+            title: "Nothing behind the menu can be pressed by accident",
+            text: "In the moment between opening the Theme menu with TalkBack and the next screen refresh, the controls underneath it still answered, and a quick second double-tap could run Reset all settings. They are now out of reach at once, and the same goes for the old tab's controls when you switch tabs.",
+            tryIt: "With TalkBack on, double-tap Theme twice quickly: your settings stay as they are."
           }
         ],
         rollbackHint: "Android blocks installing an older version over a newer one. To roll back, copy your look code (VM1-...) in Customize and export your learned words as TSV in My words if you want to keep them, uninstall Varamozhi Keyboard, then install the older APK.",
         historyUrl: "https://github.com/cibu/varamozhi/commits/main/downloads/VaramozhiIME.apk",
         previous: [
+          { version: "1.65.36", date: "2026-12-31", sha: "e8a2960", desc: "Hid the Style controls behind the open Theme menu from TalkBack, kept every theme reachable by scrolling, anchored the Theme trigger so that hovering or dragging across themes never shifts it or flashes a false + Save, and closed the menu cleanly when the keyboard hides, settings reload, or a change is undone." },
           { version: "1.65.35", date: "2026-12-31", sha: "3d714e3", desc: "Added six built-in gradient themes (18 total: Sage Fade, Neon, Midnight, Meadow, Nebula, and Lilac) with backward-compatible VM1 look codes, and replaced the Style tab 3x4 theme grid with a compact Theme pulldown menu showing inline gradient previews inside each name and transient live preview on pointer hover or touch press-and-drag." },
           { version: "1.65.34", date: "2026-12-31", sha: "1fb5829", desc: "Preserved the pre-preview composing span when accepting a standalone Next-word or standalone glide suggestion in the Akshara Equalizer so pending auto-form conversion still runs (for example, good, thanks, or school before live preview convert to Good, Thanks, or സ്കൂൾ instead of literal Mozhi), and retained the flushed-prefix word space during Backspace recovery after continuous handwriting when the Suggest bar is hidden." },
           { version: "1.65.33", date: "2026-12-31", sha: "67c1da9", desc: "Fixed three Keys gradient bugs: adding Keys gradient Layer 2 or Layer 3 now initializes two distinct triadic hue-shifted stops (leaving background fade-edge layers unchanged) so direction, Linear/Radial, and Outline controls update immediately; stacking a Keys fill gradient with an Outline gradient keeps Enter's accent background fill and ink instead of flattening Enter or leaking the letter gradient onto it; and exiting gradient-stop editing via Opacity, Shadow, theme/custom/saved/appearance/reset switches, look-code import, or closing and reopening the inline settings panel clears the selected stop so later solid-color edits do not overwrite Stop 1 (while keeping Swatches/HSL and Undo/Redo intact)." },
