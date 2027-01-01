@@ -3,11 +3,11 @@
   "updated": "2027-01-01",
   "platforms": {
     "android": {
-      "version": "1.66.1",
-      "versionCode": 144,
+      "version": "1.66.2",
+      "versionCode": 145,
       "url": "https://cibu.github.io/varamozhi/downloads/VaramozhiIME.apk",
       "updatePage": "https://cibu.github.io/varamozhi/update.html?p=android",
-      "summary": "Reads names a little better: the small network that reads your taps has learned how 75,000 more names of people and towns are written in Malayalam. Everyday words come out as before."
+      "summary": "Changing the background picture from the keyboard's own settings works every time. With TalkBack, the keys behind the open settings are no longer read or pressed, and swiping through the themes goes on to the next one."
     },
     "ios": {
       "version": "2.0.0",

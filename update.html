@@ -331,13 +331,18 @@
     const RELEASES = {
       android: {
         name: "Android",
-        version: "1.66.1",
+        version: "1.66.2",
         primaryUrl: "downloads/VaramozhiIME.apk",
-        primaryLabel: "Download APK (v1.66.1)",
+        primaryLabel: "Download APK (v1.66.2)",
         installHint: "Open the downloaded APK and tap Update (ARM phones: arm64-v8a & armeabi-v7a, ~29.4 MB, R8-optimized). Your settings stay intact. Typing, glide, English auto-complete, spell correction, and transliteration stay offline. Enhanced bilingual handwriting uses Google ML Kit Digital Ink Recognition (subject to the ML Kit Terms of Service at https://developers.google.com/ml-kit/terms) and prefetches one-time Malayalam (~10 MB) and English (~13 MB) model packs (~23 MB total) over Wi-Fi in the background (or on mobile data if you open handwriting or tap Retry), then runs on-device. Microphone permission is asked only if you tap the mic key; on Android 13 and newer, installed on-device speech packs unlock system language switching, punctuation, offline word confidence, and on-device vocabulary and device-context biasing (learned words are never sent to online voice recognition), otherwise online recognition is used with built-in offline English recovery.",
         notes: [
           {
-            title: "New in 1.66.1: a little better at names",
+            title: "New in 1.66.2: background pictures, and the settings with TalkBack",
+            text: "Changing the background picture from the keyboard's own settings works every time. Before, nothing happened from the second time on while the app was still open. With TalkBack, the keys behind the open settings are no longer read or pressed, its frame does not stay where something has gone, and swiping through the themes goes on to the next theme instead of leaving the list.",
+            tryIt: "Hold 1#൧ and change the background picture in the keyboard's settings."
+          },
+          {
+            title: "A little better at names",
             text: "The network that reads your taps has learned how 75,000 more names of people and towns are written in Malayalam, from the answers of IndicXlit, a much larger open model by AI4Bharat. Names come out right a little more often, and everyday words as before. What follows came with 1.66.0.",
             tryIt: "Type the name of a friend, or of a town abroad, in English letters."
           },
@@ -360,6 +365,7 @@
         rollbackHint: "Android blocks installing an older version over a newer one. To roll back, copy your look code (VM1-...) in Customize and export your learned words as TSV in My words if you want to keep them, uninstall Varamozhi Keyboard, then install the older APK.",
         historyUrl: "https://github.com/cibu/varamozhi/commits/main/downloads/VaramozhiIME.apk",
         previous: [
+          { version: "1.66.1", date: "2027-01-01", sha: "8fee107", desc: "Names read a little better, learned from IndicXlit" },
           { version: "1.66.0", date: "2027-01-01", sha: "07436fc", desc: "Understood Malayalam words through missed keys by where each touch lands, added 1.3 million rarer words with the wards, villages, schools, and post offices of Kerala, and put together words that no list has." },
           { version: "1.65.37", date: "2027-01-01", sha: "4e3cd9c", desc: "Made the Theme menu work with TalkBack on real phones: Android no longer discards the keyboard's own scroll and change events, TalkBack scrolls on by itself to the last themes, and controls behind the menu, including Reset all settings, cannot be pressed in the moment after the menu opens or the tab changes." },
           { version: "1.65.36", date: "2026-12-31", sha: "e8a2960", desc: "Hid the Style controls behind the open Theme menu from TalkBack, kept every theme reachable by scrolling, anchored the Theme trigger so that hovering or dragging across themes never shifts it or flashes a false + Save, and closed the menu cleanly when the keyboard hides, settings reload, or a change is undone." },
