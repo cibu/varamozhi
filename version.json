@@ -3,11 +3,11 @@
   "updated": "2027-01-01",
   "platforms": {
     "android": {
-      "version": "1.65.37",
-      "versionCode": 142,
+      "version": "1.66.0",
+      "versionCode": 143,
       "url": "https://cibu.github.io/varamozhi/downloads/VaramozhiIME.apk",
       "updatePage": "https://cibu.github.io/varamozhi/update.html?p=android",
-      "summary": "Makes the Theme menu work with TalkBack on real phones: Android no longer discards the keyboard's own scroll and change events, TalkBack scrolls on by itself to the last themes (Cloud, Rose, Peach), and controls behind the menu, including Reset all settings, cannot be pressed in the moment after the menu opens or the tab changes."
+      "summary": "Understands Malayalam typed in a hurry: words in which you missed a key now come out right about twice as often. Knows 1.3 million more words for gliding and typing, among them the wards, villages, schools, and post offices of Kerala."
     },
     "ios": {
       "version": "2.0.0",
