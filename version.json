@@ -3,19 +3,19 @@
   "updated": "2027-01-02",
   "platforms": {
     "android": {
-      "version": "1.66.4",
-      "versionCode": 147,
+      "version": "1.66.5",
+      "versionCode": 148,
       "url": "https://cibu.github.io/varamozhi/downloads/VaramozhiIME.apk",
       "updatePage": "https://cibu.github.io/varamozhi/update.html?p=android",
-      "summary": "The plain Mozhi reading now stays in the first couple of suggestions while typing (such as ങും for ngum), and also appears near the front when gliding."
+      "summary": "The plain Mozhi reading now stays in the first couple of suggestions while typing (such as ങും for ngum) and near the front when gliding short Mozhi words, without adding garbled guesses on long glides."
     },
     "ios": {
-      "version": "2.0.0",
-      "build": 16,
+      "version": "2.0.1",
+      "build": 17,
       "url": "https://github.com/cibu/varamozhi/releases/download/latest-apple/VaramozhiKeyboard-iOS.ipa",
       "xcodeUrl": "https://github.com/cibu/varamozhi/releases/download/latest-apple/VaramozhiKeyboard-iOS-Xcode.zip",
       "updatePage": "https://cibu.github.io/varamozhi/update.html?p=ios",
-      "summary": "Full Android v1.65.13 parity on iPhone & iPad (100% offline, no Full Access): bilingual Malayalam & English typing and 300k-word glide decoding, Suggest bar/list with ▸ prefix folding and live Akshara Equalizer, built-in offline Malayalam handwriting pad, 12 themes, 10 Malayalam fonts, and 17 animated tips."
+      "summary": "Suggest bar polish (clean pill border instead of cutting through vowel signs, fade boundary before Undo/Expand, no cluttered space icons), Noto Sans Latin keycaps matching Malayalam, roomy staggered home row and wider Space bar, and plain Mozhi readings kept prominent on touch typing and glide (such as ngum -> ങും)."
     },
     "windows": {
       "version": "1.3.5",

@@ -331,14 +331,14 @@
     const RELEASES = {
       android: {
         name: "Android",
-        version: "1.66.4",
+        version: "1.66.5",
         primaryUrl: "downloads/VaramozhiIME.apk",
-        primaryLabel: "Download APK (v1.66.4)",
+        primaryLabel: "Download APK (v1.66.5)",
         installHint: "Open the downloaded APK and tap Update (ARM phones: arm64-v8a & armeabi-v7a, ~29.4 MB, R8-optimized). Your settings stay intact. Typing, glide, English auto-complete, spell correction, and transliteration stay offline. Enhanced bilingual handwriting uses Google ML Kit Digital Ink Recognition (subject to the ML Kit Terms of Service at https://developers.google.com/ml-kit/terms) and prefetches one-time Malayalam (~10 MB) and English (~13 MB) model packs (~23 MB total) over Wi-Fi in the background (or on mobile data if you open handwriting or tap Retry), then runs on-device. Microphone permission is asked only if you tap the mic key; on Android 13 and newer, installed on-device speech packs unlock system language switching, punctuation, offline word confidence, and on-device vocabulary and device-context biasing (learned words are never sent to online voice recognition), otherwise online recognition is used with built-in offline English recovery.",
         notes: [
           {
-            title: "New in 1.66.4: plain Mozhi readings stay within reach",
-            text: "When you touch type, the plain Mozhi reading for what you typed now stays in the first two or three chips on the suggest bar even when a dictionary word takes the lead (for example, typing ngum keeps ങും right beside എങ്ങും). When you glide a clean Mozhi spelling such as ngum, ങും also shows up near the front.",
+            title: "New in 1.66.5: plain Mozhi readings stay within reach, without extra noise on long glides",
+            text: "When you touch type, the plain Mozhi reading for what you typed stays in the first two or three chips on the suggest bar even when a dictionary word takes the lead (for example, typing ngum keeps ങും right beside എങ്ങും). When you glide a short clean Mozhi word such as ngum or ngi, ങും or ങി also shows up near the front, while long everyday glides such as namaskaram or kuttikalude stay clean of garbled literal guesses.",
             tryIt: "Type or glide ngum and see ങും in the suggest bar."
           },
           {
@@ -375,6 +375,7 @@
         rollbackHint: "Android blocks installing an older version over a newer one. To roll back, copy your look code (VM1-...) in Customize and export your learned words as TSV in My words if you want to keep them, uninstall Varamozhi Keyboard, then install the older APK.",
         historyUrl: "https://github.com/cibu/varamozhi/commits/main/downloads/VaramozhiIME.apk",
         previous: [
+          { version: "1.66.4", date: "2027-01-02", sha: "b3f33be", desc: "Kept the plain Mozhi reading in the first two or three suggest bar slots on touch typing (such as ങും for ngum) and promoted clean plain Mozhi readings on glide." },
           { version: "1.66.3", date: "2027-01-02", sha: "7e25a3c", desc: "Fixed words with the same letter group twice in a row (ആർച്ച്ബിഷപ്പ്, ഉജ്ജ്വലം, റോക്ക്ഫെല്ലർ) from 49% to 81% top-1, and fixed look-ahead caching so words are decoded once per key while the finger is still down." },
           { version: "1.66.2", date: "2027-01-01", sha: "5e1a954", desc: "Background picture from the keyboard every time, and the settings with TalkBack" },
           { version: "1.66.1", date: "2027-01-01", sha: "8fee107", desc: "Names read a little better, learned from IndicXlit" },
@@ -501,19 +502,18 @@
       },
       ios: {
         name: "iPhone & iPad",
-        version: "2.0.0",
+        version: "2.0.1",
         primaryUrl: "https://github.com/cibu/varamozhi/releases/download/latest-apple/VaramozhiKeyboard-iOS.ipa",
-        primaryLabel: "Download .ipa (v2.0.0)",
+        primaryLabel: "Download .ipa (v2.0.1)",
         secondaryUrl: "https://github.com/cibu/varamozhi/releases/download/latest-apple/VaramozhiKeyboard-iOS-Xcode.zip",
         secondaryLabel: "Xcode project (.zip)",
         installHint: "Install the new .ipa with AltStore, SideStore, or Sideloadly, or rebuild from the Xcode project. Leave Allow Full Access off.",
         notes: [
+          "New in 2.0.1: Suggest bar polish: replaced the active chip underline (which cut across low vowel signs such as ◌ു and ◌ൂ) with a clean pill border, added a fade-out boundary ahead of Undo and Expand so candidate chips never clip behind buttons, and removed cluttered ␣ space icons inside suggestion chips.",
+          "New in 2.0.1: Roomier keyboard layout and matched typography: switched default Latin keycaps to rounded sans-serif (Noto Sans) to harmonize with Malayalam script, moved : and - off the home row for full-width a to l keys, and widened the Space bar by moving ? to long-press on . and the symbols pane.",
+          "New in 2.0.1: Plain Mozhi readings stay prominent on touch typing and clean glides (for example, typing or gliding ngum keeps ങും within the first couple of candidates).",
           "Full bilingual Malayalam and English support without switching keyboards: three priority modes (Auto, Mozhi, Malayalam), English spell correction and contractions, Manglish natural transliteration, mid-word editing, field-aware Latin-first search/URL/email typing, and selection script flip.",
-          "Upgraded to the 300,000-word zero-copy mmap glide decoder with neural swipe reading, live look-ahead, acronyms, sandhi joins, and on-device learning inside the keyboard's own sandbox.",
-          "New uniform-baseline Suggest bar with contextual emojis and Undo, full-height expanded Suggest list with inline Replace/Continue/Next headers and ▸ prefix folding, and live Akshara Equalizer on long-press.",
-          "Built-in 100% offline Malayalam handwriting pad (drag up from Space) powered by an on-device 331-class CNN; use iOS's built-in dictation button for voice.",
-          "Expanded Customize panel with 12 themes (24 light and dark palettes), layered gradient backgrounds, key shadows, 11 custom color slots, 10 Malayalam fonts (Sulekha, Sulekha 2022/1971, Gayathri, Anek, Noto Sans/Serif, Bailey, RIT Ezhuthu, Nupuram), 4 Latin fonts, optional number row, offline VM1 config sharing, and 17 animated idle tips.",
-          "The keyboard extension stays 100% offline and asks for no Full Access (RequestsOpenAccess = false)."
+          "300,000-word zero-copy mmap glide decoder with neural swipe reading, live look-ahead, acronyms, sandhi joins, built-in 100% offline Malayalam handwriting pad (drag up from Space), 12 themes, 10 Malayalam fonts, 17 animated idle tips, and zero Full Access (RequestsOpenAccess = false)."
         ]
       },
       windows: {
