@@ -3,19 +3,19 @@
   "updated": "2027-01-02",
   "platforms": {
     "android": {
-      "version": "1.66.5",
-      "versionCode": 148,
+      "version": "1.66.6",
+      "versionCode": 149,
       "url": "https://cibu.github.io/varamozhi/downloads/VaramozhiIME.apk",
       "updatePage": "https://cibu.github.io/varamozhi/update.html?p=android",
-      "summary": "The plain Mozhi reading now stays in the first couple of suggestions while typing (such as ങും for ngum) and near the front when gliding short Mozhi words, without adding garbled guesses on long glides."
+      "summary": "The plain Mozhi reading now stays at the front of the suggest bar even when already remembered (such as ngum -> ങും) or when auto-accept is off, ahead of next-word predictions, and the ␣ prefix appears only when tapping a chip will insert a space."
     },
     "ios": {
-      "version": "2.0.1",
-      "build": 17,
+      "version": "2.0.2",
+      "build": 18,
       "url": "https://github.com/cibu/varamozhi/releases/download/latest-apple/VaramozhiKeyboard-iOS.ipa",
       "xcodeUrl": "https://github.com/cibu/varamozhi/releases/download/latest-apple/VaramozhiKeyboard-iOS-Xcode.zip",
       "updatePage": "https://cibu.github.io/varamozhi/update.html?p=ios",
-      "summary": "Suggest bar polish (clean pill border instead of cutting through vowel signs, fade boundary before Undo/Expand, no cluttered space icons), Noto Sans Latin keycaps matching Malayalam, roomy staggered home row and wider Space bar, and plain Mozhi readings kept prominent on touch typing and glide (such as ngum -> ങും)."
+      "summary": "Plain Mozhi readings (such as ngum -> ങും) now stay at the front of the suggest bar ahead of next-word predictions even when already remembered or when auto-accept is off, alongside the v2.0.1 suggest bar, Noto Sans, home row, and Space bar polish."
     },
     "windows": {
       "version": "1.3.5",
