@@ -3,11 +3,11 @@
   "updated": "2027-01-02",
   "platforms": {
     "android": {
-      "version": "1.66.3",
-      "versionCode": 146,
+      "version": "1.66.4",
+      "versionCode": 147,
       "url": "https://cibu.github.io/varamozhi/downloads/VaramozhiIME.apk",
       "updatePage": "https://cibu.github.io/varamozhi/update.html?p=android",
-      "summary": "Words with the same letters twice in a row (ആർച്ച്ബിഷപ്പ്, ഉജ്ജ്വലം) come out right much more often, and there is less to work out after each key."
+      "summary": "The plain Mozhi reading now stays in the first couple of suggestions while typing (such as ങും for ngum), and also appears near the front when gliding."
     },
     "ios": {
       "version": "2.0.0",

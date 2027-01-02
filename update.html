@@ -331,13 +331,18 @@
     const RELEASES = {
       android: {
         name: "Android",
-        version: "1.66.3",
+        version: "1.66.4",
         primaryUrl: "downloads/VaramozhiIME.apk",
-        primaryLabel: "Download APK (v1.66.3)",
+        primaryLabel: "Download APK (v1.66.4)",
         installHint: "Open the downloaded APK and tap Update (ARM phones: arm64-v8a & armeabi-v7a, ~29.4 MB, R8-optimized). Your settings stay intact. Typing, glide, English auto-complete, spell correction, and transliteration stay offline. Enhanced bilingual handwriting uses Google ML Kit Digital Ink Recognition (subject to the ML Kit Terms of Service at https://developers.google.com/ml-kit/terms) and prefetches one-time Malayalam (~10 MB) and English (~13 MB) model packs (~23 MB total) over Wi-Fi in the background (or on mobile data if you open handwriting or tap Retry), then runs on-device. Microphone permission is asked only if you tap the mic key; on Android 13 and newer, installed on-device speech packs unlock system language switching, punctuation, offline word confidence, and on-device vocabulary and device-context biasing (learned words are never sent to online voice recognition), otherwise online recognition is used with built-in offline English recovery.",
         notes: [
           {
-            title: "New in 1.66.3: the same letters twice in a row, and a quicker bar",
+            title: "New in 1.66.4: plain Mozhi readings stay within reach",
+            text: "When you touch type, the plain Mozhi reading for what you typed now stays in the first two or three chips on the suggest bar even when a dictionary word takes the lead (for example, typing ngum keeps ങും right beside എങ്ങും). When you glide a clean Mozhi spelling such as ngum, ങും also shows up near the front.",
+            tryIt: "Type or glide ngum and see ങും in the suggest bar."
+          },
+          {
+            title: "The same letters twice in a row, and a quicker bar",
             text: "Words in which the same group of letters comes twice in a row, such as ആർച്ച്ബിഷപ്പ്, ഉജ്ജ്വലം, and റോക്ക്ഫെല്ലർ, now come out right much more often: in our test of 317 such words, 81 of 100 at the first try instead of 49. The keyboard also works out a word only once for each key, while your finger is still on it, so there is less left to do when it lifts.",
             tryIt: "Type archbishop, ujjvalam, or attached."
           },
@@ -370,6 +375,7 @@
         rollbackHint: "Android blocks installing an older version over a newer one. To roll back, copy your look code (VM1-...) in Customize and export your learned words as TSV in My words if you want to keep them, uninstall Varamozhi Keyboard, then install the older APK.",
         historyUrl: "https://github.com/cibu/varamozhi/commits/main/downloads/VaramozhiIME.apk",
         previous: [
+          { version: "1.66.3", date: "2027-01-02", sha: "7e25a3c", desc: "Fixed words with the same letter group twice in a row (ആർച്ച്ബിഷപ്പ്, ഉജ്ജ്വലം, റോക്ക്ഫെല്ലർ) from 49% to 81% top-1, and fixed look-ahead caching so words are decoded once per key while the finger is still down." },
           { version: "1.66.2", date: "2027-01-01", sha: "5e1a954", desc: "Background picture from the keyboard every time, and the settings with TalkBack" },
           { version: "1.66.1", date: "2027-01-01", sha: "8fee107", desc: "Names read a little better, learned from IndicXlit" },
           { version: "1.66.0", date: "2027-01-01", sha: "07436fc", desc: "Understood Malayalam words through missed keys by where each touch lands, added 1.3 million rarer words with the wards, villages, schools, and post offices of Kerala, and put together words that no list has." },
