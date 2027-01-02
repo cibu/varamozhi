@@ -45,6 +45,13 @@ enum TapBar {
         later.append(other)
       }
     }
+    if !choice.mozhi.isEmpty && choice.mozhi != choice.text && !lead.contains(choice.mozhi) {
+      later.removeAll { $0 == choice.mozhi }
+      if lead.count >= leadSize {
+        later.insert(lead.removeLast(), at: 0)
+      }
+      lead.append(choice.mozhi)
+    }
     var had = [SpacePrediction?](repeating: nil, count: lead.count + later.count)
     var rest: [SpacePrediction] = []
     rest.reserveCapacity(preds.count)

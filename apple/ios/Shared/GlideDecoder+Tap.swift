@@ -1734,16 +1734,24 @@ extension GlideDecoder {
           && TapReader.chanceInMalayalam(meant, borrowed: false)
             >= chanceAsSaid(eEnglish, said, FormChooser.Lean.none)
         FormChooser.addOther(&others, other ? meant.text : said, chosen: text)
+        FormChooser.addOther(&others, mozhi, chosen: text)
         FormChooser.addOther(&others, said, chosen: text)
+      } else {
+        FormChooser.addOther(&others, meant.text, chosen: text)
+        FormChooser.addOther(&others, mozhi, chosen: text)
       }
       FormChooser.addOther(&others, meant.text, chosen: text)
       FormChooser.addOther(&others, loan, chosen: text)
     } else {
+      if let sec = second, sec.listed, first!.text != borrowed {
+        FormChooser.addOther(&others, sec.text, chosen: text)
+      }
+      FormChooser.addOther(&others, mozhi, chosen: text)
       if first!.text == borrowed {
         FormChooser.addOther(&others, english, chosen: text)
       }
-      FormChooser.addOther(&others, second?.text, chosen: text)
       FormChooser.addOther(&others, english ?? keys, chosen: text)
+      FormChooser.addOther(&others, second?.text, chosen: text)
       FormChooser.addOther(&others, loan, chosen: text)
     }
     if let nearMiss {

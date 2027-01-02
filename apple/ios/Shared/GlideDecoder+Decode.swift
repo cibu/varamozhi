@@ -433,6 +433,7 @@ extension GlideDecoder {
       newWords.append(Candidate(text: word.text, deleteLeft: 0, attach: false, keys: Self.keyLetters(word.keys)))
     }
     if !preferJoin {
+      addPlainMozhiReading(s, words: &newWords, lean: lean, bestFit16: best.fit)
       Self.bringUpEnglish(&newWords)
     }
     addGlideReadings(&newWords, lean: lean)
@@ -1150,6 +1151,9 @@ extension GlideDecoder {
       words.append(Candidate(text: word.text, deleteLeft: 0, attach: false, keys: Self.keyLetters(word.keys)))
     }
     addGlideReadings(&words, lean: lean)
+    if let firstEnglish = english.first {
+      addPlainMozhiReading(s, words: &words, lean: lean, bestFit16: firstEnglish.fit)
+    }
     if let join = buildWordJoin(
       s, left: left, leftMl: leftText, strongMlJoined: nil, spaceEnglish: english, newWords: english
     ), !join.candidates.isEmpty, (join.autoJoin || words.count >= 2) {
@@ -1566,6 +1570,106 @@ extension GlideDecoder {
       words[0] = Candidate(
         text: winner.text, deleteLeft: 0, attach: false, keys: winner.keys, inlineReadings: next - 1)
     }
+  }
+
+  private static let plainMozhiMaxFit16 = 28
+  private static let plainMozhiTightFit16 = 20
+  private static let plainMozhiOovMaxKeys = 5
+
+  /// Keeps the exact Mozhi reading of a clean glided key path (e.g. `ngum -> ങും`) prominent
+  /// when the stroke tightly matches those keys while the winning Malayalam candidate missed keys
+  /// or hallucinated an unglided leading vowel (such as `നും` or `എങ്ങും`).
+  private func addPlainMozhiReading(
+    _ s: Stroke, words: inout [Candidate], lean: FormChooser.Lean, bestFit16: Int
+  ) {
+    guard let reader = mozhiReader, !words.isEmpty, lean.message < MessageLanguage.clear else {
+      return
+    }
+    let plain = s.read.plain
+    let plainBytes = Array(plain.utf8)
+    let pn = plainBytes.count
+    if pn < 3 || pn > 16 { return }
+    let top = words[0]
+    if FormChooser.isLatin(top.text)
+      || top.inlineReadings > 0
+      || abbrevMlToEn[top.text] != nil
+      || loanToEnglish[top.text] != nil
+    {
+      return
+    }
+    let literal = reader.read(plain)
+    let known = knownWordCost(literal) != FormChooser.none
+    if !known && pn > Self.plainMozhiOovMaxKeys { return }
+    if !isPlausiblePlainMozhi(literal, known: known) || top.text == literal { return }
+    var keys = [UInt8](repeating: 0, count: pn)
+    for i in 0..<pn {
+      let b = plainBytes[i]
+      if b < 97 || b > 122 { return }
+      keys[i] = b - 97
+    }
+    let plainFit16 = readCost(keys, pn, s)
+    let maxFit = known ? Self.plainMozhiMaxFit16 : Self.plainMozhiTightFit16
+    if plainFit16 < 0 || plainFit16 > maxFit { return }
+    let requiredGap = known ? max(24, pn * 6) : max(36, pn * 12)
+    let winnerMissedStroke = bestFit16 >= plainFit16 + requiredGap
+    let pf = plainBytes[0]
+    let plainStartsConsonant = pf != 97 && pf != 101 && pf != 105 && pf != 111 && pf != 117
+    let topFirst = top.text.utf16.first ?? 0
+    let winnerInsertedHeadVowel =
+      plainStartsConsonant
+      && topFirst >= 0x0D05
+      && topFirst <= 0x0D14
+      && plainFit16 <= Self.plainMozhiTightFit16
+    if !winnerMissedStroke && !winnerInsertedHeadVowel { return }
+    var existing = -1
+    for i in 1..<words.count {
+      if words[i].text == literal {
+        existing = i
+        break
+      }
+    }
+    let target = 1
+    if existing == target { return }
+    let cand = existing > 0
+      ? words.remove(at: existing)
+      : Candidate(text: literal, deleteLeft: 0, attach: false, keys: plain)
+    words.insert(cand, at: min(target, words.count))
+  }
+
+  private func isPlausiblePlainMozhi(_ literal: String, known: Bool) -> Bool {
+    let units = Array(literal.utf16)
+    let len = units.count
+    if len == 0 { return false }
+    let first = units[0]
+    if !MalayalamText.isMalayalamBlock(first) || MalayalamText.isVowelOrTrailingMark(first) {
+      return false
+    }
+    for c in units {
+      if !MalayalamText.isMalayalamBlock(c) && c != 0x200C && c != 0x200D {
+        return false
+      }
+    }
+    if known { return true }
+    if units[len - 1] == Self.virama { return false }
+    // Reject unattested word-initial heterorganic clusters (e.g. gpi -> ഗ്പി, sbi -> സ്ബി)
+    // unless the second consonant is a glide/liquid (ര, യ, വ, ല).
+    if len >= 3 && units[1] == Self.virama && MalayalamText.isConsonant(units[0]) {
+      let c0 = units[0]
+      let c2 = units[2]
+      if c2 != c0 && c2 != 0x0D30 && c2 != 0x0D2F && c2 != 0x0D35 && c2 != 0x0D32 {
+        return false
+      }
+    }
+    var viramaChain = 0
+    for c in units {
+      if c == Self.virama {
+        viramaChain += 1
+        if viramaChain >= 2 { return false }
+      } else if !MalayalamText.isConsonant(c) {
+        viramaChain = 0
+      }
+    }
+    return true
   }
 
   private func pairLoanEnglishTwins(_ words: inout [Candidate], lean: FormChooser.Lean) {

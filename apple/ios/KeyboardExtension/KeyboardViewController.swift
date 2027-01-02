@@ -2401,14 +2401,14 @@ final class KeyboardViewController: UIInputViewController, KeyboardViewDelegate 
 
       if let choice {
         let explicit = typingPriority != .auto && !choice.others.isEmpty
+        let spaceChanges =
+          composingLatinFirst ? (choice.text != curOut) : (choice.form != FormChooser.mozhi)
         preds = TapBar.withReadings(
           preds,
           choice: choice,
           mozhiLen: dispLen,
-          explicitPriority: explicit && !composingLatinStrict
+          explicitPriority: (explicit || (composingLatinFirst && spaceChanges)) && !composingLatinStrict
         )
-        let spaceChanges =
-          composingLatinFirst ? (choice.text != curOut) : (choice.form != FormChooser.mozhi)
         if formChoiceActive()
           && !(composingLatinFirst && composingLatinStrict)
           && (spaceChanges || explicit)
@@ -2486,7 +2486,11 @@ final class KeyboardViewController: UIInputViewController, KeyboardViewDelegate 
     }
 
     if fromTap && !composingLatinFirst && !fieldProfile.shouldBypassTransliteration && preds.count > 3 {
-      preds = GlideDecoder.promoteLatinIntoBarHead(preds, targetIdx: 2)
+      let latinTarget =
+        (pendingForm != nil && !pendingForm!.mozhi.isEmpty && pendingForm!.mozhi == preds[2].text)
+        ? 3
+        : 2
+      preds = GlideDecoder.promoteLatinIntoBarHead(preds, targetIdx: latinTarget)
     }
 
     let emojiHint = pendingForm?.text ?? formKeys
@@ -2496,7 +2500,8 @@ final class KeyboardViewController: UIInputViewController, KeyboardViewDelegate 
       left: left,
       extraWord: emojiHint,
       minInsertIndex: emojiInsertAt,
-      goesOn: goesOn
+      goesOn: goesOn,
+      maxEmojis: (fromTap && spaceChoice != nil) ? 1 : 2
     )
     let tapReplaceTarget = fromTap ? WordCandidateHistory.trailingToken(left) : ""
     kv.setSpaceChoice(spaceChoice)
@@ -2536,7 +2541,8 @@ final class KeyboardViewController: UIInputViewController, KeyboardViewDelegate 
     left: String,
     extraWord: String?,
     minInsertIndex: Int,
-    goesOn: Bool
+    goesOn: Bool,
+    maxEmojis: Int = 2
   ) -> [SpacePrediction] {
     guard let kv = keyboardView,
           kv.isSuggestionBarEnabled,
@@ -2552,7 +2558,7 @@ final class KeyboardViewController: UIInputViewController, KeyboardViewDelegate 
     let contextual = EmojiSuggestions.forContext(
       leftBeforeCursor: left,
       extraWord: extraWord,
-      maxResults: 2,
+      maxResults: maxEmojis,
       userScores: scores
     )
     if !contextual.isEmpty {

@@ -1292,6 +1292,37 @@ struct SwiftLogicRunner {
       keys: "hruswam", mozhi: hruswamMozhi, before: "", tapX: nil, tapY: nil, tapCount: 0)
     assertTrue(readings.contains(where: { $0.text == "ഹൃസ്വം" }), "TapReader malayalamReadings finds ഹൃസ്വം")
 
+    // Mozhi output prominence on touch typing (ngum -> ങും in first two bar slots) & glide.
+    let ngumMozhi = engine.transliterateWord("ngum")
+    assertEq(ngumMozhi, "ങും", "Mozhi ngum -> ങും")
+    let ngumChoice =
+      dec.chooseTappedWord(
+        keys: "ngum", mozhi: ngumMozhi, before: "", lean: neutralLean,
+        remembered: nil, ontoNumber: false, priority: .auto,
+        tapX: nil, tapY: nil, tapCount: 0) ?? FormChooser.keep(ngumMozhi)
+    let ngumBar = TapBar.withReadings(
+      dec.suggestForTap(
+        leftBeforeCursor: ngumMozhi, rawMozhiKeys: "ngum",
+        tapX: nil, tapY: nil, tapCount: 0, wordGoesOn: false, maxResults: 12),
+      choice: ngumChoice,
+      mozhiLen: ngumMozhi.utf16.count,
+      explicitPriority: false
+    ).map(\.display)
+    assertTrue(
+      ngumBar.count >= 3 && ngumBar.prefix(3).contains("ങും"),
+      "tap ngum keeps ങും in first three bar slots, got \(ngumBar)"
+    )
+    let ngumSwipe = testSwipe("ngum")
+    let ngumGlide = dec.decode(
+      xs: ngumSwipe.xs, ys: ngumSwipe.ys, ms: ngumSwipe.ms, count: ngumSwipe.xs.count,
+      left: "", chunking: false, maxResults: 24
+    )
+    let ngumGlideTop2 = ngumGlide.space.prefix(2).map(\.text)
+    assertTrue(
+      ngumGlideTop2.contains("ങും"),
+      "glide ngum offers ങും in first two candidates, got \(ngumGlide.space.prefix(6).map(\.text))"
+    )
+
     // 12f. EditUndoStack
     let undoStack = EditUndoStack()
     assertTrue(undoStack.isEmpty && !undoStack.hasProminentTop, "fresh EditUndoStack empty")
