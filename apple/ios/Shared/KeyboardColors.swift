@@ -881,8 +881,8 @@ enum KeyboardColors {
 /// platforms, including all 12 themes, 11 custom color slots, shadows, stacked gradients, key
 /// opacity, split Malayalam/Latin font scales, dedicated number row, Suggest bar, and priority.
 enum LookConfigCodec {
-  /// Fresh-install default look code (`VM1-39YJC8sfYP1F0AEZKV`).
-  static let defaultConfigCode = "VM1-39YJC8sfYP1F0AEZKV"
+  /// Fresh-install default look code (`VM1-39YKkqIUjqnjSJQLLu`, Laterite + Sulekha + Noto Sans).
+  static let defaultConfigCode = "VM1-39YKkqIUjqnjSJQLLu"
 
   static let extraColorCount = 14
   static let extraColorKeys = [
@@ -917,7 +917,7 @@ enum LookConfigCodec {
   static let defaultAppearance = 0
   static let defaultKeycap = KeyGeometry.capRect
   static let defaultMlFont = 0
-  static let defaultLatinFont = 1 // Georgia / Gelasio
+  static let defaultLatinFont = 2 // Noto Sans (sans-serif matching rounded Sulekha Malayalam)
   static let defaultBold = false
   static let defaultKeyHeightDp = 46
   static let defaultRowGapDp = 15
@@ -933,7 +933,7 @@ enum LookConfigCodec {
 
   /// Complete pure-Foundation settings model mirroring Android `v1.65.13` `KeyboardSettings`.
   /// Default initializer (`Fields()`) produces the canonical `VM1` zero-bit wire baseline
-  /// (`VM1-4HO`); use `Fields.installDefault()` for fresh-install defaults (`VM1-39YJC8sfYP1F0AEZKV`).
+  /// (`VM1-4HO`); use `Fields.installDefault()` for fresh-install defaults (`VM1-39YKkqIUjqnjSJQLLu`).
   struct Fields: Equatable {
     var theme: Int = 0
     var appearance: Int = 0
@@ -1086,8 +1086,8 @@ enum LookConfigCodec {
       Fields()
     }
 
-    /// Fresh-install default look (`VM1-39YJC8sfYP1F0AEZKV`): Laterite theme, tall rectangle
-    /// keycaps, Sulekha 140%, Georgia/Gelasio 155%, 46pt keys / 15pt row gap / 24pt bottom space,
+    /// Fresh-install default look (`VM1-39YKkqIUjqnjSJQLLu`): Laterite theme, tall rectangle
+    /// keycaps, Sulekha 140%, Noto Sans 155%, 46pt keys / 15pt row gap / 24pt bottom space,
     /// left-placed glide sign `(165, 554)`, and Suggest bar enabled.
     static func installDefault() -> Fields {
       Fields(
@@ -1281,7 +1281,7 @@ enum LookConfigCodec {
       typingPriority = d.typingPriority
     }
 
-    /// True when look, layout, and priority match fresh-install defaults (`VM1-39YJC8sfYP1F0AEZKV`).
+    /// True when look, layout, and priority match fresh-install defaults (`VM1-39YKkqIUjqnjSJQLLu`).
     var isInstallDefault: Bool {
       theme == LookConfigCodec.defaultTheme
         && appearance == LookConfigCodec.defaultAppearance

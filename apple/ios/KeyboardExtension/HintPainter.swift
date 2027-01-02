@@ -136,7 +136,7 @@ struct HintLayoutLookup {
       if let colon = keyFrameForName(":") {
         return colon
       }
-      return symRect.isEmpty ? nil : symRect
+      return commaRect.isEmpty ? (symRect.isEmpty ? nil : symRect) : commaRect
     default:
       return keyFrameForName(name)
     }

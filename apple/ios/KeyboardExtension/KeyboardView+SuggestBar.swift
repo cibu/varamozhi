@@ -153,6 +153,44 @@ extension KeyboardView {
     min(1.40, max(0.95, settings.mlUserFontScale))
   }
 
+  private static var barXHeightScaleCache: [Int: CGFloat] = [:]
+  private static let stripFadeColorSpace = CGColorSpaceCreateDeviceRGB()
+
+  /// Computes the Latin candidate scale that matches lowercase `x`-height above the baseline to
+  /// the active Malayalam font's mean body height (`പ`, `ട`, `വ`), matching Android v1.65.15.
+  private func barLatinXHeightScale(strong: Bool) -> CGFloat {
+    let heavy = settings.bold || strong
+    let key = (settings.mlFont.rawValue << 4) | (settings.latinFont.rawValue << 1) | (heavy ? 1 : 0)
+    if let cached = Self.barXHeightScaleCache[key] {
+      return cached
+    }
+    let fallback = settings.latinFontScale(strong: strong)
+    let refSize: CGFloat = 100
+    let mlFont = settings.mlUIFont(
+      size: max(1, refSize * settings.mlFontScale(strong: strong)), strong: strong)
+    let samples = ["\u{0D2A}", "\u{0D1F}", "\u{0D35}"]
+    var mlSum: CGFloat = 0
+    var mlCount = 0
+    for s in samples {
+      let line = CTLineCreateWithAttributedString(NSAttributedString(string: s, attributes: [.font: mlFont]))
+      let img = CTLineGetBoundsWithOptions(line, .useGlyphPathBounds)
+      if !img.isEmpty && img.maxY > 0 {
+        mlSum += img.maxY
+        mlCount += 1
+      }
+    }
+    guard mlCount > 0 else { return fallback }
+    let mlXHeight = mlSum / CGFloat(mlCount)
+
+    let latFont = settings.latinUIFont(size: refSize, strong: strong)
+    let xLine = CTLineCreateWithAttributedString(NSAttributedString(string: "x", attributes: [.font: latFont]))
+    let xImg = CTLineGetBoundsWithOptions(xLine, .useGlyphPathBounds)
+    guard !xImg.isEmpty && xImg.maxY > 0 else { return fallback }
+    let ratio = max(0.75, min(1.50, mlXHeight / xImg.maxY))
+    Self.barXHeightScaleCache[key] = ratio
+    return ratio
+  }
+
   /// CoreText-ready attributes for a single script run inside the Suggest bar using `barSharedUserScale`.
   func barRunAttributes(
     script: RunScript,
@@ -185,11 +223,12 @@ extension KeyboardView {
       return [.font: font, .foregroundColor: color, ctColorKey: color.cgColor]
     case .latinExt where settings.latinFont == .notoSans:
       let font = UIFont.systemFont(
-        ofSize: max(1, baseSize * barScale), weight: (settings.bold || strong) ? .bold : .regular)
+        ofSize: max(1, baseSize * barLatinXHeightScale(strong: strong) * barScale),
+        weight: (settings.bold || strong) ? .bold : .regular)
       return [.font: font, .foregroundColor: color, ctColorKey: color.cgColor]
     case .latin, .latinExt, .neutral:
       let font = settings.latinUIFont(
-        size: max(1, baseSize * settings.latinFontScale(strong: strong) * barScale), strong: strong)
+        size: max(1, baseSize * barLatinXHeightScale(strong: strong) * barScale), strong: strong)
       return [.font: font, .foregroundColor: color, ctColorKey: color.cgColor]
     }
   }
@@ -232,17 +271,17 @@ extension KeyboardView {
     return advance
   }
 
-  /// Computes uniform Suggest-bar text metrics once for the whole strip (`v1.65.10`):
-  /// - `uniformSize`: single text size fitting tall stacked Malayalam (`വിട്ടു വീട്`) and Latin (`Ag`)
-  ///   without per-word shrinking.
+  /// Computes uniform Suggest-bar text metrics once for the whole strip (`v1.65.10` + `◌ൂ` clearance):
+  /// - `uniformSize`: single text size fitting tall/deep Malayalam (`വിട്ടു ചെയ്യൂ`) and Latin (`Ag`)
+  ///   without per-word shrinking or pill-border collision on `◌ൂ [U+0D42]` vowel signs.
   /// - `baselineOffset`: shared baseline offset below `box.midY` derived from flat Malayalam (`പടവ`).
   /// - `bodyMidOffset`: shared body optical midline relative to `box.midY` (for centering `⇄` and `▸`).
   func computeBarUniformMetrics(
     boxHeight: CGFloat
   ) -> (uniformSize: CGFloat, baselineOffset: CGFloat, bodyMidOffset: CGFloat) {
     let base = barTextSizePt()
-    let maxAllowedH = max(12, boxHeight - 2.5)
-    let mlTallRef = "\u{0D35}\u{0D3F}\u{0D1F}\u{0D4D}\u{0D1F}\u{0D41} \u{0D35}\u{0D40}\u{0D1F}\u{0D4D}" // വിട്ടു വീട്
+    let maxAllowedH = max(12, boxHeight - 3.5)
+    let mlTallRef = "\u{0D35}\u{0D3F}\u{0D1F}\u{0D4D}\u{0D1F}\u{0D41} \u{0D1A}\u{0D46}\u{0D2F}\u{0D4D}\u{0D2F}\u{0D42}" // വിട്ടു ചെയ്യൂ
 
     let mlAttrsBase = barRunAttributes(script: .malayalam, baseSize: base, color: .black, strong: false)
     let mlLineBase = CTLineCreateWithAttributedString(NSAttributedString(string: mlTallRef, attributes: mlAttrsBase))
@@ -261,7 +300,7 @@ extension KeyboardView {
     let fit = min(1.0, min(maxAllowedH / max(1, mlTallH), maxAllowedH / max(1, latH)))
     let uniformSize = base * fit
 
-    // Measure flat Malayalam body ("പടവ") and tall reference at the final uniform size.
+    // Measure flat Malayalam body ("പടവ") and tall/deep references at the final uniform size.
     let mlAttrs = barRunAttributes(script: .malayalam, baseSize: uniformSize, color: .black, strong: false)
     let bodyLine = CTLineCreateWithAttributedString(
       NSAttributedString(string: "\u{0D2A}\u{0D1F}\u{0D35}", attributes: mlAttrs))
@@ -275,11 +314,19 @@ extension KeyboardView {
     let tallImg = CTLineGetBoundsWithOptions(tallLine, .useGlyphPathBounds)
     var tAsc: CGFloat = 0, tDesc: CGFloat = 0
     _ = CTLineGetTypographicBounds(tallLine, &tAsc, &tDesc, nil)
-    let tallTop: CGFloat = tallImg.isEmpty ? -tAsc : -tallImg.maxY
-    let tallBot: CGFloat = tallImg.isEmpty ? tDesc : -tallImg.minY
+    var tallTop: CGFloat = tallImg.isEmpty ? -tAsc : -tallImg.maxY
+    var tallBot: CGFloat = tallImg.isEmpty ? tDesc : -tallImg.minY
+
+    let latAttrs = barRunAttributes(script: .latin, baseSize: uniformSize, color: .black, strong: false)
+    let latFinalLine = CTLineCreateWithAttributedString(NSAttributedString(string: "Ag", attributes: latAttrs))
+    let latFinalImg = CTLineGetBoundsWithOptions(latFinalLine, .useGlyphPathBounds)
+    if !latFinalImg.isEmpty {
+      tallTop = min(tallTop, -latFinalImg.maxY)
+      tallBot = max(tallBot, -latFinalImg.minY)
+    }
 
     var baseOffset = -bodyMidY
-    let halfH = max(6, boxHeight * 0.5 - 0.5)
+    let halfH = max(6, boxHeight * 0.5 - 1.5)
     let maxOffset = halfH - tallBot
     let minOffset = -halfH - tallTop
     if minOffset <= maxOffset {
@@ -399,17 +446,11 @@ extension KeyboardView {
     let allEmoji = Self.areAllEmoji(preds)
     let altCount = (preds == visibleBarPredictions) ? visibleBarAltCount : 0
     let hasZoneDivider = altCount > 0 && altCount < count
-    var hasWordOrAttachInBar = altCount > 0
-    if !hasWordOrAttachInBar {
-      for p in preds where p.replaceWord || p.attach {
-        hasWordOrAttachInBar = true
-        break
-      }
-    }
     let hasHidden = (preds == visibleBarPredictions) && spacePredictions.count > count
     let chipGap: CGFloat = 4
     let emojiGap: CGFloat = 1
     let zoneGap: CGFloat = 10
+    let ctrlDividerGap: CGFloat = 8
     let swapCueW: CGFloat = 15
     let minChipW: CGFloat = 52
     let emojiChipW: CGFloat = 32
@@ -424,10 +465,10 @@ extension KeyboardView {
     if showExpand {
       rightReserve =
         liveBar
-        ? (slotW * 2 + slotGap * 2)
-        : ((slotW + slotGap) + (showUndo ? (slotW + slotGap) : 0))
+        ? (slotW * 2 + slotGap + ctrlDividerGap)
+        : (slotW + (showUndo ? (slotW + slotGap) : 0) + ctrlDividerGap)
     } else {
-      rightReserve = showUndo ? (slotW + slotGap) : 0
+      rightReserve = showUndo ? (slotW + ctrlDividerGap) : 0
     }
     let viewR = innerR - rightReserve
     let viewW = max(30, viewR - innerL)
@@ -446,9 +487,7 @@ extension KeyboardView {
         let shown = Self.barChipLabel(p)
         let strong = isNextWordChip(p, altCount: altCount)
         let tw = measureBarTextWidth(shown, size: uniformSize, strong: strong)
-        let nextSpaceCue = hasWordOrAttachInBar && !p.attach && !p.replaceWord && !p.isAlternate
-        let extra: CGFloat =
-          (i < altCount) || isSpaceChoiceChip(p, altCount: altCount) || nextSpaceCue ? swapCueW : 0
+        let extra: CGFloat = (i < altCount) || isSpaceChoiceChip(p, altCount: altCount) ? swapCueW : 0
         w = max(minChipW, min(maxChipW, tw + extra + 20))
       }
       widths[i] = w
@@ -728,13 +767,6 @@ extension KeyboardView {
 
     let altCount = (preds == visibleBarPredictions) ? visibleBarAltCount : 0
     let hasZoneDivider = altCount > 0 && altCount < count
-    var hasWordOrAttachInBar = altCount > 0
-    if !hasWordOrAttachInBar {
-      for p in preds where p.replaceWord || p.attach {
-        hasWordOrAttachInBar = true
-        break
-      }
-    }
     let zoneDivColor = KeyboardSettings.blend(palette.tray, palette.trayInk, t: dark ? 0.28 : 0.22)
     let chipBoxH = count > 0 ? barChipRects[0].height : max(16, barH - 7)
     let metrics = computeBarUniformMetrics(boxHeight: chipBoxH)
@@ -752,6 +784,7 @@ extension KeyboardView {
       let pred = preds[i]
       let pressed = touchMode != .barDrag && activeBarSlot == i
       let isReplaceChip = i < altCount
+      let isLeadPill = altCount == 0 && i == 0 && !pred.isEmoji
 
       if hasZoneDivider && i == altCount {
         let prevBox = barChipRects[i - 1]
@@ -803,6 +836,24 @@ extension KeyboardView {
           ctx.strokePath()
         }
         labelColor = palette.ink
+      } else if isLeadPill {
+        // Subtle pill border for the leading suggestion (never an underline that could collide
+        // with sub-base Malayalam vowel signs like ◌ൂ [U+0D42]), subordinate to solid Space-accept.
+        let bg =
+          pressed
+          ? palette.keyPressed
+          : KeyboardSettings.blend(palette.keyBg, palette.accentBg, t: dark ? 0.14 : 0.08)
+        ctx.setFillColor(bg.cgColor)
+        ctx.addPath(UIBezierPath(roundedRect: box, cornerRadius: pillR).cgPath)
+        ctx.fillPath()
+        if !pressed {
+          ctx.setStrokeColor(
+            KeyboardSettings.blend(palette.keyBg, palette.accentBg, t: dark ? 0.36 : 0.28).cgColor)
+          ctx.setLineWidth(0.75)
+          ctx.addPath(UIBezierPath(roundedRect: box, cornerRadius: pillR).cgPath)
+          ctx.strokePath()
+        }
+        labelColor = palette.ink
       } else {
         if pressed {
           ctx.setFillColor(palette.keyPressed.cgColor)
@@ -810,6 +861,7 @@ extension KeyboardView {
           ctx.fillPath()
         } else if i > 0
           && (altCount == 0 || i > altCount)
+          && !(altCount == 0 && i == 1 && !preds[0].isEmoji)
           && !(pred.isEmoji && preds[i - 1].isEmoji)
           && !isNextWordChip(preds[i - 1], altCount: altCount)
           && !preds[i - 1].isPrefixGroup
@@ -826,9 +878,6 @@ extension KeyboardView {
       }
 
       let spaceCue = isSpaceChoiceChip(pred, altCount: altCount)
-      let nextSpaceCue =
-        !isReplaceChip && !spaceCue && hasWordOrAttachInBar
-        && !pred.attach && !pred.replaceWord && !pred.isAlternate && !pred.isEmoji
       let chipText = Self.barChipLabel(pred)
       let isStrong = isNextWordChip(pred, altCount: altCount)
 
@@ -846,7 +895,7 @@ extension KeyboardView {
       } else {
         let baselineY = box.midY + barBaselineOffset
         let bodyMidY = box.midY + barBodyMidOffset
-        if isReplaceChip || spaceCue || nextSpaceCue {
+        if isReplaceChip || spaceCue {
           let iconW: CGFloat = 9.5
           let iconGap: CGFloat = 3.5
           let maxTextW = max(12, box.width - 10 - iconW - iconGap)
@@ -860,9 +909,6 @@ extension KeyboardView {
           let cueColor: UIColor
           if spaceCue {
             cueColor = (pressed ? palette.ink : palette.accentInk).withAlphaComponent(0.85)
-          } else if nextSpaceCue {
-            cueColor = KeyboardSettings.blend(
-              pressed ? palette.ink : palette.barMutedInk, palette.barBg, t: 0.22)
           } else {
             cueColor = KeyboardSettings.blend(
               palette.mutedInk, palette.accentBg, t: dark ? 0.32 : 0.25)
@@ -876,13 +922,6 @@ extension KeyboardView {
             KeyIconPainter.drawSpaceCue(
               in: ctx, center: CGPoint(x: groupL + tw + iconGap + iconW * 0.5, y: spaceCueCy),
               width: iconW, color: cueColor)
-          } else if nextSpaceCue {
-            KeyIconPainter.drawSpaceCue(
-              in: ctx, center: CGPoint(x: groupL + iconW * 0.5, y: spaceCueCy),
-              width: iconW, color: cueColor)
-            drawBarLabel(
-              chipText, cx: groupL + iconW + iconGap + tw * 0.5, baselineY: baselineY,
-              bodyMidY: bodyMidY, size: drawSize, color: labelColor, strong: isStrong, in: ctx)
           } else {
             KeyIconPainter.drawSwapCue(
               in: ctx, center: CGPoint(x: groupL + iconW * 0.5, y: bodyMidY),
@@ -914,8 +953,18 @@ extension KeyboardView {
       bottom: barH,
       scrollX: barScrollX,
       maxScrollX: barMaxScrollX,
-      baseStripColor: stripBg
+      baseStripColor: stripBg,
+      showThumb: barScrollX > 1 || touchMode == .barDrag
     )
+
+    if count > 0 && (!barUndoRect.isEmpty || !barExpandRect.isEmpty) {
+      let ctrlLeft = !barUndoRect.isEmpty ? barUndoRect.minX : barExpandRect.minX
+      let sepX = ctrlLeft - 4.4
+      if sepX > barViewportLeft + 8 {
+        ctx.setFillColor(zoneDivColor.cgColor)
+        ctx.fill(CGRect(x: sepX, y: 6, width: 0.8, height: max(1, barH - 12)))
+      }
+    }
 
     let barBtnBorder = KeyboardSettings.blend(stripBg, palette.barInk, t: dark ? 0.30 : 0.28)
     if !barUndoRect.isEmpty {
@@ -994,7 +1043,36 @@ extension KeyboardView {
     ctx.restoreGState()
   }
 
-  /// Soft edge fades and thin bottom scroll indicator thumb for any horizontal strip.
+  private func drawLinearStripFade(
+    in ctx: CGContext,
+    rect: CGRect,
+    color: UIColor,
+    leftToRightOpaque: Bool
+  ) {
+    guard rect.width > 0.5 && rect.height > 0.5 else { return }
+    let clear = color.withAlphaComponent(0.0).cgColor
+    let mid = color.withAlphaComponent(0.78).cgColor
+    let solid = color.withAlphaComponent(1.0).cgColor
+    let colors: [CGColor] = leftToRightOpaque ? [clear, mid, solid] : [solid, mid, clear]
+    let locs: [CGFloat] = leftToRightOpaque ? [0.0, 0.68, 1.0] : [0.0, 0.32, 1.0]
+    guard let grad = CGGradient(
+      colorsSpace: Self.stripFadeColorSpace,
+      colors: colors as CFArray,
+      locations: locs
+    ) else { return }
+    ctx.saveGState()
+    ctx.clip(to: rect)
+    ctx.drawLinearGradient(
+      grad,
+      start: CGPoint(x: rect.minX, y: rect.midY),
+      end: CGPoint(x: rect.maxX, y: rect.midY),
+      options: [.drawsBeforeStartLocation, .drawsAfterEndLocation]
+    )
+    ctx.restoreGState()
+  }
+
+  /// Smooth horizontal edge fades (tapering to full strip opacity so clipped chips never collide
+  /// visibly with right-side buttons) and an optional thin bottom scroll thumb shown while scrolling.
   func drawHorizontalStripFadesAndThumb(
     in ctx: CGContext,
     viewL: CGFloat,
@@ -1003,32 +1081,32 @@ extension KeyboardView {
     bottom: CGFloat,
     scrollX: CGFloat,
     maxScrollX: CGFloat,
-    baseStripColor: UIColor
+    baseStripColor: UIColor,
+    showThumb: Bool = true
   ) {
-    let h = max(0, bottom - 2.5 - fadeTop)
-    if scrollX > 2 && h > 0 {
-      let fadeW: CGFloat = 12
-      let steps = 4
-      let stepW = fadeW / CGFloat(steps)
-      for s in 0..<steps {
-        let a = (215.0 / 255.0) * (1.0 - CGFloat(s) / CGFloat(steps))
-        ctx.setFillColor(baseStripColor.withAlphaComponent(a).cgColor)
-        ctx.fill(CGRect(x: viewL + CGFloat(s) * stepW, y: fadeTop, width: stepW + 0.5, height: h))
-      }
+    let h = max(0, bottom - 1.5 - fadeTop)
+    let viewW = max(0, viewR - viewL)
+    if scrollX > 0.5 && h > 0 && viewW > 8 {
+      let fadeW = min(16, viewW * 0.30)
+      drawLinearStripFade(
+        in: ctx,
+        rect: CGRect(x: viewL, y: fadeTop, width: fadeW, height: h),
+        color: baseStripColor,
+        leftToRightOpaque: false
+      )
     }
-    if scrollX < maxScrollX - 2 && h > 0 {
-      let fadeW: CGFloat = 16
-      let steps = 4
-      let stepW = fadeW / CGFloat(steps)
-      for s in 0..<steps {
-        let a = (45.0 + 175.0 * (CGFloat(s + 1) / CGFloat(steps))) / 255.0
-        ctx.setFillColor(baseStripColor.withAlphaComponent(a).cgColor)
-        ctx.fill(CGRect(x: viewR - fadeW + CGFloat(s) * stepW, y: fadeTop, width: stepW + 0.5, height: h))
-      }
+    if scrollX < maxScrollX - 0.5 && h > 0 && viewW > 8 {
+      let fadeW = min(24, viewW * 0.35)
+      drawLinearStripFade(
+        in: ctx,
+        rect: CGRect(x: viewR - fadeW, y: fadeTop, width: fadeW, height: h),
+        color: baseStripColor,
+        leftToRightOpaque: true
+      )
     }
-    if maxScrollX > 1 {
-      let trackH: CGFloat = 1.75
-      let trackTop = bottom - 2.25
+    if showThumb && maxScrollX > 1 {
+      let trackH: CGFloat = 1.25
+      let trackTop = bottom - 1.6
       let trackW = max(16, viewR - viewL)
       let trackR = trackH * 0.5
       let trackRect = CGRect(x: viewL, y: trackTop, width: trackW, height: trackH)

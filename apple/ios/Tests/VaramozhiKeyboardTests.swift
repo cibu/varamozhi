@@ -262,6 +262,10 @@ final class VaramozhiKeyboardTests: XCTestCase {
       XCTAssertEqual(covered.count, 118)
     }
     XCTAssertEqual(SymbolPanes.numpadRows.count, 4)
+    XCTAssertTrue(SymbolPanes.sym1Row2.contains("-"))
+    XCTAssertTrue(SymbolPanes.sym1Row3.contains(":"))
+    XCTAssertTrue(SymbolPanes.altsForSymbol("\\")?.contains(where: { $0.text == "|" }) == true)
+    XCTAssertEqual(LookConfigCodec.defaultLatinFont, 2)
   }
 
   func testKeyGeometryColorsAndLookConfigCodec() throws {

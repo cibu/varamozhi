@@ -2,13 +2,13 @@
 
 A 100% offline bilingual Malayalam and English iOS Custom Keyboard Extension implementing phonetic Malayalam typing (Mozhi 2), 300k-word bilingual glide decoding, and built-in offline Malayalam handwriting with zero network access (`RequestsOpenAccess = false`).
 
-Current version: 2.0.0 (build 16) (parity with Android Varamozhi Keyboard v1.65.13).
+Current version: 2.0.1 (build 17).
 
 ## Features
 
 - **Bilingual Malayalam & English without switching keyboards**:
   - Three camera-inspired priority modes (`Auto`, `Mozhi`, `Malayalam`), app/field-aware Latin-first composing in search/URL/email/numeric fields, English spell correction and multi-candidate suggestions, Manglish-to-Malayalam natural transliteration, mid-word English editing, and selection script flip.
-  - Compact QWERTY layout with `:`, `-`, `,`, `?`, `.` on the primary alpha pane, optional dedicated number row, and one-tap return to the alpha pane after picking punctuation.
+  - Clean staggered QWERTY home row (`:` on long-press of `,`, `-` on long-press of `.`, and both on `1#൧`), wider Space bar alongside `,`, `?`, `.`, optional dedicated number row, and one-tap return to the alpha pane after picking punctuation.
   - 300k-word zero-copy `mmap` bilingual glide decoder (`mozhi_glide_model.bin`, `mozhi_translit_model.bin`, `swipe_reader.bin`, English lexicons and bigrams) with live look-ahead, acronyms, sandhi joins (`കേരളം` + `il` -> `കേരളത്തിൽ`), and 100% on-device learning stored inside the keyboard extension's own sandbox.
 - **Suggest bar, folded picker & dynamic Akshara Equalizer**:
   - Single-row Suggest bar with uniform horizontal baseline and uniform font size across Malayalam and Latin candidates, contextual personalized emojis, and right-aligned Undo when no pulldown arrow is shown.

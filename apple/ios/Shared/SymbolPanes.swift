@@ -12,10 +12,10 @@ enum SymbolPanes {
   static let row2Alpha = ["a", "s", "d", "f", "g", "h", "j", "k", "l"]
   static let row3Alpha = ["z", "x", "c", "v", "b", "n", "m"]
 
-  // Pane 1 (1#൧ / #₹൧): Mozhi specials and ASCII symbols (without duplicating comma/question/
-  // period on the bottom row or colon/hyphen on the alpha edges).
-  static let sym1Row2 = ["`", "~", "_", "\\", "^", "|", "@", "#", "%", "/"]
-  static let sym1Row3 = ["+", "=", "*", "(", ")", "'", "\"", ";", "!"]
+  // Pane 1 (1#൧ / #₹൧): Mozhi specials and ASCII symbols (including '-' and ':' directly
+  // after moving them off the alpha home row; '|' sits on long-press of '\').
+  static let sym1Row2 = ["-", "_", "`", "~", "\\", "^", "@", "#", "%", "/"]
+  static let sym1Row3 = ["+", "=", "*", "(", ")", "'", "\"", ":", ";", "!"]
 
   // Malayalam digits and brackets/currencies.
   static let sym2MlDigits = ["൧", "൨", "൩", "൪", "൫", "൬", "൭", "൮", "൯", "൦"]
@@ -213,6 +213,9 @@ enum SymbolPanes {
   /// of em dash `— [U+2014]` and `◌഼ [U+0D3C]` on long-press of `◌഻ [U+0D3B]`).
   static func altsForSymbol(_ symbol: String) -> [MalayalamPickerCatalog.Alt]? {
     switch symbol {
+    case "\\": return literalAlts(["|"])
+    case "-": return literalAlts(["\u{2013}", "\u{2014}", "_"])
+    case ":": return literalAlts([";", "\u{2026}"])
     case "+": return literalAlts(["-", "±"])
     case ";": return literalAlts([":", "\u{2026}"])
     case "×": return literalAlts(["±", "≈", "≠", "≤", "≥", "∞"])

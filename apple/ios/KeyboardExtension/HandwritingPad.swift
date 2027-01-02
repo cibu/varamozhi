@@ -1348,7 +1348,8 @@ final class HandwritingPad {
         bottom: hwStripRect.maxY,
         scrollX: hwStripScrollX,
         maxScrollX: hwStripMaxScrollX,
-        baseStripColor: view.palette.tray
+        baseStripColor: view.palette.tray,
+        showThumb: hwStripScrollX > 1 || hwStripDragging
       )
       if !hwExpandRect.isEmpty {
         let ebg =

@@ -1569,7 +1569,7 @@ extension KeyboardView {
           items: starters,
           catKind: PrefixGroupClusterer.pickerCatNext,
           activePrefix: "",
-          leadingSpaceCue: pickerBufferNeedsSpace,
+          leadingSpaceCue: false,
           unitW: unitW,
           extraRow0RightReserve: sec0RightReserve
         ))
@@ -1613,7 +1613,7 @@ extension KeyboardView {
           items: cat3,
           catKind: PrefixGroupClusterer.pickerCatNext,
           activePrefix: "",
-          leadingSpaceCue: true,
+          leadingSpaceCue: false,
           unitW: unitW,
           extraRow0RightReserve: sections.isEmpty ? sec0RightReserve : 0
         )
@@ -1635,7 +1635,7 @@ extension KeyboardView {
             items: cat3,
             catKind: PrefixGroupClusterer.pickerCatNext,
             activePrefix: "",
-            leadingSpaceCue: true,
+            leadingSpaceCue: false,
             unitW: unitW,
             extraRow0RightReserve: sections.isEmpty ? sec0RightReserve : 0
           )
@@ -2131,7 +2131,8 @@ extension KeyboardView {
       bottom: barBottom,
       scrollX: pickerTopStripScrollX,
       maxScrollX: pickerTopStripMaxScrollX,
-      baseStripColor: stripBg
+      baseStripColor: stripBg,
+      showThumb: pickerTopStripScrollX > 1 || pickerTopStripDragging
     )
   }
 

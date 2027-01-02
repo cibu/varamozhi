@@ -123,7 +123,7 @@ private struct PracticePreset: Identifiable {
 }
 
 /// Try-it-first onboarding page matching Android `SetupActivity.java`:
-/// 1. Brand header (`വ` Sulekha badge, `Varamozhi Keyboard`, `v2.0.0`, 100% offline note) + update card.
+/// 1. Brand header (`വ` Sulekha badge, `Varamozhi Keyboard`, `v2.0.1`, 100% offline note) + update card.
 /// 2. Interactive "Try Varamozhi Keyboard" sandbox text field near the top.
 /// 3. Interactive 17 Things to Try animated SwiftUI walkthrough reel.
 /// 4. Clear 4-step iPhone/iPad setup guide (zero Full Access needed, built-in iOS dictation note).
@@ -243,11 +243,11 @@ struct ContentView: View {
   }
 
   private var appVersion: String {
-    (Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String) ?? "2.0.0"
+    (Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String) ?? "2.0.1"
   }
 
   private var appBuild: Int {
-    Int((Bundle.main.infoDictionary?["CFBundleVersion"] as? String) ?? "16") ?? 16
+    Int((Bundle.main.infoDictionary?["CFBundleVersion"] as? String) ?? "17") ?? 17
   }
 
   private var manualUpdateUrl: URL {

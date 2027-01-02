@@ -381,6 +381,13 @@ struct SwiftLogicRunner {
       }
     }
     assertEq(SymbolPanes.numpadRows.count, 4, "3x4 numpad row count")
+    assertTrue(SymbolPanes.sym1Row2.contains("-"), "sym1Row2 includes '-'")
+    assertTrue(SymbolPanes.sym1Row3.contains(":"), "sym1Row3 includes ':'")
+    assertTrue(
+      SymbolPanes.altsForSymbol("\\")?.contains(where: { $0.text == "|" }) == true,
+      "backslash long-press includes pipe '|'"
+    )
+    assertEq(LookConfigCodec.defaultLatinFont, 2, "iPhone default Latin font is Noto Sans")
     assertTrue(
       SymbolPanes.altsForSymbol("\u{0D3B}")?.contains(where: { $0.text == "\u{0D3C}" }) == true,
       "vertical-bar virama long-press includes circular virama ◌഼ [U+0D3C]"

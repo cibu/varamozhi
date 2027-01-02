@@ -114,8 +114,8 @@ APP_PLIST="${APP_PLIST}" APPEX_PLIST="${APPEX_PLIST}" python3 - <<'PYEOF' | tee 
 import os, plistlib
 with open(os.environ["APP_PLIST"], "rb") as f:
     app_pl = plistlib.load(f)
-assert app_pl.get("CFBundleShortVersionString") == "2.0.0", f"Bad app version: {app_pl}"
-assert app_pl.get("CFBundleVersion") == "16", f"Bad app build: {app_pl}"
+assert app_pl.get("CFBundleShortVersionString") == "2.0.1", f"Bad app version: {app_pl}"
+assert app_pl.get("CFBundleVersion") == "17", f"Bad app build: {app_pl}"
 
 with open(os.environ["APPEX_PLIST"], "rb") as f:
     pl = plistlib.load(f)
@@ -124,9 +124,9 @@ attrs = ext.get("NSExtensionAttributes", {})
 assert ext.get("NSExtensionPointIdentifier") == "com.apple.keyboard-service", f"Bad ext: {ext}"
 assert attrs.get("RequestsOpenAccess") is False, f"OpenAccess must be False: {attrs}"
 assert pl.get("CFBundleDisplayName") == "Malayalam (Mozhi)", f"Bad display name: {pl}"
-assert pl.get("CFBundleShortVersionString") == "2.0.0", f"Bad appex version: {pl}"
-assert pl.get("CFBundleVersion") == "16", f"Bad appex build: {pl}"
-print("Verified app & appex Info.plist: v2.0.0 (build 16), Malayalam (Mozhi), com.apple.keyboard-service, RequestsOpenAccess=False")
+assert pl.get("CFBundleShortVersionString") == "2.0.1", f"Bad appex version: {pl}"
+assert pl.get("CFBundleVersion") == "17", f"Bad appex build: {pl}"
+print("Verified app & appex Info.plist: v2.0.1 (build 17), Malayalam (Mozhi), com.apple.keyboard-service, RequestsOpenAccess=False")
 PYEOF
 
 IPA_STAGE="${BUILD_DIR}/ipa-stage"

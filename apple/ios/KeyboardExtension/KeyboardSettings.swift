@@ -179,7 +179,7 @@ struct KeyboardSettings: Equatable {
   }
 
   var latinFont: LatinFont {
-    get { LatinFont(rawValue: fields.latinFont) ?? .georgia }
+    get { LatinFont(rawValue: fields.latinFont) ?? .notoSans }
     set { fields.latinFont = newValue.rawValue }
   }
 
@@ -482,7 +482,7 @@ struct KeyboardSettings: Equatable {
     sanitize()
   }
 
-  /// True when look, layout, and priority match fresh-install defaults (`VM1-39YJC8sfYP1F0AEZKV`).
+  /// True when look, layout, and priority match fresh-install defaults (`VM1-39YKkqIUjqnjSJQLLu`).
   var isDefault: Bool {
     fields.isInstallDefault
   }

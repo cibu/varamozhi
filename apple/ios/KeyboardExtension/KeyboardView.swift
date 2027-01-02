@@ -1112,8 +1112,8 @@ final class KeyboardView: UIView, UIInputViewAudioFeedback {
         }
         k.bounds = drawRect
 
-        let hitL = ci == 0 ? 0 : x
-        let hitR = ci == row.count - 1 ? width : (x + slotW)
+        let hitL = (ci == 0 || row[ci - 1].code == .spacer) ? 0 : x
+        let hitR = (ci == row.count - 1 || row[ci + 1].code == .spacer) ? width : (x + slotW)
         let hitT = r == 0 ? (rowTop - effTopPad) : (rowTop - halfGapY)
         let hitB = r == rowCount - 1 ? (rowTop + keyHeight + bottomPad) : (rowTop + keyHeight + halfGapY)
         k.hitBounds = CGRect(x: hitL, y: hitT, width: max(1, hitR - hitL), height: max(1, hitB - hitT))
@@ -1264,14 +1264,15 @@ final class KeyboardView: UIView, UIInputViewAudioFeedback {
       }
       rows.append(r1)
 
-      // Half-key ':' and '-' fill the QWERTY stagger edges beside 'a' and 'l'.
+      // Classic 9-key staggered home row: 0.5-unit edge spacers keep QWERTY stagger and
+      // extend 'a' and 'l' hitBounds to the screen edges for forgiving thumb taps.
       var r2: [Key] = []
       r2.reserveCapacity(11)
-      r2.append(Key(code: .text, value: ":", label: ":", alts: directAlts(["\\", ";"]), weight: 0.5, special: true))
+      r2.append(Key(code: .spacer, weight: 0.5, special: true))
       for base in SymbolPanes.row2Alpha {
         r2.append(makeAlphaKey(base: base, digitAlt: nil, upper: upper))
       }
-      r2.append(Key(code: .text, value: "-", label: "-", alts: directAlts(["_", "#", "~"]), weight: 0.5, special: true))
+      r2.append(Key(code: .spacer, weight: 0.5, special: true))
       rows.append(r2)
 
       var r3: [Key] = []
@@ -1307,15 +1308,16 @@ final class KeyboardView: UIView, UIInputViewAudioFeedback {
       )
     }
 
-    // Bottom row (NO custom Voice mic key on iOS!).
+    // Bottom row (NO custom Voice mic key on iOS!): keep '?' while tightening flanking
+    // punctuation so Space gains ~20% width on standard iPhones.
     let globe = showGlobeSwitchAvailable
-    let symW: CGFloat = globe ? 1.25 : 1.50
-    let punctL: CGFloat = globe ? 0.85 : 1.00
-    let globeW: CGFloat = globe ? 1.00 : 0
-    let spaceW: CGFloat = globe ? 3.60 : 4.00
-    let qW: CGFloat = globe ? 0.85 : 1.00
-    let dotW: CGFloat = globe ? 0.85 : 1.00
-    let enterW: CGFloat = globe ? 1.60 : 1.50
+    let symW: CGFloat = globe ? 1.20 : 1.35
+    let punctL: CGFloat = globe ? 0.75 : 0.80
+    let globeW: CGFloat = globe ? 0.90 : 0
+    let spaceW: CGFloat = globe ? 4.15 : 4.75
+    let qW: CGFloat = globe ? 0.75 : 0.80
+    let dotW: CGFloat = globe ? 0.75 : 0.80
+    let enterW: CGFloat = globe ? 1.50 : 1.50
 
     var bottom: [Key] = []
     bottom.reserveCapacity(7)
@@ -1333,7 +1335,13 @@ final class KeyboardView: UIView, UIInputViewAudioFeedback {
         code: .text,
         value: ",",
         label: ",",
-        alts: directAlts([Self.altOpenEmoji, ";", "`", "#"]),
+        alts: [
+          MalayalamPickerCatalog.Alt(label: ":", text: ":", direct: false),
+          MalayalamPickerCatalog.Alt(label: Self.altOpenEmoji, text: Self.altOpenEmoji, direct: true),
+          MalayalamPickerCatalog.Alt(label: ";", text: ";", direct: true),
+          MalayalamPickerCatalog.Alt(label: "\\", text: "\\", direct: false),
+          MalayalamPickerCatalog.Alt(label: "`", text: "`", direct: false),
+        ],
         weight: punctL,
         special: true
       )
@@ -1356,7 +1364,13 @@ final class KeyboardView: UIView, UIInputViewAudioFeedback {
         code: .text,
         value: ".",
         label: ".",
-        alts: directAlts(["_", "-", "/", "\u{2026}"]),
+        alts: [
+          MalayalamPickerCatalog.Alt(label: "-", text: "-", direct: false),
+          MalayalamPickerCatalog.Alt(label: "_", text: "_", direct: false),
+          MalayalamPickerCatalog.Alt(label: "/", text: "/", direct: true),
+          MalayalamPickerCatalog.Alt(label: "\u{2026}", text: "\u{2026}", direct: true),
+          MalayalamPickerCatalog.Alt(label: "~", text: "~", direct: false),
+        ],
         weight: dotW,
         special: true
       )

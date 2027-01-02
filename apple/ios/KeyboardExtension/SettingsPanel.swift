@@ -4091,7 +4091,7 @@ final class SettingsPanel {
       s.mlFont = KeyboardSettings.MlFont(rawValue: c.index) ?? .sulekha
 
     case .latinFont:
-      s.latinFont = KeyboardSettings.LatinFont(rawValue: c.index) ?? .georgia
+      s.latinFont = KeyboardSettings.LatinFont(rawValue: c.index) ?? .notoSans
 
     case .priority:
       let next = TypingPriority.fromCode(c.index)
