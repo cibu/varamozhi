@@ -30,7 +30,7 @@ enum TapBar {
     explicitPriority: Bool
   ) -> [SpacePrediction] {
     if choice.form == FormChooser.mozhi && !explicitPriority {
-      return withMissingReadings(preds, readings: choice.others, mozhiLen: mozhiLen)
+      return withMissingReadings(preds, mozhi: choice.mozhi, readings: choice.others, mozhiLen: mozhiLen)
     }
     var lead: [String] = []
     lead.reserveCapacity(leadingReadings + 1)
@@ -92,14 +92,41 @@ enum TapBar {
   }
 
   private static func withMissingReadings(
-    _ preds: [SpacePrediction], readings: [String], mozhiLen: Int
+    _ preds: [SpacePrediction], mozhi: String, readings: [String], mozhiLen: Int
   ) -> [SpacePrediction] {
-    var out: [SpacePrediction]? = nil
-    var at = min(longerWordsBetween, preds.count)
-    let score = at > 0 ? preds[at - 1].score : 150
+    var out: [SpacePrediction] = []
+    out.reserveCapacity(preds.count + readings.count + 1)
+    let hasMozhi = !mozhi.isEmpty
+    var hadMozhi: SpacePrediction? = nil
+    var best = 150
+    for p in preds {
+      best = min(best, p.score)
+      if hasMozhi && hadMozhi == nil && p.replaceWord && !p.isAlternate && !p.isPrefixGroup
+        && p.text == mozhi
+      {
+        hadMozhi = p
+      } else {
+        out.append(p)
+      }
+    }
+    var start = 0
+    if hasMozhi {
+      out.insert(readingChip(mozhi, had: hadMozhi, mozhiLen: mozhiLen, score: max(0, best - 1)), at: 0)
+      start = 1
+    }
+    var inWord = 0
+    while start + inWord < out.count && inWord < longerWordsBetween {
+      let p = out[start + inWord]
+      if (!p.replaceWord && !p.attach) || FormChooser.isLatin(p.text) {
+        break
+      }
+      inWord += 1
+    }
+    var at = start + inWord
+    let score = at > 0 ? out[at - 1].score : 150
     for reading in readings {
       var has = false
-      for p in preds {
+      for p in out {
         if p.replaceWord && !p.isAlternate && !p.isPrefixGroup
           && indexOfReading(lead: [reading], later: [], text: p.text) == 0
         {
@@ -108,14 +135,11 @@ enum TapBar {
         }
       }
       if !has {
-        if out == nil {
-          out = preds
-        }
-        out?.insert(readingChip(reading, had: nil, mozhiLen: mozhiLen, score: score), at: at)
+        out.insert(readingChip(reading, had: nil, mozhiLen: mozhiLen, score: score), at: at)
         at += 1
       }
     }
-    return out ?? preds
+    return out
   }
 
   private static func indexOfReading(lead: [String], later: [String], text: String) -> Int {

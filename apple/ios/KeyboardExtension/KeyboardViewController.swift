@@ -2466,6 +2466,41 @@ final class KeyboardViewController: UIInputViewController, KeyboardViewDelegate 
       }
     }
 
+    if fromTap && !composingLatinFirst && !fieldProfile.shouldBypassTransliteration {
+      let typedMozhi = formMozhi ?? (session.isComposing ? session.output : "")
+      let typedDispLen = formDisplayLen > 0 ? formDisplayLen : curOut.utf16.count
+      if !typedMozhi.isEmpty, typedDispLen > 0,
+        let firstUnit = typedMozhi.utf16.first, MalayalamText.isMalayalamBlock(firstUnit)
+      {
+        var hasMozhiInLead = false
+        for i in 0..<min(3, preds.count) {
+          let sp = preds[i]
+          if sp.replaceWord && !sp.isAlternate && !sp.isPrefixGroup && sp.text == typedMozhi {
+            hasMozhiInLead = true
+            break
+          }
+        }
+        if !hasMozhiInLead {
+          var withMozhi: [SpacePrediction] = []
+          withMozhi.reserveCapacity(preds.count + 1)
+          let topSc = preds.isEmpty ? 140 : max(0, preds[0].score - 1)
+          withMozhi.append(
+            SpacePrediction(
+              text: typedMozhi, deleteLeft: typedDispLen, attach: true, replaceWord: true,
+              display: typedMozhi, score: topSc
+            )
+          )
+          for sp in preds {
+            if sp.replaceWord && !sp.isAlternate && !sp.isPrefixGroup && sp.text == typedMozhi {
+              continue
+            }
+            withMozhi.append(sp)
+          }
+          preds = withMozhi
+        }
+      }
+    }
+
     if fromTap && !fieldProfile.shouldBypassTransliteration && !preds.isEmpty {
       let tok = WordCandidateHistory.trailingToken(left)
       if !tok.isEmpty {

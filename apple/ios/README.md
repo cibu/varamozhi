@@ -2,7 +2,7 @@
 
 A 100% offline bilingual Malayalam and English iOS Custom Keyboard Extension implementing phonetic Malayalam typing (Mozhi 2), 300k-word bilingual glide decoding, and built-in offline Malayalam handwriting with zero network access (`RequestsOpenAccess = false`).
 
-Current version: 2.0.1 (build 17).
+Current version: 2.0.2 (build 18).
 
 ## Features
 

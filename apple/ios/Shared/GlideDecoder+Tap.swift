@@ -1526,6 +1526,19 @@ extension GlideDecoder {
           tapCount: tapCount
         ).withCapital()
       }
+    } else if choice == nil, let remembered, remembered == mozhi, !mozhi.isEmpty {
+      var others: [String] = []
+      others.reserveCapacity(4)
+      let natural = naturalSpelling(keys: keys, lower: lower, mozhi: mozhi, e: e, readings: readings)
+      FormChooser.addOther(&others, natural, chosen: mozhi)
+      for r in readings {
+        if others.count >= 2 { break }
+        FormChooser.addOther(&others, r.text, chosen: mozhi)
+      }
+      FormChooser.addOther(&others, keys, chosen: mozhi)
+      choice = FormChooser.Choice(
+        form: FormChooser.mozhi, text: mozhi, others: others, mozhi: mozhi, latin: keys, loan: nil
+      )
     }
     if priority == .auto {
       return choice
@@ -2699,19 +2712,25 @@ extension GlideDecoder {
     if maxResults <= 0 || deleteLeft <= 0 {
       return
     }
+    var inWord = 0
+    while inWord < list.count && (list[inWord].replaceWord || list[inWord].attach) {
+      inWord += 1
+    }
+    let targetSlot = min(inWord, 2)
     let existing = indexOfPredictionText(list, raw)
     if existing >= 0 {
       if afterDigit {
         let cur = list.remove(at: existing)
         let topScore = list.isEmpty ? cur.score : min(cur.score, max(120, list[0].score - 1))
         list.insert(makeVerbatimLatin(raw, deleteLeft: deleteLeft, score: topScore, afterDigit: true), at: 0)
-      } else if existing > 2 && !hasLatinWithin(list, limit: 3) {
+      } else if existing > targetSlot && !hasLatinWithin(list, limit: targetSlot + 1) {
         let cur = list.remove(at: existing)
-        list.insert(cur.withScore(list[1].score + 1), at: 2)
+        let score = targetSlot > 0 ? list[targetSlot - 1].score + 1 : cur.score
+        list.insert(cur.withScore(score), at: targetSlot)
       }
       return
     }
-    var insertAt = afterDigit ? 0 : min(list.count, 2)
+    var insertAt = afterDigit ? 0 : targetSlot
     if insertAt >= maxResults {
       insertAt = maxResults - 1
     }

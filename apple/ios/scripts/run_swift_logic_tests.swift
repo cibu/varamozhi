@@ -1312,6 +1312,26 @@ struct SwiftLogicRunner {
       ngumBar.count >= 3 && ngumBar.prefix(3).contains("ങും"),
       "tap ngum keeps ങും in first three bar slots, got \(ngumBar)"
     )
+    // Remembered ngum -> ങും still keeps ങും at slot 0 ahead of Malayalam readings and next words.
+    let ngumRemChoice = dec.chooseTappedWord(
+      keys: "ngum", mozhi: ngumMozhi, before: "", lean: neutralLean,
+      remembered: ngumMozhi, ontoNumber: false, priority: .auto,
+      tapX: nil, tapY: nil, tapCount: 0)
+    assertTrue(ngumRemChoice != nil, "remembered ngum -> ങും returns non-nil Mozhi choice")
+    if let ngumRemChoice {
+      let nextOnly = [
+        SpacePrediction(text: "ഇടയിൽ", deleteLeft: 0, attach: false, replaceWord: false, display: "ഇടയിൽ", score: 89),
+        SpacePrediction(text: "നും", deleteLeft: 0, attach: false, replaceWord: false, display: "നും", score: 84),
+      ]
+      let remBar = TapBar.withReadings(
+        nextOnly, choice: ngumRemChoice, mozhiLen: ngumMozhi.utf16.count, explicitPriority: false
+      ).map(\.display)
+      assertTrue(
+        remBar.count >= 3 && remBar[0] == "ങും" && remBar.prefix(4).contains("ngum")
+          && !remBar.prefix(3).contains("ഇടയിൽ"),
+        "remembered ngum puts ങും and its readings strictly ahead of next words, got \(remBar)"
+      )
+    }
     let ngumSwipe = testSwipe("ngum")
     let ngumGlide = dec.decode(
       xs: ngumSwipe.xs, ys: ngumSwipe.ys, ms: ngumSwipe.ms, count: ngumSwipe.xs.count,
